@@ -56,7 +56,7 @@ const page: PluginEnPage = {
     },
     {
       title: 'Character type limits',
-      desc: 'Allow only certain character types, chosen from 8 options such as half-width alphanumerics only. Also works on subtable columns.',
+      desc: 'Allow only certain character types, chosen from 8 options such as half-width alphanumerics only. Also works on subtable columns and link fields.',
     },
     {
       title: 'Maximum lines',
@@ -64,7 +64,7 @@ const page: PluginEnPage = {
     },
     {
       title: 'Placeholders',
-      desc: 'Show hint text in empty fields. Multi-line text placeholders can include line breaks.',
+      desc: 'Show hint text in empty fields. Multi-line text placeholders can include line breaks. Link fields outside tables are supported too.',
     },
     {
       title: 'Copy settings to other fields',
@@ -95,7 +95,7 @@ const page: PluginEnPage = {
     'Not supported on kintone mobile.',
     'Tested on the latest version of Google Chrome, which is recommended.',
     'Label styling changes background color, text color and bold only; the font and font size of labels do not change. Labels are not shown on the record list, so label styling does not apply there.',
-    'Rich text, calculated, link, attachment, user/organization/group selection, related records, record number, group and table fields support label styling only.',
+    'Rich text, calculated, attachment, user/organization/group selection, related records, record number, group and table fields support label styling only. Link fields also support value styling (since v2.9.0) and, since v2.12.0, placeholders (outside tables only) and character type limits (inside and outside tables); link columns inside tables support label styling and character type limits.',
     'The settings screen is available in Japanese, English and Simplified Chinese.',
     'This plugin is developed independently by KIZUNA Works and is not provided or guaranteed by Cybozu, Inc. kintone is a registered trademark of Cybozu, Inc.',
   ],
