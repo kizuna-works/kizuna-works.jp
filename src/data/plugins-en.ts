@@ -163,7 +163,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-sticky-board': {
     name: 'Sticky Board for kintone',
-    summary: 'Pin sticky notes on records, address them to people and get "Got it" replies back. Category counts above the list and note marks on each row keep hand-overs from getting lost.',
+    summary: 'Pin sticky notes on records, address them to people and get "Got it" replies back. Category counts above the list and note marks on each row keep hand-overs from getting lost. Add due dates and sort by them, and minimize notes into a tray at the bottom.',
   },
   'kw-mail-assist': {
     name: 'Mail Assist for kintone',
