@@ -290,7 +290,7 @@ c:\kizuna-works.jp\
 │   │   │   ├── file-pro/
 │   │   │   │   └── index.astro # 【KIZUNA Pro プラグイン】添付ファイル Pro for kintone 製品ページ（/plugins/file-pro/）v1.5.0（UPDATE ボックスは v1.5.0：プレビューの拡大・縮小）（旧：v1.4.0（v1.4.0 は版上げのみ・多言語対応／v1.0.0 は 2026-10-27 公開。v1.3.0 は UPDATE ボックス・ダウンロードの制限／右に並べたときのボタンが隠れない改善。PART 2 に「ダウンロードの制限」を追加）。単品販売なし。PART 1 に5つの機能（プレビュー・アイコン表示・ZIP出力・画像圧縮・PDFへの書き込み。タブで切り替え、各機能に画面写真。ZIP出力・画像圧縮・PDFへの書き込みの写真は単品の製品ページの file-export-dialog-01・image-compress-before-after・pdf-edit-editor-01 を流用）、PART 2 に Pro だけの機能（このレコードの添付・添付の容量と一括圧縮・ZIPで画像を縮小・添付を検索・PDFにまとめる・ファイル名をそろえる・添付のきまり・まとめ）、PART 3 に単品からの乗り換え。ルックアップ Pro と同じ体裁（.kbp-*／.kfp-*）。配布 zip は /downloads/kw-file-pro-v1.4.0.zip（v1.0.0・v1.1.0・v1.2.0・v1.3.0・v1.3.1 の zip も残す）
 │   │   │   ├── design-pro/
-│   │   │   │   └── index.astro # 【KIZUNA Pro プラグイン】デザイン Pro for kintone 製品ページ（/plugins/design-pro/）v1.5.0（2026-11-13・第5弾・UPDATE ボックス＝テーブル内のユーザー選択から同じ行の欄へ転記・一覧で開くテーブルの見出し・保管アプリ未設定の案内。取り込んだユーザーオートフィル v1.5.0・テーマスタイラー v1.4.2。スクショ 2 枚＝user-autofill-v150-01・02 を流用。装飾など6つの機能＋表示パターン・印刷パターン・仕上げ・まとめ印刷・PDF の添付保存。配布 zip は public/downloads/kw-design-pro-v1.5.0.zip）
+│   │   │   │   └── index.astro # 【KIZUNA Pro プラグイン】デザイン Pro for kintone 製品ページ（/plugins/design-pro/）v1.7.0（2026-11-29・第5弾・UPDATE ボックス＝リンクフィールドのプレースホルダーと入力文字種制限。取り込んだフィールドスタイラー v2.12.0。スクショ 2 枚＝design-pro-v170-01・field-styler-v2120-02。装飾など6つの機能＋表示パターン・印刷パターン・仕上げ・まとめ印刷・PDF の添付保存。配布 zip は public/downloads/kw-design-pro-v1.7.0.zip）
 │   │   │   ├── portal-pro/
 │   │   │   │   └── index.astro # 【KIZUNA Pro プラグイン】ポータル Pro for kintone 製品ページ（/plugins/portal-pro/）v1.3.0（2026-11-26・アプリ一覧の「表示するアプリ」・エディタでのタイルのドラッグ・アイコンの既定・ポータル用JSの登録の案内・お知らせあり・UPDATE ボックスは v1.3.0 の 1 つ／v1.2.2〔11-25〕・Everyone／Administrators のグループコードが標準と異なる環境でも初期設定が通る修正・版上げのみ〔お知らせ・UPDATE ボックスなし〕／v1.2.1〔2026-11-23〕・アップデートオプションでポータル／スペースの画面が変わっても標準の表示が隠れる修正＋検索欄の修正・v1.2.0〔11-21〕は版上げのみ。v1.2.1 の UPDATE ボックスは v1.3.0 に置き換え）。メインのポータルとスペースのポータルをウィジェット20種・スタイル20種・ひな形14種・ヒーロー帯／左メニュー／最大幅で組み立てる。スクショは public/images/portal-pro-*.png が存在するときだけ表示（撮影前は文章のみ）。FAQ はページ内に直書き。配布 zip は public/downloads/kw-portal-pro-v1.3.0.zip
 │   │   │   ├── due-alert/
@@ -439,6 +439,7 @@ c:\kizuna-works.jp\
 │   │   │   ├── lookup-pro-v150-update.md        # ルックアップ Pro v1.5.0 アップデートのお知らせ（2026-11-11 22:40・候補の数値・日時を参照先の設定どおりに表示／同日の v1.4.0 のお知らせを統合）
 │   │   │   ├── lookup-pro-v130-update.md        # ルックアップ Pro v1.3.0 アップデートのお知らせ（2026-10-30 16:10・［取得］の画面の数値の書式と添付サムネイル）
 │   │   │   ├── lookup-pro-v120-update.md        # ルックアップ Pro v1.2.0 アップデートのお知らせ（2026-10-29 17:30・テーブルのコピー）
+│   │   │   ├── plugin-design-pro-v170.md        # デザイン Pro v1.7.0 のお知らせ（2026-11-29・フィールドスタイラー v2.12.0 のリンクフィールドのプレースホルダーと入力文字種制限を取り込み）
 │   │   │   ├── plugin-design-pro-v160.md        # デザイン Pro v1.6.0 のお知らせ（2026-11-26・フィールドスタイラー v2.11.0 の設定を多く保存できる改善・保存できないときの案内を取り込み）
 │   │   │   ├── plugin-design-pro-v150.md        # デザイン Pro v1.5.0 のお知らせ（2026-11-13・ユーザーオートフィル v1.5.0 のテーブルの行ごとの転記、テーマスタイラー v1.4.2 の一覧で開くテーブルの見出し、保管アプリ未設定の案内を取り込み）
 │   │   │   ├── plugin-design-pro-v140.md        # デザイン Pro v1.4.0 のお知らせ（2026-11-12・同日の v1.3.2 の内容を統合／フィールドスタイラー v2.10.0 のプレースホルダー入力欄・プレビュー、帳票デザイナー v1.9.2 の日時と数値の表示、ユーザーオートフィル v1.4.1 のゲストスペース対応を取り込み。公開時刻は変わりうる）
@@ -1256,7 +1257,7 @@ c:\kizuna-works.jp\
 │   │   ├── file-pro-rules.png                   # 添付ファイル Pro 製品ページ：添付できないファイルの窓＋ .webp
 │   │   ├── file-pro-rename-config.png           # 添付ファイル Pro 製品ページ：設定画面の「ファイル名をそろえる」＋ .webp
 │   │   ├── design-pro-banner.png / design-pro-icon.png   # デザイン Pro 見出しバナー（1200×630）・アイコン（200×200）＋ .webp（バナーは -800.webp も）
-│   │   ├── design-pro-patterns-cust.png / design-pro-patterns-inner.png / design-pro-print-menu.png / design-pro-print-preview.png / design-pro-editor.png / design-pro-config.png / design-pro-report.png / design-pro-decor-detail.png / design-pro-decor-list.png / design-pro-batch-print.png（一覧の［まとめて印刷 ▼］）   # デザイン Pro 製品ページのスクリーンショット＋ .webp
+│   │   ├── design-pro-patterns-cust.png / design-pro-patterns-inner.png / design-pro-print-menu.png / design-pro-print-preview.png / design-pro-editor.png / design-pro-config.png / design-pro-report.png / design-pro-decor-detail.png / design-pro-decor-list.png / design-pro-batch-print.png（一覧の［まとめて印刷 ▼］）   # デザイン Pro 製品ページのスクリーンショット＋ .webp  ／ design-pro-v170-01.png（v1.7.0 の UPDATE 用・リンクフィールドの設定画面。撮影後に配置）
 │   │   ├── record-acl-assist-banner.png         # レコード権限アシスト for kintone 見出しバナー（gen-plugin-banner.mjs で生成・OGP/グリッド/製品ページ共用・1200×630）＋ .webp / -800.webp
 │   │   ├── record-acl-assist-icon.png           # レコード権限アシスト アイコン（200×200・ランキング/Top3/製品ページヒーロー）＋ .webp
 │   │   ├── record-acl-assist-config-01.png      # 設定「① 誰に見せるか」（使い始めるまでの 4 つの手順・設定）
@@ -2312,7 +2313,8 @@ c:\kizuna-works.jp\
 │   │   ├── kw-file-export-v1.2.0.zip                            # 添付ファイル出力 for kintone 配布ファイル（最新・2026-11-06・v1.2.0 多言語対応（日本語・英語・中国語）・ゲストスペースで所属組織・グループによる条件が効かないことがある不具合を修正・ブリッジ連携・設定画面の色の欄にカラーパレット）
 │   │   ├── kw-file-export-v1.2.1.zip  # 配布ファイル（旧版・参考保管・v1.2.1：版上げ）
 │   │   ├── kw-file-export-v1.2.2.zip  # 配布ファイル（最新・2026-11-19・v1.2.2：広告を共通版（閉じてから3時間で再表示）に更新・版上げのみ）
-│   │   ├── kw-design-pro-v1.6.0.zip    # デザイン Pro for kintone 配布ファイル（最新・2026-11-26・v1.6.0：フィールドスタイラー v2.11.0 を取り込み・設定を多く保存できる）
+│   │   ├── kw-design-pro-v1.7.0.zip    # デザイン Pro for kintone 配布ファイル（最新・2026-11-29・v1.7.0：フィールドスタイラー v2.12.0 を取り込み・リンクフィールドのプレースホルダーと入力文字種制限）
+│   │   ├── kw-design-pro-v1.6.0.zip    # デザイン Pro for kintone 配布ファイル（旧版・2026-11-26・v1.6.0：フィールドスタイラー v2.11.0 を取り込み・設定を多く保存できる）
 │   │   ├── kw-design-pro-v1.5.0.zip    # デザイン Pro for kintone 配布ファイル（旧版・2026-11-13・v1.5.0：ユーザーオートフィル v1.5.0・テーマスタイラー v1.4.2 を取り込み）
 │   │   ├── kw-design-pro-v1.3.2.zip    # デザイン Pro for kintone 配布ファイル（旧版・2026-11-12・v1.3.2：帳票デザイナー v1.9.2・ユーザーオートフィル v1.4.1 を取り込み・保管アプリの候補は同じスペースだけ）
 │   │   ├── kw-design-pro-v1.3.1.zip    # デザイン Pro for kintone 配布ファイル（旧版・2026-11-10・v1.3.1：帳票デザイナー v1.9.1 を取り込み・英語／中国語表示の保管アプリの［対応させる］が通る）
