@@ -4,7 +4,7 @@ import SupporterForm from '../../../components/SupporterForm.astro';
 import ApplyFlow from '../../../components/ApplyFlow.astro';
 import TrialBanner from '../../../components/TrialBanner.astro';
 import { plugins, premiumPlugins, premiumOnlyPlugins, proPlugins } from '../../../data/plugins';
-import { PRICE_REVISION_LIVE, PRICE_REVISION_DATE, CHOKO_PLAN, SUPPORTER_PLAN, SUPPORTER_PLAN_TYPE, PRO_SET_PLAN, PRO_ADDON, PRO_ADDON_DESCRIPTION, yen } from '../../../data/pricing';
+import { PRICE_REVISION_LIVE, PRICE_REVISION_DATE, CHOKO_PLAN, PREMIUM_PLAN, SUPPORTER_PLAN, SUPPORTER_PLAN_TYPE, PRO_SET_PLAN, PRO_ADDON, PRO_ADDON_DESCRIPTION, yen } from '../../../data/pricing';
 
 // Proof for the "いただいたご要望を開発に反映します" promise. Derived from the
 // catalogue so this list and the badges on /plugins/ can never disagree.
@@ -217,6 +217,7 @@ const ld = {
 };
 if (PRICE_REVISION_LIVE) {
   const g = ld['@graph'] as any[];
+  g.find((x) => x['@type'] === 'WebPage').dateModified = '2026-11-30';
   g.find((x) => x['@type'] === 'WebPage').description = "kintone プラグイン「ちょこっとプラグイン」シリーズの年間サポーターライセンス。年間サポーター（ちょこっとプラグインすべて）¥7,500/年（税抜）／プレミアム年間サポーター ¥15,000/年（税抜）。";
   const offer = g.find((x) => x['@type'] === 'Service').offers[0];
   offer.name = '年間サポーターライセンス（ちょこっとプラグインすべて・年額）';
@@ -383,6 +384,179 @@ const metaDesc = PRICE_REVISION_LIVE
       border-radius: 6px;
       padding: 10px 14px;
       margin: -16px 0 28px;
+    }
+
+    /* Contract terms summary (for purchase approval) */
+    .plan-terms {
+      margin: 40px 0 0;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: var(--shadow-card);
+      padding: 28px 28px 22px;
+      min-width: 0;
+    }
+    .plan-terms-heading {
+      font-size: 1.2rem;
+      color: var(--color-navy);
+      margin: 0 0 8px;
+      line-height: 1.5;
+    }
+    .plan-terms-lead,
+    .plan-terms-foot {
+      font-size: 0.92rem;
+      line-height: 1.8;
+      color: var(--color-text-main);
+      margin: 0 0 16px;
+    }
+    .plan-terms-foot {
+      margin: 16px 0 0;
+      color: var(--color-text-muted, #64748b);
+    }
+    .plan-terms-foot a {
+      color: var(--color-navy);
+    }
+    .plan-terms-wrap {
+      overflow-x: auto;
+      min-width: 0;
+    }
+    .plan-terms-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.93rem;
+      line-height: 1.75;
+    }
+    .plan-terms-table th,
+    .plan-terms-table td {
+      border-top: 1px solid #e2e8f0;
+      padding: 12px 14px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .plan-terms-table tr:last-child th,
+    .plan-terms-table tr:last-child td {
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .plan-terms-table th {
+      width: 26%;
+      background: #F0F4F8;
+      color: var(--color-navy);
+      font-weight: 700;
+      white-space: normal;
+    }
+    .plan-terms-heading-sub {
+      margin-top: 32px;
+    }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+
+    /* Plan comparison table (4 plans side by side) */
+    .plan-compare-table {
+      width: 100%;
+      min-width: 680px;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      table-layout: fixed;
+    }
+    .plan-compare-table th,
+    .plan-compare-table td {
+      border-top: 1px solid #e2e8f0;
+      padding: 12px 10px;
+      text-align: center;
+      vertical-align: top;
+    }
+    .plan-compare-table tbody tr:last-child th,
+    .plan-compare-table tbody tr:last-child td {
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .plan-compare-table thead th {
+      border-top: none;
+      vertical-align: bottom;
+      color: var(--color-navy);
+      font-weight: 700;
+      font-size: 0.95rem;
+      line-height: 1.45;
+      padding-bottom: 14px;
+    }
+    .plan-compare-table thead th.pc-label {
+      width: 24%;
+    }
+    .plan-compare-table tbody th {
+      text-align: left;
+      vertical-align: middle;
+      background: #F0F4F8;
+      color: var(--color-navy);
+      font-weight: 700;
+    }
+    .plan-compare-table .is-premium {
+      background: #f3faf3;
+    }
+    .plan-compare-table thead th.is-premium {
+      border-top: 3px solid #2E8B2E;
+    }
+    .plan-compare-table .is-pro {
+      background: #f2f5fa;
+    }
+    .plan-compare-table thead th.is-pro {
+      border-top: 3px solid #1B3A6B;
+    }
+    .plan-compare-table small {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--color-text-muted, #64748b);
+    }
+    .pc-price strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--color-navy);
+    }
+    .pc-yes,
+    .pc-part,
+    .pc-no {
+      display: block;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .pc-yes { color: #2E8B2E; }
+    .pc-part { color: #b7791f; }
+    .pc-no { color: #94a3b8; }
+    .plan-terms-scroll-hint {
+      display: none;
+      font-size: 0.8rem;
+      color: var(--color-text-muted, #64748b);
+      margin: 6px 0 0;
+    }
+    @media (max-width: 720px) {
+      .plan-terms-scroll-hint {
+        display: block;
+      }
+    }
+    @media (max-width: 640px) {
+      .plan-terms {
+        padding: 20px 16px 16px;
+      }
+      .plan-terms-table th,
+      .plan-terms-table td {
+        display: block;
+        width: auto;
+      }
+      .plan-terms-table th {
+        border-top: 1px solid #e2e8f0;
+        padding: 8px 12px;
+      }
+      .plan-terms-table td {
+        border-top: none;
+        padding: 10px 12px 14px;
+      }
+      .plan-terms-table tr:last-child th {
+        border-bottom: none;
+      }
     }
 
     .plan-cards-grid {
@@ -1158,6 +1332,123 @@ const metaDesc = PRICE_REVISION_LIVE
           </ul>
           <a href="#sf-form" class="plan-card-cta" data-select-plan="all">プレミアムに申し込む →</a>
         </article>
+      </div>
+
+      <div class="plan-terms" id="plan-terms">
+        <h3 class="plan-terms-heading">プランの比較</h3>
+        <div class="plan-terms-wrap">
+          <table class="plan-compare-table">
+            <thead>
+              <tr>
+                <th scope="col" class="pc-label"><span class="visually-hidden">項目</span></th>
+                <th scope="col">無料プラン</th>
+                <th scope="col">{SUPPORTER_PLAN.name}</th>
+                <th scope="col" class="is-premium">プレミアム<br />年間サポーター</th>
+                <th scope="col" class="is-pro">KIZUNA Pro<br />年間サポーター</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="pc-price">
+                <th scope="row">料金（1年・税込）</th>
+                <td><strong>¥0</strong><small>完全無料</small></td>
+                <td><strong>{yen(SUPPORTER_PLAN.priceInTax)}</strong><small>税抜 {yen(SUPPORTER_PLAN.priceExTax)}</small></td>
+                <td class="is-premium"><strong>{yen(PREMIUM_PLAN.priceInTax)}</strong><small>税抜 {yen(PREMIUM_PLAN.priceExTax)}</small></td>
+                <td class="is-pro"><strong>{yen(PRO_SET_PLAN.priceInTax)}</strong><small>税抜 {yen(PRO_SET_PLAN.priceExTax)}</small></td>
+              </tr>
+              <tr>
+                <th scope="row">ちょこっとプラグイン</th>
+                <td><span class="pc-yes">○</span>全機能</td>
+                <td><span class="pc-yes">○</span>{PRICE_REVISION_LIVE ? 'すべて' : '選んだ1製品'}</td>
+                <td class="is-premium"><span class="pc-yes">○</span>すべて</td>
+                <td class="is-pro"><span class="pc-yes">○</span>すべて</td>
+              </tr>
+              <tr>
+                <th scope="row">プレミアムプラグイン</th>
+                <td><span class="pc-part">△</span>基本機能まで</td>
+                <td><span class="pc-part">△</span>基本機能まで</td>
+                <td class="is-premium"><span class="pc-yes">○</span>すべて・全機能</td>
+                <td class="is-pro"><span class="pc-yes">○</span>すべて・全機能</td>
+              </tr>
+              <tr>
+                <th scope="row">KIZUNA Pro プラグイン</th>
+                <td><span class="pc-no">－</span></td>
+                <td><span class="pc-no">－</span></td>
+                <td class="is-premium"><span class="pc-no">－</span><small>拡張パックの追加で利用可</small></td>
+                <td class="is-pro"><span class="pc-yes">○</span>すべて</td>
+              </tr>
+              <tr>
+                <th scope="row">契約期間中の新製品</th>
+                <td><span class="pc-no">－</span></td>
+                <td><span class="pc-yes">○</span>{PRICE_REVISION_LIVE ? 'ちょこっと' : '－'}</td>
+                <td class="is-premium"><span class="pc-yes">○</span>ちょこっと・<br />プレミアム</td>
+                <td class="is-pro"><span class="pc-yes">○</span>KIZUNA Pro も</td>
+              </tr>
+              <tr>
+                <th scope="row">広告エリア</th>
+                <td><span class="pc-no">－</span>表示あり</td>
+                <td><span class="pc-yes">○</span>非表示</td>
+                <td class="is-premium"><span class="pc-yes">○</span>非表示</td>
+                <td class="is-pro"><span class="pc-yes">○</span>非表示</td>
+              </tr>
+              <tr>
+                <th scope="row">プラグイン作成リクエスト・改善要望</th>
+                <td><span class="pc-no">－</span></td>
+                <td><span class="pc-yes">○</span></td>
+                <td class="is-premium"><span class="pc-yes">○</span></td>
+                <td class="is-pro"><span class="pc-yes">○</span></td>
+              </tr>
+              <tr>
+                <th scope="row">HP サポーター一覧へのロゴ掲載</th>
+                <td><span class="pc-no">－</span></td>
+                <td><span class="pc-no">－</span></td>
+                <td class="is-premium"><span class="pc-yes">○</span>任意</td>
+                <td class="is-pro"><span class="pc-yes">○</span>任意</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="plan-terms-scroll-hint">表は横にスクロールできます。</p>
+
+        <h3 class="plan-terms-heading plan-terms-heading-sub">有料プラン共通の契約条件</h3>
+        <div class="plan-terms-wrap">
+          <table class="plan-terms-table">
+            <tbody>
+              <tr>
+                <th scope="row">契約の単位</th>
+                <td>kintone の環境（ドメイン）1つにつき1契約です（サブドメイン単位で認証します）。1製品ごとの契約ではありません。</td>
+              </tr>
+              <tr>
+                <th scope="row">ユーザー数・アプリ数</th>
+                <td>同じドメインの中であれば、ユーザー数・アプリ数に関係なく同じ料金です。</td>
+              </tr>
+              <tr>
+                <th scope="row">契約期間</th>
+                <td>ライセンス発行日から1年間です。</td>
+              </tr>
+              <tr>
+                <th scope="row">更新</th>
+                <td><strong>自動更新はありません。</strong>期限の30日前・7日前・当日に更新のご案内メールをお送りします。続ける場合は、あらためてお申し込みください。</td>
+              </tr>
+              <tr>
+                <th scope="row">お支払い方法</th>
+                <td>銀行振込（請求書払い）または Square 決済です。銀行振込の振込手数料はお客様のご負担です。</td>
+              </tr>
+              <tr>
+                <th scope="row">見積書・請求書・領収書</th>
+                <td>お支払い方法で「銀行振込」を選ぶと、申込を確定した時点で<strong>見積書と請求書の PDF</strong>を自動でお送りします。領収書はライセンス発行メールに PDF で添付します。いずれもインボイス制度に対応した適格請求書です。</td>
+              </tr>
+              <tr>
+                <th scope="row">契約の確定</th>
+                <td>お申し込みだけでは契約は確定せず、課金もされません。ご入金を確認してから3営業日以内にライセンスを発行します。</td>
+              </tr>
+              <tr>
+                <th scope="row">返金</th>
+                <td>ご入金後の返金はお受けしていません。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="plan-terms-foot">宛名・但し書きのご指定や、そのほかのご質問は <a href="/contact/">お問い合わせ</a> からご連絡ください。お申し込みは <a href="#sf-form">申込フォーム</a> から。</p>
       </div>
     </section>
 
