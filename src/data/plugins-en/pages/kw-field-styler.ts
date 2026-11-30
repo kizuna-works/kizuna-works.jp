@@ -3,11 +3,11 @@ import type { PluginEnPage } from '../../plugins-en';
 const page: PluginEnPage = {
   metaTitle: 'Field Styler - Free kintone Field Styling Plugin | KIZUNA Works',
   metaDescription:
-    'Field Styler is a free kintone plugin to style fields without code: colors, fonts, sizes, label colors, conditional styles by date or value, and input limits.',
+    'Field Styler is a free kintone plugin to style fields without code: colors, fonts, sizes, label colors, conditional styles by date or value, input limits and auto-fill of readings (furigana).',
   definition:
-    'Field Styler is a free kintone plugin that styles fields without code: background and text colors, fonts, sizes and bold, field label colors, conditional styles based on values or dates, plus input limits and placeholders.',
+    'Field Styler is a free kintone plugin that styles fields without code: background and text colors, fonts, sizes and bold, field label colors, conditional styles based on values or dates, plus input limits, placeholders and auto-fill of readings (furigana).',
   highlights: [
-    '13 styling and input features, all set up without JavaScript',
+    '14 styling and input features, all set up without JavaScript',
     'Conditional colors with TODAY+N, "this month" and up to 10 conditions',
     'Applies to the record details, create, edit and print screens',
   ],
@@ -71,6 +71,10 @@ const page: PluginEnPage = {
       desc: 'Copy one field\'s settings to several fields at once. Choose label styling, value styling or input limits, and only those items are overwritten.',
     },
     {
+      title: 'Auto-fill reading (furigana)',
+      desc: 'Type kanji with an IME in one text field and the reading you typed is filled into another text field, in hiragana or katakana. Set up to 5 pairs. Readings you edit by hand are not overwritten. Pasted text, subtable fields and mobile are not covered.',
+    },
+    {
       title: 'Screen and print, with live preview',
       desc: 'Apply each setting to the screen, to print, or both, including kintone\'s print screen. The settings page previews the record details and create/edit screens as you work.',
     },
@@ -101,8 +105,8 @@ const page: PluginEnPage = {
   ],
   faqs: [
     {
-      q: 'What are the 13 features of Field Styler?',
-      a: 'Background color, font (15 fonts), text color, character limit, maximum lines, bold, conditional styles, font size, copy button, character type limit (8 types), placeholder, field label styling and copying settings to other fields. All are set up without code on standard kintone fields. Character limits, character type limits and maximum lines also work on subtable columns.',
+      q: 'What are the 14 features of Field Styler?',
+      a: 'Background color, font (15 fonts), text color, character limit, maximum lines, bold, conditional styles, font size, copy button, character type limit (8 types), placeholder, field label styling, copying settings to other fields and auto-fill of readings (furigana). All are set up without code on standard kintone fields. Character limits, character type limits and maximum lines also work on subtable columns.',
     },
     {
       q: 'How is it different from kintone\'s built-in conditional formatting?',
