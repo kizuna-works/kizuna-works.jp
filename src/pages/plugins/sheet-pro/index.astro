@@ -280,7 +280,7 @@ const faqJsonLd = {
     .kbp-series p { margin: 0; line-height: 1.8; font-size: 0.95rem; color: var(--kbp-text); min-width: 0; }
 
     /* Sections */
-    .kbp-section { padding: 64px 5%; background: #fff; }
+    .kbp-section { padding: 52px 5%; background: #fff; }
     .kbp-section.alt { background: #F0F4F8; }
     .kbp-wrap { max-width: 1100px; margin: 0 auto; }
     .kbp-eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; color: var(--kbp-gold); margin-bottom: 6px; }
@@ -302,9 +302,15 @@ const faqJsonLd = {
     .kbp-part-desc { margin: 0; line-height: 1.7; color: rgba(255, 255, 255, 0.88); font-size: 0.95rem; }
 
     /* Feature rows: text + screenshot */
-    .kbp-feature { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: start; margin: 0 0 48px; }
+    .kbp-feature { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: start; margin: 0 0 38px; }
     .kbp-feature.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
     .kbp-feature.flip .kbp-feature-text { order: 2; }
+    /* A feature block with a single child (no screenshot) uses one column instead of leaving an empty cell */
+    .kbp-feature:has(> :only-child), .kbp-feature.flip:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+    /* kbp-text-pair: two text-only columns side by side are framed as light cards so each block reads as its own unit (blocks with screenshots are left as they are) */
+    .kbp-feature:has(> .kbp-feature-text + .kbp-feature-text):not(:has(img)) > .kbp-feature-text { background: #F7F9FC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 20px 24px; min-width: 0; }
+    .kbp-section.alt .kbp-feature:has(> .kbp-feature-text + .kbp-feature-text):not(:has(img)) > .kbp-feature-text { background: #fff; }
+    .kbp-feature > .kbp-feature-text:only-child { max-width: 860px; }
     .kbp-feature-text p { margin: 0 0 12px; line-height: 1.85; color: var(--kbp-text); }
     .kbp-feature-text ul { margin: 0 0 12px; padding-left: 1.2em; line-height: 1.85; color: var(--kbp-text); }
     .kbp-feature-text li { margin-bottom: 4px; }

@@ -1,0 +1,898 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Picture from '../../../components/Picture.astro';
+import SecurityBox from '../../../components/SecurityBox.astro';
+import ShareButtons from '../../../components/ShareButtons.astro';
+import { plugins, premiumPlugins } from '../../../data/plugins';
+import { PREMIUM_PLAN, PRO_SET_PLAN, PRO_ADDON, yen } from '../../../data/pricing';
+import HeroSubBadges from '../../../components/HeroSubBadges.astro';
+
+const VERSION = '1.0.0';
+const ZIP = `/downloads/kw-layout-pro-v${VERSION}.zip`;
+const PAGE_URL = 'https://kizuna-works.jp/plugins/layout-pro/';
+const DATE_MODIFIED = '2026-11-30';
+
+// The five products this one bundles. Search both free and premium lists,
+// and fail the build on a missing id instead of silently dropping the card.
+const singleOf = (id: string) => {
+  const p = [...plugins, ...premiumPlugins].find((x) => x.id === id);
+  if (!p) throw new Error(`layout-pro: plugin "${id}" not found in plugins.ts`);
+  return p;
+};
+const iconOf = (slug: string) => `/images/${slug}-icon.png`;
+// Single source: `bundles` on this product in plugins.ts (also drives the 「KIZUNA Pro 版あり」 badge).
+const BUNDLED = premiumPlugins.find((x) => x.id === 'kw-layout-pro')?.bundles ?? [];
+if (BUNDLED.length === 0) throw new Error('layout-pro: bundles is empty in plugins.ts');
+const bundled = BUNDLED.map((b) => ({ ...b, p: singleOf(b.id) }));
+
+// FAQ: the accordion and FAQPage JSON-LD are built from the same array so they always match.
+const faqs: { q: string; a: string }[] = [
+  {
+    q: 'レイアウト Pro だけを購入できますか？',
+    a: `製品ごとの個別のご契約はありません。プレミアム年間サポーターに KIZUNA Pro 拡張パックを追加すると、レイアウト Pro を含む KIZUNA Pro プラグインをすべてお使いいただけます。両方をまとめた「KIZUNA Pro 年間サポーター」（税込 ${yen(PRO_SET_PLAN.priceInTax)}/年）もあります。`,
+  },
+  {
+    q: '年間サポーター（ちょこっとプラグインすべて）に、KIZUNA Pro 拡張パックを追加できますか？',
+    a: 'できません。KIZUNA Pro 拡張パックは、プレミアム年間サポーターに追加していただくプランです。年間サポーターからは、KIZUNA Pro 年間サポーターへの切り替えでお使いいただけます。',
+  },
+  {
+    q: 'クイック目次などの 5 つのプラグインと、何が違いますか？',
+    a: '5 つの機能（目次・タブ・アコーディオン・分割・サイドバー）は、もとのプラグインと同じ内容です。レイアウト Pro では、1 つの設定画面で扱えます。そのうえで、画面の組み立てを 1 か所で決められること、入力ステップ、未入力の必須項目の一覧、区画を直接開くリンク、目次の位置の選択、キーでの移動が加わります。',
+  },
+  {
+    q: '同じアプリに、クイック目次などのプラグインが入っていても大丈夫ですか？',
+    a: '大丈夫です。同じ機能が両方に入っているときは、もとのプラグインが有効で設定済みなら、その機能はもとのプラグインのほうで動き、レイアウト Pro では動きません（二重に動くのを防ぐためです）。もとのプラグインを「無効」にするか、アプリから外すと、レイアウト Pro がその機能を動かします。',
+  },
+  {
+    q: '使わない機能を、出さないようにできますか？',
+    a: 'できます。入力ステップ・未入力の案内・区画のリンク・目次の位置・キー操作と、5 つの機能は、それぞれ独立してオン・オフできます。使わない機能は画面に何も出ず、必須の設定もありません。',
+  },
+  {
+    q: 'これまでのプラグインで作った設定を、レイアウト Pro に引き継げますか？',
+    a: '引き継げます。もとのプラグインが入っているアプリでレイアウト Pro の設定画面を開き、［はじめに］の［単品の設定を読み込む］を押します。読み込みは手動で、もとのプラグインの設定はそのまま残ります。内容を確かめて保存し、もとのプラグインを無効にするか外してください。',
+  },
+  {
+    q: '入力ステップは、編集画面でも使えますか？',
+    a: '使えます。設定で、新規作成と編集のどちらで使うかを選びます。初期は新規作成だけです。未入力の必須項目があるとき、［次へ］で進めるかどうかも設定で選べます。初期は進めません。kintone の［保存］は、どのステップでも押せます。',
+  },
+  {
+    q: '目次を右のサイドバーに出せますか？',
+    a: '出せます。目次の位置は、管理者が設定画面で左・上・右のサイドバーから 1 つ選びます。右のサイドバーに出るのは、レコードの詳細画面だけです。編集画面と新規作成画面では、左に表示します。',
+  },
+  {
+    q: '区画を直接開くリンクは、どのように使いますか？',
+    a: '目次の項目・タブのボタン・折りたたみの見出しにマウスを乗せると、［リンクをコピー］が出ます。押すと、そのレコードの詳細画面で、その区画を開いた状態になる URL をコピーします。URL を受け取った人が開くと、その区画が開いて、その位置へ移動します。',
+  },
+  {
+    q: 'キーで移動する機能は、入力の邪魔になりませんか？',
+    a: 'ドロップダウン・日付の入力欄・リッチエディターにカーソルがあるときと、日本語の変換中は、何も起きません。ブラウザの戻る・進む（Alt＋←／→）やマイショートカットのキーは使いません。この機能は、設定でオンにしたときだけ動きます。',
+  },
+  {
+    q: '無料で試せますか？',
+    a: 'はい、30日間無料で試せます（カード登録不要・自動課金なし・1ドメインにつき1回まで。新しい KIZUNA Pro プラグインが出たときは、もう一度お試しいただけます）。プレミアム年間サポーターを未契約の方は、プレミアム年間サポーターの無料体験に KIZUNA Pro プラグインが含まれます。プレミアム年間サポーターをご契約中の方は、KIZUNA Pro 拡張パックだけを30日間無料でお試しいただけます。体験が終わると機能は止まりますが、設定は消えません。',
+  },
+  {
+    q: 'ご契約が切れたら、設定はどうなりますか？',
+    a: '設定は消えません。ご契約が確認できない間は、機能は動かず、設定画面にはご契約の案内だけが出ます。ご契約が戻れば、保存済みの設定のまま、すぐに動きます。',
+  },
+  {
+    q: '表示は何語に対応していますか？',
+    a: 'kintone のユーザーごとの言語設定に合わせて、日本語・英語・中国語（簡体字）で表示します。ほかの言語の方には英語で表示します。フィールド名・区画の名前など、kintone に登録した内容や設定した内容はそのまま表示します。',
+  },
+  {
+    q: 'スマートフォンでも使えますか？',
+    a: 'パソコンの画面のみ対応です。',
+  },
+];
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+---
+
+<Layout
+  heroBg="/images/kizuna-pro-hero-bg.webp"
+  title="レイアウト Pro for kintone｜レコード画面の区切り方を、1 か所で組み立てる | KIZUNA Works"
+  description="レイアウト Pro for kintone は、レコード画面の左右の枠・タブ・折りたたみ・目次を 1 つの設定画面で組み立てる KIZUNA Pro プラグイン。新規作成を「次へ」で案内する入力ステップ、未入力の必須項目の一覧、区画を直接開くリンク、目次の位置の選択、キーでの移動に対応します。クイック目次など 5 つのプラグインも 1 つにまとまります。日本語・英語・中国語の表示に対応します。"
+  ogTitle="レイアウト Pro for kintone｜レコード画面の区切り方を、1 か所で組み立てる | KIZUNA Works"
+  ogDescription="レコード画面の左右の枠・タブ・折りたたみ・目次を 1 か所で組み立て、ライブプレビューで確かめられる KIZUNA Pro プラグインです。入力ステップ、未入力の必須項目の一覧、区画を直接開くリンクにも対応します。"
+  ogType="website"
+  ogUrl={PAGE_URL}
+  ogImage="https://kizuna-works.jp/images/layout-pro-banner.png"
+  canonical={PAGE_URL}
+>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebPage',
+          '@id': PAGE_URL,
+          url: PAGE_URL,
+          name: 'レイアウト Pro for kintone｜レコード画面の区切り方を、1 か所で組み立てる | KIZUNA Works',
+          description: 'レイアウト Pro for kintone は、レコード画面の左右の枠・タブ・折りたたみ・目次を 1 つの設定画面で組み立てられる kintone プラグイン（KIZUNA Pro プラグイン）。',
+          dateModified: DATE_MODIFIED,
+          primaryImageOfPage: { '@type': 'ImageObject', url: 'https://kizuna-works.jp/images/layout-pro-banner.png', width: 1200, height: 630 },
+          isPartOf: { '@type': 'WebSite', name: 'KIZUNA Works', url: 'https://kizuna-works.jp/' },
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'ホーム', item: 'https://kizuna-works.jp/' },
+            { '@type': 'ListItem', position: 2, name: 'kintoneプラグイン', item: 'https://kizuna-works.jp/plugins/' },
+            { '@type': 'ListItem', position: 3, name: 'レイアウト Pro for kintone', item: PAGE_URL },
+          ],
+        },
+        {
+          '@type': 'SoftwareApplication',
+          name: 'レイアウト Pro for kintone',
+          applicationCategory: 'BusinessApplication',
+          operatingSystem: 'kintone',
+          // Literal on purpose: scripts/check-plugin-summaries.mjs reads it as text. Keep equal to VERSION.
+          "softwareVersion": "1.0.0",
+          dateModified: DATE_MODIFIED,
+          url: PAGE_URL,
+          downloadUrl: `https://kizuna-works.jp${ZIP}`,
+          image: 'https://kizuna-works.jp/images/layout-pro-banner.png',
+          offers: [
+            {
+              '@type': 'Offer',
+              name: PRO_SET_PLAN.name,
+              price: String(PRO_SET_PLAN.priceInTax),
+              priceCurrency: 'JPY',
+              availability: 'https://schema.org/InStock',
+              description: 'プレミアム年間サポーターと KIZUNA Pro 拡張パックのセット（年額）。KIZUNA Pro プラグインをすべて含みます。製品ごとの個別のご契約はありません。',
+            },
+            {
+              '@type': 'Offer',
+              name: PRO_ADDON.name,
+              price: String(PRO_ADDON.priceInTax),
+              priceCurrency: 'JPY',
+              availability: 'https://schema.org/InStock',
+              description: 'プレミアム年間サポーターに追加するプラン（年額）。',
+            },
+          ],
+          description: 'レイアウト Pro for kintone は、kintone のレコード画面の区切り方を 1 つの設定画面で組み立てるプラグイン。フォームのスペースを区切りにして、区画ごとに左の枠・右の枠・タブ・折りたたみを選び、目次を左・上・右のサイドバーのどこに出すかを決められ、ライブプレビューで確かめながら作れる。新規作成画面では「次へ」で区画ごとに案内する入力ステップ、保存時に未入力の必須項目を 1 か所に示す一覧、区画を直接開くリンク、Alt＋矢印キーでの区画・タブの移動を備える。クイック目次・クイックタブ・アコーディオンタブ・分割ビュー・サイドバー拡張の 5 つの機能も 1 つの設定画面で使える。kintone のユーザーの言語設定に合わせて、日本語・英語・中国語（簡体字）で表示する。使う機能は機能ごとに選べる。',
+          publisher: { '@type': 'Organization', name: 'KIZUNA Works', url: 'https://kizuna-works.jp' },
+          featureList: [
+            '画面の組み立てを 1 か所で：区画ごとに左の枠・右の枠・タブ・折りたたみを選び、ライブプレビューで確かめる',
+            '入力ステップ：新規作成（編集も選べる）で、区画ごとに「次へ」で案内し、必須の未入力があれば止める',
+            '未入力の必須項目を、保存時に 1 か所へ一覧表示。押すと、タブ・閉じた区画・枠の中の項目へ移動',
+            '区画を直接開くリンク：目次・タブ・折りたたみの見出しから、区画を指定した URL をコピー',
+            '目次の位置を左・上・右のサイドバーから選択（右のサイドバーは詳細画面）',
+            'キーで区画・タブを移動（Alt＋↓／↑、Alt＋Shift＋↓／↑）',
+            'クイック目次・クイックタブ・アコーディオンタブ・分割ビュー・サイドバー拡張の 5 つの機能を 1 つの設定画面で',
+            'これまでのプラグインの設定を読み込んで引き継ぐ',
+            '使う機能を機能ごとに選べる（使わない機能は画面に何も出ない）',
+            '設定画面のライブプレビュー',
+            '多言語：kintone のユーザーの言語設定に合わせて、日本語・英語・中国語（簡体字）で表示',
+            'ゲストスペースのアプリに対応（パソコンの画面）',
+          ],
+        },
+      ],
+    })} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqJsonLd)} />
+  </Fragment>
+
+  <style is:global>
+    body { background-color: #F0F4F8; }
+    :root {
+      --kbp-navy: #1B3A6B;
+      --kbp-ink: #0f1f3d;
+      --kbp-gold: #b8862b;
+      --kbp-gold-light: #e8c766;
+      --kbp-gold-soft: #f0d58a;
+      --kbp-green: #2E8B2E;
+      --kbp-text: #333333;
+      --kbp-muted: #64748b;
+    }
+
+    /* Hero: darker than the premium hero, gold accents mark the Pro series */
+    .kbp-hero {
+      /* Shared KIZUNA Pro hero background; sized by width, its baked bottom fade blends into this base gradient */
+      background:
+        url('/images/kizuna-pro-hero-bg.webp') center top / 100% auto no-repeat,
+        linear-gradient(90deg, #020816 0%, #050b1c 30%, #081427 50%, #09182f 70%, #0c1729 100%);
+      color: #fff;
+      padding: 60px 5% 54px;
+      text-align: center;
+      border-bottom: 4px solid var(--kbp-gold);
+    }
+    .kbp-hero-icon {
+      width: 136px; height: 136px; object-fit: contain; display: block; margin: 0 auto 18px;
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(232, 199, 102, 0.5);
+      border-radius: 26px; padding: 10px; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    .kbp-hero-badges { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+    .kbp-badge-pro {
+      display: inline-flex; align-items: center; gap: 6px; line-height: 1;
+      padding: 7px 16px; border-radius: 20px;
+      background: linear-gradient(135deg, var(--kbp-gold-light) 0%, var(--kbp-gold) 100%);
+      color: #1a1405; font-weight: 800; font-size: 0.85rem; letter-spacing: 0.08em;
+    }
+    .kbp-hero-version {
+      padding: 6px 12px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.45);
+      font-size: 0.85rem; font-weight: 700; line-height: 1;
+    }
+    .kbp-hero-title { font-size: clamp(1.7rem, 4.2vw, 2.6rem); margin: 0 0 12px; line-height: 1.3; }
+    .kbp-tagline { font-size: clamp(1.05rem, 2.4vw, 1.35rem); font-weight: 700; margin: 0 0 14px; color: var(--kbp-gold-soft); }
+    .kbp-sub { max-width: 860px; margin: 0 auto 26px; line-height: 1.9; font-size: 1rem; color: rgba(255, 255, 255, 0.92); }
+    .kbp-sub strong { color: #fff; }
+    .kbp-pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; max-width: 900px; margin: 0 auto 28px; }
+    .kbp-pillar {
+      display: block; padding: 16px 14px; border-radius: 12px; text-decoration: none; color: #fff;
+      background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(232, 199, 102, 0.45);
+    }
+    .kbp-pillar:hover { background: rgba(255, 255, 255, 0.14); }
+    .kbp-pillar-no { display: block; font-size: 0.75rem; letter-spacing: 0.1em; color: var(--kbp-gold-soft); font-weight: 800; }
+    .kbp-pillar-name { display: block; font-size: 1.05rem; font-weight: 800; margin: 4px 0; }
+    .kbp-pillar-desc { display: block; font-size: 0.84rem; line-height: 1.6; color: rgba(255, 255, 255, 0.85); }
+    .kbp-hero-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .kbp-btn {
+      display: inline-block; padding: 14px 26px; border-radius: 10px; font-weight: 800; text-decoration: none;
+      font-size: 1rem; line-height: 1.3;
+    }
+    .kbp-btn.is-primary { background: linear-gradient(135deg, var(--kbp-gold-light) 0%, var(--kbp-gold) 100%); color: #1a1405; box-shadow: 0 6px 18px rgba(184, 134, 43, 0.35); }
+    .kbp-btn.is-ghost { border: 1px solid rgba(255, 255, 255, 0.6); color: #fff; }
+    .kbp-btn.is-ghost:hover { background: rgba(255, 255, 255, 0.1); }
+    .kbp-hero-note { margin: 14px auto 0; font-size: 0.85rem; color: rgba(255, 255, 255, 0.75); max-width: 760px; line-height: 1.7; }
+
+    /* Update box (version highlight) */
+    .update-box { max-width: 980px; margin: 0 auto; background: #fff; border: 1px solid #dbe3ee; border-left: 5px solid var(--kbp-green); border-radius: 12px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06); padding: 28px 28px 32px; min-width: 0; }
+    .update-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .update-tag { background: var(--kbp-green); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.05em; padding: 4px 12px; border-radius: 6px; flex-shrink: 0; }
+    .update-title { color: var(--kbp-navy); font-size: 20px; font-weight: 700; line-height: 1.4; margin: 0; }
+    .update-desc { color: var(--kbp-text); font-size: 15px; line-height: 1.8; margin: 0 0 16px; }
+    .update-desc strong { color: var(--kbp-navy); }
+    .update-shot { max-width: 640px; margin: 22px auto 20px; }
+    .update-shot img { width: 100%; height: auto; display: block; border: 1px solid #e2e8f0; border-radius: 8px; cursor: zoom-in; }
+    .update-shot .zoom-hint { text-align: center; color: #64748b; font-size: 12px; margin: 10px 0 0; }
+    .update-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #e3eaf3; }
+    .update-list > li { position: relative; padding: 14px 4px 14px 34px; border-bottom: 1px solid #e3eaf3; line-height: 1.8; color: var(--kbp-text); min-width: 0; }
+    .update-list > li::before { content: '✓'; position: absolute; left: 4px; top: 18px; width: 20px; height: 20px; border-radius: 50%; background: var(--kbp-green); color: #fff; font-size: 12px; font-weight: 900; line-height: 20px; text-align: center; }
+    .update-list > li > strong:first-child { display: block; color: var(--kbp-navy); font-size: 16px; margin-bottom: 2px; }
+    .update-sub { list-style: disc; margin: 6px 0 0; padding-left: 1.3em; }
+    .update-sub li { padding: 1px 0; }
+    .update-sub li::marker { color: var(--kbp-green); }
+    .update-list + .kbp-h3 { margin-top: 26px; }
+    .update-note { color: var(--kbp-muted); font-size: 13px; line-height: 1.7; margin: 18px 0 0; }
+    @media (max-width: 700px) { .update-box { padding: 22px 18px 26px; } .update-title { font-size: 17px; } }
+
+    /* Series strip */
+    .kbp-series { background: #fffaf0; border-bottom: 1px solid #eadcb2; }
+    .kbp-series-inner { max-width: 1100px; margin: 0 auto; padding: 20px 5%; display: flex; gap: 16px; align-items: center; }
+    .kbp-series-tag {
+      flex-shrink: 0; padding: 6px 12px; border-radius: 6px; font-weight: 800; font-size: 0.8rem; letter-spacing: 0.06em;
+      background: var(--kbp-ink); color: var(--kbp-gold-soft);
+    }
+    .kbp-series p { margin: 0; line-height: 1.8; font-size: 0.95rem; color: var(--kbp-text); min-width: 0; }
+
+    /* Sections */
+    .kbp-section { padding: 52px 5%; background: #fff; }
+    .kbp-section.alt { background: #F0F4F8; }
+    .kbp-wrap { max-width: 1100px; margin: 0 auto; }
+    .kbp-eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.12em; color: var(--kbp-gold); margin-bottom: 6px; }
+    .kbp-h2 { font-size: clamp(1.4rem, 3vw, 1.9rem); color: var(--kbp-navy); margin: 0 0 14px; line-height: 1.4; }
+    .kbp-lead { margin: 0 0 34px; line-height: 1.9; color: var(--kbp-text); max-width: 900px; }
+    .kbp-h3 { font-size: 1.2rem; color: var(--kbp-navy); margin: 0 0 10px; line-height: 1.5; }
+
+    /* Part header for the three ways to use */
+    .kbp-part {
+      display: flex; align-items: center; gap: 16px; padding: 22px 26px; margin: 0 0 34px; border-radius: 14px;
+      background: linear-gradient(120deg, var(--kbp-ink) 0%, var(--kbp-navy) 100%); color: #fff;
+    }
+    .kbp-part-no {
+      flex-shrink: 0; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, var(--kbp-gold-light) 0%, var(--kbp-gold) 100%); color: #1a1405; font-weight: 900; font-size: 1.4rem;
+    }
+    .kbp-part-body { min-width: 0; }
+    .kbp-part-title { margin: 0 0 4px; font-size: clamp(1.25rem, 2.8vw, 1.7rem); line-height: 1.35; }
+    .kbp-part-desc { margin: 0; line-height: 1.7; color: rgba(255, 255, 255, 0.88); font-size: 0.95rem; }
+
+    /* Feature rows: text + screenshot */
+    .kbp-feature { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 32px; align-items: start; margin: 0 0 38px; }
+    .kbp-feature.flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+    .kbp-feature.flip .kbp-feature-text { order: 2; }
+    /* A feature block with a single child (no screenshot) uses one column instead of leaving an empty cell */
+    .kbp-feature:has(> :only-child), .kbp-feature.flip:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+    /* kbp-text-pair: two text-only columns side by side are framed as light cards so each block reads as its own unit (blocks with screenshots are left as they are) */
+    .kbp-feature:has(> .kbp-feature-text + .kbp-feature-text):not(:has(img)) > .kbp-feature-text { background: #F7F9FC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 20px 24px; min-width: 0; }
+    .kbp-section.alt .kbp-feature:has(> .kbp-feature-text + .kbp-feature-text):not(:has(img)) > .kbp-feature-text { background: #fff; }
+    .kbp-feature > .kbp-feature-text:only-child { max-width: 860px; }
+    .kbp-feature-text p { margin: 0 0 12px; line-height: 1.85; color: var(--kbp-text); }
+    .kbp-feature-text ul { margin: 0 0 12px; padding-left: 1.2em; line-height: 1.85; color: var(--kbp-text); }
+    .kbp-feature-text li { margin-bottom: 4px; }
+    .kbp-shot { margin: 0; min-width: 0; }
+    .kbp-shot img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid #dbe3ee; box-shadow: 0 6px 18px rgba(15, 31, 61, 0.1); cursor: zoom-in; background: #fff; }
+    .kbp-shot figcaption { margin-top: 8px; font-size: 0.84rem; color: var(--kbp-muted); line-height: 1.6; }
+    .kbp-example {
+      margin: 12px 0 0; padding: 12px 14px; border-radius: 8px; background: #f4f7fb; border-left: 4px solid var(--kbp-navy);
+      font-size: 0.92rem; line-height: 1.8; color: var(--kbp-text);
+    }
+    .kbp-example strong { color: var(--kbp-navy); }
+
+    /* Chips for triggers / actions */
+    .kbp-chips, .kbp-feature-text .kbp-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; padding: 0; list-style: none; }
+    .kbp-chips li { padding: 5px 12px; border-radius: 16px; background: #eef3fa; color: var(--kbp-navy); font-size: 0.85rem; font-weight: 700; }
+    .kbp-chips.gold li { background: #fbf3dc; color: #6b4a0e; }
+
+    /* Use case cards */
+    .kbp-cases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin: 0 0 44px; }
+    .kbp-case { background: #fff; border: 1px solid #dbe3ee; border-radius: 12px; padding: 20px; min-width: 0; }
+    .kbp-case-flow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 10px; }
+    .kbp-case-app { padding: 4px 10px; border-radius: 6px; background: var(--kbp-navy); color: #fff; font-size: 0.82rem; font-weight: 700; }
+    .kbp-case-arrow { color: var(--kbp-gold); font-weight: 900; }
+    .kbp-case h3 { font-size: 1rem; color: var(--kbp-navy); margin: 0 0 6px; line-height: 1.5; }
+    .kbp-case p { margin: 0; font-size: 0.9rem; line-height: 1.75; color: var(--kbp-text); }
+
+    /* Partner list */
+    .kbp-partner-group { margin: 0 0 36px; }
+    .kbp-partner-group > p { margin: 0 0 16px; line-height: 1.85; color: var(--kbp-text); }
+    .kbp-partners { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; list-style: none; margin: 0; padding: 0; }
+    .kbp-partner a {
+      display: flex; gap: 14px; align-items: flex-start; padding: 16px; height: 100%; box-sizing: border-box;
+      background: #fff; border: 1px solid #e3d6ae; border-radius: 12px; text-decoration: none; color: inherit;
+      transition: box-shadow 0.2s ease;
+    }
+    .kbp-partner a:hover { box-shadow: 0 6px 18px rgba(15, 31, 61, 0.12); }
+    .kbp-partner-icon { width: 48px; height: 48px; flex-shrink: 0; border-radius: 10px; object-fit: contain; background: #f4f7fb; }
+    .kbp-partner-body { min-width: 0; }
+    .kbp-partner-name { display: block; font-weight: 800; color: var(--kbp-navy); margin-bottom: 2px; }
+    .kbp-partner-tier { display: inline-block; font-size: 0.72rem; font-weight: 700; padding: 1px 8px; border-radius: 10px; margin-bottom: 6px; }
+    .kbp-partner-tier.free { background: #e7f5e7; color: #1f5c1f; }
+    .kbp-partner-tier.premium { background: #fdf4d9; color: #77590a; }
+    .kbp-partner-role { display: block; font-size: 0.88rem; line-height: 1.7; color: var(--kbp-text); }
+
+    /* Feature summary list */
+    .kbp-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 28px; list-style: none; margin: 0; padding: 0; }
+    .kbp-list li { position: relative; padding-left: 26px; line-height: 1.75; color: var(--kbp-text); }
+    .kbp-list li::before { content: '✓'; position: absolute; left: 0; top: 0; color: var(--kbp-gold); font-weight: 900; }
+
+    /* Plans */
+    .kbp-plan-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 0 0 24px; }
+    .kbp-plan { background: #fff; border: 1px solid #dbe3ee; border-radius: 14px; padding: 26px; position: relative; min-width: 0; }
+    .kbp-plan.top { border: 2px solid var(--kbp-gold); box-shadow: 0 10px 30px rgba(184, 134, 43, 0.18); }
+    .kbp-plan-badge {
+      position: absolute; top: -13px; left: 22px; padding: 4px 12px; border-radius: 14px;
+      background: linear-gradient(135deg, var(--kbp-gold-light) 0%, var(--kbp-gold) 100%); color: #1a1405; font-size: 0.78rem; font-weight: 800;
+    }
+    .kbp-plan h3 { margin: 4px 0 6px; color: var(--kbp-navy); font-size: 1.2rem; }
+    .kbp-plan-price { margin: 0 0 4px; }
+    .kbp-plan-price .amt { font-size: 1.9rem; font-weight: 900; color: var(--kbp-ink); }
+    .kbp-plan-price .unit { font-size: 0.9rem; color: var(--kbp-muted); margin-left: 4px; }
+    .kbp-plan-sub { margin: 0 0 14px; font-size: 0.85rem; color: var(--kbp-muted); }
+    .kbp-plan ul { margin: 0 0 18px; padding-left: 1.2em; line-height: 1.85; color: var(--kbp-text); font-size: 0.93rem; }
+    .kbp-plan-cta { display: block; text-align: center; padding: 12px 16px; border-radius: 10px; background: var(--kbp-navy); color: #fff; font-weight: 800; text-decoration: none; }
+    .kbp-plan.top .kbp-plan-cta { background: linear-gradient(135deg, var(--kbp-gold-light) 0%, var(--kbp-gold) 100%); color: #1a1405; }
+    .kbp-trial { margin: 0 0 18px; padding: 18px 20px; border-radius: 10px; background: #f4faf4; border: 1px solid #cfe8cf; line-height: 1.85; font-size: 0.93rem; color: var(--kbp-text); }
+    .kbp-trial h3 { margin: 0 0 6px; font-size: 1.05rem; color: #1B3A6B; }
+    .kbp-trial p { margin: 0 0 8px; }
+    .kbp-trial ul { margin: 0 0 8px; padding-left: 1.3em; }
+    .kbp-trial a { color: #2E8B2E; font-weight: 700; }
+    .kbp-note { padding: 16px 18px; border-radius: 10px; background: #fffaf0; border: 1px solid #eadcb2; line-height: 1.85; font-size: 0.93rem; color: var(--kbp-text); }
+
+    /* Install steps */
+    .steps-list { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+    .steps-list li { display: flex; gap: 20px; align-items: flex-start; padding: 14px 0; border-bottom: 1px solid #e2e8f0; line-height: 1.8; counter-increment: step; }
+    .steps-list li::before {
+      content: counter(step); flex-shrink: 0; width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      background: var(--kbp-navy); color: #fff; font-weight: 800;
+    }
+    .steps-list li > span { min-width: 0; }
+
+    /* Cautions */
+    .kbp-cautions ul { margin: 0; padding-left: 1.2em; line-height: 1.9; color: var(--kbp-text); }
+    .kbp-cautions li { margin-bottom: 6px; }
+
+    /* FAQ */
+    .kbp-faq { margin: 0; }
+    .kbp-faq details { background: #fff; border: 1px solid #dbe3ee; border-radius: 10px; margin: 0 0 10px; }
+    .kbp-faq summary { cursor: pointer; padding: 16px 18px; font-weight: 800; color: var(--kbp-navy); line-height: 1.6; }
+    .kbp-faq details p { margin: 0; padding: 0 18px 16px; line-height: 1.85; color: var(--kbp-text); }
+
+    /* Closing CTA */
+    .kbp-cta { background: linear-gradient(135deg, #0b1630 0%, #1B3A6B 100%); color: #fff; text-align: center; padding: 56px 5%; border-top: 4px solid var(--kbp-gold); }
+    .kbp-cta h2 { margin: 0 0 12px; font-size: clamp(1.3rem, 3vw, 1.8rem); line-height: 1.45; }
+    .kbp-cta p { margin: 0 auto 22px; max-width: 760px; line-height: 1.85; color: rgba(255, 255, 255, 0.88); }
+
+    /* Lightbox */
+    .lightbox { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.85); display: none; align-items: center; justify-content: center; z-index: 10000; padding: 24px; cursor: zoom-out; }
+    .lightbox.is-open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 92vh; width: auto; height: auto; border-radius: 8px; box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5); }
+    .lightbox-close { position: absolute; top: 16px; right: 20px; background: none; border: none; color: #fff; font-size: 2rem; cursor: pointer; }
+
+    @media (max-width: 860px) {
+      .kbp-feature, .kbp-feature.flip { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+      .kbp-feature.flip .kbp-feature-text { order: 0; }
+      .kbp-cases { grid-template-columns: minmax(0, 1fr); }
+      .kbp-partners, .kbp-list, .kbp-plan-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .kbp-pillars { grid-template-columns: minmax(0, 1fr); }
+      .kbp-section { padding: 48px 5%; }
+      .kbp-part { padding: 18px; gap: 12px; }
+      .kbp-part-no { width: 44px; height: 44px; font-size: 1.1rem; }
+      .kbp-series-inner { flex-direction: column; align-items: flex-start; }
+      .kbp-btn { width: 100%; box-sizing: border-box; text-align: center; }
+    }
+
+    /* Layout Pro additions */
+    .klp-shots { display: grid; gap: 16px; min-width: 0; }
+    .klp-shots figure { margin: 0; }
+    .kbp-feature:has(> .klp-shots.three) { grid-template-columns: minmax(0, 1fr); }
+    .klp-shots.three { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 38px; }
+    @media (max-width: 860px) { .klp-shots.three { grid-template-columns: minmax(0, 1fr); } }
+    .kbp-feature.klp-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+    /* Overview grid of the Pro-only features at the top of PART 1 */
+    .klp-new-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; margin: 0 0 44px; padding: 0; }
+    .klp-new-grid li { background: #fff; border: 1px solid #dbe3ee; border-top: 3px solid var(--kbp-gold); border-radius: 12px; padding: 18px 20px; min-width: 0; }
+    .klp-new-grid h3 { font-size: 1rem; color: var(--kbp-navy); margin: 8px 0 6px; line-height: 1.5; }
+    .klp-new-grid p { margin: 0; font-size: 0.9rem; line-height: 1.75; color: var(--kbp-text); }
+    .klp-new-tag { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--kbp-navy); color: var(--kbp-gold-soft); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.04em; }
+    .klp-singles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
+    .klp-singles a {
+      display: flex; gap: 12px; align-items: center; padding: 12px; height: 100%; box-sizing: border-box;
+      background: #fff; border: 1px solid #dbe3ee; border-radius: 12px; text-decoration: none; color: inherit;
+    }
+    .klp-singles a:hover { box-shadow: 0 6px 18px rgba(15, 31, 61, 0.12); }
+    .klp-single-icon { width: 48px; height: 48px; flex-shrink: 0; border-radius: 10px; object-fit: contain; background: #f4f7fb; }
+    .klp-single-body { min-width: 0; display: block; }
+    .klp-single-name { display: block; font-weight: 800; color: var(--kbp-navy); font-size: 0.92rem; line-height: 1.5; }
+    .klp-single-role { display: block; font-size: 0.82rem; line-height: 1.6; color: var(--kbp-muted); }
+    .kbp-series p a { color: var(--kbp-navy); font-weight: 700; }
+    @media (max-width: 860px) {
+      .kbp-feature.klp-pair { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+      .klp-new-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 480px) {
+      .klp-singles { grid-template-columns: minmax(0, 1fr); }
+      .klp-new-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+
+  <main>
+    <!-- Hero -->
+    <section class="kbp-hero">
+      <img class="kbp-hero-icon afp-hero-icon" src="/images/layout-pro-icon.png" alt="レイアウト Pro for kintone アイコン" width="200" height="200" loading="eager" />
+      <div class="kbp-hero-badges">
+        <span class="kbp-badge-pro">KIZUNA Pro PLUGIN</span>
+        <span class="kbp-hero-version">v{VERSION}</span>
+      </div>
+      <HeroSubBadges pluginId="kw-layout-pro" />
+      <h1 class="kbp-hero-title">レイアウト Pro for kintone</h1>
+      <p class="kbp-tagline">レコード画面の区切り方を、1 か所で組み立てる。</p>
+      <p class="kbp-sub">レイアウト Pro for kintone は、項目の多いレコード画面を、<strong>左右の枠・タブ・折りたたみ・目次</strong>で整理する kintone プラグインです。区切り方を<strong>1 つの設定画面で組み立て</strong>、ライブプレビューで確かめられます。新規作成は<strong>「次へ」で区画ごとに案内</strong>し、保存時には<strong>未入力の必須項目を 1 か所に一覧</strong>で示します。クイック目次・クイックタブ・アコーディオンタブ・分割ビュー・サイドバー拡張の 5 つも、これ 1 つに入っています。</p>
+      <div class="kbp-pillars">
+        <a class="kbp-pillar" href="#pro-layout"><span class="kbp-pillar-no">POINT 1</span><span class="kbp-pillar-name">画面の組み立てを 1 か所で</span><span class="kbp-pillar-desc">左右の枠・タブ・折りたたみ・目次の位置を、プレビューを見ながら決める</span></a>
+        <a class="kbp-pillar" href="#pro-steps"><span class="kbp-pillar-no">POINT 2</span><span class="kbp-pillar-name">入力ステップと未入力の一覧</span><span class="kbp-pillar-desc">「次へ」で順に入力。保存時に、未入力の必須項目をまとめて示す</span></a>
+        <a class="kbp-pillar" href="#pro-link"><span class="kbp-pillar-no">POINT 3</span><span class="kbp-pillar-name">リンクとキー操作</span><span class="kbp-pillar-desc">区画を直接開く URL。Alt＋矢印キーで区画・タブを移動</span></a>
+      </div>
+      <div class="kbp-hero-cta">
+        <a class="kbp-btn is-primary" href="#plan">プランと料金を見る →</a>
+        <a class="kbp-btn is-ghost js-dl" href={ZIP} download>プラグインをダウンロード</a>
+        <a class="kbp-btn is-ghost" href="/plugins/premium-trial/">30日間無料で試す</a>
+      </div>
+      <p class="kbp-hero-note">ご利用には、プレミアム年間サポーターと KIZUNA Pro 拡張パックのご契約が必要です。ご契約が確認できるまで、設定画面にはご契約の案内だけが表示されます。<strong>30日間無料で試せます</strong>（未契約の方はプレミアムの無料体験に含まれます。プレミアム契約中の方は拡張パックだけを試せます）。</p>
+    </section>
+
+    <!-- Series -->
+    <div class="kbp-series">
+      <div class="kbp-series-inner">
+        <span class="kbp-series-tag">KIZUNA Pro とは</span>
+        <p>ちょこっとプラグイン・プレミアムプラグインの上にある、KIZUNA Works の上位版のプラグインのシリーズです。<strong>KIZUNA Pro 拡張パック</strong>で、レイアウト Pro をはじめ、<a href="/plugins/bridge/">KIZUNAブリッジ for kintone</a> など、今後リリースされる KIZUNA Pro プラグインもすべてお使いいただけます。</p>
+      </div>
+    </div>
+
+    <!-- Problem -->
+    <section class="kbp-section">
+      <div class="kbp-wrap">
+        <span class="kbp-eyebrow">PROBLEM</span>
+        <h2 class="kbp-h2">長いレコード画面の整理が、プラグインごとにバラバラになっていませんか</h2>
+        <p class="kbp-lead">目次、タブ、折りたたみ、左右の分割。どれも便利ですが、別々に設定すると<strong>全体の見え方が想像しにくく</strong>、組み合わせるたびに調整が要ります。レイアウト Pro は、<strong>画面の区切り方を 1 か所で決めて、使う人の入力まで案内</strong>します。</p>
+        <div class="kbp-cases">
+          <div class="kbp-case">
+            <h3>目次・タブ・分割を、別々に設定している</h3>
+            <p>区切りに使うスペースと区画の名前を 1 か所で決めます。左右の枠・タブ・折りたたみは、区画ごとに選べます。</p>
+          </div>
+          <div class="kbp-case">
+            <h3>新規登録で、どこまで入力したか迷う</h3>
+            <p>入力ステップが、区画ごとに「次へ」で案内します。必須の未入力があれば、その項目を示して止めます。</p>
+          </div>
+          <div class="kbp-case">
+            <h3>保存したら、未入力がどこにあるか分からない</h3>
+            <p>未入力の必須項目を 1 か所に一覧で示します。押すと、タブや閉じた区画の中の項目へ移動します。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 1 -->
+    <section class="kbp-section alt" id="pro">
+      <div class="kbp-wrap">
+        <div class="kbp-part">
+          <span class="kbp-part-no">1</span>
+          <div class="kbp-part-body">
+            <h2 class="kbp-part-title">レイアウト Pro で新しくできること</h2>
+            <p class="kbp-part-desc">もとのプラグインにはない、レイアウト Pro だけの機能です。使う機能だけを、設定画面で選びます。</p>
+          </div>
+        </div>
+
+        <ul class="klp-new-grid">
+          <li><span class="klp-new-tag">Pro だけ</span><h3>画面の組み立てを 1 か所で</h3><p>区画ごとに、左の枠・右の枠・タブ・折りたたみを選びます。ライブプレビュー付き。</p></li>
+          <li><span class="klp-new-tag">Pro だけ</span><h3>入力ステップ</h3><p>新規作成で、区画ごとに「次へ」で案内します。</p></li>
+          <li><span class="klp-new-tag">Pro だけ</span><h3>未入力の必須項目の一覧</h3><p>保存時に、未入力の必須項目を 1 か所に示します。</p></li>
+          <li><span class="klp-new-tag">Pro だけ</span><h3>区画を直接開くリンク</h3><p>区画を指定した URL をコピーして、同僚に送れます。</p></li>
+          <li><span class="klp-new-tag">Pro だけ</span><h3>目次の位置を選ぶ</h3><p>左・上・右のサイドバーから、管理者が 1 つ選びます。</p></li>
+          <li><span class="klp-new-tag">Pro だけ</span><h3>キーで区画・タブを移動</h3><p>Alt＋↓／↑ で区画、Alt＋Shift＋↓／↑ でタブを移動します。</p></li>
+        </ul>
+
+        <div class="kbp-feature" id="pro-layout">
+          <div class="kbp-feature-text">
+            <h3 class="kbp-h3">画面の組み立てを、1 か所で決める</h3>
+            <p>フォームのスペースを区切りに選ぶと、隣り合う区切りの間が 1 つの区画になります。区画ごとに、次を 1 行で決めます。</p>
+            <ul>
+              <li><strong>区画名</strong>：初めは、区画の最初のラベルの文字です。あとから直せます。</li>
+              <li><strong>置き場所</strong>：分割しない・左の枠・右の枠。</li>
+              <li><strong>見せ方</strong>：そのまま・タブ・折りたたみ。</li>
+              <li><strong>目次に出す</strong>・<strong>入力ステップに使う</strong>：区画ごとにオン・オフ。</li>
+            </ul>
+            <p>設定画面の左にライブプレビューが出ます。詳細・編集・新規作成の画面を切り替えて、左右の枠・タブ・折りたたみ・目次の位置が、実際の画面でどう並ぶかを確かめられます。</p>
+            <p>保存前に、左右の枠にまたがるタブや折りたたみなど、うまく動かない組み立てを見つけて、理由を示して止めます。色や形などの細かい設定は、各機能のタブで決めます。</p>
+          </div>
+          <!--SHOTS layout-pro-config-02-->
+          <!--out--><figure class="kbp-shot"><Picture src="/images/layout-pro-config-02.png" alt="レイアウト Pro for kintone の設定画面の区画の表を拡大した画面。区画名・置き場所・見せ方・目次に出す・入力ステップに使うの列が並んでいる" width="1075" height="690" class="zoomable" /><figcaption>区画の表とライブプレビューの拡大。</figcaption></figure><!--/out-->
+        </div>
+
+        <div class="kbp-feature flip" id="pro-steps">
+          <div class="kbp-feature-text">
+            <h3 class="kbp-h3">入力ステップで、区画ごとに案内する</h3>
+            <p>新規作成の画面で、フォームの上に「① 基本情報 → ② 明細 → …」の帯を固定して表示します。今のステップの区画だけを表示します。</p>
+            <ul>
+              <li>［次へ］を押すと、今のステップの必須項目の未入力を確かめます。未入力があれば、その項目を一覧で示して止めます（設定で、警告だけにもできます）。</li>
+              <li>最後のステップでは、「入力が終わりました。［保存］してください」と案内します。kintone の［保存］は、いつでも押せます。</li>
+              <li>帯の番号を押すと、そのステップへ移動できます。</li>
+              <li>保存でエラーになったときは、エラーの項目があるステップへ自動で移ります。</li>
+              <li>編集画面でも使うかどうかを、設定で選べます。</li>
+            </ul>
+          </div>
+          <!--SHOTS layout-pro-steps-01-->
+          <!--out--><figure class="kbp-shot"><Picture src="/images/layout-pro-steps-01.png" alt="レイアウト Pro for kintone の入力ステップ。新規作成の画面にステップの帯（1/5・戻る・次へ）が表示され、今のステップの区画だけが表示されている" width="1366" height="860" class="zoomable" /><figcaption>新規作成の画面。［次へ］で区画を 1 つずつ進みます。</figcaption></figure><!--/out-->
+        </div>
+
+        <div class="kbp-feature" id="missing-required">
+          <div class="kbp-feature-text">
+            <h3 class="kbp-h3">未入力の必須項目を、1 か所に一覧する</h3>
+            <p>新規作成・編集の保存のときに、必須項目の未入力を数えます。1 件以上あるときは、画面の右下に「未入力の必須項目 N 件」の一覧を出します。</p>
+            <ul>
+              <li>各行に、項目名と場所（タブ名・区画名・左の枠／右の枠）を示します。</li>
+              <li>押すと、タブを切り替え、閉じた区画を開いて、その項目へ移動します。</li>
+              <li>入力が進むと件数が減り、0 件になると自動で閉じます。</li>
+              <li>テーブルの必須の列は、行ごとに数えます。画面で隠している項目は数えません。</li>
+            </ul>
+          </div>
+          <!--SHOTS layout-pro-missing-01-->
+          <!--out--><figure class="kbp-shot"><Picture src="/images/layout-pro-missing-01.png" alt="レイアウト Pro for kintone の未入力の必須項目の一覧。画面の右下に「未入力の必須項目」の件数と、項目名・場所が並んでいる" width="1366" height="860" class="zoomable" /><figcaption>保存のときに、未入力の必須項目を 1 か所に一覧します。</figcaption></figure><!--/out-->
+        </div>
+
+        <div class="kbp-feature" id="pro-link">
+          <div class="kbp-feature-text">
+            <h3 class="kbp-h3">区画を指定した URL を、コピーして送る</h3>
+            <p>目次の項目・タブのボタン・折りたたみの見出しにマウスを乗せると、［リンクをコピー］が出ます。押すと、そのレコードの詳細画面で、その区画を開いた状態になる URL をコピーします。</p>
+            <p class="kbp-example"><strong>URL の形：</strong><code>https://（ドメイン）/k/（アプリID）/show#record=1&amp;kwlp=（区画の印）</code></p>
+            <ul>
+              <li>URL を受け取った人が開くと、画面が落ち着いてから、その区画が開いて、その位置へ移動します。</li>
+              <li>区画の印には、区画の名前ではなく区画のスペースの要素ID を使います。区画の名前を変えても、リンクは使えます。</li>
+              <li>ゲストスペースのアプリの URL にも対応します。</li>
+            </ul>
+          </div>
+          <!--SHOTS layout-pro-link-01-->
+          <!--out--><figure class="kbp-shot"><Picture src="/images/layout-pro-link-01.png" alt="レイアウト Pro for kintone の区画へのリンク。目次の項目の［リンクをコピー］を押し、「リンクをコピーしました」と表示されている" width="1366" height="860" class="zoomable" /><figcaption>目次の項目にマウスを乗せて［リンクをコピー］を押します。</figcaption></figure><!--/out-->
+        </div>
+
+        <div class="kbp-feature" id="toc-position">
+          <div class="kbp-feature-text">
+            <h3 class="kbp-h3">目次の位置を、左・上・右のサイドバーから選ぶ</h3>
+            <p>目次を出す位置を、管理者が設定画面で 1 つ選びます。利用者が切り替える機能はありません。</p>
+            <ul>
+              <li><strong>左</strong>：これまでと同じ、画面の左です。</li>
+              <li><strong>上</strong>：kintone のツールバーの下に、横一列で出します。スクロールしても固定します。入りきらないときは横にスクロールします。</li>
+              <li><strong>右のサイドバー</strong>：コメント・変更履歴の隣のタブとして出します。右のサイドバーに出るのは、<strong>詳細画面だけ</strong>です。編集・新規作成の画面では、左に出します。</li>
+            </ul>
+          </div>
+        </div>
+        <!--SHOTS layout-pro-tocpos-01,layout-pro-tocpos-02,layout-pro-tocpos-03-->
+        <!--out--><div class="klp-shots three">
+          <figure class="kbp-shot"><Picture src="/images/layout-pro-tocpos-01.png" alt="レイアウト Pro for kintone で目次の位置を左にした詳細画面。画面の左に目次が表示されている" width="1366" height="860" class="zoomable" /><figcaption>左</figcaption></figure>
+          <figure class="kbp-shot"><Picture src="/images/layout-pro-tocpos-02.png" alt="レイアウト Pro for kintone で目次の位置を上にした詳細画面。ツールバーの下に目次が横一列で表示されている" width="1366" height="860" class="zoomable" /><figcaption>上</figcaption></figure>
+          <figure class="kbp-shot"><Picture src="/images/layout-pro-tocpos-03.png" alt="レイアウト Pro for kintone で目次の位置を右のサイドバーにした詳細画面。サイドバーのタブとして目次が表示されている" width="1366" height="860" class="zoomable" /><figcaption>右のサイドバー（詳細画面のみ）</figcaption></figure>
+        </div><!--/out-->
+
+        <div class="kbp-feature flip">
+          <div class="kbp-feature-text">
+            <h3 class="kbp-h3">キーで、区画やタブを移動する</h3>
+            <p>設定でオンにしたときだけ動きます。目次の項目には、キーの案内を表示します。</p>
+            <ul>
+              <li><strong>Alt＋↓／Alt＋↑</strong>：次の区画／前の区画へ移動します。閉じた区画や別のタブにあるときは、開いてから移動します。</li>
+              <li><strong>Alt＋Shift＋↓／Alt＋Shift＋↑</strong>：次のタブ／前のタブへ切り替えます。入力ステップの画面では、次のステップ／前のステップへ移ります。</li>
+              <li>ドロップダウン・日付の入力欄・リッチエディターにカーソルがあるとき、日本語の変換中は、何も起きません。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 2 -->
+    <section class="kbp-section" id="five">
+      <div class="kbp-wrap">
+        <div class="kbp-part">
+          <span class="kbp-part-no">2</span>
+          <div class="kbp-part-body">
+            <h2 class="kbp-part-title">5 つの機能も、これ 1 つで</h2>
+            <p class="kbp-part-desc">クイック目次・クイックタブ・アコーディオンタブ・分割ビュー・サイドバー拡張の機能も入っています。使う機能だけを、設定画面で選びます。</p>
+          </div>
+        </div>
+
+        <div class="kbp-feature">
+          <div class="kbp-feature-text">
+            <h3 class="kbp-h3">目次・タブ・アコーディオン・分割・サイドバー</h3>
+            <ul class="kbp-chips">
+              <li>目次</li><li>タブ</li><li>アコーディオン</li><li>分割ビュー</li><li>サイドバー</li>
+            </ul>
+            <ul>
+              <li><strong>目次</strong>：レコード画面にセクションの目次を出し、押すとその位置へ移動します。目次のエリアだけを表示することもできます。</li>
+              <li><strong>タブ</strong>：スペースを区切りに、レコード画面をタブで切り替えます。保存で必須の未入力があると、そのタブを開きます。</li>
+              <li><strong>アコーディオン</strong>：区切りごとに折りたたみます。必要な区画だけを開いて入力・確認できます。</li>
+              <li><strong>分割ビュー</strong>：レコード画面を左右 2 つの枠に分け、それぞれ独立してスクロールします。枠の中でも、タブ・アコーディオン・目次が動きます。</li>
+              <li><strong>サイドバー拡張</strong>：レコード詳細画面の右のサイドバーに、独自のタブを増やします。</li>
+            </ul>
+            <p>5 つの機能は、<strong>同じレコード画面で同時に動きます</strong>。</p>
+          </div>
+          <!--SHOTS layout-pro-layout-01-->
+          <!--out--><figure class="kbp-shot"><Picture src="/images/layout-pro-layout-01.png" alt="レイアウト Pro for kintone で、左右の枠・タブ・折りたたみ・目次を組み合わせたレコードの詳細画面" width="1366" height="860" class="zoomable" /><figcaption>5 つの機能を、同じレコード画面で同時に使っている例。</figcaption></figure><!--/out-->
+        </div>
+      </div>
+    </section>
+
+    <!-- PART 3 -->
+    <section class="kbp-section alt" id="single">
+      <div class="kbp-wrap">
+        <div class="kbp-part">
+          <span class="kbp-part-no">3</span>
+          <div class="kbp-part-body">
+            <h2 class="kbp-part-title">今のプラグインから、設定ごと乗り換える</h2>
+            <p class="kbp-part-desc">お使いのプラグインの設定を読み込めるので、一から設定し直す必要はありません。入れ替えの途中も、処理が二重になりません。</p>
+          </div>
+        </div>
+
+        <div class="kbp-feature">
+          <div class="kbp-feature-text">
+            <h3 class="kbp-h3">レイアウト Pro にまとめた 5 つのプラグイン</h3>
+            <p>kintone では、1 つのアプリに追加できるプラグインは<strong>20 個まで</strong>です。5 つのプラグインを別々に入れる代わりにレイアウト Pro 1 つで済むので、<strong>プラグインの枠を 4 つ空けられます</strong>。設定も、1 つの設定画面で済みます。</p>
+            <p>同じアプリに両方入っていて、もとのプラグインが有効で設定済みのときは、<strong>その機能はもとのプラグインのほうで動き</strong>、レイアウト Pro ではその機能だけ動きません（二重に動くのを防ぐためです）。もとのプラグインを「無効」にするか、アプリから外すと、その機能はレイアウト Pro が動かします。</p>
+          </div>
+          <ul class="klp-singles">
+            {bundled.map((b) => (
+              <li>
+                <a href={`/plugins/${b.p!.slug}/`}>
+                  <img class="klp-single-icon" src={iconOf(b.p!.slug)} alt="" width="48" height="48" loading="lazy" />
+                  <span class="klp-single-body">
+                    <span class="klp-single-name">{b.p!.name}</span>
+                    <span class="klp-single-role">レイアウト Pro の「{b.role}」</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="kbp-feature">
+          <div class="kbp-feature-text">
+            <h3 class="kbp-h3">［単品の設定を読み込む］で引き継ぐ</h3>
+            <ol class="steps-list">
+              <li><span>もとのプラグインが入っているアプリで、レイアウト Pro の設定画面を開きます。</span></li>
+              <li><span>［はじめに］の<strong>［単品の設定を読み込む］</strong>を押し、確認で OK を押します。</span></li>
+              <li><span>内容を確かめて、［保存］→［アプリを更新］を押します。</span></li>
+              <li><span>もとのプラグインを、「無効」にするか、アプリから外します。</span></li>
+            </ol>
+            <p>読み込みは手動です。もとのプラグインの設定はそのまま残ります。</p>
+          </div>
+          <!--SHOTS layout-pro-import-01-->
+          <!--out--><figure class="kbp-shot"><Picture src="/images/layout-pro-import-01.png" alt="レイアウト Pro for kintone の設定画面の［はじめに］。使う機能の一覧に、クイック目次の［設定を開く］と［単品の設定を読み込む］のボタンが並び、左に設定の目次とライブプレビュー、下に単品のプラグインとの関係の説明が表示されている" width="1351" height="1529" class="zoomable" /><figcaption>設定画面の［はじめに］。単品が入っているアプリでは、その機能の行に［単品の設定を読み込む］が出ます。</figcaption></figure><!--/out-->
+        </div>
+      </div>
+    </section>
+
+    <!-- Feature summary -->
+    <section class="kbp-section">
+      <div class="kbp-wrap">
+        <span class="kbp-eyebrow">FEATURES</span>
+        <h2 class="kbp-h2">主な機能</h2>
+        <h3 class="kbp-h3">レイアウト Pro だけの機能</h3>
+        <ul class="kbp-list">
+          <li>画面の組み立てを 1 か所で：区画ごとに左の枠・右の枠・タブ・折りたたみを選ぶ</li>
+          <li>設定画面のライブプレビュー（詳細・編集・新規作成の画面を切り替えて確認）</li>
+          <li>組み立ての検査：左右の枠にまたがるタブ・折りたたみなどを保存前に止める</li>
+          <li>入力ステップ：「次へ」で区画ごとに案内・必須の未入力があれば止める・番号で移動・保存エラーのステップへ自動で移動</li>
+          <li>未入力の必須項目を、保存時に 1 か所へ一覧表示（タブ・閉じた区画・枠の中の項目へ移動）</li>
+          <li>区画を直接開くリンク：目次・タブ・折りたたみの見出しから URL をコピー</li>
+          <li>目次の位置：左・上・右のサイドバー（右は詳細画面のみ）から管理者が選ぶ</li>
+          <li>キーで移動：Alt＋↓／↑ で区画、Alt＋Shift＋↓／↑ でタブ（入力ステップではステップ）</li>
+        </ul>
+        <h3 class="kbp-h3">もとの 5 つの機能と、共通の機能</h3>
+        <ul class="kbp-list">
+          <li>目次：セクションの目次を表示・押すと移動・目次のエリアだけを表示・条件で出し分け</li>
+          <li>タブ：スペースを区切りにタブで切り替え・必須エラーのタブを自動で開く・人ごとの初期表示タブ・まとめたタブ</li>
+          <li>アコーディオン：区切りごとに折りたたみ・見出しに入力状況のバッジ・セクションごとの表示制御</li>
+          <li>分割ビュー：左右 2 つの枠・それぞれ独立してスクロール・幅の記憶</li>
+          <li>サイドバー拡張：レコード詳細画面の右のサイドバーにタブを増設</li>
+          <li>5 つの機能を、同じレコード画面で同時に使える</li>
+          <li>これまでのプラグインの設定を読み込んで引き継ぐ</li>
+          <li>使う機能を機能ごとに選べる（使わない機能は画面に何も出ない）</li>
+          <li>多言語：kintone のユーザーの言語設定に合わせて、日本語・英語・中国語（簡体字）で表示</li>
+          <li>ゲストスペースのアプリに対応（パソコンの画面のみ）</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Plans -->
+    <section class="kbp-section alt" id="plan">
+      <div class="kbp-wrap">
+        <span class="kbp-eyebrow">PLAN</span>
+        <h2 class="kbp-h2">プランと料金</h2>
+        <p class="kbp-lead">レイアウト Pro は KIZUNA Pro プラグインです。製品ごとの個別のご契約はありません。<strong>プレミアム年間サポーター</strong>と <strong>KIZUNA Pro 拡張パック</strong>のご契約でお使いいただけます。</p>
+        <div class="kbp-plan-grid">
+          <div class="kbp-plan top">
+            <span class="kbp-plan-badge">KIZUNA Pro 最上位</span>
+            <h3>{PRO_SET_PLAN.name}</h3>
+            <p class="kbp-plan-price"><span class="amt">{yen(PRO_SET_PLAN.priceInTax)}</span><span class="unit">/年（税込）</span></p>
+            <p class="kbp-plan-sub">税抜 {yen(PRO_SET_PLAN.priceExTax)}／プレミアム年間サポーター＋KIZUNA Pro 拡張パック</p>
+            <ul>
+              <li>レイアウト Pro を含む KIZUNA Pro プラグインすべて</li>
+              <li>ちょこっと＆プレミアムプラグインすべて</li>
+              <li>プラグイン内の広告非表示</li>
+              <li>今後リリースされる KIZUNA Pro プラグインも追加料金なし</li>
+            </ul>
+            <a class="kbp-plan-cta" href="/plugins/supporter/?plan=pro_set">{PRO_SET_PLAN.name}を申し込む →</a>
+          </div>
+          <div class="kbp-plan">
+            <span class="kbp-plan-badge">プレミアムにご加入中の方</span>
+            <h3>{PRO_ADDON.name}</h3>
+            <p class="kbp-plan-price"><span class="amt">{yen(PRO_ADDON.priceInTax)}</span><span class="unit">/年（税込）</span></p>
+            <p class="kbp-plan-sub">税抜 {yen(PRO_ADDON.priceExTax)}／{PREMIUM_PLAN.name}に追加</p>
+            <ul>
+              <li>プレミアム年間サポーターに追加していただくプランです</li>
+              <li>KIZUNA Works の上位版のプラグイン「KIZUNA Pro プラグイン」をすべてお使いいただけます</li>
+              <li>アプリをまたぐ作業もプラグインの連携も自動化する「KIZUNAブリッジ for kintone」をはじめ、今後リリースされる KIZUNA Pro プラグインも追加料金なしで順次ご利用いただけます</li>
+            </ul>
+            <a class="kbp-plan-cta" href="/plugins/supporter/?plan=pro_add">{PRO_ADDON.name}を申し込む →</a>
+          </div>
+        </div>
+        <div class="kbp-trial" id="trial">
+          <h3>30日間、無料で試せます</h3>
+          <p>カード登録は不要で、自動課金もありません（1ドメインにつき1回まで。新しい KIZUNA Pro プラグインが出たときは、条件を満たせばもう一度お試しいただけます）。</p>
+          <ul>
+            <li><strong>プレミアム年間サポーターを未契約の方</strong>：<a href="/plugins/premium-trial/">プレミアム年間サポーターの無料体験</a>に KIZUNA Pro プラグインが含まれます。</li>
+            <li><strong>プレミアム年間サポーターをご契約中の方</strong>：<a href="/plugins/premium-trial/#pro-trial">KIZUNA Pro 拡張パックだけを30日間無料</a>で試せます。</li>
+          </ul>
+          <p>体験が終わると機能は止まりますが、設定は残ります。続けるときは上のプランからお申し込みください。</p>
+        </div>
+        <p class="kbp-note">年間サポーター（ちょこっとプラグインすべて）には、KIZUNA Pro 拡張パックを追加できません。ご契約が切れても<strong>設定は消えません</strong>。ご契約が確認できない間は機能が動かず、ご契約が戻れば保存済みの設定のまま動きます。</p>
+      </div>
+    </section>
+
+    <!-- Install -->
+    <section class="kbp-section">
+      <div class="kbp-wrap">
+        <span class="kbp-eyebrow">INSTALL</span>
+        <h2 class="kbp-h2">導入の手順</h2>
+        <ol class="steps-list">
+          <li><span>このページから <strong>kw-layout-pro-v{VERSION}.zip</strong> をダウンロードします（解凍は不要です）。</span></li>
+          <li><span>kintone の［kintone システム管理］→［プラグイン］→［読み込む］で、zip ファイルを読み込みます。</span></li>
+          <li><span>使いたいアプリの［アプリの設定］→［プラグイン］→［プラグインの追加］で、レイアウト Pro for kintone を追加します。</span></li>
+          <li><span>プラグインの設定画面を開きます。ご契約が確認できると、設定の画面が表示されます。［はじめに］で、使う機能を選んで設定します。</span></li>
+          <li><span>［保存］を押し、「アプリの設定」の画面で［アプリを更新］を押して反映します。</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Cautions -->
+    <section class="kbp-section alt">
+      <div class="kbp-wrap">
+        <h2 class="kbp-h2">ご利用にあたっての注意</h2>
+        <div class="kbp-cautions">
+          <ul>
+            <li>パソコンの画面のみ対応です。スマートフォン（モバイル版）では動きません。</li>
+            <li>目次を右のサイドバーに出せるのは、レコードの詳細画面だけです。編集・新規作成の画面では、左に表示します。</li>
+            <li>タブと折りたたみは、左右の枠にまたがる区画には使えません。設定画面で保存を止めます。</li>
+            <li>入力ステップは、フォームの行を隠して表示を切り替えます。kintone の［保存］は、どのステップでも押せます。</li>
+            <li>キー操作は、ドロップダウン・日付の入力欄・リッチエディターにカーソルがあるときと、日本語の変換中は動きません。</li>
+            <li>区画を直接開くリンクは、レコードの詳細画面の URL です。受け取った人に、そのレコードの閲覧権限が必要です。</li>
+            <li>プラグインの設定は「丸ごと保存」する仕組みのため、<strong>設定画面を2つ同時に開いて保存すると片方の変更が失われます</strong>。1つずつ保存してください。</li>
+            <li>アプリからプラグインを<strong>「利用を解除」すると設定が破棄されます</strong>。一時的に止めたいだけのときは「無効にする」をお使いください。</li>
+            <li>本プラグインはサイボウズ社の製品ではありません。kintone はサイボウズ株式会社の登録商標です。</li>
+            <li>推奨ブラウザは Google Chrome / Microsoft Edge です。</li>
+            <li>本プラグインの利用により生じた損害について、当社は責任を負いかねます。配布 zip に秘密鍵（ppk）は含まれません。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="kbp-section">
+      <div class="kbp-wrap">
+        <span class="kbp-eyebrow">FAQ</span>
+        <h2 class="kbp-h2">よくある質問</h2>
+        <div class="kbp-faq">
+          {faqs.map((f) => (
+            <details>
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Security -->
+    <section class="kbp-section alt">
+      <div class="kbp-wrap">
+        <SecurityBox pluginId="kw-layout-pro" />
+        <ShareButtons title="レイアウト Pro for kintone" />
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="kbp-cta">
+      <h2>レコード画面の区切り方を、1 か所で。</h2>
+      <p>レイアウト Pro は、KIZUNA Pro プラグインです。{PRO_SET_PLAN.name}（税込 {yen(PRO_SET_PLAN.priceInTax)}/年）、またはプレミアム年間サポーターへの KIZUNA Pro 拡張パックの追加でお使いいただけます。</p>
+      <a class="kbp-btn is-primary" href="/plugins/supporter/?plan=pro_set">{PRO_SET_PLAN.name}を見る →</a>
+    </section>
+
+    <div class="lightbox" id="kbp-lightbox" aria-hidden="true">
+      <button class="lightbox-close" type="button" aria-label="閉じる">×</button>
+      <img src="" alt="拡大画像" />
+    </div>
+  </main>
+
+  <script is:inline define:vars={{ zip: ZIP }}>
+    (function () {
+      var lightbox = document.getElementById('kbp-lightbox');
+      var lightboxImg = lightbox ? lightbox.querySelector('img') : null;
+      function closeLightbox() {
+        if (!lightbox) return;
+        lightbox.classList.remove('is-open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        if (lightboxImg) lightboxImg.src = '';
+      }
+      if (lightbox && lightboxImg) {
+        document.querySelectorAll('img.zoomable').forEach(function (img) {
+          img.addEventListener('click', function () {
+            lightboxImg.src = img.currentSrc || img.src;
+            lightboxImg.alt = img.alt || '拡大画像';
+            lightbox.classList.add('is-open');
+            lightbox.setAttribute('aria-hidden', 'false');
+          });
+        });
+        lightbox.addEventListener('click', closeLightbox);
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLightbox(); });
+      }
+      if (typeof gtag === 'function') {
+        document.querySelectorAll('a.js-dl').forEach(function (dl) {
+          dl.addEventListener('click', function () {
+            gtag('event', 'file_download', {
+              file_name: zip.split('/').pop(),
+              file_extension: 'zip',
+              link_text: 'プラグインをダウンロード',
+              link_url: zip
+            });
+          });
+        });
+      }
+    })();
+  </script>
+</Layout>

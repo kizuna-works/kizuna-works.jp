@@ -13,7 +13,7 @@ import HeroSubBadges from '../../../components/HeroSubBadges.astro';
 
 <Layout
   title="分割ビュー for kintone - レコード画面を左右2ペインに分割するプラグイン | KIZUNA Works"
-  description="kintone の縦に長いレコード画面を、フォーム上のスペース要素2個を境界にして左右2ペインに分割するプラグイン。左右はそれぞれ独立してスクロールするので、離れた項目を見比べながら入力できます。境目のドラッグで幅を変えて記憶、連動スクロール、ペイン見出しの配色指定にも対応。kintone完結・外部API不使用・ゲストスペース対応。"
+  description="kintone の縦に長いレコード画面を、フォーム上のスペース要素2個を境界にして左右2ペインに分割するプラグイン。左右はそれぞれ独立してスクロールするので、離れた項目を見比べながら入力できます。境目のドラッグで幅を変えて記憶、連動スクロール、ペイン見出しの配色指定にも対応。クイックタブ・アコーディオンタブ・クイック目次との併用も可能。kintone完結・外部API不使用・ゲストスペース対応。"
   ogTitle="分割ビュー for kintone - レコード画面を左右2ペインに分割するプラグイン | KIZUNA Works"
   ogDescription="上下に長いフォームを、左右に並べて。スペース要素2個を境界にレコード画面を左右2ペインへ分割し、それぞれ独立してスクロールできるようにする kintone プラグイン。フォームを作り直さずに導入できます。"
   ogType="website"
@@ -57,10 +57,10 @@ import HeroSubBadges from '../../../components/HeroSubBadges.astro';
           "name": "分割ビュー for kintone",
           "applicationCategory": "BusinessApplication",
           "operatingSystem": "Web (kintone)",
-          "softwareVersion": "1.1.1",
-          "dateModified": "2026-11-20",
+          "softwareVersion": "1.2.0",
+          "dateModified": "2026-11-30",
           "url": "https://kizuna-works.jp/plugins/split-view/",
-          "downloadUrl": "https://kizuna-works.jp/downloads/kw-split-view-v1.1.1.zip",
+          "downloadUrl": "https://kizuna-works.jp/downloads/kw-split-view-v1.2.0.zip",
           "image": "https://kizuna-works.jp/images/split-view-banner.png",
           "offers": {
             "@type": "Offer",
@@ -83,6 +83,7 @@ import HeroSubBadges from '../../../components/HeroSubBadges.astro';
             "左右を同じ量だけ動かす連動スクロール（設定で切替）。予定と実績のような対になる項目を突き合わせられる",
             "ペイン見出しをスクロールしても消えない位置に固定表示。背景色・文字色を左右それぞれプリセット12種＋自由な色で指定",
             "詳細・編集・新規作成の画面ごとに分割するかを選択。フィールドの幅は変更しないため、入力の見た目は従来どおり",
+            "クイックタブ・アコーディオンタブ・クイック目次・サイドバー拡張と同じ画面で併用でき、左右の枠の中でタブ・アコーディオンが動く",
             "印刷時は自動で分割を解除して縦につなげるので、項目が欠けない・kintone完結・ゲストスペース対応"
           ]
         }
@@ -157,6 +158,89 @@ import HeroSubBadges from '../../../components/HeroSubBadges.astro';
       font-weight: 900;
       line-height: 1.2;
       margin-bottom: 24px;
+    }
+
+    /* UPDATE highlight box */
+    .update-section { padding: 48px 5% 8px; }
+    .update-box {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--color-white);
+      border: 1px solid var(--color-gray-light);
+      border-left: 5px solid var(--color-green);
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      padding: 32px 32px 36px;
+    }
+    .update-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .update-tag {
+      background-color: var(--color-green);
+      color: var(--color-white);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .update-title {
+      color: var(--color-navy);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 0;
+    }
+    .update-desc {
+      color: var(--color-text);
+      font-size: 15px;
+      line-height: 1.8;
+      margin: 0 0 12px;
+    }
+    .update-desc strong { color: var(--color-navy); }
+    .update-list {
+      margin: 0 0 8px;
+      padding-left: 0;
+      list-style: none;
+    }
+    .update-list li {
+      position: relative;
+      padding-left: 26px;
+      margin-bottom: 12px;
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--color-text);
+    }
+    .update-list li::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 10px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--color-green);
+    }
+    .update-list strong { color: var(--color-navy); }
+    .update-shot { max-width: 640px; margin-left: auto; margin-right: auto; text-align: center; }
+    .update-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 12px 0 16px; }
+    .update-pair .update-shot { min-width: 0; max-width: none; margin: 0; }
+    @media (max-width: 640px) { .update-pair { grid-template-columns: minmax(0, 1fr); } }
+    .update-shot img { max-width: 100%; height: auto; border: 1px solid var(--color-gray-light); border-radius: 8px; }
+    .update-note {
+      color: var(--color-text-light);
+      font-size: 13px;
+      line-height: 1.7;
+      margin: 18px 0 0;
+    }
+    @media (max-width: 600px) {
+      .update-box { padding: 24px 20px 28px; }
+      .update-title { font-size: 17px; }
     }
 
     .hero-copy {
@@ -722,12 +806,29 @@ import HeroSubBadges from '../../../components/HeroSubBadges.astro';
       />
       <div>
         <span class="hero-badge">無料配布中</span>
-        <span class="hero-version">v1.1.1</span>
+        <span class="hero-version">v1.2.0</span>
       </div>
       <HeroSubBadges pluginId="kw-split-view" />
       <h1 class="hero-title">分割ビュー for kintone</h1>
-      <p class="hero-copy">分割ビュー for kintone は、<strong>縦に長いレコード画面を左右2ペインに分けて表示する</strong>プラグインです。フォームに置いた<strong>スペース要素2個を境界</strong>にして、共通エリア・左ペイン・右ペインへ自動で振り分けます。左右は<strong>それぞれ独立してスクロール</strong>するので、基本情報と明細のように離れた項目を1画面に並べたまま入力できます。<strong>境目をドラッグして幅を変えられ</strong>、その幅は利用者ごとに記憶されます。フォームのレイアウトを作り直す必要はありません。</p>
-      <HeroDownload href="/downloads/kw-split-view-v1.1.1.zip" />
+      <p class="hero-copy">分割ビュー for kintone は、<strong>縦に長いレコード画面を左右2ペインに分けて表示する</strong>プラグインです。フォームに置いた<strong>スペース要素2個を境界</strong>にして、共通エリア・左ペイン・右ペインへ自動で振り分けます。左右は<strong>それぞれ独立してスクロール</strong>するので、基本情報と明細のように離れた項目を1画面に並べたまま入力できます。<strong>境目をドラッグして幅を変えられ</strong>、その幅は利用者ごとに記憶されます。フォームのレイアウトを作り直す必要はありません。<strong>クイックタブ・アコーディオンタブ・クイック目次とも同じ画面で併用</strong>できます。</p>
+      <HeroDownload href="/downloads/kw-split-view-v1.2.0.zip" />
+    </section>
+
+    <!-- UPDATE (v1.2.0) -->
+    <section class="update-section fade-in">
+      <div class="update-box">
+        <div class="update-head">
+          <span class="update-tag">UPDATE</span>
+          <h2 class="update-title">v1.2.0：タブ・アコーディオン・目次と同じ画面で使えるように改善しました</h2>
+        </div>
+        <p class="update-desc">分割ビュー for kintone を v1.2.0 にアップデートしました（2026年11月30日）。主な変更点は次の3つです。</p>
+        <ul class="update-list">
+          <li><strong>タブやアコーディオンがあっても、分割をやめなくなりました</strong> — これまでは、クイックタブ・アコーディオンタブが同じ画面にあると、分割ビューは自分から分割をやめていました。今回から、左右の枠の中でタブ・アコーディオンがそのまま動きます。</li>
+          <li><strong>左右の枠の中で、クイック目次の移動が合います</strong> — 枠の中の区画へ移動しても、見出しが固定した行の下に隠れません。現在位置の強調も、枠のスクロールに合わせて動きます。</li>
+          <li><strong>クイック目次・クイックタブ・アコーディオンタブ・分割ビュー・サイドバー拡張が、同じレコード画面で同時に動きます</strong>。</li>
+        </ul>
+        <p class="update-note"><strong>同じ画面で一緒に使うときは、クイック目次 v1.6.0・クイックタブ v1.6.0・アコーディオンタブ v2.2.0・分割ビュー v1.2.0・サイドバー拡張 v1.3.0 にそろえてください。</strong>既存ユーザーの方は、最新バージョン（v1.2.0）をダウンロードして kintone の「システム管理 → プラグイン」から<strong>上書きアップロード</strong>するだけで適用できます。設定はそのまま引き継がれます。</p>
+      </div>
     </section>
 
     <!-- Problem Section -->
@@ -877,6 +978,7 @@ import HeroSubBadges from '../../../components/HeroSubBadges.astro';
         <li><span><strong>幅の決め方を選択</strong> — 均等割り（50:50）か、境界スペースに設定した幅の比か。</span></li>
         <li><span><strong>画面ごとの切替</strong> — 詳細・編集・新規作成それぞれで、分割するかを選べます。</span></li>
         <li><span><strong>コメント欄への追従</strong> — コメント／変更履歴の開閉に合わせて幅を計算し直します。</span></li>
+        <li><span><strong>タブ・アコーディオン・目次との併用（v1.2.0）</strong> — クイックタブ・アコーディオンタブ・クイック目次・サイドバー拡張と同じ画面で使えます。左右の枠の中でタブ・アコーディオンが動き、目次の移動先は固定した行の下に隠れません。</span></li>
         <li><span><strong>保存エラーの追従</strong> — エラーのある項目まで、ペインの中を自動でスクロールします。</span></li>
         <li><span><strong>印刷時は分割を解除</strong> — 共通 → 左 → 右 の順に縦へつなげて印刷するので、項目が欠けません。</span></li>
       </ul>
@@ -888,7 +990,7 @@ import HeroSubBadges from '../../../components/HeroSubBadges.astro';
         <h2 class="section-title">インストール手順</h2>
         <p class="section-subtitle">PC 版のレコード詳細・編集・新規作成画面で動作します。設定にはアプリの管理権限が必要です。</p>
         <ol class="steps-list">
-          <li><span>「プランについて」セクションのダウンロードボタンから <code>kw-split-view-v1.1.1.zip</code> をダウンロード</span></li>
+          <li><span>「プランについて」セクションのダウンロードボタンから <code>kw-split-view-v1.2.0.zip</code> をダウンロード</span></li>
           <li><span>kintone の<strong>システム管理 → プラグイン</strong>を開き、「読み込む」ボタンから ZIP をアップロード</span></li>
           <li><span>対象アプリの<strong>フォーム</strong>を開き、分けたい位置に<strong>スペースを2個</strong>置いて、それぞれに<strong>要素ID</strong>を付けて保存（例：<code>sv_left</code> / <code>sv_right</code>）</span></li>
           <li><span>同じアプリの<strong>アプリ設定 → プラグイン</strong>で「分割ビュー for kintone」を追加</span></li>
@@ -917,7 +1019,7 @@ import HeroSubBadges from '../../../components/HeroSubBadges.astro';
             <li>✅ 利用期限なし・いつまでも無料</li>
             <li>✅ 設定画面・レコード画面に控えめな広告エリア表示あり</li>
           </ul>
-          <a href="/downloads/kw-split-view-v1.1.1.zip" download class="btn-primary" id="btn-download">無料でダウンロード</a>
+          <a href="/downloads/kw-split-view-v1.2.0.zip" download class="btn-primary" id="btn-download">無料でダウンロード</a>
         </div>
         <SupporterPlanCard pluginId="kw-split-view" />
       <PremiumPlanCard />
@@ -933,7 +1035,7 @@ import HeroSubBadges from '../../../components/HeroSubBadges.astro';
         <li>kintone はサイボウズ株式会社の登録商標です。</li>
         <li>動作は Google Chrome／Microsoft Edge の最新版での確認を推奨します。</li>
         <li>PC 版でのみ動作します。<strong>モバイル（スマートフォン表示）では何も行いません</strong>（画面幅が足りず左右分割が成立しないため、従来どおりの表示になります）。</li>
-        <li><strong>クイックタブ・アコーディオンタブとは併用できません。</strong>どちらも同じスペース要素を境界にフォームを組み替えるためです。同じアプリで有効になっている場合、<strong>分割ビューのほうが動作を止め</strong>、これまでどおりの表示になります（相手の動作は妨げません）。設定画面でも警告を表示します。</li>
+        <li><strong>クイックタブ・アコーディオンタブ・クイック目次・サイドバー拡張と併用できます（v1.2.0〜）。</strong>タブやアコーディオンは左右の枠の中で動きます。区切りに使うスペースは、製品ごとに分けて設定してください。旧版が混ざっている場合は、最新版にそろえてください。</li>
         <li>境界に使えるのは、フォームの<strong>トップレベルの行に置いたスペース要素</strong>です。グループの中に置いたスペースは選択できません。</li>
         <li>境界に使うスペースは単独の行に置いてください。他のフィールドと同じ行にある場合、そのフィールドは境界側のペインに含まれ、その行は非表示になりません。</li>
         <li>フィールドの幅は変更しません。ペインに収まらない項目は、ペインの中を横スクロールしてご覧ください。</li>
@@ -962,7 +1064,7 @@ import HeroSubBadges from '../../../components/HeroSubBadges.astro';
           </div>
           <div class="related-post-content">
             <h3 class="related-post-title">アコーディオンタブ</h3>
-            <p class="related-post-desc">スペース要素を見出しにしてフォームを開閉できるセクションに分けます。「必要なところだけ開く」方式で、2面を同時に見る分割ビューとは考え方が異なります（併用はできません）。</p>
+            <p class="related-post-desc">スペース要素を見出しにしてフォームを開閉できるセクションに分けます。「必要なところだけ開く」方式で、2面を同時に見る分割ビューとは考え方が異なります。分割ビューの左右の枠の中で併用できます。</p>
             <span class="related-post-link">プラグインを見る →</span>
           </div>
         </a>
@@ -972,7 +1074,7 @@ import HeroSubBadges from '../../../components/HeroSubBadges.astro';
           </div>
           <div class="related-post-content">
             <h3 class="related-post-title">クイックタブ</h3>
-            <p class="related-post-desc">フォームをタブで切り替えて、1度に1つのセクションだけを表示します。画面の横幅を使わずに整理したい場合はこちら（併用はできません）。</p>
+            <p class="related-post-desc">フォームをタブで切り替えて、1度に1つのセクションだけを表示します。画面の横幅を使わずに整理したい場合はこちら。分割ビューの左右の枠の中で併用できます。</p>
             <span class="related-post-link">プラグインを見る →</span>
           </div>
         </a>
@@ -982,7 +1084,7 @@ import HeroSubBadges from '../../../components/HeroSubBadges.astro';
           </div>
           <div class="related-post-content">
             <h3 class="related-post-title">クイック目次</h3>
-            <p class="related-post-desc">長いフォームに目次を出して、見たい場所へ一気に飛べるようにします。分割ビューと<strong>併用できます</strong>（目次の幅は自動で差し引かれます）。</p>
+            <p class="related-post-desc">長いフォームに目次を出して、見たい場所へ一気に飛べるようにします。分割ビューと<strong>併用できます</strong>（目次の幅は自動で差し引かれます。枠の中の区画へも移動できます）。</p>
             <span class="related-post-link">プラグインを見る →</span>
           </div>
         </a>
@@ -1070,10 +1172,10 @@ import HeroSubBadges from '../../../components/HeroSubBadges.astro';
         dlBtn.addEventListener('click', () => {
           if (typeof gtag === 'function') {
             gtag('event', 'file_download', {
-              file_name: 'kw-split-view-v1.1.1.zip',
+              file_name: 'kw-split-view-v1.2.0.zip',
               file_extension: 'zip',
               link_text: '無料でダウンロード',
-              link_url: '/downloads/kw-split-view-v1.1.1.zip'
+              link_url: '/downloads/kw-split-view-v1.2.0.zip'
             });
           }
         });

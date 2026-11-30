@@ -303,6 +303,10 @@ export const pluginsEn: Record<string, PluginEn> = {
     name: 'Sheet Pro for kintone',
     summary: 'Work in the record list with Excel-style operations, import and export Excel files, and get a pivot-style summary. Includes Sheet Edit, Excel Paste, Copy Assist and Horizontal Sheet.',
   },
+  'kw-layout-pro': {
+    name: 'Layout Pro for kintone',
+    summary: 'Build the record screen layout in one settings screen: left and right panes, tabs, accordions and the table of contents. Step-by-step input, a list of unfilled required fields, and section links. Includes Quick TOC, Quick Tab, Accordion Tab, Split View and Sidebar Enhancer.',
+  },
 
   // ---- Premium plugins -------------------------------------------------------
   'kw-report-designer': {
