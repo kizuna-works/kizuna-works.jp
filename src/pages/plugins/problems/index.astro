@@ -29,9 +29,16 @@ const categoryCount = sections.length;
 /** Category slugs for the chip filter, matched against every category a product carries. */
 const catSlugs = (p: Plugin) => p.categories.map((c) => pluginCategoryMeta[c].slug).join('|');
 
-/** Haystack for the keyword box. Lowercased so the query can be too (a no-op for Japanese). */
+/**
+ * Haystacks for the keyword box. `searchText` is what the row shows; a match there needs
+ * no explanation. `moreText` is the card copy, which the row does not show: it is searched
+ * only after the product page (/plugins/search-index.json, built by
+ * scripts/gen-plugin-search-index.mjs), whose matching sentence is shown under the row.
+ * The client normalises kana/width/case itself.
+ */
 const searchText = (p: Plugin) =>
   [p.problemTitle, p.problemDesc, p.name, p.slug, ...p.categories].join(' ').toLowerCase();
+const moreText = (p: Plugin) => [p.description, p.cardDescription].join(' ').toLowerCase();
 
 // Chip counts span every category a product carries, matching how the filter reads them.
 const categoryCounts = new Map<string, number>();
@@ -319,6 +326,56 @@ const updated = allPlugins
     }
 
     .pr-search-clear:hover { background: #dde5ee; color: var(--color-navy); }
+
+    .pr-search { margin-bottom: 6px; }
+
+    .pr-search-note {
+      font-size: 13px;
+      color: var(--color-text-muted);
+      margin: 0 0 16px;
+    }
+
+    .pr-empty p { margin: 0 0 8px; }
+
+    .pr-empty-sub {
+      font-size: 14px;
+      color: var(--color-text-muted);
+    }
+
+    .pr-empty-sub a {
+      color: var(--color-navy);
+      font-weight: 700;
+    }
+
+    /* Where the keyword was found on the product page. */
+    .ps-hit {
+      display: block;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--color-text-main);
+      background: #f4f9f4;
+      border-left: 3px solid var(--color-green);
+      border-radius: 0 6px 6px 0;
+      padding: 7px 10px;
+      margin-top: 8px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .ps-hit-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-green);
+      margin-bottom: 2px;
+    }
+
+    .ps-hit mark {
+      background: #fff1a8;
+      color: inherit;
+      padding: 0 1px;
+      border-radius: 2px;
+    }
 
     .pr-group {
       display: flex;
@@ -689,11 +746,14 @@ const updated = allPlugins
           <input
             type="search"
             id="pr-q"
-            placeholder="キーワードで探す（例：一覧、CSV、重複、離席、合計）"
+            placeholder="キーワードで探す（例：一覧、CSV、重複、ふりがな、合計）"
             autocomplete="off"
+            enterkeyhint="search"
           />
           <button type="button" class="pr-search-clear" id="pr-q-clear" aria-label="キーワードを消す" hidden>×</button>
         </div>
+
+        <p class="pr-search-note">困りごとの文に加えて、製品ページに書かれた機能の説明・アップデート内容・よくある質問まで検索します。</p>
 
         {pluginCategoryGroups.map((group) => (
           <div class="pr-group" role="group" aria-label={group.label}>
@@ -721,10 +781,11 @@ const updated = allPlugins
       </div>
     </section>
 
-    <p class="pr-empty" id="pr-empty" hidden>
-      該当する困りごとが見つかりませんでした。<br />
-      <button type="button" id="pr-empty-clear">絞り込みを解除する</button>
-    </p>
+    <div class="pr-empty" id="pr-empty" hidden>
+      <p>該当する困りごとが見つかりませんでした。<br />
+      <button type="button" id="pr-empty-clear">絞り込みを解除する</button></p>
+      <p class="pr-empty-sub">短い言葉や別の言い方にすると見つかることがあります。製品の画面を見ながら探すときは<a href="/plugins/">プラグイン一覧</a>へ。見つからない機能は、<a href="/plugins/supporter/">年間サポーター</a>の方からのプラグイン作成リクエストで承っています。</p>
+    </div>
 
     <div class="pr-body">
       {sections.map((section) => (
@@ -743,6 +804,8 @@ const updated = allPlugins
                   data-pr-row
                   data-cat-slugs={catSlugs(p)}
                   data-search={searchText(p)}
+                  data-search-more={moreText(p)}
+                  data-slug={p.slug}
                 >
                   <span class="pr-mark" aria-hidden="true">✓</span>
                   <span class="pr-main">
@@ -779,9 +842,12 @@ const updated = allPlugins
 
   <script is:inline type="application/json" id="pr-meta" set:html={JSON.stringify(categoryClientMeta)} />
 
+  <script is:inline src="/js/plugin-search.js"></script>
+
   <script is:inline>
     (function () {
       var bar = document.getElementById('pr-filter');
+      var PS = window.KWPluginSearch;
       var metaEl = document.getElementById('pr-meta');
       if (!bar || !metaEl) return;
 
@@ -799,8 +865,8 @@ const updated = allPlugins
       var total = rows.length;
       var defaultDesc = descEl ? descEl.textContent : '';
       var selected = [];
-      /* `terms` is lowercased for matching; `rawQuery` keeps what was typed so a
-         shared ?q= link reads back as the visitor wrote it. */
+      /* `terms` is the parsed query (AND of synonym OR-groups, see plugin-search.js);
+         `rawQuery` keeps what was typed so a shared ?q= link reads back as written. */
       var terms = [];
       var rawQuery = '';
 
@@ -812,27 +878,58 @@ const updated = allPlugins
         return META[slug] ? META[slug].name : slug;
       }
 
-      /* Split on ASCII and ideographic spaces alike, then AND the terms — typing
-         "一覧 合計" should mean both words, not either. */
-      function parse(q) {
-        return q
-          .toLowerCase()
-          .split(/[\s　]+/)
-          .filter(function (t) { return t.length > 0; });
+      /* Normalised once: the row text never changes. */
+      rows.forEach(function (row) {
+        row._hay = PS ? PS.normalize(row.getAttribute('data-search') || '') : '';
+        row._more = PS ? PS.normalize(row.getAttribute('data-search-more') || '') : '';
+      });
+
+      /* Shows (or removes) the sentence of the product page that matched. */
+      function setHit(row, sentence) {
+        var main = row.querySelector('.pr-main');
+        var hit = main && main.querySelector('.ps-hit');
+        if (!sentence || !main) {
+          if (hit) hit.remove();
+          return;
+        }
+        if (!hit) {
+          hit = document.createElement('span');
+          hit.className = 'ps-hit';
+          main.appendChild(hit);
+        }
+        var label = document.createElement('span');
+        label.className = 'ps-hit-label';
+        label.textContent = '製品ページの記載';
+        var body = document.createElement('span');
+        PS.renderSnippet(body, sentence, terms, 130);
+        hit.textContent = '';
+        hit.appendChild(label);
+        hit.appendChild(body);
       }
 
       function matches(row) {
         if (selected.length) {
           var slugs = (row.getAttribute('data-cat-slugs') || '').split('|');
-          if (!slugs.some(has)) return false;
-        }
-        if (terms.length) {
-          var hay = row.getAttribute('data-search') || '';
-          for (var i = 0; i < terms.length; i++) {
-            if (hay.indexOf(terms[i]) === -1) return false;
+          if (!slugs.some(has)) {
+            setHit(row, null);
+            return false;
           }
         }
-        return true;
+        if (!terms.length || !PS) {
+          setHit(row, null);
+          return true;
+        }
+        /* The row's own text is what the visitor reads first, so it wins; the product
+           page is consulted only when the row does not hold every word. */
+        if (PS.matchText(row._hay, terms)) {
+          setHit(row, null);
+          return true;
+        }
+        var sentence = PS.findInPage(row.getAttribute('data-slug'), terms);
+        setHit(row, sentence);
+        if (sentence) return true;
+        /* Card copy that is not on the page (or the index is not loaded yet). */
+        return PS.matchText(row._hay + '\n' + row._more, terms);
       }
 
       function syncUrl() {
@@ -903,8 +1000,17 @@ const updated = allPlugins
 
       function setQuery(value) {
         rawQuery = value.trim();
-        terms = parse(value);
+        terms = PS ? PS.parse(value) : [];
         if (input && input.value !== value) input.value = value;
+      }
+
+      /* The page index is fetched on first use; until it arrives the row text is
+         searched, then the result is redrawn with the product pages included. */
+      function ensureIndex() {
+        if (!PS || PS.isLoaded()) return;
+        PS.load().then(function () {
+          if (terms.length) apply();
+        });
       }
 
       function reset() {
@@ -930,7 +1036,9 @@ const updated = allPlugins
       if (input) {
         /* `input` covers IME composition in Chrome and Safari, so a Japanese
            query filters as it is typed rather than only on commit. */
+        input.addEventListener('focus', ensureIndex);
         input.addEventListener('input', function () {
+          ensureIndex();
           setQuery(input.value);
           apply();
         });
@@ -962,7 +1070,10 @@ const updated = allPlugins
         });
       }
       var fromQ = params.get('q');
-      if (fromQ) setQuery(fromQ);
+      if (fromQ) {
+        setQuery(fromQ);
+        ensureIndex();
+      }
 
       apply();
     })();

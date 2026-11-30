@@ -37,11 +37,12 @@ const categoryClientMeta = Object.fromEntries(
 const catSlugs = (p: Plugin) => p.categories.map((c) => pluginCategoryMeta[c].slug).join('|');
 
 /**
- * Haystack for a future keyword search box. The input is not rendered yet, but
- * shipping the attribute now means turning search on is a markup-only change.
+ * Haystack for the keyword box: the card copy. Text that is only on the product page
+ * (UPDATE box, features, FAQ) is matched through /plugins/search-index.json, built by
+ * scripts/gen-plugin-search-index.mjs. The client normalises kana/width/case itself.
  */
 const searchText = (p: Plugin) =>
-  [p.name, p.description, p.problemTitle, p.problemDesc, ...p.categories]
+  [p.name, p.subtitle, p.description, p.cardDescription, p.problemTitle, p.problemDesc, ...p.categories]
     .join(' ')
     .toLowerCase();
 
@@ -811,6 +812,122 @@ const freeFaqJsonLd = {
       color: var(--color-text-muted);
     }
 
+    .pf-empty p { margin: 0 0 8px; }
+
+    .pf-empty-sub {
+      font-size: 0.88rem;
+      line-height: 1.8;
+    }
+
+    .pf-empty-sub a {
+      color: var(--color-navy);
+      font-weight: 700;
+    }
+
+    /* Keyword box */
+    .pf-search {
+      position: relative;
+      margin-bottom: 6px;
+    }
+
+    .pf-search input {
+      width: 100%;
+      box-sizing: border-box;
+      min-width: 180px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--color-text-main);
+      padding: 12px 44px 12px 42px;
+      border: 2px solid var(--color-gray-light);
+      border-radius: 10px;
+      background: var(--color-bg-light);
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .pf-search input:focus {
+      outline: none;
+      border-color: var(--color-green);
+      background: var(--color-white);
+    }
+
+    .pf-search input::-webkit-search-cancel-button { display: none; }
+
+    /* Visible instruction is the placeholder; the label is for assistive tech. */
+    .pf-search-label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .pf-search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 15px;
+      pointer-events: none;
+    }
+
+    .pf-search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border: none;
+      border-radius: 50%;
+      background: var(--color-bg-light);
+      color: var(--color-text-muted);
+      font-size: 16px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .pf-search-clear:hover { background: #dde5ee; color: var(--color-navy); }
+
+    .pf-search-note {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      margin: 0 0 16px;
+    }
+
+    /* Where the keyword was found on the product page. */
+    .ps-hit {
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: var(--color-text-main);
+      background: #f4f9f4;
+      border-left: 3px solid var(--color-green);
+      border-radius: 0 6px 6px 0;
+      padding: 8px 10px;
+      margin: -8px 0 16px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .ps-hit-label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--color-green);
+      margin-bottom: 2px;
+    }
+
+    .ps-hit mark {
+      background: #fff1a8;
+      color: inherit;
+      padding: 0 1px;
+      border-radius: 2px;
+    }
+
     .pf-empty-clear {
       font: inherit;
       font-weight: 700;
@@ -1427,7 +1544,7 @@ const freeFaqJsonLd = {
     <section class="intro-section lead-section">
       <div class="intro-card lead-card">
         <p class="lead-main">KIZUNA Works の kintone プラグインは、<strong>全 {totalCount} 製品（ちょこっと {chokottoCount} 製品・プレミアム {premiumCount} 製品）</strong>を無料で配布しています。会員登録は不要、JavaScript を書く必要もなく、<strong>利用期限はありません</strong>。</p>
-        <p class="lead-sub">このページは<strong>製品カタログ</strong>です。やりたいことのカテゴリで絞り込めます。製品名ではなく<strong>目の前の不便から探したい</strong>ときは、全 {totalCount} 製品を課題別に並べた<a href="/plugins/problems/">kintoneの困りごとから探す</a>が近道です。<strong>どれを選べばいいか迷っている段階なら</strong>、「一覧を見やすくする」「入力を速くする」など目的ごとに自社・他社の無料プラグインを比較した<a href="/blog/kintone-muryou-plugin-osusume/">kintoneプラグインのおすすめと選び方（やりたいこと別）</a>から読むと、候補を絞りやすくなります。</p>
+        <p class="lead-sub">このページは<strong>製品カタログ</strong>です。<strong>機能・やりたいことのキーワード</strong>（製品ページに書かれた機能の説明まで検索します）や、やりたいことのカテゴリで絞り込めます。製品名ではなく<strong>目の前の不便から探したい</strong>ときは、全 {totalCount} 製品を課題別に並べた<a href="/plugins/problems/">kintoneの困りごとから探す</a>が近道です。<strong>どれを選べばいいか迷っている段階なら</strong>、「一覧を見やすくする」「入力を速くする」など目的ごとに自社・他社の無料プラグインを比較した<a href="/blog/kintone-muryou-plugin-osusume/">kintoneプラグインのおすすめと選び方（やりたいこと別）</a>から読むと、候補を絞りやすくなります。</p>
         <p class="lead-sub">このうち <strong>{bornFromRequestCount} 製品</strong>は、ご利用中のお客様からいただいた<strong>リクエストをもとに新しく開発した</strong>プラグインです。該当する製品のカードには「リクエストから誕生」のバッジが付いています。ご要望は<a href="/plugins/supporter/">年間サポーター</a>の特典としてお送りいただけます。</p>
         <div class="lead-folds">
           <details class="lead-fold" id="free-scope">
@@ -1527,6 +1644,19 @@ const freeFaqJsonLd = {
           <h2 class="pf-title">目的から探す</h2>
           <p class="pf-count" id="pf-count" aria-live="polite">全 {totalCount} 製品を表示中</p>
         </div>
+        <div class="pf-search">
+          <span class="pf-search-icon" aria-hidden="true">🔍</span>
+          <label class="pf-search-label" for="pf-q">機能・やりたいことのキーワード</label>
+          <input
+            type="search"
+            id="pf-q"
+            placeholder="機能・やりたいことで探す（例：ふりがな、CSV、色分け、採番）"
+            autocomplete="off"
+            enterkeyhint="search"
+          />
+          <button type="button" class="pf-search-clear" id="pf-q-clear" aria-label="キーワードを消す" hidden>×</button>
+        </div>
+        <p class="pf-search-note">製品ページに書かれた機能の説明・アップデート内容・よくある質問まで検索します。</p>
         {pluginCategoryGroups.map((group) => (
           <div class="pf-group" role="group" aria-label={group.label}>
             <span class="pf-group-label">{group.label}</span>
@@ -1546,13 +1676,16 @@ const freeFaqJsonLd = {
           </div>
         ))}
         <div class="pf-foot">
-          <p class="pf-desc" id="pf-desc">カテゴリを選ぶと、そのカテゴリの製品だけを表示します。複数選べます。</p>
+          <p class="pf-desc" id="pf-desc">キーワードとカテゴリは組み合わせて絞り込めます。カテゴリは複数選べます。</p>
           <button type="button" class="pf-clear" id="pf-clear" hidden>絞り込みを解除</button>
         </div>
       </div>
     </section>
 
-    <p class="pf-empty" id="pf-empty" hidden>該当するプラグインがありません。<button type="button" class="pf-empty-clear">絞り込みを解除する</button></p>
+    <div class="pf-empty" id="pf-empty" hidden>
+      <p>該当するプラグインがありません。<button type="button" class="pf-empty-clear">絞り込みを解除する</button></p>
+      <p class="pf-empty-sub">短い言葉や別の言い方にすると見つかることがあります。<a href="/plugins/problems/">困っていることから探す</a>こともできます。見つからない機能は、<a href="/plugins/supporter/">年間サポーター</a>の方からのプラグイン作成リクエストで承っています。</p>
+    </div>
 
     {proPlugins.length > 0 && (
       <section class="section-container pro-section" data-plugin-section>
@@ -1568,6 +1701,7 @@ const freeFaqJsonLd = {
               data-plugin
               data-cat-slugs={catSlugs(plugin)}
               data-search={searchText(plugin)}
+              data-slug={plugin.slug}
             >
               <div class="pro-card-media" style={`--bg:url(${plugin.image.replace(/.png$/i, '-800.webp')})`}>
                 <Picture
@@ -1608,6 +1742,7 @@ const freeFaqJsonLd = {
               data-plugin
               data-cat-slugs={catSlugs(plugin)}
               data-search={searchText(plugin)}
+              data-slug={plugin.slug}
             >
               <Picture
                 src={plugin.image}
@@ -1671,6 +1806,7 @@ const freeFaqJsonLd = {
             data-plugin
             data-cat-slugs={catSlugs(plugin)}
             data-search={searchText(plugin)}
+            data-slug={plugin.slug}
           >
             <Picture
               src={plugin.image}
@@ -1742,11 +1878,21 @@ const freeFaqJsonLd = {
 
   <script is:inline type="application/json" id="pf-meta" set:html={JSON.stringify(categoryClientMeta)} />
 
+  <script is:inline src="/js/plugin-search.js"></script>
+
   <script is:inline>
     (function () {
       var bar = document.getElementById('plugin-filter');
       var metaEl = document.getElementById('pf-meta');
       if (!bar || !metaEl) return;
+
+      var PS = window.KWPluginSearch;
+      var input = document.getElementById('pf-q');
+      var inputClear = document.getElementById('pf-q-clear');
+      /* `groups` is the parsed query (AND of OR-groups); `rawQuery` is what was typed,
+         kept for ?q= and the status line. */
+      var groups = [];
+      var rawQuery = '';
 
       var META = JSON.parse(metaEl.textContent || '{}');
       var chips = Array.prototype.slice.call(bar.querySelectorAll('.pf-chip'));
@@ -1794,8 +1940,7 @@ const freeFaqJsonLd = {
         reset.setAttribute('aria-label', '絞り込みを解除');
         reset.textContent = '×';
         reset.addEventListener('click', function () {
-          selected = [];
-          apply();
+          resetAll();
         });
 
         floatEl.appendChild(floatLabel);
@@ -1811,15 +1956,64 @@ const freeFaqJsonLd = {
         var url = new URL(window.location.href);
         if (selected.length) url.searchParams.set('cat', selected.join(','));
         else url.searchParams.delete('cat');
+        if (rawQuery) url.searchParams.set('q', rawQuery);
+        else url.searchParams.delete('q');
         window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+      }
+
+      /* Normalised once: the card text never changes. */
+      cards.forEach(function (card) {
+        card._hay = PS ? PS.normalize(card.getAttribute('data-search') || '') : '';
+      });
+
+      /* Shows (or removes) the sentence of the product page that matched. */
+      function setHit(card, sentence) {
+        var hit = card.querySelector('.ps-hit');
+        if (!sentence) {
+          if (hit) hit.remove();
+          return;
+        }
+        if (!hit) {
+          hit = document.createElement('p');
+          hit.className = 'ps-hit';
+          var desc = card.querySelector('.plugin-desc, .pro-card-desc');
+          if (desc) desc.insertAdjacentElement('afterend', hit);
+          else card.appendChild(hit);
+        }
+        var label = document.createElement('span');
+        label.className = 'ps-hit-label';
+        label.textContent = '製品ページの記載';
+        var body = document.createElement('span');
+        PS.renderSnippet(body, sentence, groups, 110);
+        hit.textContent = '';
+        hit.appendChild(label);
+        hit.appendChild(body);
+      }
+
+      function matchCard(card) {
+        if (selected.length) {
+          var slugs = (card.getAttribute('data-cat-slugs') || '').split('|');
+          if (!slugs.some(has)) return false;
+        }
+        if (!groups.length || !PS) {
+          setHit(card, null);
+          return true;
+        }
+        var slug = card.getAttribute('data-slug');
+        var sentence = PS.findInPage(slug, groups);
+        if (sentence) {
+          setHit(card, sentence);
+          return true;
+        }
+        setHit(card, null);
+        return PS.matchText(card._hay, groups);
       }
 
       function apply() {
         var visible = 0;
 
         cards.forEach(function (card) {
-          var slugs = (card.getAttribute('data-cat-slugs') || '').split('|');
-          var show = selected.length === 0 || slugs.some(has);
+          var show = matchCard(card);
           if (show) {
             card.removeAttribute('hidden');
             visible++;
@@ -1839,26 +2033,34 @@ const freeFaqJsonLd = {
           );
         });
 
+        var filtering = selected.length > 0 || groups.length > 0;
+
         if (countEl) {
-          countEl.textContent = selected.length
+          countEl.textContent = filtering
             ? total + ' 製品中 ' + visible + ' 製品を表示中'
             : '全 ' + total + ' 製品を表示中';
         }
 
         if (descEl) {
-          if (!selected.length) {
+          if (!filtering) {
             descEl.textContent = defaultDesc;
-          } else if (selected.length === 1) {
+          } else if (selected.length === 1 && !groups.length) {
             var meta = META[selected[0]];
             descEl.textContent = meta ? meta.name + ' — ' + meta.desc : '';
-          } else {
+          } else if (!groups.length) {
             // Names already contain "・", so join with "／" to stay readable.
             descEl.textContent =
               selected.map(label).join('／') + ' の ' + selected.length + ' カテゴリを表示中';
+          } else {
+            var parts = [];
+            if (selected.length) parts.push(selected.map(label).join('／') + 'のカテゴリ');
+            parts.push('「' + rawQuery + '」を含む製品');
+            descEl.textContent = parts.join('、かつ') + 'で絞り込み中';
           }
         }
 
-        if (clearBtn) clearBtn.hidden = !selected.length;
+        if (clearBtn) clearBtn.hidden = !filtering;
+        if (inputClear) inputClear.hidden = !input || !input.value;
         if (emptyEl) emptyEl.hidden = visible !== 0;
 
         syncUrl();
@@ -1867,13 +2069,59 @@ const freeFaqJsonLd = {
 
       function updateFloat(visible) {
         if (!floatEl) buildFloat();
-        var show = selected.length > 0 && !barVisible;
+        var show = (selected.length > 0 || groups.length > 0) && !barVisible;
         floatEl.hidden = !show;
         if (show) {
-          floatLabel.textContent =
-            (selected.length === 1 ? label(selected[0]) : selected.length + ' カテゴリ') +
-            ' ' + visible + ' 件';
+          var what = groups.length
+            ? '「' + rawQuery + '」'
+            : (selected.length === 1 ? label(selected[0]) : selected.length + ' カテゴリ');
+          floatLabel.textContent = what + ' ' + visible + ' 件';
         }
+      }
+
+      function setQuery(value) {
+        rawQuery = value.trim();
+        groups = PS ? PS.parse(value) : [];
+        if (input && input.value !== value) input.value = value;
+      }
+
+      function resetAll() {
+        selected = [];
+        setQuery('');
+        apply();
+      }
+
+      /* The page index is fetched on first use; until it arrives the card text is
+         searched, then the result is redrawn with the product pages included. */
+      function ensureIndex() {
+        if (!PS || PS.isLoaded()) return;
+        PS.load().then(function () {
+          if (groups.length) apply();
+        });
+      }
+
+      if (input) {
+        input.addEventListener('focus', ensureIndex);
+        input.addEventListener('input', function () {
+          ensureIndex();
+          setQuery(input.value);
+          apply();
+        });
+        input.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape' && input.value) {
+            setQuery('');
+            apply();
+          }
+          if (e.key === 'Enter') input.blur();
+        });
+      }
+
+      if (inputClear) {
+        inputClear.addEventListener('click', function () {
+          setQuery('');
+          apply();
+          if (input) input.focus();
+        });
       }
 
       function toggle(slug) {
@@ -1900,20 +2148,12 @@ const freeFaqJsonLd = {
         });
       });
 
-      if (clearBtn) {
-        clearBtn.addEventListener('click', function () {
-          selected = [];
-          apply();
-        });
-      }
+      if (clearBtn) clearBtn.addEventListener('click', resetAll);
 
       if (emptyEl) {
         var emptyClear = emptyEl.querySelector('.pf-empty-clear');
         if (emptyClear) {
-          emptyClear.addEventListener('click', function () {
-            selected = [];
-            apply();
-          });
+          emptyClear.addEventListener('click', resetAll);
         }
       }
 
@@ -1944,6 +2184,11 @@ const freeFaqJsonLd = {
           slug = slug.trim();
           if (META[slug] && !has(slug)) selected.push(slug);
         });
+      }
+      var fromQ = new URLSearchParams(window.location.search).get('q');
+      if (fromQ) {
+        setQuery(fromQ);
+        ensureIndex();
       }
 
       apply();

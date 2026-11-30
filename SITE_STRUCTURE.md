@@ -123,9 +123,9 @@ c:\kizuna-works.jp\
 │   │   │   ├── [...slug].astro # お知らせ個別ページ動的ルート（externalUrl 未指定エントリのみ生成）。`blog-` 接頭辞と frontmatter `supersededBy`（製品ページのパス）を持つエントリは noindex, follow＋sitemap 除外（版のお知らせが製品ページと検索で競合するのを防ぐ。2026-11-19 に4製品で試行）
 │   │   │   └── rss.xml.ts      # お知らせ RSS フィード（/news/rss.xml）
 │   │   ├── plugins/
-│   │   │   ├── index.astro     # プラグイン一覧ページ（/plugins/）― 目的カテゴリ14種の絞り込みバー（複数選択OR・`?cat=` に反映・カード上のタグをクリックしても絞れる）。カードは stretched link 構造（タグを button にするため外側の <a> をやめ、タイトルリンクを ::after でカード全体に広げている）。長文の「特長」と無料範囲の表はグリッドの下（#about / #free-scope）。カテゴリ数は pluginCategories.length から動的
+│   │   │   ├── index.astro     # プラグイン一覧ページ（/plugins/）― キーワード検索（2026-11-30 追加・`?q=` に反映・製品ページの本文まで検索してカードの下に「製品ページの記載」を出す。仕組みは public/js/plugin-search.js）と目的カテゴリ14種の絞り込みバー（複数選択OR・`?cat=` に反映・カード上のタグをクリックしても絞れる）。キーワードとカテゴリは AND。カードは stretched link 構造（タグを button にするため外側の <a> をやめ、タイトルリンクを ::after でカード全体に広げている）。長文の「特長」と無料範囲の表はグリッドの下（#about / #free-scope）。カテゴリ数は pluginCategories.length から動的
 │   │   │   ├── problems/
-│   │   │   │   └── index.astro # kintoneの困りごとから探す（/plugins/problems/）― 全製品の problemTitle / problemDesc を主カテゴリ（categories[0]）別に並べた課題索引。1製品1行なので重複なし。キーワード検索（空白区切りAND・全角空白も分割）＋カテゴリチップ（複数選択OR）で絞り込み、`?q=` / `?cat=` に反映。トップページの「こんなことで困っていませんか？」が全件掲載で27行まで伸びていたのを、代表9件（plugins.ts の `problemFeatured`）＋このページに分割した。カテゴリ色は /plugins/ と同じ配色を複製（カテゴリ追加時は両方に足す）。hero背景=plugins-bg.webp
+│   │   │   │   └── index.astro # kintoneの困りごとから探す（/plugins/problems/）― 全製品の problemTitle / problemDesc を主カテゴリ（categories[0]）別に並べた課題索引。1製品1行なので重複なし。キーワード検索（空白区切りAND・全角空白も分割）＋カテゴリチップ（複数選択OR）で絞り込み、`?q=` / `?cat=` に反映。2026-11-30 からキーワードは製品ページの本文（UPDATE・機能・FAQ）とカード文まで検索し、行に出ていない文で一致したときは行の下に「製品ページの記載」を出す（public/js/plugin-search.js を /plugins/ と共用）。トップページの「こんなことで困っていませんか？」が全件掲載で27行まで伸びていたのを、代表9件（plugins.ts の `problemFeatured`）＋このページに分割した。カテゴリ色は /plugins/ と同じ配色を複製（カテゴリ追加時は両方に足す）。hero背景=plugins-bg.webp
 │   │   │   ├── ranking/
 │   │   │   │   └── index.astro # プラグイン ダウンロードランキング全件ページ（/plugins/ranking/）― GAS から全件取得し順位付け表示。同数時はリリース日が古い方を上位
 │   │   │   ├── supporter/
@@ -2443,6 +2443,7 @@ c:\kizuna-works.jp\
 │   ├── favicon.ico             # ルート直下のファビコン（16/32/48 のマルチサイズ ICO）。Google はここも見るので必ずブランドのマークにする（Astro テンプレートの初期アイコンが残っていて検索結果に出ていた）。scripts/gen-favicon.mjs で生成
 │   ├── llms.txt                # AI検索（ChatGPT/Perplexity/AI Overviews）向けのサイト要約。全プラグイン・拡張・ツールを1行説明付きで列挙。製品数は scripts/sync-llms-counts.mjs がビルド時に src/data/*.ts から書き換え、未掲載の製品があるとビルドを止める
 │   ├── js/
+│   │   ├── plugin-search.js    # /plugins/ と /plugins/problems/ のキーワード検索の共通処理（window.KWPluginSearch）。全角半角・大文字小文字・カタカナ→ひらがなをそろえて比べ、小さな同義語表（ふりがな＝読み仮名＝読みの欄 など）で言い換えも拾う。初めて検索欄を使ったときに /plugins/search-index.json を読み、一致した文をカードの下に出す。索引が無い（開発サーバー）ときはカードの文だけで検索する。短いカタカナの同義語は語の境目をまたいで誤ヒットする（「ルビ」→「するビュー」）ので入れない
 │   │   └── kintone-domain.js   # kintone ドメインの整え方（window.KZ.normalizeKintoneDomain）。空白の除去・全角→半角・URL の部分を外す・.cybozu.com などを補う。申込フォーム・/apply/ のページが共用し、ライセンス GAS の normalizeApplicationDomain と同じ答えを返す（scripts/kintone-domain-vectors.json で突き合わせ）
 │   ├── ads/                    # プラグイン内バナーの掲載データ。各プラグインの共通 ad.js（v2）が kintone.proxy で ads/ads.json を読み、無料プランの利用者のバナーに出す（6時間キャッシュ・取得できなければ内蔵バナー）。書き方は SECRET/kintone_plugin_workspace/_planning/ad-remote_design.md
 │   │   ├── ads.json            # 掲載する広告の一覧（schema 1・期間・対象プラグイン・重み。複数あれば一覧を開くたびに順に替わる）。scripts/check-ads.mjs が prebuild で点検
@@ -2463,6 +2464,7 @@ c:\kizuna-works.jp\
 │   ├── check-update-box.mjs    # 製品ページのアップデート情報（.update-box）の中に複数列のリスト（2列のグリッド等）があればビルドを中止。長さの違う項目が横に並んで余白ができ、項目の区切りも見えなくなるため 1 列の .update-list を使う（2026-10-28 追加・見本は file-pro）。prebuild で自動実行（単体は `npm run check:updatebox`）
 │   ├── check-mobile-overflow.mjs # モバイルのはみ出しゲート。dist の全ページを 375px で開き（<details> は全部開く）、画面外へはみ出す要素があればビルドを中止する。body の overflow-x:clip で切り落とされ scrollWidth に出ないはみ出しを要素ごとに測る。postbuild で自動実行（GitHub Actions でも走る）・単体は `npm run check:mobile`。puppeteer-core＋インストール済み Chrome を使う（Chrome が無い環境はローカルなら警告して通し、CI では失敗）
 │   ├── prune-old-downloads.mjs # 公開物から旧版のプラグイン zip を外す（postbuild・check-mobile-overflow の前）。dist/downloads だけを消し、public/downloads は触らない。製品ごとに新しい 2 版と、どこかのページが参照している zip は残す（2 版残すのは、ブリッジの一括更新が最大 6 時間キャッシュした versions.json で最新版を取りに来るため）。2026-11-07、公開物が約 440MB になり deploy-pages が上限の 10 分で打ち切られて公開が 2 回失敗したため追加
+│   ├── gen-plugin-search-index.mjs # 製品ページの本文を文に分けた検索用の索引 dist/plugins/search-index.json を作る（postbuild・prune-unused-images の次）。ビルド済み HTML の <main> から、全ページ共通の節（インストール手順・プラン・セキュリティ・共有・CTA・関連製品）を除いて集める（「読み込む」「無料」が全製品に当たるのを防ぐ）。1ページ最大400文・全体で約750KB。/plugins/ と /plugins/problems/ の検索欄が初回の使用時にだけ読む。2026-11-30 追加
 │   ├── prune-unused-images.mjs # 公開物からどこにも参照されていない画像を外す（postbuild・prune-old-downloads の次）。dist/images だけを消し、public/images は触らない。ビルド済みの HTML/CSS/JS/JSON 等にパス・ステム・ファイル名のどれかが出る画像と、プラグイン・メールが読む logo／ogp／ads は残す。HTML が 300 未満の部分ビルドでは何もしない。2026-11-10、デプロイの時間切れ対策で追加
 │   ├── optimize-png.mjs # public/images の PNG を画素を変えずにロスレスで圧縮し直す（3% 以上小さくなり、画素が一致したものだけ書き換える。16bit・ICC 付きは対象外）。2026-11-10 に全件へ適用。gen-image-derivatives.mjs が新しい PNG に使う
 │   ├── gen-image-derivatives.mjs # dist の HTML が参照する PNG から .webp / -800.webp を生成（Picture.astro 用）。新しく WebP を作る PNG は optimize-png.mjs でロスレス再圧縮もする
