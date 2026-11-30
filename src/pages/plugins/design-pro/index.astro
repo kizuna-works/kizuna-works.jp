@@ -9,10 +9,10 @@ import { PREMIUM_PLAN, PRO_SET_PLAN, PRO_ADDON, yen } from '../../../data/pricin
 import HeroSubBadges from '../../../components/HeroSubBadges.astro';
 import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
 
-const VERSION = '1.7.0';
+const VERSION = '1.8.0';
 const ZIP = `/downloads/kw-design-pro-v${VERSION}.zip`;
 const PAGE_URL = 'https://kizuna-works.jp/plugins/design-pro/';
-const DATE_MODIFIED = '2026-11-29';
+const DATE_MODIFIED = '2026-11-30';
 
 // The six single products this one bundles. Cards are built from plugins.ts so names and slugs never drift.
 const singleOf = (id: string) => {
@@ -147,7 +147,7 @@ const faqJsonLd = {
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'kintone',
           // Literal on purpose: scripts/check-plugin-summaries.mjs reads it as text. Keep equal to VERSION.
-          "softwareVersion": "1.7.0",
+          "softwareVersion": "1.8.0",
           dateModified: DATE_MODIFIED,
           url: PAGE_URL,
           downloadUrl: `https://kizuna-works.jp${ZIP}`,
@@ -173,7 +173,7 @@ const faqJsonLd = {
           description: 'デザイン Pro for kintone は、kintone のフィールドスタイラー・FormDeco・テーマスタイラー・コメントコントロール・ユーザーオートフィル・帳票デザイナーの6つの機能を1つの設定画面で使えるプラグイン。詳細・編集・新規で見せる項目をボタンで切り替える「表示パターン」（パソコン・スマートフォン）、詳細画面の［印刷 ▼］で選ぶ印刷パターン（見たまま・仕上げたレイアウト・帳票テンプレート）、印刷プレビュー上で項目の位置・幅・文字の大きさ・改ページを整える「仕上げ」、一覧からのまとめ印刷、PDF を作って添付ファイルに保存する機能（保存だけで印刷画面を開かない設定も可）に対応。KIZUNAブリッジのルールから、PDF の作成と本人の押印を実行できる。同じアプリにもとのプラグインが有効で設定済みのときは、その機能はもとのプラグインが動く。もとのプラグインの設定は［単品の設定を読み込む］で引き継げる。',
           publisher: { '@type': 'Organization', name: 'KIZUNA Works', url: 'https://kizuna-works.jp' },
           featureList: [
-            'フィールドスタイラー：フィールドの背景色・文字色・フォント・太字・サイズ・条件付きスタイル（今月・先月・来月の判定を含む）・リンク欄の値の装飾・文字数制限・入力文字種制限（リンク欄にも設定可）・コピー・プレースホルダー（リンク欄にも設定可・複数行は改行可）・設定画面のプレビュー',
+            'フィールドスタイラー：フィールドの背景色・文字色・フォント・太字・サイズ・条件付きスタイル（今月・先月・来月の判定を含む）・リンク欄の値の装飾・文字数制限・入力文字種制限（リンク欄にも設定可）・コピー・プレースホルダー（リンク欄にも設定可・複数行は改行可）・設定画面のプレビュー・読みの自動入力（漢字を IME で入力すると、変換前の読みをひらがな／カタカナで別の欄へ自動入力・最大5組・追加／編集画面）',
             'FormDeco：罫線の見た目、スペースへの見出し・画像・吹き出し・リンク、折りたたみ、固定表示、スペースの前での改ページ',
             'テーマスタイラー：アプリのテーマ色の一括適用（レコード画面と一覧で開くテーブルの見出しを含む）、アプリ名の帯のリンクボタン',
             'コメントコントロール：コメント欄の開き方、一覧のコメント件数の色分け・ホバーで全文表示',
@@ -527,31 +527,31 @@ const faqJsonLd = {
     </section>
     <RequestOriginBadge as="note" />
 
-    <!-- Update Info (v1.7.0) -->
+    <!-- Update Info (v1.8.0) -->
     <section class="kbp-section">
       <div class="kbp-wrap">
         <div class="update-box">
           <div class="update-head">
             <span class="update-tag">UPDATE</span>
-            <h2 class="update-title">v1.7.0：リンクフィールドの入力を整えられるようになりました</h2>
+            <h2 class="update-title">v1.8.0：漢字を入力すると、読みの欄に自動で入るようになりました</h2>
           </div>
-          <p class="update-desc">デザイン Pro for kintone を v1.7.0 にアップデートしました（2026年11月29日）。フィールドスタイラー v2.12.0 を取り込んでいます。</p>
+          <p class="update-desc">デザイン Pro for kintone を v1.8.0 にアップデートしました（2026年11月30日）。フィールドスタイラー v2.13.0 を取り込んでいます。</p>
 
-          <h3 class="kbp-h3">リンクフィールドの入力欄に案内を出せるよう改善しました</h3>
-          <p class="update-desc">Web サイト・電話番号・メールアドレスのリンクフィールドに、プレースホルダーを設定できます（テーブル外のフィールドが対象です）。追加・編集画面では入力欄に案内を表示し、詳細画面では値が空のときに案内を表示します。</p>
-
-          <h3 class="kbp-h3">リンクフィールドに入力できる文字を制限できるよう改善しました</h3>
-          <p class="update-desc">たとえば電話番号に「半角数字のみ」を設定すると、ハイフンを入力できません。テーブル外は入力中に対象外の文字を取り除き、保存時にもチェックします。テーブル内は保存時にチェックし、対象の行にエラーを出して保存を止めます。</p>
+          <h3 class="kbp-h3">氏名や会社名の読みを、打ち直さずに入力できるよう改善しました</h3>
+          <p class="update-desc">フィールドスタイラーの「読みの自動入力」で、漢字を入力する文字列（1行）フィールドと、読みを入れる文字列（1行）フィールド、ひらがな／カタカナを選びます。最大5組まで設定できます。追加・編集画面（レコードの再利用を含む）で、漢字の欄に IME で変換して入力すると、変換前の読みが読みの欄に自動で入ります。</p>
           <div class="update-shot">
-            <Picture class="zoomable" src="/images/design-pro-v170-01.png" alt="デザイン Pro の設定画面。フィールドスタイラーで電話番号のリンクフィールドを選ぶと、入力文字種制限とプレースホルダーの行が表示されている" width="863" height="252" />
+            <Picture class="zoomable" src="/images/design-pro-v180-01.png" alt="デザイン Pro の設定画面。フィールドスタイラーの「読みの自動入力」の節に、漢字を入力するフィールド、読みを入れるフィールド、ひらがな／カタカナを選ぶ行が表示されている" width="1000" height="199" />
           </div>
           <div class="update-shot">
-            <Picture class="zoomable" src="/images/field-styler-v2120-02.png" alt="追加画面の電話番号のリンクフィールド。空欄の入力欄にプレースホルダーの案内が表示されている" width="225" height="109" />
+            <Picture class="zoomable" src="/images/field-styler-v2130-02.png" alt="追加画面。漢字の欄に入力すると、読みの欄にカタカナが自動で入っている" width="1000" height="228" />
             <p class="zoom-hint">画像をクリックすると拡大表示します</p>
           </div>
 
-          <h3 class="kbp-h3">設定のコピーでも入力文字種制限をリンクフィールドに写せるよう改善しました</h3>
-          <p class="update-desc">文字数制限とコピーボタンは、これまでどおりリンクフィールドでは設定できません。</p>
+          <h3 class="kbp-h3">手で直した読みを上書きしないよう改善しました</h3>
+          <p class="update-desc">読みの欄を手で直したあとは、その画面では上書きしません。すでに読みが入っているレコードを編集しても、既存の読みは消えません。</p>
+
+          <h3 class="kbp-h3">対象外の入力を明確にしました</h3>
+          <p class="update-desc">貼り付けた文字、テーブル内のフィールド、モバイルでは読みは入りません。</p>
 
           <p class="update-note">これまでの設定はそのまま使えます。既存ユーザーの方は、最新バージョンをダウンロードして kintone のシステム管理 → プラグインから上書きアップロードするだけで適用できます。</p>
         </div>
@@ -632,7 +632,8 @@ const faqJsonLd = {
                 <li>リンク欄の値にも、色・太字・文字サイズなどを設定できます。</li>
                 <li>設定画面のプレビューで、詳細画面と追加・編集画面の見え方を確かめながら設定できます。</li>
                 <li>文字数の制限・入力できる文字の種類の制限・コピーボタン・プレースホルダーを設定できます。リンクフィールドにも、入力できる文字の種類の制限とプレースホルダーを設定できます。</li>
-                <li>テーブルの中のフィールドにも設定できます。</li>
+                <li>漢字を入力する文字列（1行）フィールドと、読みを入れる文字列（1行）フィールドを組にして、「読みの自動入力」を設定できます（最大5組・ひらがな／カタカナ）。追加・編集画面で漢字を IME で変換して入力すると、読みが自動で入ります。</li>
+                <li>テーブルの中のフィールドにも設定できます（読みの自動入力はテーブル外のみ）。</li>
               </ul>
             </div>
             <div class="kfp-panel-shots">
@@ -978,7 +979,7 @@ const faqJsonLd = {
         </ul>
         <h3 class="kbp-h3">6つの機能と共通の機能</h3>
         <ul class="kbp-list">
-          <li>フィールドスタイラー：背景色・文字色・フォント・条件付きスタイル（今月・先月・来月の判定を含む）・リンク欄の値の装飾・入力の制限・設定画面のプレビューなど</li>
+          <li>フィールドスタイラー：背景色・文字色・フォント・条件付きスタイル（今月・先月・来月の判定を含む）・リンク欄の値の装飾・入力の制限・読みの自動入力・設定画面のプレビューなど</li>
           <li>FormDeco：罫線・スペースの見出し／画像／吹き出し／リンク・折りたたみ・固定表示・改ページ</li>
           <li>テーマスタイラー：テーマ色の一括適用・アプリ名の帯のリンク</li>
           <li>コメントコントロール：コメント欄の開き方・一覧のコメント件数バッジ</li>
