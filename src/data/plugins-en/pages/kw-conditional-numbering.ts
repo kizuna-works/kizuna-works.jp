@@ -52,7 +52,7 @@ const page: PluginEnPage = {
     },
     {
       title: 'Base date for the date part',
-      desc: 'Build the date part (YY, YYMM, YYMMDD) from the save date or from a date, datetime, created or updated field. Resets follow that date, so you can issue next year\'s numbers in advance.',
+      desc: 'Build the date part (YY, YYMM, YYMMDD, or with a 4-digit year: YYYY, YYYYMM, YYYYMMDD) from the save date or from a date, datetime, created or updated field. Resets follow that date, so you can issue next year\'s numbers in advance.',
     },
     {
       title: 'Bulk numbering after CSV import',
@@ -121,7 +121,7 @@ const page: PluginEnPage = {
     },
     {
       q: 'Can I number by a chosen date instead of the save date?',
-      a: 'Yes. Choose a date, datetime, created or updated field as the base date for the date part. The YY, YYMM or YYMMDD part and the yearly, monthly or daily reset follow that date. If the base date is empty, saving is stopped and the user is asked to enter it.',
+      a: 'Yes. Choose a date, datetime, created or updated field as the base date for the date part. The date part (2- or 4-digit year) and the yearly, monthly or daily reset follow that date. If the base date is empty, saving is stopped and the user is asked to enter it.',
     },
   ],
   dateModified: '2026-11-23',
