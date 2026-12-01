@@ -7,10 +7,10 @@ import { plugins, premiumPlugins } from '../../../data/plugins';
 import { PREMIUM_PLAN, PRO_SET_PLAN, PRO_ADDON, yen } from '../../../data/pricing';
 import HeroSubBadges from '../../../components/HeroSubBadges.astro';
 
-const VERSION = '1.0.2';
+const VERSION = '1.1.0';
 const ZIP = `/downloads/kw-layout-pro-v${VERSION}.zip`;
 const PAGE_URL = 'https://kizuna-works.jp/plugins/layout-pro/';
-const DATE_MODIFIED = '2026-12-01';
+const DATE_MODIFIED = '2026-12-02';
 
 // The five products this one bundles. Search both free and premium lists,
 // and fail the build on a missing id instead of silently dropping the card.
@@ -41,7 +41,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: '同じアプリに、クイック目次などのプラグインが入っていても大丈夫ですか？',
-    a: '大丈夫です。同じ機能が両方に入っているときは、もとのプラグインが有効で設定済みなら、その機能はもとのプラグインのほうで動き、レイアウト Pro では動きません（二重に動くのを防ぐためです）。もとのプラグインを「無効」にするか、アプリから外すと、レイアウト Pro がその機能を動かします。',
+    a: '大丈夫です。レイアウト Pro で「使う」にした機能は、もとのプラグインが残っていても、レイアウト Pro の設定で動きます（もとのプラグインは新しい版にしてください）。ご契約が無効のとき、またはレイアウト Pro にその機能の設定が無いときは、もとのプラグインが自分の設定で動きます。古い版のもとのプラグインが有効で設定もあるときは、そちらの設定で動くため、設定画面の案内に従って更新するか外してください。',
   },
   {
     q: '使わない機能を、出さないようにできますか？',
@@ -49,7 +49,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: 'これまでのプラグインで作った設定を、レイアウト Pro に引き継げますか？',
-    a: '引き継げます。もとのプラグインが入っているアプリでレイアウト Pro の設定画面を開き、［はじめに］の［単品の設定を読み込む］を押します。読み込みは手動で、もとのプラグインの設定はそのまま残ります。内容を確かめて保存し、もとのプラグインを無効にするか外してください。',
+    a: '引き継げます。もとのプラグインが入っているアプリでレイアウト Pro の設定画面を開き、［はじめに］の［単品の設定を読み込む］を押します。読み込みは手動で、もとのプラグインの設定はそのまま残ります。内容を確かめて保存してください。もとのプラグインは、新しい版であればそのまま残しても構いません。',
   },
   {
     q: '入力ステップは、編集画面でも使えますか？',
@@ -98,7 +98,7 @@ const faqJsonLd = {
 <Layout
   heroBg="/images/kizuna-pro-hero-bg.webp"
   title="レイアウト Pro for kintone｜レコード画面の区切り方を、1 か所で組み立てる | KIZUNA Works"
-  description="レイアウト Pro for kintone は、レコード画面の左右の枠・タブ・折りたたみ・目次を 1 つの設定画面で組み立てる KIZUNA Pro プラグイン。新規作成を「次へ」で案内する入力ステップ、未入力の必須項目の一覧、区画を直接開くリンク、目次の位置の選択、キーでの移動に対応します。クイック目次など 5 つのプラグインも 1 つにまとまります。日本語・英語・中国語の表示に対応します。"
+  description="レイアウト Pro for kintone は、レコード画面の左右の枠・タブ・折りたたみ・目次を 1 つの設定画面で組み立てる KIZUNA Pro プラグイン。新規作成を「次へ」で案内する入力ステップ、未入力の必須項目の一覧、区画を直接開くリンク、目次の位置の選択、キーでの移動に対応します。タブの見出し用のスペースが無くてもタブを出せます。クイック目次など 5 つのプラグインも 1 つにまとまります。日本語・英語・中国語の表示に対応します。"
   ogTitle="レイアウト Pro for kintone｜レコード画面の区切り方を、1 か所で組み立てる | KIZUNA Works"
   ogDescription="レコード画面の左右の枠・タブ・折りたたみ・目次を 1 か所で組み立て、ライブプレビューで確かめられる KIZUNA Pro プラグインです。入力ステップ、未入力の必須項目の一覧、区画を直接開くリンクにも対応します。"
   ogType="website"
@@ -134,7 +134,7 @@ const faqJsonLd = {
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'kintone',
           // Literal on purpose: scripts/check-plugin-summaries.mjs reads it as text. Keep equal to VERSION.
-          "softwareVersion": "1.0.2",
+          "softwareVersion": "1.1.0",
           dateModified: DATE_MODIFIED,
           url: PAGE_URL,
           downloadUrl: `https://kizuna-works.jp${ZIP}`,
@@ -167,6 +167,8 @@ const faqJsonLd = {
             '目次の位置を左・上・右のサイドバーから選択（右のサイドバーは詳細画面）',
             'キーで区画・タブを移動（Alt＋↓／↑、Alt＋Shift＋↓／↑）',
             'クイック目次・クイックタブ・アコーディオンタブ・分割ビュー・サイドバー拡張の 5 つの機能を 1 つの設定画面で',
+            'タブの見出しを置く場所は「自動（最初のタブのすぐ上）」またはスペースから選べる（見出し用のスペースが無くてもタブが出る）',
+            '同じアプリに単品のプラグイン（新しい版）が残っていても、レイアウト Pro で使う機能はレイアウト Pro の設定で動く',
             'これまでのプラグインの設定を読み込んで引き継ぐ',
             '使う機能を機能ごとに選べる（使わない機能は画面に何も出ない）',
             '設定画面のライブプレビュー',
@@ -466,7 +468,7 @@ const faqJsonLd = {
       <HeroSubBadges pluginId="kw-layout-pro" />
       <h1 class="kbp-hero-title">レイアウト Pro for kintone</h1>
       <p class="kbp-tagline">レコード画面の区切り方を、1 か所で組み立てる。</p>
-      <p class="kbp-sub">レイアウト Pro for kintone は、項目の多いレコード画面を、<strong>左右の枠・タブ・折りたたみ・目次</strong>で整理する kintone プラグインです。区切り方を<strong>1 つの設定画面で組み立て</strong>、ライブプレビューで確かめられます。新規作成は<strong>「次へ」で区画ごとに案内</strong>し、保存時には<strong>未入力の必須項目を 1 か所に一覧</strong>で示します。クイック目次・クイックタブ・アコーディオンタブ・分割ビュー・サイドバー拡張の 5 つも、これ 1 つに入っています。</p>
+      <p class="kbp-sub">レイアウト Pro for kintone は、項目の多いレコード画面を、<strong>左右の枠・タブ・折りたたみ・目次</strong>で整理する kintone プラグインです。区切り方を<strong>1 つの設定画面で組み立て</strong>、ライブプレビューで確かめられます。タブの見出し用のスペースを置かなくても、組み立てだけでタブが出ます。新規作成は<strong>「次へ」で区画ごとに案内</strong>し、保存時には<strong>未入力の必須項目を 1 か所に一覧</strong>で示します。クイック目次・クイックタブ・アコーディオンタブ・分割ビュー・サイドバー拡張の 5 つも、これ 1 つに入っています。</p>
       <div class="kbp-pillars">
         <a class="kbp-pillar" href="#pro-layout"><span class="kbp-pillar-no">POINT 1</span><span class="kbp-pillar-name">画面の組み立てを 1 か所で</span><span class="kbp-pillar-desc">左右の枠・タブ・折りたたみ・目次の位置を、プレビューを見ながら決める</span></a>
         <a class="kbp-pillar" href="#pro-steps"><span class="kbp-pillar-no">POINT 2</span><span class="kbp-pillar-name">入力ステップと未入力の一覧</span><span class="kbp-pillar-desc">「次へ」で順に入力。保存時に、未入力の必須項目をまとめて示す</span></a>
@@ -480,21 +482,21 @@ const faqJsonLd = {
       <p class="kbp-hero-note">ご利用には、プレミアム年間サポーターと KIZUNA Pro 拡張パックのご契約が必要です。ご契約が確認できるまで、設定画面にはご契約の案内だけが表示されます。<strong>30日間無料で試せます</strong>（未契約の方はプレミアムの無料体験に含まれます。プレミアム契約中の方は拡張パックだけを試せます）。</p>
     </section>
 
-    <!-- Update Info (v1.0.2) -->
+    <!-- Update Info (v1.1.0) -->
     <section class="kbp-section">
       <div class="kbp-wrap">
         <div class="update-box">
           <div class="update-head">
             <span class="update-tag">UPDATE</span>
-            <h2 class="update-title">v1.0.2：ほかのプラグインの表示と、単品との関係の案内を改善しました</h2>
+            <h2 class="update-title">v1.1.0：単品が残っていても、レイアウト Pro の設定で動くように改善しました</h2>
           </div>
-          <p class="update-desc">レイアウト Pro for kintone を v1.0.2 にアップデートしました（2026年12月1日）。</p>
+          <p class="update-desc">レイアウト Pro for kintone を v1.1.0 にアップデートしました（2026年12月2日）。</p>
           <ul class="update-list">
-            <li><strong>同じアプリのほかのプラグインの表示を改善しました</strong>ご契約の確認に時間がかかっても、入力アシスト・デザイン Pro などの表示（プレースホルダー・色・サジェストなど）を待たせません。</li>
-            <li><strong>単品のプラグインとの関係を、設定画面に表示しました</strong>クイック目次・クイックタブ・アコーディオンタブ・分割ビュー・サイドバー拡張が同じアプリで有効で、設定も入っているときは、その機能は単品の設定で動きます。該当のカードと［目次の位置］に、その旨を表示します。レイアウト Pro の設定を使うには、単品を外してアプリを更新してください。</li>
-            <li><strong>サイドバー拡張で Box の共有リンクを表示できます</strong>box.com/s/… の共有リンクを、埋め込み表示用の形に自動で変換してサイドバーに表示します（サイドバー拡張 v1.3.1 を取り込み）。</li>
+            <li><strong>レイアウト Pro で使う機能は、単品が同じアプリに残っていても、レイアウト Pro の設定で動きます</strong>クイック目次・クイックタブ・アコーディオンタブ・分割ビュー・サイドバー拡張の新しい版が入っていても、単品を外す必要はありません。ご契約が無効のとき、またはレイアウト Pro にその機能の設定が無いときは、単品が自分の設定で動きます。</li>
+            <li><strong>タブの見出し用のスペースが無くても、タブが出ます</strong>画面の組み立てに［タブの見出しを置く場所］を追加しました。既定は「自動（最初のタブのすぐ上）」です。見出し用のスペースを置いている場合は、そのスペースを選べます。これまでに作った組み立ては、そのまま自動として動きます。</li>
+            <li><strong>どちらの設定で動いているかが、設定画面で分かります</strong>新しい版の単品が入っているときは、機能のカードに「単品の〇〇も入っていますが、レイアウト Pro の設定で動きます」と小さく表示します。古い版の単品が入っているときは、単品を更新するか外すよう案内します。</li>
           </ul>
-          <p class="update-note">クイック目次 v1.6.1 も取り込みました。エリア表示で保存したとき、今見ているエリアにエラーが表示されていれば、別のエリアへ切り替えません。既存ユーザーの方は、最新バージョン（v1.0.2）をダウンロードし、プラグインの管理画面から上書きアップロードしてください。設定は引き継がれます。</p>
+          <p class="update-note">既存ユーザーの方は、最新バージョン（v1.1.0）をダウンロードし、プラグインの管理画面から上書きアップロードしてください。設定は引き継がれます。単品も同時に新しい版（クイック目次 v1.7.0・クイックタブ v1.7.0・アコーディオンタブ v2.3.0・分割ビュー v1.3.0・サイドバー拡張 v1.4.0）へ更新すると、この動きになります。</p>
         </div>
       </div>
     </section>
@@ -717,7 +719,7 @@ const faqJsonLd = {
               <li><span>もとのプラグインが入っているアプリで、レイアウト Pro の設定画面を開きます。</span></li>
               <li><span>［はじめに］の<strong>［単品の設定を読み込む］</strong>を押し、確認で OK を押します。</span></li>
               <li><span>内容を確かめて、［保存］→［アプリを更新］を押します。</span></li>
-              <li><span>もとのプラグインを、「無効」にするか、アプリから外します。</span></li>
+              <li><span>もとのプラグインは、新しい版ならそのままで構いません。古い版のときは、更新するか、アプリから外します。</span></li>
             </ol>
             <p>読み込みは手動です。もとのプラグインの設定はそのまま残ります。</p>
           </div>
@@ -742,6 +744,7 @@ const faqJsonLd = {
           <li>区画を直接開くリンク：目次・タブ・折りたたみの見出しから URL をコピー</li>
           <li>目次の位置：左・上・右のサイドバー（右は詳細画面のみ）から管理者が選ぶ</li>
           <li>キーで移動：Alt＋↓／↑ で区画、Alt＋Shift＋↓／↑ でタブ（入力ステップではステップ）</li>
+          <li>タブの見出しを置く場所：「自動（最初のタブのすぐ上）」またはスペースから選ぶ（見出し用のスペースが無くてもタブが出る）</li>
         </ul>
         <h3 class="kbp-h3">もとの 5 つの機能と、共通の機能</h3>
         <ul class="kbp-list">
@@ -751,6 +754,7 @@ const faqJsonLd = {
           <li>分割ビュー：左右 2 つの枠・それぞれ独立してスクロール・幅の記憶</li>
           <li>サイドバー拡張：レコード詳細画面の右のサイドバーにタブを増設</li>
           <li>5 つの機能を、同じレコード画面で同時に使える</li>
+          <li>単品が同じアプリに残っていても、レイアウト Pro で使う機能はレイアウト Pro の設定で動く（単品は新しい版）</li>
           <li>これまでのプラグインの設定を読み込んで引き継ぐ</li>
           <li>使う機能を機能ごとに選べる（使わない機能は画面に何も出ない）</li>
           <li>多言語：kintone のユーザーの言語設定に合わせて、日本語・英語・中国語（簡体字）で表示</li>
