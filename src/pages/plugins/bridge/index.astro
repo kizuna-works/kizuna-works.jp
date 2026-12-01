@@ -11,7 +11,7 @@ import type { Plugin } from '../../../data/plugins';
 import { PREMIUM_PLAN, PRO_SET_PLAN, PRO_ADDON, yen } from '../../../data/pricing';
 import HeroSubBadges from '../../../components/HeroSubBadges.astro';
 
-const VERSION = '2.5.2';
+const VERSION = '2.5.3';
 const ZIP = `/downloads/kw-bridge-v${VERSION}.zip`;
 const PAGE_URL = 'https://kizuna-works.jp/plugins/bridge/';
 const DATE_MODIFIED = '2026-12-01';
@@ -246,7 +246,7 @@ const faqJsonLd = {
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'kintone',
           // Literal on purpose: scripts/check-plugin-summaries.mjs reads it as text. Keep equal to VERSION.
-          "softwareVersion": "2.5.2",
+          "softwareVersion": "2.5.3",
           dateModified: DATE_MODIFIED,
           url: PAGE_URL,
           downloadUrl: `https://kizuna-works.jp${ZIP}`,
@@ -603,18 +603,20 @@ const faqJsonLd = {
       <p class="kbp-hero-note">ご利用には、プレミアム年間サポーターと KIZUNA Pro 拡張パックのご契約が必要です。ご契約が確認できるまで、設定画面にはご契約の案内だけが表示されます。<strong>30日間無料で試せます</strong>（未契約の方はプレミアムの無料体験に含まれます。プレミアム契約中の方は拡張パックだけを試せます）。</p>
     </section>
 
-    <!-- Update Info (v2.5.2) -->
+    <!-- Update Info (v2.5.3) -->
     <section class="kbp-section">
       <div class="update-box">
         <div class="update-head">
           <span class="update-tag">UPDATE</span>
-          <h2 class="update-title">v2.5.2：他のアプリのステータスを進めるルールを、作業者でない人の操作でも分かりやすく改善しました</h2>
+          <h2 class="update-title">v2.5.3：「作業者以外でも実行できるアクション」で実行できるユーザーを指定していないときも、他のアプリのステータスを進めるようにしました</h2>
         </div>
-        <p class="update-desc">KIZUNAブリッジ for kintone を v2.5.2 にアップデートしました（2026年12月1日）。</p>
+        <p class="update-desc">KIZUNAブリッジ for kintone を v2.5.3 にアップデートしました（2026年12月2日）。</p>
+        <p class="update-desc">他のアプリのステータスを進めるルールで、相手のアクションが［作業者以外でも実行できる］で、実行できるユーザーを指定していないとき（kintone ではレコードを閲覧できる人全員が実行できます）は、作業者でない人の操作でも、kintone の設定どおりステータスを進めます。v2.5.2 では、この場合も作業者でないとして止めていました。</p>
+        <p class="update-desc">以下は v2.5.2（2026年12月1日）の改善です。</p>
         <p class="update-desc"><strong>作業者でない人が操作したときは、実行の前に分かるようになりました。</strong>他のアプリのステータスを進めるルールで、操作した人が相手のレコードの作業者でないとき（相手のアクションの［作業者以外でも実行できる］の実行できるユーザーにも入っていないとき）は、元のアクションや保存を実行する前に分かります。［今のステータスで実行できないとき］の設定どおり、止めるか、何もしないで理由をお知らせします。ルールを試す・あとから流す・一覧のボタンでも、同じ理由が表示されます。</p>
         <p class="update-desc"><strong>あとから流すで、条件の足りないルールに注意が出るようになりました。</strong>ステータスの条件が無い「アクションを実行した後」のルールは、アクションをしていないレコードにも当たります。一覧のルール名の後ろに、その旨と絞り込みの方法が表示されます。</p>
         <p class="update-desc"><strong>タブなどで最初は隠れている欄の横に置いたボタンが、表示されたときに正しい位置に出るようになりました。</strong>隣の入力欄の高さにそろい、右隣の欄と重なるときは下に回ります。</p>
-        <p class="update-desc">設定の形は変わりません。v2.5.1 の設定がそのまま使えます。</p>
+        <p class="update-desc">設定の形は変わりません。これまでの設定がそのまま使えます。</p>
         <p class="update-note">既存ユーザーの方は、最新版をダウンロードして kintone のシステム管理 → プラグインから上書きアップロードするだけで適用できます。アプリに保存済みのルールはそのまま引き継がれます。</p>
       </div>
     </section>
@@ -772,7 +774,7 @@ const faqJsonLd = {
             </ul>
             <p>どのアプリのどのレコードに、どのフィールドの値を書くかを、フィールドの対応表で決めます。数量を<strong>足す・引く</strong>書き方や、テーブルの行ごとに書く設定もできます。</p>
             <p>動作［他のアプリにレコードを作る］で<strong>［回数に分けて作る］</strong>を選ぶと、総額を回数で分けた請求予定や、毎月の点検予定のように、<strong>回数ぶんのレコードをまとめて</strong>作れます。金額は回数で割って余りを［初回］か［最終回］に足すか、毎回同じ額を入れます。日付は毎月などに進め、休みの日は前後の営業日に寄せられます。詳細画面のボタンで動かすと、作る前に予定の表が出て、金額と日付をその場で直せます。ひな形を3つ用意しています（<a href="/plugins/bridge/recipes/">使い方の例</a>）。</p>
-            <p>他のアプリのステータスを進めるときは、操作した人が相手のレコードの<strong>作業者</strong>（または相手のアクションの［作業者以外でも実行できる］の実行できるユーザー）でないと実行できません。実行できないときは、元のアクションや保存を実行する前に分かり、［今のステータスで実行できないとき］の設定どおり止めるか、何もしません。</p>
+            <p>他のアプリのステータスを進めるときは、操作した人が相手のレコードの<strong>作業者</strong>（または相手のアクションの［作業者以外でも実行できる］の実行できるユーザー。実行できるユーザーを指定していないときは、レコードを閲覧できる人全員）でないと実行できません。実行できないときは、元のアクションや保存を実行する前に分かり、［今のステータスで実行できないとき］の設定どおり止めるか、何もしません。</p>
             <p>条件にも他のアプリを使えます。「同じ顧客の未完了の案件が<strong>ある・ない</strong>」「明細の<strong>件数・合計</strong>が○○以上」のように判定できます。</p>
           </div>
           <figure class="kbp-shot">
