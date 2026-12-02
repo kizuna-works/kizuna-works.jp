@@ -331,7 +331,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-card-board': {
     name: 'Card Board for kintone',
-    summary: 'Show the record list as a two-tier kanban board and drag cards to change status, choices or text values. Totals per lane and attachment thumbnails.',
+    summary: 'Show the record list as a two-tier kanban board and drag cards to change status, choices or text values. Totals per lane and attachment thumbnails. Lanes can also be users, organizations or groups.',
   },
   'kw-chat-notify': {
     name: 'Chat Notify for kintone',
