@@ -1,0 +1,669 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Picture from '../../../components/Picture.astro';
+import ResellerCard from '../../../components/ResellerCard.astro';
+import ProPlanNote from '../../../components/ProPlanNote.astro';
+import SecurityBox from '../../../components/SecurityBox.astro';
+import PremiumFaqSection from '../../../components/PremiumFaqSection.astro';
+import ShareButtons from '../../../components/ShareButtons.astro';
+import TrialBanner from '../../../components/TrialBanner.astro';
+import HeroDownload from '../../../components/HeroDownload.astro';
+import HeroSubBadges from '../../../components/HeroSubBadges.astro';
+import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
+---
+
+<Layout
+  title="アクセス権チェッカー for kintone｜指定した人から見た画面を、ログインし直さず確認 | KIZUNA Works"
+  description="指定したユーザー・組織・グループから見たレコード画面を、管理者が自分の画面のまま確認できる kintone プラグイン。見えない理由を設定の行まで表示し、効かない設定行や並び順の誤りを自動で見つけます。ダミーアカウントでログインし直す必要はありません。多言語対応のプレミアムプラグインです。"
+  ogTitle="アクセス権チェッカー for kintone｜指定した人から見た画面を、ログインし直さず確認 | KIZUNA Works"
+  ogDescription="指定したユーザー・組織・グループから見たレコード画面を、管理者が自分の画面のまま確認できる kintone プラグイン。見えない理由を設定の行まで表示し、効かない設定行や並び順の誤りを自動で見つけます。ダミーアカウントでログインし直す必要はありません。多言語対応のプレミアムプラグインです。"
+  ogType="website"
+  ogUrl="https://kizuna-works.jp/plugins/acl-checker/"
+  ogImage="https://kizuna-works.jp/images/acl-checker-banner.png"
+  canonical="https://kizuna-works.jp/plugins/acl-checker/"
+>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://kizuna-works.jp/plugins/acl-checker/",
+          "url": "https://kizuna-works.jp/plugins/acl-checker/",
+          "name": "アクセス権チェッカー for kintone｜指定した人から見た画面を、ログインし直さず確認 | KIZUNA Works",
+          "description": "指定したユーザー・組織・グループから見たレコード画面を、管理者が自分の画面のまま確認できる kintone プラグイン。見えない理由を設定の行まで表示し、効かない設定行や並び順の誤りを自動で見つけます。",
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://kizuna-works.jp/images/acl-checker-banner.png",
+            "width": 1200,
+            "height": 630
+          },
+          "isPartOf": { "@type": "WebSite", "name": "KIZUNA Works", "url": "https://kizuna-works.jp/" }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://kizuna-works.jp/" },
+            { "@type": "ListItem", "position": 2, "name": "kintoneプラグイン", "item": "https://kizuna-works.jp/plugins/" },
+            { "@type": "ListItem", "position": 3, "name": "アクセス権チェッカー for kintone", "item": "https://kizuna-works.jp/plugins/acl-checker/" }
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "アクセス権チェッカー for kintone",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "kintone",
+          "softwareVersion": "1.0.0",
+          "dateModified": "2026-12-03",
+          "url": "https://kizuna-works.jp/plugins/acl-checker/",
+          "downloadUrl": "https://kizuna-works.jp/downloads/kw-acl-checker-v1.0.0.zip",
+          "image": "https://kizuna-works.jp/images/acl-checker-banner.png",
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "無料プラン",
+              "price": "0",
+              "priceCurrency": "JPY",
+              "availability": "https://schema.org/InStock",
+              "description": "実在するユーザーを1人指定しての確認・再現モード・解説モード・見えない理由の表示をお試しいただけます（利用期限なし）。"
+            },
+            {
+              "@type": "Offer",
+              "name": "プレミアム年間サポーター（ちょこっと＆プレミアムプラグインすべて込み）",
+              "price": "16500",
+              "priceCurrency": "JPY",
+              "availability": "https://schema.org/InStock",
+              "description": "プレミアム年間サポーター（税込 ¥16,500/年）に加入すると、組織・グループのメンバーを順に確認・仮想ユーザー・全員の権限・複数人の比較・他のプラグインと JavaScript の再現が使え、広告非表示になり、ちょこっと＆プレミアムプラグインすべても利用できます。単品販売はありません。"
+            }
+          ],
+          "description": "指定したユーザー・組織・グループから見たレコード画面を、管理者が自分の画面のまま確認できる kintone プラグイン。本人と同じ見え方にする再現モードと、見えない項目を色と理由で示す解説モードがある。見えない理由は「アプリのアクセス権 2 行目」のように設定の行まで表示する。一度も効かない行や並び順の誤りを自動で見つけ、直し方を案内する。確認中は保存・削除・アクションの実行を止める。カレンダービュー for kintone と組み合わせられ、日本語・英語・中国語（簡体字）で表示できる。",
+          "publisher": { "@type": "Organization", "name": "KIZUNA Works", "url": "https://kizuna-works.jp" },
+          "featureList": [
+            "指定したユーザーから見たレコード画面を、ログインし直さず管理者の画面のまま確認する",
+            "再現モード（本人と同じ見え方）と解説モード（見えない項目を色と理由で表示）",
+            "見えない理由を「アプリのアクセス権 2 行目」のように、設定の行番号まで表示",
+            "一度も効かない行・並び順の誤り・重複・削除済みの利用者などを自動で見つけ、直し方を案内",
+            "アクセス権ビューアで、アプリ・レコード・フィールド・プロセス管理の設定を kintone と同じ並びで表示",
+            "確認中は保存・削除・アクションの実行を止める",
+            "組織・グループのメンバーを順に確認、組織やグループを組み合わせた仮想ユーザーでの確認（プレミアム）",
+            "全員の権限を一覧で確認し、複数人を並べて比べる（プレミアム）",
+            "他のプラグイン・JavaScript も、確認している人として再現（プレミアム）",
+            "PC から、その人から見たスマホ用の画面を確認",
+            "カレンダービュー for kintone v2.13.0 以降と組み合わせると、解説モードで閲覧できない予定を薄く表示",
+            "日本語・英語・中国語（簡体字）に対応。ゲストスペースにも対応",
+            "判定はすべて自ドメインの kintone REST API の範囲で行い、業務データを外部へ送信しない"
+          ]
+        }
+      ]
+    }
+    </script>
+  </Fragment>
+
+  <style is:global>
+    body { background-color: #F0F4F8; }
+    :root {
+      --color-navy: #1B3A6B;
+      --color-green: #2E8B2E;
+      --color-bg-light: #F0F4F8;
+      --color-text-main: #333333;
+      --color-text-muted: #64748b;
+      --color-white: #FFFFFF;
+      --shadow-card: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .afp-hero {
+      background: linear-gradient(135deg, rgba(21,41,77,0.72) 0%, rgba(27,58,107,0.55) 60%, rgba(46,139,46,0.5) 130%),
+                  url('/images/premium-plugins-bg.png') center center / cover no-repeat;
+      background-color: #1B3A6B;
+      color: #fff;
+      padding: 56px 5% 48px;
+      text-align: center;
+    }
+    .afp-hero-icon {
+      width: 132px; height: 132px; object-fit: contain; display: block; margin: 0 auto 16px;
+      background: rgba(255,255,255,0.14); border-radius: 24px; padding: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+    .afp-hero-badges { display: flex; gap: 10px; justify-content: center; align-items: center; margin-bottom: 14px; }
+    .afp-badge-premium {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.5);
+      color: #fff; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.06em;
+      padding: 6px 14px; border-radius: 20px; line-height: 1;
+    }
+    /* Crown and label are separate flex items with line-height:1 so the emoji
+       centres against the text instead of sitting on its baseline. */
+    .afp-badge-premium .crown { display: block; line-height: 1; font-size: 1.02em; }
+    .afp-badge-premium .label { display: block; line-height: 1; }
+    /* The crown is a separate flex item with line-height:1 so it centres against
+       the label instead of sitting on the text baseline. */
+    .afp-badge-premium .crown { display: block; line-height: 1; font-size: 1.02em; }
+    .afp-badge-premium .label { display: block; line-height: 1; }
+    .afp-hero-version {
+      display: inline-flex; align-items: center; line-height: 1;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.4);
+      color: #fff; font-weight: 700; font-size: 0.82rem; padding: 6px 12px; border-radius: 20px;
+    }
+    .afp-hero h1 { font-size: 2.1rem; font-weight: 700; margin: 0 0 10px; letter-spacing: 0.04em; }
+    .afp-hero .afp-tagline { font-size: 1.15rem; font-weight: 600; margin: 0 0 8px; }
+    .afp-hero .afp-sub { font-size: 1rem; opacity: 0.92; margin: 0 auto; max-width: 720px; line-height: 1.8; }
+    .afp-hero-gradient-line { height: 6px; background: linear-gradient(to right, var(--color-navy), var(--color-green)); }
+
+    .afp-wrap { max-width: 1100px; margin: 0 auto; padding: 0 5%; }
+    .afp-section { padding: 56px 0; }
+    .afp-section.alt { background: #fff; }
+    .afp-h2 {
+      font-size: 1.7rem; color: var(--color-navy); margin: 0 0 28px; padding-left: 16px;
+      border-left: 5px solid var(--color-green);
+    }
+    .afp-lead {
+      font-size: 1.08rem; line-height: 1.9; color: var(--color-text-main);
+      background: #fff; border-radius: 12px; padding: 28px 32px; box-shadow: var(--shadow-card);
+      /* The lead is itself a white card, so keep a gap below it */
+      margin: 0 0 26px;
+    }
+    .afp-lead strong { color: var(--color-navy); }
+
+    .afp-feature { display: grid; grid-template-columns: 1.05fr 1fr; gap: 32px; align-items: center; margin-bottom: 48px; }
+    .afp-feature:last-child { margin-bottom: 0; }
+    .afp-feature.reverse { grid-template-columns: 1fr 1.05fr; }
+    .afp-feature.reverse .afp-feature-text { order: 2; }
+    .afp-feature picture, .afp-feature img { width: 100%; height: auto; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: var(--shadow-card); background: #fff; display: block; }
+    .afp-feature img { cursor: zoom-in; }
+    .afp-feature h3 { font-size: 1.25rem; color: var(--color-navy); margin: 0 0 12px; }
+    .afp-feature p { font-size: 1rem; line-height: 1.8; margin: 0; }
+
+    .afp-grid-feats { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+    .afp-feat-card { background: #fff; border-radius: 10px; padding: 24px; box-shadow: var(--shadow-card); }
+    .afp-feat-card h3 { font-size: 1.1rem; color: var(--color-navy); margin: 0 0 10px; }
+    .afp-feat-card p { font-size: 0.95rem; line-height: 1.75; margin: 0; }
+
+    .afp-shot { max-width: 960px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; box-shadow: var(--shadow-card); overflow: hidden; }
+    .afp-shot img { width: 100%; height: auto; display: block; background: #F0F4F8; cursor: zoom-in; }
+    .afp-shot-cap { text-align: center; font-size: 0.9rem; color: var(--color-text-muted); margin: 12px 0 0; }
+
+    .afp-tablewrap { overflow-x: auto; }
+    table.afp-compare { border-collapse: collapse; width: 100%; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow-card); min-width: 520px; }
+    table.afp-compare th, table.afp-compare td { border: 1px solid #e2e8f0; padding: 12px 14px; text-align: left; }
+    table.afp-compare thead th { background: var(--color-navy); color: #fff; }
+    table.afp-compare td.c, table.afp-compare th.c { text-align: center; }
+    table.afp-compare tbody tr:nth-child(even) { background: #f8fafc; }
+
+    .afp-plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 44px; align-items: stretch; }
+    .afp-plan-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 34px 28px 30px; box-shadow: var(--shadow-card); position: relative; text-align: center; display: flex; flex-direction: column; }
+    .afp-plan-card.recommended { border: 2px solid var(--color-green); }
+    .afp-plan-badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--color-green); color: #fff; font-weight: 700; font-size: 0.82rem; padding: 6px 18px; border-radius: 20px; white-space: nowrap; }
+    .afp-plan-name { font-size: 1.3rem; color: var(--color-navy); margin: 0 0 18px; }
+    .afp-plan-price { margin-bottom: 6px; }
+    .afp-plan-price .amt { font-size: 2.4rem; font-weight: 700; color: var(--color-navy); }
+    .afp-plan-price .unit { font-size: 0.95rem; color: var(--color-text-muted); margin-left: 4px; }
+    .afp-plan-discount { color: var(--color-green); font-weight: 700; font-size: 0.92rem; margin-bottom: 16px; }
+    .afp-plan-features { list-style: none; padding: 0; margin: 18px 0 24px; text-align: left; flex-grow: 1; }
+    .afp-plan-features li { font-size: 0.95rem; line-height: 1.7; padding: 9px 0; border-bottom: 1px solid #eef2f7; }
+    .afp-plan-cta { display: block; background: var(--color-navy); color: #fff; font-weight: 700; padding: 14px 20px; border-radius: 8px; text-decoration: none; transition: background .2s, transform .2s, box-shadow .2s; }
+    .afp-plan-card.recommended .afp-plan-cta { background: var(--color-green); }
+    .afp-plan-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.16); }
+    .afp-plan-compare-head { font-size: 1.15rem; color: var(--color-navy); margin: 8px 0 16px; padding-left: 12px; border-left: 4px solid var(--color-green); }
+
+    .afp-note { background: #fff8e6; border-left: 4px solid #e0a400; padding: 14px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; line-height: 1.7; }
+    .afp-cautions { background: #fff; border-radius: 10px; padding: 24px 28px; box-shadow: var(--shadow-card); }
+    .afp-cautions li { margin: 8px 0; line-height: 1.7; }
+
+    .afp-cta { background: linear-gradient(135deg, #15294d 0%, #1B3A6B 60%, #2E8B2E 140%); color: #fff; text-align: center; padding: 56px 5%; }
+    .afp-cta h2 { font-size: 1.6rem; margin: 0 0 12px; }
+    .afp-cta p { font-size: 1.05rem; opacity: 0.95; max-width: 640px; margin: 0 auto 24px; line-height: 1.8; }
+    .afp-cta-btn { display: inline-block; background: #fff; color: var(--color-navy); font-weight: 700; font-size: 1.05rem; padding: 16px 36px; border-radius: 10px; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+    .afp-cta-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,0.3); }
+
+    .afp-blog-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .afp-blog-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: var(--shadow-card); overflow: hidden; text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+    .afp-blog-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,0.14); }
+    .afp-blog-card img { width: 100%; height: auto; display: block; aspect-ratio: 1200 / 630; object-fit: cover; background: #F0F4F8; }
+    .afp-blog-body { padding: 18px 20px 20px; }
+    .afp-blog-body h3 { font-size: 1.05rem; color: var(--color-navy); margin: 0 0 10px; line-height: 1.5; }
+    .afp-blog-body p { font-size: 0.9rem; line-height: 1.7; color: var(--color-text-main); margin: 0 0 12px; }
+    .afp-blog-link { color: var(--color-green); font-weight: 700; font-size: 0.9rem; }
+
+    .zoomable { cursor: zoom-in; }
+
+    /* Update box (version highlight) */
+    .update-box {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--color-white);
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid var(--color-green);
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      padding: 32px 32px 36px;
+    }
+    .update-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .update-tag {
+      background-color: var(--color-green);
+      color: var(--color-white);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .update-title {
+      color: var(--color-navy);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 0;
+    }
+    .update-desc {
+      color: var(--color-text-main);
+      font-size: 15px;
+      line-height: 1.8;
+      margin: 0 0 24px;
+    }
+    .update-desc strong { color: var(--color-navy); }
+    .update-note {
+      color: var(--color-text-muted);
+      font-size: 13px;
+      line-height: 1.7;
+      margin: 18px 0 0;
+    }
+    /* Smaller, centered screenshot inside the update box */
+    .update-shot {
+      max-width: 640px;
+      margin: 0 auto 24px;
+    }
+    .update-shot img { width: 100%; height: auto; display: block; }
+    .update-shot .zoom-hint {
+      text-align: center;
+      color: var(--color-text-muted);
+      font-size: 12px;
+      margin: 10px 0 0;
+    }
+    /* Screenshot frame used inside the update box */
+    .screenshot-frame {
+      max-width: 980px;
+      margin: 0 auto;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+    .screenshot-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .afp-steps { counter-reset: afpstep; list-style: none; padding: 0; margin: 8px 0 4px; }
+    .steps-list li { display: flex; gap: 20px; align-items: flex-start; padding: 18px 0; border-top: 1px dashed #d7dee8; line-height: 1.9; }
+    .steps-list li:first-child { border-top: none; }
+    .steps-list li::before {
+      counter-increment: afpstep; content: counter(afpstep);
+      flex-shrink: 0; width: 38px; height: 38px; background: var(--color-navy); color: #fff;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px;
+    }
+    .steps-list li > span { flex: 1; min-width: 0; font-size: 14.5px; }
+
+    .afp-cfgstep { margin-bottom: 40px; }
+    .afp-cfgstep:last-child { margin-bottom: 0; }
+    .afp-cfgstep-head { display: flex; align-items: flex-start; gap: 14px; margin: 0 auto 16px; max-width: 960px; }
+    .afp-cfgstep-badge { flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: var(--color-navy); color: #fff; font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; }
+    .afp-cfgstep-body h3 { font-size: 1.2rem; color: var(--color-navy); margin: 4px 0 6px; }
+    .afp-cfgstep-body p { font-size: 0.98rem; line-height: 1.8; margin: 0; color: var(--color-text-main); }
+    .afp-cfgstep-body p strong { color: var(--color-navy); }
+
+    .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 24px; cursor: zoom-out; }
+    .lightbox.is-open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 92vh; width: auto; height: auto; border-radius: 8px; box-shadow: 0 12px 48px rgba(0,0,0,0.5); }
+    .lightbox-close { position: absolute; top: 14px; right: 22px; width: 44px; height: 44px; background: rgba(255,255,255,0.12); border: none; color: #fff; font-size: 28px; line-height: 1; border-radius: 50%; cursor: pointer; }
+    .lightbox-close:hover { background: rgba(255,255,255,0.25); }
+
+    @media (max-width: 768px) {
+      .afp-hero h1 { font-size: 1.6rem; }
+      .afp-feature, .afp-feature.reverse { grid-template-columns: 1fr; }
+      .afp-feature.reverse .afp-feature-text { order: 0; }
+      .afp-plan-grid { grid-template-columns: 1fr; }
+      .afp-blog-grid { grid-template-columns: 1fr; }
+      .afp-h2 { font-size: 1.4rem; }
+      .update-box { padding: 24px 20px 28px; }
+      .update-title { font-size: 17px; }
+    }
+
+    /* Two-mode cards (replay / explain) */
+    .acp-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 0 0 24px; }
+    .acp-mode { background: #fff; border-radius: 10px; box-shadow: var(--shadow-card); padding: 20px 22px; border-top: 5px solid #94a3b8; min-width: 0; }
+    .acp-mode h3 { font-size: 1.1rem; margin: 0 0 8px; color: var(--color-navy); }
+    .acp-mode p { font-size: 0.95rem; line-height: 1.75; margin: 0; }
+    .acp-mode.re { border-top-color: #1B3A6B; }
+    .acp-mode.ex { border-top-color: #f08a24; }
+    .acp-shot { min-width: 0; }
+    /* Portrait config screenshot: narrower so it does not dominate the section */
+    .acp-shot.is-tall { max-width: 720px; }
+  </style>
+
+  <main>
+    <!-- Hero -->
+    <section class="afp-hero">
+      <img class="afp-hero-icon" src="/images/acl-checker-icon.png" alt="アクセス権チェッカー for kintone アイコン" width="200" height="200" loading="eager" />
+      <div class="afp-hero-badges">
+        <span class="afp-badge-premium"><span class="crown" aria-hidden="true">👑</span><span class="label">PREMIUM PLUGIN</span></span>
+        <span class="afp-hero-version">v1.0.0</span>
+      </div>
+      <HeroSubBadges pluginId="kw-acl-checker" />
+      <h1>アクセス権チェッカー for kintone</h1>
+      <p class="afp-tagline">ログインし直さずに、その人の見え方を確認。</p>
+      <p class="afp-sub">指定したユーザー・組織・グループから見たレコード画面を、管理者が自分の画面のまま確認できます。見えない理由は「アプリのアクセス権 2 行目」のように設定の行まで表示。一度も効かない行や並び順の誤りも自動で見つけ、直し方を案内します。組織・グループのメンバーを順に確認する、全員の権限を一覧で見る、他のプラグインや JavaScript の動きも再現するといった使い方はプレミアムです。日本語・英語・中国語（簡体字）にも対応。</p>
+      <HeroDownload href="/downloads/kw-acl-checker-v1.0.0.zip" premium />
+    </section>
+    <div class="afp-hero-gradient-line"></div>
+    <RequestOriginBadge as="note" />
+
+    <!-- 定義（結論ファースト） -->
+    <section class="afp-section">
+      <div class="afp-wrap">
+        <p class="afp-lead">
+          <strong>アクセス権チェッカー for kintone</strong> は、指定したユーザー・組織・グループから見たレコード画面を、<strong>管理者が自分の画面のまま</strong>確認できる kintone プラグインです。権限を変えたあとに「本当にその人に見えるのか」を確かめるには、ふつうはダミーアカウントでログインし直します。本プラグインでは、レコード画面の［管理者モード］で相手を選ぶだけです。見えない項目には<strong>「アプリのアクセス権 2 行目（営業部）」のように効いた設定と行番号</strong>を表示し、<strong>一度も効かない設定行や並び順の誤り</strong>も自動で見つけます。確認中は、保存・削除・アクションの実行を止めるので、確認のつもりでデータを書き換えることはありません。KIZUNA Works のプレミアムプラグインで、無料でも実在するユーザー1人の確認と理由の表示を使えます。
+        </p>
+      </div>
+    </section>
+
+    <!-- 2つのモード -->
+    <section class="afp-section">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">確認のしかたは2つ。本人と同じ見え方か、理由つきの見え方か</h2>
+        <div class="acp-two">
+          <div class="acp-mode re"><h3>再現モード</h3><p>本人の画面と同じ見え方にします。閲覧できないフィールドは消え、編集できないフィールドは入力できません。閲覧できないレコードの行は一覧に出ず、操作できないボタンも表示されません。</p></div>
+          <div class="acp-mode ex"><h3>解説モード</h3><p>すべて表示したうえで、見えない物をグレーと赤字で示します。バッジを押すと、効いた設定と行番号が理由として出ます。一覧には、行ごとの閲覧・編集・削除の可否を示す判定の札も出ます。</p></div>
+        </div>
+        <div class="afp-shot acp-shot">
+          <Picture class="zoomable" src="/images/acl-checker-shot-01.png" alt="案件管理アプリのレコード詳細を、営業二課の鈴木 花子として再現モードで確認している画面。単価と小計が隠れ、画面の下の赤い確認中バーに名前と所属、非表示 2 件・編集不可 2 件が出ている" width="1280" height="860" />
+        </div>
+        <p class="afp-shot-cap">確認中のレコード詳細画面。画面の下の確認中バーに、誰として見ているかが出ます。画像をクリックすると拡大表示します</p>
+      </div>
+    </section>
+
+    <!-- 主な機能 -->
+    <section class="afp-section alt">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">主な機能</h2>
+        <div class="afp-grid-feats">
+          <div class="afp-feat-card">
+            <h3>見えない理由を、設定の行まで表示</h3>
+            <p>「アプリのアクセス権 2 行目（営業部）」のように、その人に効いた設定と行番号を表示します。確認中バーの［理由を見る］で一覧にでき、閲覧不可・編集不可などの種類で絞り込めます。無料で使えます。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>効かない行・並び順の誤りを自動で検出</h3>
+            <p>kintone のアクセス権は、上から順に見て最初に当てはまった行だけが効きます。一度も使われない行、条件なしの行より下のレコード条件、同じ条件の重複、削除済み・使用停止の利用者や組織、誰も閲覧できないフィールドを見つけ、直し方を添えて知らせます。無料は件数と1件目まで、プレミアムは全件です。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>アクセス権ビューア</h3>
+            <p>アプリ・レコード・フィールド・プロセス管理の設定を、kintone と同じ並び順・行番号で表示します。［運用中の設定］と、まだ［アプリを更新］していない［更新前の設定］を切り替えて確かめられます。行を押すと、その行が効いている人と、上の行に先に当てはまって効いていない人に分けて表示します（プレミアム）。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>組織・グループのメンバーを順に確認（プレミアム）</h3>
+            <p>組織やグループを選ぶと、そのメンバーを［前へ］［次へ］で1人ずつ切り替えて確認できます。「同じ組織の他の人はどうか」を、すぐ切り分けられます。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>仮想ユーザー（プレミアム）</h3>
+            <p>組織・グループ・ユーザーを組み合わせた、架空の人物として確認できます。まだアカウントのない人の見え方や、兼務の人の見え方を試せます。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>全員の権限を一覧で確認（プレミアム）</h3>
+            <p>「このレコードを誰が見られるか」「このフィールドを誰が編集できるか」を、利用者ごとの一覧で確かめます。閲覧できない人・編集できない人だけに絞り込め、右端の「決め手」に、どの設定の何行目で決まったかが出ます。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>複数人を並べて比べる（プレミアム）</h3>
+            <p>設定画面の［人から見る］で、最大10人のアプリ・フィールド・レコード条件ごとの可否を、1つの表に並べて比べられます。見出しと左の「対象」の列は、スクロールしても動きません。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>他のプラグイン・JavaScript も、その人として再現（プレミアム）</h3>
+            <p>確認する範囲で「他のプラグイン・JavaScript」を選ぶと、「対象ユーザー」で出し分けるプラグインや、kintone.api でレコードを集計するプラグインも、確認している人として動きます。再現できないもの（別のアプリのレコードなど）は、確認中バーの［注意］で知らせます。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>確認中は保存を止める</h3>
+            <p>確認中は、保存・削除・アクションの実行と、他のカスタマイズが kintone.api で行う書き込みを止めます。最後の操作から1時間（設定で1〜24時間）で、自動で確認を終えます。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>スマホ表示・マニュアル用の撮影</h3>
+            <p>［スマホ表示で見る］で、その人から見たスマホ用の画面を、PC のブラウザーで開けます。［撮影用に隠す］で確認中バーとボタンを消し、マニュアル用の画面を撮ることもできます。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>カレンダービューと組み合わせる</h3>
+            <p>カレンダービュー for kintone v2.13.0 以降と組み合わせると、解説モードで、閲覧できない予定を隠さず薄く表示します。それより前の版では、隠して帯で知らせます。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>日本語・英語・中国語に対応</h3>
+            <p>確認中バー・理由・設定画面が、kintone の表示言語に合わせて<strong>日本語・英語・中国語（簡体字）</strong>で表示されます。ゲストスペースにも対応します。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>データは外へ出しません</h3>
+            <p>判定に使うデータの取得は、すべて同一ドメインの REST API の範囲で行います。業務データを外部へ送信せず、第三者の CDN・外部サーバーも使いません。</p>
+          </div>
+        </div>
+        <div class="afp-shot acp-shot" style="margin-top:28px;">
+          <Picture class="zoomable" src="/images/acl-checker-shot-02.png" alt="解説モードの「判定の理由」パネル。編集できない理由が「アプリのアクセス権 3 行目（営業部（組織）＝閲覧・追加）」、単価と小計が見えない理由が「フィールドのアクセス権 3 行目（Everyone＝なし）」のように、効いた設定と行番号で表示されている" width="1280" height="860" />
+        </div>
+        <p class="afp-shot-cap">判定の理由。効いた設定と行番号が出ます</p>
+        <div class="afp-shot acp-shot" style="margin-top:28px;">
+          <Picture class="zoomable" src="/images/acl-checker-shot-03.png" alt="案件管理アプリの一覧を解説モードで表示した画面。左端の判定列に行ごとの閲覧・編集・削除の札が出て、閲覧できないレコードの行が薄い赤、見えない単価と小計の列が斜線で示されている" width="1600" height="860" />
+        </div>
+        <p class="afp-shot-cap">解説モードの一覧。行ごとの可否と、閲覧できないレコードが分かります</p>
+        <div class="afp-shot acp-shot" style="margin-top:28px;">
+          <Picture class="zoomable" src="/images/acl-checker-shot-04.png" alt="確認する人を選ぶダイアログ。ユーザー・組織・グループ・仮想ユーザーから確認する人を選び、再現モードか解説モードか、アプリ・レコード・フィールド・プロセス管理のどれを確認するかを選んで［確認を開始］を押す" width="1280" height="860" />
+        </div>
+        <p class="afp-shot-cap">確認する人・表示モード・確認する範囲を選びます</p>
+      </div>
+    </section>
+
+    <!-- 設定 -->
+    <section class="afp-section">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">設定は不要。必要なときだけ、4つのタブで調整</h2>
+        <p style="text-align:center;margin:-8px auto 34px;max-width:760px;line-height:1.8;color:var(--color-text-muted);">プラグインを追加してアプリを更新すれば、そのまま使えます。使う人や置き場所を変えたいときと、設定を調べたいときだけ、設定画面を開きます。</p>
+        <div class="afp-cfgstep">
+          <div class="afp-cfgstep-head">
+            <div class="afp-cfgstep-badge">1</div>
+            <div class="afp-cfgstep-body">
+              <h3>基本設定</h3>
+              <p>［管理者モード］ボタンを使うかどうか、ボタンの位置（右・左・中央）、使える人（アプリ管理者すべて／指定したユーザー・組織・グループ）、自動で終了するまでの時間を決めます。テーマスタイラーの帯の文字・ボタンと同じ位置にしても、重なりません。</p>
+            </div>
+          </div>
+          <div class="afp-cfgstep-head">
+            <div class="afp-cfgstep-badge">2</div>
+            <div class="afp-cfgstep-body">
+              <h3>アクセス権ビューア</h3>
+              <p>アプリ・レコード・フィールド・プロセス管理のアクセス権を、kintone と同じ並び順・行番号で表示します。［運用中の設定］と［更新前の設定］を切り替えられます。</p>
+            </div>
+          </div>
+          <div class="afp-cfgstep-head">
+            <div class="afp-cfgstep-badge">3</div>
+            <div class="afp-cfgstep-body">
+              <h3>並び順チェック</h3>
+              <p>効かない行や並び順の誤りを探し、直し方を表示します。［該当行を見る］でビューアの場所へ移れます。問題があるときは、タブが赤くなり件数が出ます。直すのは、kintone のアプリの設定で行います。</p>
+            </div>
+          </div>
+          <div class="afp-cfgstep-head">
+            <div class="afp-cfgstep-badge">4</div>
+            <div class="afp-cfgstep-body">
+              <h3>人から見る</h3>
+              <p>利用者を選ぶと、アプリの権限・フィールドごとの可否・レコード条件の対象かどうかを表で表示します。複数人を並べて比べるのはプレミアムです。</p>
+            </div>
+          </div>
+          <div class="afp-shot acp-shot is-tall">
+            <Picture class="zoomable" src="/images/acl-checker-shot-05.png" alt="設定画面の並び順チェック。「4 行目『営業二課（組織）』は効きません（上の 3 行目『営業部（子組織を含む）』に先に一致）」「条件 3 は効きません（条件 2 が条件なし）」の 2 件の警告と、それぞれの直し方が表示されている" width="1440" height="1500" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- プランについて -->
+    <section class="afp-section alt">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">プランについて</h2>
+        <p style="margin:-12px 0 30px;line-height:1.8;">無料プランでも、<strong>実在するユーザー1人の確認・再現モード・解説モード・見えない理由の表示</strong>をお試しいただけます。<strong>組織・グループのメンバーを順に確認・仮想ユーザー・全員の権限・複数人の比較・他のプラグインと JavaScript の再現</strong>と広告非表示は、<strong>プレミアム年間サポーター</strong>で解放されます（単品販売はありません）。</p>
+
+        <div class="afp-plan-grid">
+          <div class="afp-plan-card">
+            <h3 class="afp-plan-name">無料プラン</h3>
+            <div class="afp-plan-price"><span class="amt">¥0</span><span class="unit">/ 完全無料</span></div>
+            <ul class="afp-plan-features">
+              <li>✅ 実在するユーザーを1人指定して確認</li>
+              <li>✅ 再現モード・解説モード・見えない理由の表示</li>
+              <li>✅ アクセス権ビューアの閲覧・並び順チェックの件数と1件目</li>
+              <li>✅ 利用期限なし（レコード一覧画面に控えめな広告あり）</li>
+            </ul>
+            <a href="/downloads/kw-acl-checker-v1.0.0.zip" download class="afp-plan-cta" id="btn-download">無料でダウンロード</a>
+          </div>
+
+          <div class="afp-plan-card recommended">
+            <span class="afp-plan-badge">👑 全機能を解放</span>
+            <h3 class="afp-plan-name">プレミアム年間サポーター</h3>
+            <div class="afp-plan-price"><span class="amt">¥16,500</span><span class="unit">/年（税込）</span></div>
+            <div class="afp-plan-discount">税抜 ¥15,000 ／ 月額換算 約 1,250 円</div>
+            <ul class="afp-plan-features">
+              <li>✅ <strong>組織・グループのメンバーを順に確認・仮想ユーザー</strong></li>
+              <li>✅ 全員の権限の一覧・複数人を並べて比較（10人まで）</li>
+              <li>✅ 並び順チェックの全件表示・ビューアの行ごとの対象者</li>
+              <li>✅ 他のプラグイン・JavaScript の再現</li>
+              <li>✅ プラグイン内の<strong>広告非表示</strong></li>
+              <li>✅ ちょこっと＆プレミアムプラグイン<strong>すべて</strong>も対象（契約期間中に新しく公開されるちょこっと・プレミアムプラグインも追加料金なし）</li>
+            </ul>
+            <a href="/plugins/supporter/?plan=all" class="afp-plan-cta">プレミアム年間サポーターを申し込む →</a>
+          </div>
+        </div>
+
+        <div style="margin: 0 0 32px;">
+          <TrialBanner />
+        </div>
+
+        <ProPlanNote />
+
+        <ResellerCard />
+
+        <h3 class="afp-plan-compare-head">機能の詳細比較</h3>
+        <div class="afp-tablewrap">
+          <table class="afp-compare">
+            <thead>
+              <tr><th>機能</th><th class="c">無料プラン</th><th class="c">プレミアム年間サポーター</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>実在するユーザーを指定して確認</td><td class="c">1人</td><td class="c">○</td></tr>
+              <tr><td>組織・グループのメンバーを順に確認</td><td class="c">－</td><td class="c">○</td></tr>
+              <tr><td>仮想ユーザーでの確認</td><td class="c">－</td><td class="c">○</td></tr>
+              <tr><td>再現モード・解説モード</td><td class="c">○</td><td class="c">○</td></tr>
+              <tr><td>見えない理由の表示</td><td class="c">○</td><td class="c">○</td></tr>
+              <tr><td>アクセス権ビューア</td><td class="c">閲覧</td><td class="c">行ごとの対象者も</td></tr>
+              <tr><td>並び順チェック</td><td class="c">件数と1件目</td><td class="c">全件</td></tr>
+              <tr><td>全員の権限を一覧で確認</td><td class="c">－</td><td class="c">○</td></tr>
+              <tr><td>複数人を並べて比べる（人から見る）</td><td class="c">1人</td><td class="c">10人まで</td></tr>
+              <tr><td>他のプラグイン・JavaScript の再現</td><td class="c">－</td><td class="c">○</td></tr>
+              <tr><td>レコード一覧画面の広告</td><td class="c">あり</td><td class="c">なし</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin:16px 0 0;line-height:1.8;">プレミアム年間サポーターの契約が終わっても、設定は消えません。無料の範囲で動き続けます。</p>
+      </div>
+    </section>
+
+    <!-- インストール手順 -->
+    <section class="afp-section">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">インストール手順</h2>
+        <ol class="afp-steps steps-list">
+          <li><span>システム管理者で kintone にログインし、<strong>歯車アイコン → kintone システム管理 → プラグイン</strong> を開き、<strong>「読み込む」</strong>からプラグイン zip をアップロードします。</span></li>
+          <li><span>権限を確かめたいアプリで <strong>アプリの設定 → プラグイン → 「＋追加する」</strong> から「アクセス権チェッカー」を追加します。</span></li>
+          <li><span><strong>「アプリを更新」</strong>を実行して反映します。設定は必須ではありません。</span></li>
+          <li><span>アプリの一覧・詳細・編集・追加の画面で、アプリ名の帯にある<strong>［管理者モード］</strong>を押し、確認する人を選んで<strong>［確認を開始］</strong>を押します。</span></li>
+        </ol>
+        <div class="afp-note">APIトークンの発行は不要です。［管理者モード］ボタンは、<strong>アプリの管理権限を持つ人にだけ</strong>表示されます。設定で指定していても、アプリの管理権限がない人には表示されません。</div>
+      </div>
+    </section>
+
+    <!-- 注意事項 -->
+    <section class="afp-section alt">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">ご利用にあたっての注意</h2>
+        <div class="afp-cautions">
+          <ul>
+            <li>表示される結果は、<strong>アクセス権の設定内容から計算した結果</strong>で、kintone 本体の判定を保証するものではありません。確認を始めるときに管理者本人の判定と突き合わせ、食い違いがあれば確認中バーに知らせます。最終確認は、必要に応じて実際のアカウントでも行ってください。</li>
+            <li>確認中は保存・削除・アクションの実行を止めますが、<strong>コメントの投稿</strong>と、ファイルからの読み込み、アプリの設定の変更は止められません。確認中はコメント欄を閉じていますが、開いて投稿すると、管理者の名前で実際に投稿されます。</li>
+            <li>kintone.api を使わずに直接通信するカスタマイズや、確認を始める前から開いていた別のタブも、止められません。</li>
+            <li>他のプラグイン・JavaScript の再現では、別のアプリのレコード、kintone.api を使わない取得、条件に合うレコードが2,000件を超える取得、グラフ・集計・条件通知などサーバー側の処理は、管理者の権限のままです。確認中バーの［注意］で知らせます。</li>
+            <li>操作している管理者が閲覧できないレコードは、一覧に出ないため確認できません。</li>
+            <li>スマホ表示のカレンダー形式の一覧など、再現に対応していない表示形式は、確認中バーに「判定できません」と出ます。</li>
+            <li>アクセス権を直すのは、kintone のアプリの設定（［アプリのアクセス権］［レコードのアクセス権］［フィールドのアクセス権］）で行います。本プラグインはアクセス権を書き換えません。</li>
+            <li>表示言語の切り替えは、操作している管理者本人の kintone の言語設定を変えます（cybozu.com 共通管理者のみ）。切り替えたままタブを閉じると戻らないので、［元の言語に戻す］で戻してください。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <PremiumFaqSection
+      pluginId="kw-acl-checker"
+      pageUrl="https://kizuna-works.jp/plugins/acl-checker/"
+      headingClass="afp-h2"
+    />
+
+    <!-- セキュリティ -->
+    <section class="afp-section">
+      <div class="afp-wrap">
+        <SecurityBox pluginId="kw-acl-checker" />
+        <ShareButtons title="アクセス権チェッカー for kintone" />
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="afp-cta">
+      <h2>プレミアム年間サポーターで使ってみる</h2>
+      <p>アクセス権チェッカーをはじめ、ちょこっと＆プレミアムプラグインすべてをご利用いただけます。年額 ¥16,500（税込）。まずは無料プランでお試しいただけます（利用期限なし）。</p>
+      <a class="afp-cta-btn" href="/plugins/supporter/?plan=all">プレミアム年間サポーターを申し込む →</a>
+    </section>
+  </main>
+
+  <div class="lightbox" id="acp-lightbox" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="閉じる">×</button>
+    <img src="" alt="拡大画像" />
+  </div>
+
+  <script is:inline>
+    (function () {
+      var lb = document.getElementById('acp-lightbox');
+      var lbImg = lb ? lb.querySelector('img') : null;
+      function closeLb() { if (!lb) return; lb.classList.remove('is-open'); lb.setAttribute('aria-hidden', 'true'); if (lbImg) lbImg.src = ''; }
+      if (lb && lbImg) {
+        document.querySelectorAll('img.zoomable').forEach(function (img) {
+          img.addEventListener('click', function () {
+            lbImg.src = img.currentSrc || img.src;
+            lbImg.alt = img.alt || '拡大画像';
+            lb.classList.add('is-open');
+            lb.setAttribute('aria-hidden', 'false');
+          });
+        });
+        lb.addEventListener('click', closeLb);
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
+      }
+    })();
+    (function () {
+      var dl = document.getElementById('btn-download');
+      if (dl && typeof gtag === 'function') {
+        dl.addEventListener('click', function () {
+          gtag('event', 'file_download', {
+            file_name: 'kw-acl-checker-v1.0.0.zip',
+            file_extension: 'zip',
+            link_text: '無料でダウンロード',
+            link_url: '/downloads/kw-acl-checker-v1.0.0.zip'
+          });
+        });
+      }
+    })();
+  </script>
+</Layout>

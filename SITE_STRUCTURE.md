@@ -295,6 +295,8 @@ c:\kizuna-works.jp\
 │   │   │   │   └── index.astro # 【KIZUNA Pro プラグイン】ポータル Pro for kintone 製品ページ（/plugins/portal-pro/）v1.5.0（2026-12-03 公開・要約5か所〔リード文・meta・featureList・主な機能・アプリ一覧の節・左メニューの節〕と plugins.ts の要約を v1.5.0 に更新＝タイルから開く一覧の選択・ウィジェットの PC だけ／モバイルだけ・分類に入れたアプリだけの表示と一括設定・左メニューのリンク。UPDATE ボックスは v1.5.0 の 1 つ〔2026-12-03・スクショ3枚〕に置き換え・お知らせ portal-pro-v150-update.md あり。v1.4.0 の期限ウィジェットの UPDATE ボックスは置き換え）／v1.3.0（2026-11-26・アプリ一覧の「表示するアプリ」・エディタでのタイルのドラッグ・アイコンの既定・ポータル用JSの登録の案内・お知らせあり・UPDATE ボックスは v1.3.0 の 1 つ／v1.2.2〔11-25〕・Everyone／Administrators のグループコードが標準と異なる環境でも初期設定が通る修正・版上げのみ〔お知らせ・UPDATE ボックスなし〕／v1.2.1〔2026-11-23〕・アップデートオプションでポータル／スペースの画面が変わっても標準の表示が隠れる修正＋検索欄の修正・v1.2.0〔11-21〕は版上げのみ。v1.2.1 の UPDATE ボックスは v1.3.0 に置き換え）。メインのポータルとスペースのポータルをウィジェット20種・スタイル20種・ひな形14種・ヒーロー帯／左メニュー／最大幅で組み立てる。スクショは public/images/portal-pro-*.png が存在するときだけ表示（撮影前は文章のみ）。FAQ はページ内に直書き。配布 zip は public/downloads/kw-portal-pro-v1.5.0.zip
 │   │   │   ├── due-alert/
 │   │   │   │   └── index.astro # 【プレミアムプラグイン】期限アラート for kintone 製品ページ（/plugins/due-alert/）v1.0.0（2026-11-27・第24弾）。期限が近い・過ぎたレコードを一覧の色と目印・件数の帯・詳細画面のお知らせと期限タブで知らせる。4つの段階・主な機能・設定4タブ・無料/プレミアム比較・手順・注意・FAQ・SecurityBox・ShareButtons。UPDATE ボックスなし（初版）・スクショ10枚掲載（一覧・詳細・設定4タブ・チャットボタン・ブリッジ条件・サイドバー拡張タブ・ポータル Pro ウィジェット）。単品販売なし＝プレミアム年間サポーターに含む
+│   │   │   ├── acl-checker/
+│   │   │   │   └── index.astro # 【プレミアムプラグイン】アクセス権チェッカー for kintone 製品ページ（/plugins/acl-checker/）v1.0.0（2026-12-03・第25弾）。指定したユーザー・組織・グループから見たレコード画面を、ログインし直さず管理者の画面のまま確認する。再現モード・解説モード・見えない理由（設定の行まで）・並び順チェック・アクセス権ビューア・全員の権限・仮想ユーザー・他のプラグインと JavaScript の再現・無料/プレミアム比較表・手順・注意・FAQ・SecurityBox・ShareButtons。UPDATE ボックスなし（初版）。スクショは public/images/acl-checker-shot-01〜05.png。配布 zip は public/downloads/kw-acl-checker-v1.0.0.zip
 │   │   │   ├── sheet-pro/
 │   │   │   │   └── index.astro # 【KIZUNA Pro プラグイン】シート Pro for kintone 製品ページ（/plugins/sheet-pro/）v1.0.1（2026-11-26・第7弾）。シート編集・エクセル一括貼り付け・コピーアシスト・横並びシートの統合＋Excel の操作・xlsx の取り込みと往復・書き出しのひな形・集計表・ポータル Pro のウィジェット表示。UPDATE ボックスなし（初版）
 │   │   │   ├── layout-pro/
@@ -422,6 +424,7 @@ c:\kizuna-works.jp\
 │   │   │   ├── plugin-portal-pro-release.md     # ポータル Pro v1.0.0 公開のお知らせ（2026-11-16T21:00・KIZUNA Pro プラグイン）
 │   │   │   ├── plugin-sheet-pro-release.md      # シート Pro v1.0.0 公開のお知らせ（2026-11-25・KIZUNA Pro プラグイン第7弾）
 │   │   │   ├── plugin-due-alert-release.md      # 期限アラート v1.0.0 公開のお知らせ（2026-11-27・プレミアム第24弾）。同日のサイドバー拡張 v1.2.0・KIZUNAブリッジ v2.5.0・ポータル Pro v1.4.0・一覧スタイラー v1.6.3 を1本にまとめた
+│   │   │   ├── plugin-acl-checker-release.md    # アクセス権チェッカー v1.0.0 公開のお知らせ（2026-12-03・プレミアム第25弾）
 │   │   │   ├── bridge-v240-update.md        # KIZUNAブリッジ v2.4.0 アップデートのお知らせ（2026-11-26・ユーザー・組織・グループの欄に氏名で入れてもログイン名を案内して置き換えられる・ログイン名に空白がある人も1名として入る）
 │   │   │   ├── portal-pro-v150-update.md        # ポータル Pro v1.5.0 アップデートのお知らせ（2026-12-03・アプリ一覧のタイルで開く一覧の選択・ウィジェットの PC だけ／モバイルだけ・左メニューのリンク）
 │   │   │   ├── bridge-v252-update.md        # KIZUNAブリッジ v2.5.2 アップデートのお知らせ（2026-12-01・v2.5.3 の追記あり・他のアプリのステータスを進めるルールで作業者でないとき実行の前に分かる・あとから流すの注意表示・隠れた欄の横のボタンの位置）
@@ -1253,6 +1256,9 @@ c:\kizuna-works.jp\
 │   │   ├── bridge-due-alert-condition-01.png  # 期限アラート関連の画面写真（元は SECRET の kw-due-alert/_shots）
 │   │   ├── sidebar-enhancer-due-alert-tab-01.png  # 期限アラート関連の画面写真（元は SECRET の kw-due-alert/_shots）
 │   │   ├── portal-pro-due-alert-widgets-01.png  # 期限アラート関連の画面写真（元は SECRET の kw-due-alert/_shots）
+│   │   ├── acl-checker-icon.png                 # アクセス権チェッカー for kintone アイコン（200×200・製品ページヒーロー・ランキング用）
+│   │   ├── acl-checker-banner.png               # アクセス権チェッカー for kintone 見出しバナー（1200×630・scripts/gen-plugin-banner.mjs acl-checker で生成）
+│   │   ├── acl-checker-shot-01.png / -02 / -03 / -04 / -05.png  # アクセス権チェッカーの画面写真（01 確認中のレコード詳細／02 見えない理由／03 解説モードの一覧／04 確認する人を選ぶダイアログ／05 設定画面）
 │   │   ├── sheet-pro-icon.png                   # シート Pro アイコン（200×200・製品ページヒーロー）
 │   │   ├── layout-pro-banner.png                # レイアウト Pro for kintone 見出しバナー（1200×630・OGP/Pro枠/製品ページ共用）
 │   │   ├── layout-pro-icon.png                  # レイアウト Pro アイコン（200×200・製品ページヒーロー）

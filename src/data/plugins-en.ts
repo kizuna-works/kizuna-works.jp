@@ -405,4 +405,8 @@ export const pluginsEn: Record<string, PluginEn> = {
     name: 'Due Alert for kintone',
     summary: 'Show records that are due soon or overdue with colors and marks in the list, a count band and a notice on the detail screen, without adding notifications.',
   },
+  'kw-acl-checker': {
+    name: 'Access Permission Checker for kintone',
+    summary: 'Preview record screens as another user, department or group without switching accounts. Shows which permission row applied, and detects unreachable rows with how to fix them.',
+  },
 };

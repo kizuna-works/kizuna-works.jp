@@ -2328,6 +2328,33 @@ export const premiumPlugins: Plugin[] = [
     summaryVersion: '1.0.0',
     bridge: '期限の段階や残り日数をルールの条件・本文に使えます。帯のボタンからルールなしでチャット通知へも渡せます。',
   },
+  {
+    id: 'kw-acl-checker',
+    pluginId: 'hnpinjdceiigpadhfplfpagcfmjjkkhg',
+    name: 'アクセス権チェッカー for kintone',
+    formName: 'アクセス権チェッカー for kintone',
+    subtitle: 'プレミアムプラグイン',
+    slug: 'acl-checker',
+    bornFrom: 'supporter-request',
+    multilingual: true,
+    categories: ['表示・編集制御'],
+    description:
+      '指定したユーザー・組織・グループから見たレコード画面を、管理者が自分の画面のまま確認できるプラグインです。ダミーアカウントでログインし直す必要がありません。見えない理由は「アプリのアクセス権 2 行目」のように設定の行まで表示し、一度も効かない行や並び順の誤りを自動で見つけて直し方を案内します。組織・グループのメンバーを順に確認、組織やグループを組み合わせた仮想ユーザー、全員の権限の一覧、複数人の比較、他のプラグイン・JavaScript の再現はプレミアム年間サポーターで使えます。確認中は保存を止めます。',
+    image: '/images/acl-checker-banner.png',
+    imageAlt:
+      'アクセス権チェッカー for kintone バナー — その人の画面で、アクセス権を確かめる。ダミーアカウント不要で見え方を再現・効いた設定を行番号まで表示・並び順のミスを自動で検出',
+    imageWidth: 1200,
+    imageHeight: 630,
+    status: 'available',
+    tier: 'premium',
+    cardDescription:
+      '指定した人から見たレコード画面を、ログインし直さずに管理者の画面のまま確認します。見えない理由を設定の行まで表示し、効かない設定行や並び順の誤りも見つけます。',
+    problemTitle: '権限を変えたあと、その人に本当に見えるのか確かめられない',
+    problemDesc:
+      'アクセス権を設定しても、特定の人にだけ見えない・見えすぎるときに、どの設定が効いているのか分からない。確認のためにダミーアカウントでログインし直している。並べ替えたら効かなくなった行がないか、一覧で確かめる方法がない',
+    releaseDate: '2026-12-03',
+    summaryVersion: '1.0.0',
+  },
 ];
 
 /**
