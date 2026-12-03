@@ -102,7 +102,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-field-comment': {
     name: 'Field Comment for kintone',
-    summary: 'Add help icons or always-visible comments next to field labels, group headings and form labels. Hover, click or always-on display, also on create and edit screens.',
+    summary: 'Add help icons or always-visible comments next to field labels, group headings, form labels, table names and table column headers. Hover, click or always-on display, also on create and edit screens.',
   },
   'kw-theme-styler': {
     name: 'Theme Styler for kintone',

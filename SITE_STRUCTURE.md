@@ -754,6 +754,8 @@ c:\kizuna-works.jp\
 │   │   ├── field-comment-config-01.png     # フィールドコメントプラグイン 設定画面スクショ①（v1.1.0）— 背景色/文字色/アイコンの色をカラーピッカー＋#カラーコード入力で指定、プリセット6種、10種アイコンギャラリー（情報/ヘルプ/注意/警告/ヒント/コメント/確認/重要/ピン/ブックマーク）
 │   │   ├── field-comment-config-02.png     # フィールドコメントプラグイン 設定画面スクショ②（v1.2.0）— 対象の選択欄でラベル「先方担当者情報（要素ID：lbl_tantou）」を選び常時表示を設定したカード＋プレビュー ＋ .webp
 │   │   ├── field-comment-heading-01.png    # フィールドコメントプラグイン 製品ページ UPDATE 欄（v1.2.0）— 見出しラベルに常時表示コメント、グループ「請求先情報」の見出しにヘルプアイコン ＋ .webp
+│   │   ├── field-comment-update-v140-record.png  # フィールドコメントプラグイン 製品ページ UPDATE 欄（v1.4.0）— 明細テーブルの列見出しにヘルプアイコン（ホバーで吹き出し）と常時表示コメント
+│   │   ├── field-comment-update-v140-config.png  # フィールドコメントプラグイン 製品ページ UPDATE 欄（v1.4.0）— 設定画面の対象の選択欄に「テーブル」区分（テーブル名と「テーブル名 › 列名」）
 │   │   ├── read-check-icon.png             # 既読チェック for kintone プラグイン アイコン（ヒーロー画像用・200×200）
 │   │   ├── read-check-banner.png/.webp     # 既読チェック for kintone バナー（1200×630・OGP/グリッド共用）※ユーザー用意
 │   │   ├── read-check-before.png/.webp     # 既読チェック スクショ Before — サイドバーはコメント・変更履歴のみで既読不明
@@ -1974,7 +1976,8 @@ c:\kizuna-works.jp\
 │   │   ├── kw-field-comment-v1.1.2.zip                           # フィールドコメント for kintone 配布ファイル（旧版・手動配置・v1.1.2 ライセンス認証の内部改修）
 │   │   ├── kw-field-comment-v1.2.0.zip                           # フィールドコメント for kintone 配布ファイル（旧版・手動配置・v1.2.0 グループの見出し・ラベルへのコメント＋同名フィールドでも正しい欄に表示）
 │   │   ├── kw-field-comment-v1.3.0.zip                           # フィールドコメント for kintone 配布ファイル（旧版・参考保管・手動配置・v1.3.0 色の欄に共通カラーパレット＋日本語／英語／中国語（簡体字）表示）
-│   │   ├── kw-field-comment-v1.3.1.zip                           # フィールドコメント for kintone 配布ファイル（最新・2026-11-19・v1.3.1：広告を共通版（閉じてから3時間で再表示）に更新・版上げのみ）表示）
+│   │   ├── kw-field-comment-v1.3.1.zip                           # フィールドコメント for kintone 配布ファイル（旧版・2026-11-19・v1.3.1：広告を共通版（閉じてから3時間で再表示）に更新・版上げのみ）表示）
+│   │   ├── kw-field-comment-v1.4.0.zip                           # フィールドコメント for kintone 配布ファイル（最新・2026-12-03・v1.4.0：テーブルの名前とテーブル内のフィールド〔列見出し〕にもコメント）
 │   │   ├── kw-field-styler-v1.1.0.zip                            # フィールドスタイラー for kintone 配布ファイル（旧版・参考保管）
 │   │   ├── kw-field-styler-v1.2.0.zip                            # フィールドスタイラー for kintone 配布ファイル（旧版・参考保管）
 │   │   ├── kw-field-styler-v2.0.0.zip                            # フィールドスタイラー for kintone 配布ファイル（旧版・参考保管）
