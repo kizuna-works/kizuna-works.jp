@@ -174,6 +174,44 @@ function flowCaptioned(steps, color, caption) {
   };
 }
 
+// Fig 6: rows evaluated top-down; the first matching row wins, the rows below are skipped.
+// rows: [{ n, who, perm, state: 'hit' | 'skip' | 'miss' }], head: the person being checked
+function firstMatch(head, rows, caption, h = 560) {
+  const tone = { hit: { bg: '#e8f5e9', bd: C.green, chip: C.green, label: 'この行が効く' }, skip: { bg: '#f1f3f6', bd: C.border, chip: '#9aa7b8', label: '評価されない' }, miss: { bg: C.white, bd: C.border, chip: '#c3ccd8', label: '当てはまらない' } };
+  const row = (r) => {
+    const t = tone[r.state];
+    return {
+      type: 'div',
+      props: {
+        style: { display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '18px', background: t.bg, border: `2px solid ${t.bd}`, borderRadius: 12, padding: '14px 20px', opacity: r.state === 'skip' ? 0.75 : 1 },
+        children: [
+          { type: 'div', props: { style: { display: 'flex', alignItems: 'center', justifyContent: 'center', width: 40, height: 40, borderRadius: 999, background: r.state === 'hit' ? C.green : C.navy, color: C.white, fontSize: 20, fontWeight: 700 }, children: r.n } },
+          { type: 'div', props: { style: { display: 'flex', flex: 1, fontSize: 22, fontWeight: 700, color: r.state === 'skip' ? C.gray : C.navy }, children: r.who } },
+          { type: 'div', props: { style: { display: 'flex', width: 230, fontSize: 19, fontWeight: 400, color: C.ink }, children: r.perm } },
+          { type: 'div', props: { style: { display: 'flex', alignItems: 'center', justifyContent: 'center', width: 170, background: t.chip, color: C.white, fontSize: 17, fontWeight: 700, padding: '7px 0', borderRadius: 999 }, children: t.label } },
+        ],
+      },
+    };
+  };
+  return {
+    type: 'div',
+    props: {
+      style: { width: 1000, height: h, display: 'flex', flexDirection: 'column', gap: '12px', padding: '30px 36px', background: C.white, fontFamily: 'Noto Sans JP' },
+      children: [
+        { type: 'div', props: { style: { display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '4px' }, children: [
+          { type: 'div', props: { style: { display: 'flex', background: C.navy, color: C.white, fontSize: 17, fontWeight: 700, padding: '6px 16px', borderRadius: 999 }, children: '確認する人' } },
+          { type: 'div', props: { style: { display: 'flex', fontSize: 22, fontWeight: 700, color: C.ink }, children: head } },
+        ] } },
+        ...rows.map(row),
+        { type: 'div', props: { style: { display: 'flex', alignItems: 'center', gap: '12px', marginTop: '6px' }, children: [
+          { type: 'div', props: { style: { display: 'flex', width: 10, height: 26, background: C.green, borderRadius: 3 } } },
+          { type: 'div', props: { style: { display: 'flex', fontSize: 18, fontWeight: 700, color: C.ink }, children: caption } },
+        ] } },
+      ],
+    },
+  };
+}
+
 const FIGURES = [
   {
     name: 'kintone-mail-soushin-hikaku-overview',
@@ -886,6 +924,68 @@ const FIGURES = [
       { n: '4', name: 'CSVで入れた分はあとから流す', desc: '画面を通らずに入ったレコードにも、条件で絞ってルールをまとめて当てる。', tag: 'あとから流す', paid: false },
       { n: '5', name: 'つながりを図で確かめる', desc: 'どのアプリを読み、どこへ書くかを一覧にし、輪になる連鎖は警告する。', tag: '連携の流れ', paid: false },
     ]),
+  },
+  {
+    name: 'kintone-access-rights-layers',
+    w: 1000, h: 510,
+    el: overview5([
+      { n: '1', name: 'スペース', desc: '非公開のスペースは、参加メンバーしか中に入れない。中のアプリも開けない。', tag: 'スペースの設定', paid: false },
+      { n: '2', name: 'アプリのアクセス権', desc: 'レコードの閲覧・追加・編集・削除と、アプリの管理をだれに許すか。', tag: 'アプリ単位', paid: false },
+      { n: '3', name: 'レコードのアクセス権', desc: '条件に当てはまるレコードだけ、閲覧・編集・削除できる人を絞る。', tag: 'レコード単位', paid: false },
+      { n: '4', name: 'フィールドのアクセス権', desc: '単価や評価など、項目ごとに閲覧・編集できる人を決める。', tag: 'フィールド単位', paid: false },
+    ], 510),
+  },
+  {
+    name: 'kintone-access-rights-gates',
+    w: 1000, h: 210,
+    el: flowCaptioned(['スペースに\n入れるか', 'アプリで\nレコード閲覧', 'レコードの\n条件で閲覧', 'フィールドを\n閲覧できるか'], C.navy, 'どこか1つで止まれば見えない。後ろの設定で、前の制限を広げることはできない'),
+  },
+  {
+    name: 'kintone-access-rights-first-match',
+    w: 1000, h: 560,
+    el: firstMatch('鈴木さん（営業二課。営業部の下の課）', [
+      { n: '1', who: '管理者（ユーザー）', perm: 'すべて', state: 'miss' },
+      { n: '2', who: '営業一課', perm: '閲覧・追加・編集・削除', state: 'miss' },
+      { n: '3', who: '営業部（継承あり）', perm: '閲覧・追加', state: 'hit' },
+      { n: '4', who: '営業二課', perm: '閲覧・編集・削除', state: 'skip' },
+      { n: '5', who: 'Everyone', perm: '閲覧', state: 'skip' },
+    ], '4行目で編集を許しても、先に3行目に当てはまるので、鈴木さんは編集できない'),
+  },
+  {
+    name: 'kintone-access-rights-first-match-fixed',
+    w: 1000, h: 560,
+    el: firstMatch('鈴木さん（営業二課。営業部の下の課）', [
+      { n: '1', who: '管理者（ユーザー）', perm: 'すべて', state: 'miss' },
+      { n: '2', who: '営業一課', perm: '閲覧・追加・編集・削除', state: 'miss' },
+      { n: '3', who: '営業二課', perm: '閲覧・編集・削除', state: 'hit' },
+      { n: '4', who: '営業部（継承あり）', perm: '閲覧・追加', state: 'skip' },
+      { n: '5', who: 'Everyone', perm: '閲覧', state: 'skip' },
+    ], '狭い組織（課）を上、広い組織（部）を下へ。これで営業二課の行が効く'),
+  },
+  {
+    name: 'kintone-access-rights-record-flow',
+    w: 1000, h: 210,
+    el: flowCaptioned(['確度Aの\nレコード', '条件1（確度A）に\n当てはまる', '条件1の対象者に\n佐藤さんがいない', '閲覧できない'], '#c0392b', '下にある条件2（すべてのレコード・営業部は閲覧可）は、このレコードでは見られない'),
+  },
+  {
+    name: 'kintone-access-rights-mistakes',
+    w: 1000, h: 612,
+    el: overview5([
+      { n: '1', name: '広い組織の行が上にある', desc: '「営業部（継承あり）」が「営業二課」より上だと、課の行は一度も効かない。', tag: '並び順', paid: true },
+      { n: '2', name: '［アクセス権の継承］の付け忘れ', desc: '部の行だけに権限を付けても、継承がなければ課の人には効かない。', tag: '継承', paid: true },
+      { n: '3', name: '条件の対象者に入れ忘れ', desc: '上の条件に当てはまったレコードは、その条件に書いた人しか見られない。', tag: 'レコード', paid: true },
+      { n: '4', name: '「すべてのレコード」が上にある', desc: 'すべてのレコードが当てはまるので、それより下の条件は評価されない。', tag: 'レコード', paid: true },
+      { n: '5', name: 'Everyone の権限が初期のまま', desc: '作った直後のアプリは、Everyone が閲覧・追加・編集・削除できる。', tag: 'Everyone', paid: true },
+    ], 612),
+  },
+  {
+    name: 'kintone-access-rights-check-methods',
+    w: 1000, h: 400,
+    el: overview5([
+      { n: '1', name: '確認用のアカウントでログインし直す', desc: '権限ごとにアカウントを用意する。確実だが、手間とライセンスがかかる。', tag: '手間がかかる', paid: true },
+      { n: '2', name: 'アクセス可能なユーザー数（標準）', desc: '共通管理者がアプリの一覧で人数を見る。誰が何をできるかは分からない。', tag: '人数だけ', paid: true },
+      { n: '3', name: 'アクセス権チェッカー', desc: '指定した人の画面を管理者のまま再現し、効いている設定の行まで示す。', tag: 'プラグイン', paid: false },
+    ], 400),
   },
 ];
 
