@@ -9,10 +9,10 @@ import { PREMIUM_PLAN, PRO_SET_PLAN, PRO_ADDON, yen } from '../../../data/pricin
 import HeroSubBadges from '../../../components/HeroSubBadges.astro';
 import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
 
-const VERSION = '1.8.0';
+const VERSION = '1.9.0';
 const ZIP = `/downloads/kw-design-pro-v${VERSION}.zip`;
 const PAGE_URL = 'https://kizuna-works.jp/plugins/design-pro/';
-const DATE_MODIFIED = '2026-11-30';
+const DATE_MODIFIED = '2026-12-03';
 
 // The six single products this one bundles. Cards are built from plugins.ts so names and slugs never drift.
 const singleOf = (id: string) => {
@@ -147,7 +147,7 @@ const faqJsonLd = {
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'kintone',
           // Literal on purpose: scripts/check-plugin-summaries.mjs reads it as text. Keep equal to VERSION.
-          "softwareVersion": "1.8.0",
+          "softwareVersion": "1.9.0",
           dateModified: DATE_MODIFIED,
           url: PAGE_URL,
           downloadUrl: `https://kizuna-works.jp${ZIP}`,
@@ -178,7 +178,7 @@ const faqJsonLd = {
             'テーマスタイラー：アプリのテーマ色の一括適用（レコード画面と一覧で開くテーブルの見出しを含む）、アプリ名の帯のリンクボタン',
             'コメントコントロール：コメント欄の開き方、一覧のコメント件数の色分け・ホバーで全文表示',
             'ユーザーオートフィル：ユーザー属性の転記（テーブルの行では、行のユーザー選択から同じ行の欄へ転記）、プロフィールカード、捺印',
-            '帳票デザイナー：PDF や白紙の用紙に項目を配置したテンプレート、1件・まとめての印刷、PDF の添付保存（帳票ごとに印刷画面を開かず保存だけで終えることも選べる）、テンプレートを見られる人の指定、テンプレート編集の方眼線とグリッド間隔（1mm・2mm・5mm）',
+            '帳票デザイナー：PDF や白紙の用紙に項目を配置したテンプレート、1件・まとめての印刷、PDF の添付保存（帳票ごとに印刷画面を開かず保存だけで終えることも選べる）、テンプレートを見られる人の指定、テンプレート編集の方眼線とグリッド間隔（1mm・2mm・5mm）、テーブルを展開した一覧帳票の縞模様の色を変える単位（1行ごと・レコードごと）',
             '表示パターン：詳細・編集・新規で見せる項目をボタンで切り替える。最初に開くパターンを、ステータス・値の条件・ユーザー・組織・グループで決められる（アクセス権ではない）',
             '印刷パターン：詳細画面の［印刷 ▼］で、見たまま・仕上げたレイアウト・帳票テンプレートから選んで印刷プレビューへ進む',
             '印刷プレビュー上の仕上げ：項目の位置・幅・文字の大きさ・改ページを、印刷される位置として整える（アプリの管理者のみ）',
@@ -408,6 +408,13 @@ const faqJsonLd = {
     .update-note { color: var(--kbp-muted); font-size: 13px; line-height: 1.7; margin: 18px 0 0; }
     .update-list { list-style: none; margin: 0 0 20px; padding: 0; border-top: 1px solid #e3eaf3; }
     .update-list > li { position: relative; padding: 14px 4px 14px 34px; border-bottom: 1px solid #e3eaf3; line-height: 1.8; color: var(--kbp-text); min-width: 0; }
+    .update-shots { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin: 20px 0 6px; min-width: 0; }
+    .update-shots figure { margin: 0; max-width: 560px; flex: 1 1 320px; min-width: 0; }
+    .update-shots img { width: 100%; height: auto; display: block; border: 1px solid #dbe3ee; border-radius: 8px; box-shadow: 0 2px 10px rgba(27, 58, 107, 0.1); background: #fff; cursor: zoom-in; }
+    .update-shots figcaption { font-size: 13px; color: var(--kbp-muted); line-height: 1.7; margin-top: 8px; text-align: center; }
+    .update-shots-one figure { flex: 0 1 560px; }
+    .update-sublist { margin: 0 0 14px; padding-left: 1.3em; list-style: disc; }
+    .update-sublist li { font-size: 15px; line-height: 1.9; margin-bottom: 4px; color: var(--kbp-text); list-style: disc; }
     .update-list > li::before { content: '✓'; position: absolute; left: 4px; top: 18px; width: 20px; height: 20px; border-radius: 50%; background: var(--kbp-green); color: #fff; font-size: 12px; font-weight: 900; line-height: 20px; text-align: center; }
     .update-list > li > strong:first-child { display: block; color: var(--kbp-navy); font-size: 16px; margin-bottom: 2px; }
     .update-shot { max-width: 640px; margin: 0 auto 20px; min-width: 0; }
@@ -527,31 +534,50 @@ const faqJsonLd = {
     </section>
     <RequestOriginBadge as="note" />
 
-    <!-- Update Info (v1.8.0) -->
+    <!-- Update Info (v1.9.0) -->
     <section class="kbp-section">
       <div class="kbp-wrap">
         <div class="update-box">
           <div class="update-head">
             <span class="update-tag">UPDATE</span>
-            <h2 class="update-title">v1.8.0：漢字を入力すると、読みの欄に自動で入るようになりました</h2>
+            <h2 class="update-title">v1.9.0：帳票デザイナーの縞模様を、レコードごとに切り替えられるようにしました</h2>
           </div>
-          <p class="update-desc">デザイン Pro for kintone を v1.8.0 にアップデートしました（2026年11月30日）。フィールドスタイラー v2.13.0 を取り込んでいます。</p>
+          <p class="update-desc">デザイン Pro for kintone を v1.9.0 にアップデートしました（2026年12月3日）。帳票デザイナー v1.10.0 を取り込んでいます。</p>
 
-          <h3 class="kbp-h3">氏名や会社名の読みを、打ち直さずに入力できるよう改善しました</h3>
-          <p class="update-desc">フィールドスタイラーの「読みの自動入力」で、漢字を入力する文字列（1行）フィールドと、読みを入れる文字列（1行）フィールド、ひらがな／カタカナを選びます。最大5組まで設定できます。追加・編集画面（レコードの再利用を含む）で、漢字の欄に IME で変換して入力すると、変換前の読みが読みの欄に自動で入ります。</p>
-          <div class="update-shot">
-            <Picture class="zoomable" src="/images/design-pro-v180-01.png" alt="デザイン Pro の設定画面。フィールドスタイラーの「読みの自動入力」の節に、漢字を入力するフィールド、読みを入れるフィールド、ひらがな／カタカナを選ぶ行が表示されている" width="1000" height="199" />
+          <h3 class="kbp-h3">一覧帳票の縞模様の色を「レコードごと」に変えられます</h3>
+          <p class="update-desc">テーブルを展開した一覧帳票で「1 行おきに色を敷く（縞模様）」を使うと、同じレコードの行でも色が交互に変わっていました。「<strong>色を変える単位</strong>」で「<strong>レコードごと</strong>」を選ぶと、同じレコードの行は同じ色になり、レコードが変わると色が切り替わります。</p>
+          <ul class="update-sublist">
+            <li>ページをまたいでも、色が続きます。</li>
+            <li>「レコードの項目を全行に出す」は、オンでもオフでも使えます。</li>
+            <li>既定は「1 行ごと」です。これまでの帳票の見た目は変わりません。</li>
+            <li>設定画面の枠だけのプレビューでは、レコードごとのときは縞を出さず、注記を出します。色の付き方は［印刷プレビュー］で確かめられます。</li>
+          </ul>
+
+          <div class="update-shots">
+            <figure>
+              <Picture class="zoomable" src="/images/report-designer-v1100-02-zebra-row.png" alt="1行ごとの縞模様。同じ出荷番号の行でも色が交互に変わっている" width="1492" height="550" />
+              <figcaption>これまで（1 行ごと）：同じ出荷番号の中でも色が変わります</figcaption>
+            </figure>
+            <figure>
+              <Picture class="zoomable" src="/images/report-designer-v1100-01-zebra-record.png" alt="レコードごとの縞模様。同じ出荷番号の行は同じ色で、出荷番号が変わると色が切り替わっている" width="1492" height="550" />
+              <figcaption>レコードごと：同じ出荷番号の行は同じ色になります</figcaption>
+            </figure>
           </div>
-          <div class="update-shot">
-            <Picture class="zoomable" src="/images/field-styler-v2130-02.png" alt="追加画面。漢字の欄に入力すると、読みの欄にカタカナが自動で入っている" width="1000" height="228" />
-            <p class="zoom-hint">画像をクリックすると拡大表示します</p>
+          <div class="update-shots update-shots-one">
+            <figure>
+              <Picture class="zoomable" src="/images/report-designer-v1100-03-config.png" alt="帳票デザイナーの設定画面。明細の見た目の設定で、縞模様の色の下に「色を変える単位」があり「レコードごと」を選んでいる" width="1500" height="1000" />
+              <figcaption>明細の設定の「1行おきに色を敷く（縞模様）」の下で「色を変える単位」を選びます。画像をクリックすると拡大表示します。</figcaption>
+            </figure>
           </div>
 
-          <h3 class="kbp-h3">手で直した読みを上書きしないよう改善しました</h3>
-          <p class="update-desc">読みの欄を手で直したあとは、その画面では上書きしません。すでに読みが入っているレコードを編集しても、既存の読みは消えません。</p>
+          <h3 class="kbp-h3">設定が大きすぎるときは、保存前にお知らせします</h3>
+          <p class="update-desc">設定の保存前に、機能ごとの容量（約64KB）を確かめます。超えるときは機能名を示して、保存しません。その機能のテンプレートや設定を減らしてから、保存し直してください。</p>
 
-          <h3 class="kbp-h3">対象外の入力を明確にしました</h3>
-          <p class="update-desc">貼り付けた文字、テーブル内のフィールド、モバイルでは読みは入りません。</p>
+          <h3 class="kbp-h3">保管アプリの自動作成とアクセス権の設定を改善しました</h3>
+          <p class="update-desc">利用環境ごとに異なる「Everyone」グループのコードに合わせて、保管アプリの作成とアクセス権を設定します。</p>
+
+          <h3 class="kbp-h3">帳票デザイナーの設定画面の表示を改善しました</h3>
+          <p class="update-desc">テンプレートを閉じたあとに、エラーが出ることがあった点を改善しました。</p>
 
           <p class="update-note">これまでの設定はそのまま使えます。既存ユーザーの方は、最新バージョンをダウンロードして kintone のシステム管理 → プラグインから上書きアップロードするだけで適用できます。</p>
         </div>
@@ -738,6 +764,7 @@ const faqJsonLd = {
 
           <div class="kfp-panel" role="tabpanel" id="kfp-panel-5" aria-labelledby="kfp-tab-5">
             <div class="kfp-panel-text">
+                <li>テーブルを展開した一覧帳票の縞模様を、1行ごと、またはレコードごとの色で敷けます。</li>
               <h3>帳票デザイナー</h3>
               <p>お手持ちの PDF や白紙の用紙に、レコードの値を配置して、帳票にします。</p>
               <ul>
@@ -984,7 +1011,7 @@ const faqJsonLd = {
           <li>テーマスタイラー：テーマ色の一括適用・アプリ名の帯のリンク</li>
           <li>コメントコントロール：コメント欄の開き方・一覧のコメント件数バッジ</li>
           <li>ユーザーオートフィル：ユーザー属性の転記（テーブルの行ごとも可）・プロフィールカード・捺印</li>
-          <li>帳票デザイナー：PDF や白紙の用紙に項目を配置した帳票・1件／まとめ印刷・PDF の添付保存（印刷画面を開かず保存だけも可）・テンプレート編集の方眼線とグリッド間隔・テンプレートを見られる人の指定</li>
+          <li>帳票デザイナー：PDF や白紙の用紙に項目を配置した帳票・1件／まとめ印刷・PDF の添付保存（印刷画面を開かず保存だけも可）・テンプレート編集の方眼線とグリッド間隔・テンプレートを見られる人の指定・一覧帳票の縞模様をレコードごとに切り替え</li>
           <li>印刷でも色を出せる・装飾ごとに「画面のみ／印刷のみ／両方」を選べる</li>
           <li>ゲストスペースのアプリに対応</li>
         </ul>
