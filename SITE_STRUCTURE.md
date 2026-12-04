@@ -292,9 +292,9 @@ c:\kizuna-works.jp\
 │   │   │   ├── design-pro/
 │   │   │   │   └── index.astro # 【KIZUNA Pro プラグイン】デザイン Pro for kintone 製品ページ（/plugins/design-pro/）v1.9.0（2026-12-03・第5弾・UPDATE ボックス＝帳票デザイナーの縞模様をレコードごとに切り替え。取り込んだ帳票デザイナー v1.10.0。スクショ 3 枚＝report-designer-v1100-01/02/03 を流用。旧：v1.8.0＝読みの自動入力（フィールドスタイラー v2.13.0）。旧：v1.7.0＝リンクフィールドのプレースホルダーと入力文字種制限（フィールドスタイラー v2.12.0）。装飾など6つの機能＋表示パターン・印刷パターン・仕上げ・まとめ印刷・PDF の添付保存。配布 zip は public/downloads/kw-design-pro-v1.9.0.zip）
 │   │   │   ├── portal-pro/
-│   │   │   │   └── index.astro # 【KIZUNA Pro プラグイン】ポータル Pro for kintone 製品ページ（/plugins/portal-pro/）v1.5.1（2026-12-04・patch・利用状況の保存処理の改善・編集画面の［保存して戻る］の修正・UPDATE ボックスは追加せず v1.5.0 のまま・お知らせは portal-pro-v151-update.md）／v1.5.0（2026-12-03 公開・要約5か所〔リード文・meta・featureList・主な機能・アプリ一覧の節・左メニューの節〕と plugins.ts の要約を v1.5.0 に更新＝タイルから開く一覧の選択・ウィジェットの PC だけ／モバイルだけ・分類に入れたアプリだけの表示と一括設定・左メニューのリンク。UPDATE ボックスは v1.5.0 の 1 つ〔2026-12-03・スクショ3枚〕に置き換え・お知らせは portal-pro-v150-update.md。v1.4.0 の期限ウィジェットの UPDATE ボックスは置き換え）／v1.3.0（2026-11-26・アプリ一覧の「表示するアプリ」・エディタでのタイルのドラッグ・アイコンの既定・ポータル用JSの登録の案内・お知らせあり・UPDATE ボックスは v1.3.0 の 1 つ／v1.2.2〔11-25〕・Everyone／Administrators のグループコードが標準と異なる環境でも初期設定が通る修正・版上げのみ〔お知らせ・UPDATE ボックスなし〕／v1.2.1〔2026-11-23〕・アップデートオプションでポータル／スペースの画面が変わっても標準の表示が隠れる修正＋検索欄の修正・v1.2.0〔11-21〕は版上げのみ。v1.2.1 の UPDATE ボックスは v1.3.0 に置き換え）。メインのポータルとスペースのポータルをウィジェット20種・スタイル20種・ひな形14種・ヒーロー帯／左メニュー／最大幅で組み立てる。スクショは public/images/portal-pro-*.png が存在するときだけ表示（撮影前は文章のみ）。FAQ はページ内に直書き。配布 zip は public/downloads/kw-portal-pro-v1.5.0.zip
+│   │   │   │   └── index.astro # 【KIZUNA Pro プラグイン】ポータル Pro for kintone 製品ページ（/plugins/portal-pro/）v1.6.0（2026-12-04・minor・期限のウィジェットと自分の担当のウィジェットが期限アラート v1.1.0 の行のカードに対応・判定の部品を更新・UPDATE ボックスは v1.6.0 の 1 つに置き換え・お知らせは portal-pro-v160-update.md）／v1.5.1（2026-12-04・patch・利用状況の保存処理の改善・編集画面の［保存して戻る］の修正・UPDATE ボックスは追加せず v1.5.0 のまま・お知らせは v1.6.0 のお知らせに統合）／v1.5.0（2026-12-03 公開・要約5か所〔リード文・meta・featureList・主な機能・アプリ一覧の節・左メニューの節〕と plugins.ts の要約を v1.5.0 に更新＝タイルから開く一覧の選択・ウィジェットの PC だけ／モバイルだけ・分類に入れたアプリだけの表示と一括設定・左メニューのリンク。UPDATE ボックスは v1.5.0 の 1 つ〔2026-12-03・スクショ3枚〕に置き換え・お知らせは portal-pro-v150-update.md。v1.4.0 の期限ウィジェットの UPDATE ボックスは置き換え）／v1.3.0（2026-11-26・アプリ一覧の「表示するアプリ」・エディタでのタイルのドラッグ・アイコンの既定・ポータル用JSの登録の案内・お知らせあり・UPDATE ボックスは v1.3.0 の 1 つ／v1.2.2〔11-25〕・Everyone／Administrators のグループコードが標準と異なる環境でも初期設定が通る修正・版上げのみ〔お知らせ・UPDATE ボックスなし〕／v1.2.1〔2026-11-23〕・アップデートオプションでポータル／スペースの画面が変わっても標準の表示が隠れる修正＋検索欄の修正・v1.2.0〔11-21〕は版上げのみ。v1.2.1 の UPDATE ボックスは v1.3.0 に置き換え）。メインのポータルとスペースのポータルをウィジェット20種・スタイル20種・ひな形14種・ヒーロー帯／左メニュー／最大幅で組み立てる。スクショは public/images/portal-pro-*.png が存在するときだけ表示（撮影前は文章のみ）。FAQ はページ内に直書き。配布 zip は public/downloads/kw-portal-pro-v1.6.0.zip
 │   │   │   ├── due-alert/
-│   │   │   │   └── index.astro # 【プレミアムプラグイン】期限アラート for kintone 製品ページ（/plugins/due-alert/）v1.0.0（2026-11-27・第24弾）。期限が近い・過ぎたレコードを一覧の色と目印・件数の帯・詳細画面のお知らせと期限タブで知らせる。4つの段階・主な機能・設定4タブ・無料/プレミアム比較・手順・注意・FAQ・SecurityBox・ShareButtons。UPDATE ボックスなし（初版）・スクショ10枚掲載（一覧・詳細・設定4タブ・チャットボタン・ブリッジ条件・サイドバー拡張タブ・ポータル Pro ウィジェット）。単品販売なし＝プレミアム年間サポーターに含む
+│   │   │   │   └── index.astro # 【プレミアムプラグイン】期限アラート for kintone 製品ページ（/plugins/due-alert/）v1.1.0（2026-12-04・第24弾）。期限が近い・過ぎたレコードを一覧の色と目印・件数の帯・詳細画面のお知らせと期限タブで知らせる。4つの段階・主な機能・設定4タブ・無料/プレミアム比較・手順・注意・FAQ・SecurityBox・ShareButtons。UPDATE ボックス（v1.1.0：テーブルの行ごとの判定・月末の期限。スクショ2枚）・スクショ10枚掲載（一覧・詳細・設定4タブ・チャットボタン・ブリッジ条件・サイドバー拡張タブ・ポータル Pro ウィジェット）。単品販売なし＝プレミアム年間サポーターに含む
 │   │   │   ├── acl-checker/
 │   │   │   │   └── index.astro # 【プレミアムプラグイン】アクセス権チェッカー for kintone 製品ページ（/plugins/acl-checker/）v1.0.0（2026-12-03・第25弾）。指定したユーザー・組織・グループから見たレコード画面を、ログインし直さず管理者の画面のまま確認する。再現モード・解説モード・見えない理由（設定の行まで）・並び順チェック・アクセス権ビューア・全員の権限・仮想ユーザー・他のプラグインと JavaScript の再現・無料/プレミアム比較表・手順・注意・FAQ・SecurityBox・ShareButtons。UPDATE ボックスなし（初版）。スクショは public/images/acl-checker-shot-01〜05.png。配布 zip は public/downloads/kw-acl-checker-v1.0.0.zip
 │   │   │   ├── sheet-pro/
@@ -426,9 +426,10 @@ c:\kizuna-works.jp\
 │   │   │   ├── plugin-portal-pro-release.md     # ポータル Pro v1.0.0 公開のお知らせ（2026-11-16T21:00・KIZUNA Pro プラグイン）
 │   │   │   ├── plugin-sheet-pro-release.md      # シート Pro v1.0.0 公開のお知らせ（2026-11-25・KIZUNA Pro プラグイン第7弾）
 │   │   │   ├── plugin-due-alert-release.md      # 期限アラート v1.0.0 公開のお知らせ（2026-11-27・プレミアム第24弾）。同日のサイドバー拡張 v1.2.0・KIZUNAブリッジ v2.5.0・ポータル Pro v1.4.0・一覧スタイラー v1.6.3 を1本にまとめた
+│   │   │   ├── plugin-due-alert-v110.md         # 期限アラート v1.1.0 アップデートのお知らせ（2026-12-04・テーブルの行ごとの判定・月末の期限）。v1.0.0 のお知らせは supersededBy で製品ページへ
 │   │   │   ├── plugin-acl-checker-release.md    # アクセス権チェッカー v1.0.0 公開のお知らせ（2026-12-03・プレミアム第25弾）
 │   │   │   ├── bridge-v240-update.md        # KIZUNAブリッジ v2.4.0 アップデートのお知らせ（2026-11-26・ユーザー・組織・グループの欄に氏名で入れてもログイン名を案内して置き換えられる・ログイン名に空白がある人も1名として入る）
-│   │   │   ├── portal-pro-v151-update.md        # ポータル Pro v1.5.1 アップデートのお知らせ（2026-12-04・利用状況の保存処理の改善・編集画面の［保存して戻る］の修正）
+│   │   │   ├── portal-pro-v160-update.md        # ポータル Pro v1.6.0 アップデートのお知らせ（2026-12-04・期限アラート v1.1.0 の行のカードに対応。同日の v1.5.1〔利用状況の保存処理・［保存して戻る］の修正〕を統合し、v1.5.1 のお知らせは削除）
 │   │   │   ├── portal-pro-v150-update.md        # ポータル Pro v1.5.0 アップデートのお知らせ（2026-12-03・アプリ一覧のタイルで開く一覧の選択・ウィジェットの PC だけ／モバイルだけ・左メニューのリンク）
 │   │   │   ├── bridge-v252-update.md        # KIZUNAブリッジ v2.5.2 アップデートのお知らせ（2026-12-01・v2.5.3 の追記あり・他のアプリのステータスを進めるルールで作業者でないとき実行の前に分かる・あとから流すの注意表示・隠れた欄の横のボタンの位置）
 │   │   │   ├── sheet-edit-v1102.md              # シート編集 v1.10.2・シート Pro v1.0.1 のお知らせ（2026-11-26・最後の行の保存・離れるときの確認・文字の見やすさ）
@@ -1256,6 +1257,7 @@ c:\kizuna-works.jp\
 │   │   ├── portal-pro-v110-viewembed.png / calendar-view-v2110-01-portal-embed.png / dashboard-v180-01-portal-card.png  # 「一覧の表示」のスクショ3枚（各 UPDATE ボックス用・ポータル Pro 1155×1328／カレンダービュー 1155×768／ダッシュボード 1440×1000・各 .webp と派生画像）
 │   │   ├── portal-pro-style-11〜20.png / portal-pro-tpl-01〜14.png # v1.1.0 で増えたスタイル10種の見本と、ひな形14種で作ったポータル画面（1440×900・製品ページ「どんなポータルになるか、見てみる」のタブで切り替え）＋ .webp
 │   │   ├── portal-pro-v150-view-select / -device / -side-link .png # v1.5.0 の UPDATE ボックスのスクショ3枚（1280 幅・開く一覧の選択／表示する画面の設定／左メニューのリンク・各 .webp つき）
+│   │   ├── portal-pro-due-row-tiles / -row-mine .png（.webp 併置） # v1.6.0 の UPDATE ボックスのスクショ2枚（1436×944・期限のウィジェットの行のカードの件数と行の見出し付きの上位の行／自分の担当のウィジェットの行ごとの表示）
 │   │   ├── sheet-pro-banner.png                 # シート Pro for kintone 見出しバナー（1200×630・OGP/Pro枠/製品ページ共用）
 │   │   ├── due-alert-icon.png                   # 期限アラート for kintone アイコン（200×200）
 │   │   ├── due-alert-banner.png                 # 期限アラート for kintone 見出しバナー（1200×630・scripts/gen-plugin-banner.mjs due-alert で生成・仮。差し替え可）
@@ -1263,6 +1265,8 @@ c:\kizuna-works.jp\
 │   │   ├── due-alert-detail-01.png  # 期限アラート関連の画面写真（元は SECRET の kw-due-alert/_shots）
 │   │   ├── due-alert-config-card-01.png / -view-01 / -status-01 / -link-01.png  # 期限アラート関連の画面写真（元は SECRET の kw-due-alert/_shots）
 │   │   ├── due-alert-chat-button-01.png  # 期限アラート関連の画面写真（元は SECRET の kw-due-alert/_shots）
+│   │   ├── due-alert-v110-detail-notice.png  # 期限アラート v1.1.0 の UPDATE ボックス用（詳細画面のお知らせ・行の見出し付き。1100×323・加工なし。同名 .webp あり。元は SECRET の kw-due-alert/_shots/v110-detail-notice.png）
+│   │   ├── due-alert-v110-config-row-card.png  # 期限アラート v1.1.0 の UPDATE ボックス用（設定画面・月末と行の見出しの行のカード。1350×2049・加工なし。同名 .webp あり。元は _shots/v110-config-row-card.png）
 │   │   ├── bridge-due-alert-condition-01.png  # 期限アラート関連の画面写真（元は SECRET の kw-due-alert/_shots）
 │   │   ├── sidebar-enhancer-due-alert-tab-01.png  # 期限アラート関連の画面写真（元は SECRET の kw-due-alert/_shots）
 │   │   ├── portal-pro-due-alert-widgets-01.png  # 期限アラート関連の画面写真（元は SECRET の kw-due-alert/_shots）
@@ -1909,7 +1913,8 @@ c:\kizuna-works.jp\
 │   │   ├── kw-box-connect-v1.2.0.zip   # Box連携 v1.2.0（旧版・2026-10-26・フォルダ名を値に合わせる設定）
 │   │   ├── kw-portal-pro-v1.0.0.zip  # ポータル Pro for kintone 配布ファイル（2026-11-16・v1.0.0 初版・呼び出し元が配置）
 │   │   ├── kw-portal-pro-v1.1.0.zip  # ポータル Pro for kintone 配布ファイル（旧版・2026-11-19・v1.1.0：一覧の表示・アプリ一覧の列数・スタイル20種・ひな形14種）
-│   │   ├── kw-portal-pro-v1.5.1.zip  # ポータル Pro for kintone 配布ファイル（最新・2026-12-04・v1.5.1：利用状況の保存処理の改善・編集画面の［保存して戻る］の修正・呼び出し元が配置）
+│   │   ├── kw-portal-pro-v1.5.1.zip  # ポータル Pro for kintone 配布ファイル（旧版・2026-12-04・v1.5.1：利用状況の保存処理の改善・編集画面の［保存して戻る］の修正・呼び出し元が配置）
+│   │   ├── kw-portal-pro-v1.6.0.zip  # ポータル Pro for kintone 配布ファイル（最新・2026-12-04・v1.6.0：期限のウィジェットを期限アラート v1.1.0 の行のカードに対応・呼び出し元が配置）
 │   │   ├── kw-sheet-pro-v1.0.0.zip  # シート Pro for kintone 配布ファイル（2026-11-25・v1.0.0 初版・KIZUNA Pro 第7弾）
 │   │   ├── kw-sheet-pro-v1.0.1.zip  # シート Pro for kintone 配布ファイル（最新・2026-11-26・v1.0.1：シート編集 v1.10.2 を取り込み・Excel の操作でも範囲内の Enter・最後のセルの Tab で保存）
 │   │   ├── kw-layout-pro-v1.0.0.zip  # レイアウト Pro for kintone 配布ファイル（旧版・2026-11-30・v1.0.0 初版・KIZUNA Pro 第8弾）

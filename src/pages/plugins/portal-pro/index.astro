@@ -8,7 +8,7 @@ import ShareButtons from '../../../components/ShareButtons.astro';
 import { PREMIUM_PLAN, PRO_SET_PLAN, PRO_ADDON, yen } from '../../../data/pricing';
 import HeroSubBadges from '../../../components/HeroSubBadges.astro';
 
-const VERSION = '1.5.1';
+const VERSION = '1.6.0';
 const ZIP = `/downloads/kw-portal-pro-v${VERSION}.zip`;
 const PAGE_URL = 'https://kizuna-works.jp/plugins/portal-pro/';
 const DATE_MODIFIED = '2026-12-04';
@@ -167,8 +167,8 @@ const WIDGET_GROUPS: { label: string; items: { name: string; desc: string }[] }[
     label: '業務',
     items: [
       { name: '自分の担当', desc: '複数のアプリから、自分が担当のレコードを集める' },
-      { name: '期限アラート', desc: '期限アラートの設定を貼り付けて、超過・今日・近い期限の件数と、期限が近い5件を出す' },
-      { name: '自分の期限', desc: '複数のアプリから、自分の担当の期限（超過・今日・近い）の件数を集める' },
+      { name: '期限アラート', desc: '期限アラートの設定を貼り付けて、超過・今日・近い期限の件数と、期限が近い5件を出す。テーブルの行ごとに判定するカードにも対応' },
+      { name: '自分の期限', desc: '複数のアプリから、自分の担当の期限（超過・今日・近い）の件数を集める。テーブルの行は担当の行を1行ずつ表示' },
       { name: 'クイック入力', desc: 'ポータルからレコードを登録。ワンタップ登録も' },
     ],
   },
@@ -364,7 +364,7 @@ const faqJsonLd = {
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'kintone',
           // Literal on purpose: scripts/check-plugin-summaries.mjs reads it as text. Keep equal to VERSION.
-          "softwareVersion": "1.5.1",
+          "softwareVersion": "1.6.0",
           dateModified: DATE_MODIFIED,
           url: PAGE_URL,
           downloadUrl: `https://kizuna-works.jp${ZIP}`,
@@ -774,31 +774,28 @@ const faqJsonLd = {
       <p class="kbp-hero-note">ご利用には、プレミアム年間サポーターと KIZUNA Pro 拡張パックのご契約が必要です。ご契約が確認できるまで、設定画面にはご契約の案内だけが表示されます。<strong>30日間無料で試せます</strong>（未契約の方はプレミアムの無料体験に含まれます。プレミアム契約中の方は拡張パックだけを試せます）。</p>
     </section>
 
-    <!-- Update Info (v1.5.0) -->
+    <!-- Update Info (v1.6.0) -->
     <section class="kbp-section">
       <div class="kbp-wrap">
         <div class="update-box">
           <div class="update-head">
             <span class="update-tag">UPDATE</span>
-            <h2 class="update-title">v1.5.0：アプリ一覧と、ウィジェットの出し分けを改善しました</h2>
+            <h2 class="update-title">v1.6.0：テーブルの行ごとの期限を、ポータルで確認しやすく改善しました</h2>
           </div>
-          <p class="update-desc">ポータル Pro for kintone を v1.5.0 にアップデートしました（2026年12月3日）。</p>
+          <p class="update-desc">ポータル Pro for kintone を v1.6.0 にアップデートしました（2026年12月4日）。</p>
           <ul class="update-list">
-            <li><strong>アプリ一覧を改善しました。</strong>タイルの［⋯］の［開く一覧を選ぶ］で、押したときに開く一覧を利用者ごとに選べます。［分類に入れたアプリだけ表示する］と、絞り込んだアプリへの［表示しない］・分類の一括設定も加えました。</li>
-            <li><strong>ウィジェットを PC・モバイルで出し分けられるように改善しました。</strong>［表示する画面］で、PC だけ・モバイルだけを選べます。モバイルだけのウィジェットは、PC ではその場所が空きます。</li>
-            <li><strong>左メニューのリンクを改善しました。</strong>項目で［リンク］を選んで、名前とアドレス（スペースのアドレスも可）を入れられます。</li>
+            <li><strong>期限のウィジェットを、期限アラートの「行のカード」に対応して改善しました。</strong>テーブルの行ごとに判定するカードの件数を、行の数で出します。候補が500件を超えたときは「＋」と注記が付きます。件数を押すと、該当する行を含むレコードの一覧が開きます。</li>
+            <li><strong>自分の担当のウィジェットを、行ごとの表示に改善しました。</strong>担当の行を1行ずつ「業務種別：登記　期限 12/31　あと10日」の形で出します。押すと、そのレコードが開きます。</li>
+            <li><strong>期限の判定を改善しました。</strong>期限アラート v1.1.0 と同じ判定になり、月末を基準にした期限にも対応しました。英語・中国語にも対応しています。</li>
           </ul>
           <div class="update-shot">
-            <Picture class="zoomable" src="/images/portal-pro-v150-view-select.png" alt="アプリ一覧のタイルの［⋯］を押した画面。「kintone の既定（指定しない）」と「（作業者が自分）」の一覧から、開く一覧を選べる" width="1280" height="175" />
+            <Picture class="zoomable" src="/images/portal-pro-due-row-tiles.png" alt="期限のウィジェット。テーブルの行ごとの件数と、業務種別の付いた行の一覧" width="1436" height="944" />
           </div>
           <div class="update-shot">
-            <Picture class="zoomable" src="/images/portal-pro-v150-device.png" alt="ポータルの編集画面。ウィジェットの［表示する画面］で「モバイルだけ」を選ぶと、PC の編集画面ではそのウィジェットが薄く表示され、「モバイルだけ」の札が付く" width="1280" height="900" />
-          </div>
-          <div class="update-shot">
-            <Picture class="zoomable" src="/images/portal-pro-v150-side-link.png" alt="左メニューの設定。項目の種類で「リンク」を選び、リンクの名前とアドレスを入れて、新しいタブで開くかを選べる" width="1280" height="1150" />
+            <Picture class="zoomable" src="/images/portal-pro-due-row-mine.png" alt="自分の担当のウィジェット。担当の行が1行ずつ並ぶ" width="1436" height="944" />
           </div>
           <p class="update-desc">画像をクリックすると拡大表示します。</p>
-          <p class="update-note">既存ユーザーの方は、最新バージョン（v1.5.1）をダウンロードして kintone のシステム管理 → プラグインから上書きアップロードしてください。そのあと、<strong>設定画面の［ポータル用JS］から PC 用・スマホ用の JS をダウンロードし直し、kintone システム管理の［JavaScript / CSS でカスタマイズ］に登録し直してください。</strong>ポータルの表示はポータル用 JS に入っているため、登録し直すまでは変わりません。保存済みの画面の設定は、そのまま引き継がれます。</p>
+          <p class="update-note">既存ユーザーの方は、最新バージョン（v1.6.0）をダウンロードして kintone のシステム管理 → プラグインから上書きアップロードしてください。そのあと、<strong>設定画面の［ポータル用JS］から PC 用・スマホ用の JS をダウンロードし直し、kintone システム管理の［JavaScript / CSS でカスタマイズ］に登録し直してください。</strong>ポータルの表示はポータル用 JS に入っているため、登録し直すまでは変わりません。行のカードを使うときは、期限アラート v1.1.0 で行のカードを設定し、ポータル Pro 用のコピーを貼り付け直してください。保存済みの画面の設定は、そのまま引き継がれます。</p>
         </div>
       </div>
     </section>

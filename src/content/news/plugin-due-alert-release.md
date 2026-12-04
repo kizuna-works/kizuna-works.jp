@@ -3,6 +3,7 @@ title: "kintone プラグイン「期限アラート」v1.0.0 を公開しまし
 description: "期限が近いレコード・過ぎたレコードを、一覧の色と目印、件数の帯、詳細画面のお知らせと期限タブで知らせるプレミアムプラグインです。通知は増やしません。サイドバー拡張・KIZUNAブリッジ・ポータル Pro もアップデートしました。"
 pubDate: 2026-11-28T12:00:00+09:00
 category: release
+supersededBy: "/plugins/due-alert/"
 ogImage: "/images/due-alert-banner.png"
 ---
 
