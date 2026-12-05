@@ -8,10 +8,10 @@ import ShareButtons from '../../../components/ShareButtons.astro';
 import { PREMIUM_PLAN, PRO_SET_PLAN, PRO_ADDON, yen } from '../../../data/pricing';
 import HeroSubBadges from '../../../components/HeroSubBadges.astro';
 
-const VERSION = '1.6.0';
+const VERSION = '1.7.0';
 const ZIP = `/downloads/kw-portal-pro-v${VERSION}.zip`;
 const PAGE_URL = 'https://kizuna-works.jp/plugins/portal-pro/';
-const DATE_MODIFIED = '2026-12-04';
+const DATE_MODIFIED = '2026-12-05';
 
 // Screenshots are added later. A figure is drawn only when its file exists in public/images,
 // so the page never shows a broken image while the shots are still being taken.
@@ -131,6 +131,13 @@ const SHOTS: Record<string, { file: string; alt: string; width: number; height: 
     caption: 'ポータル用JS。ダウンロードして、kintone の全体のカスタマイズに登録します。',
   },
 };
+// v1.7.0 UPDATE box shots. File names are placeholders until the shots are taken; each figure is drawn only when its file exists.
+const SHOTS170: Record<string, { file: string; alt: string; width: number; height: number }> = {
+  xlarge: { file: '/images/portal-pro-v170-xlarge.png', alt: '文字の大きさを「特大」にしたポータル。見出し・数字・時計・一覧の文字が大きく表示されている', width: 1432, height: 728 },
+  imageTitle: { file: '/images/portal-pro-v170-image-title.png', alt: '拠点ごとの営業カレンダーの画像を並べ、それぞれにタイトルの見出しを付けた画面', width: 1432, height: 316 },
+  listFile: { file: '/images/portal-pro-v170-list-file.png', alt: 'レコード一覧ウィジェット。添付ファイルの列で、ファイル名がリンクになっている', width: 1432, height: 368 },
+};
+const shotOk170 = (k: string) => fs.existsSync(path.join(process.cwd(), 'public', SHOTS170[k].file));
 const shotOk = (k: string) => fs.existsSync(path.join(process.cwd(), 'public', 'images', SHOTS[k].file));
 const shotClass = (k: string, extra = '') => `kbp-feature ${extra}${shotOk(k) ? '' : ' noshot'}`.trim();
 
@@ -144,14 +151,14 @@ const WIDGET_GROUPS: { label: string; items: { name: string; desc: string }[] }[
       { name: 'お知らせ', desc: '重要度・掲載期間・新着バッジ・［確認しました］ボタン。マガジン表示も' },
       { name: 'リッチテキスト', desc: '文字・表・リンク・画像を自由に書く' },
       { name: '見出し・区切り線', desc: '画面の区切りと見出し' },
-      { name: '画像・バナー', desc: '1枚・スライド・ギャラリー・画像＋文章・ロゴの5形式' },
+      { name: '画像・バナー', desc: '1枚・スライド・ギャラリー・画像＋文章・ロゴの5形式。タイトルを入れると見出しも出せる' },
       { name: 'リンク集', desc: 'リンクを分類して並べる' },
     ],
   },
   {
     label: 'データ',
     items: [
-      { name: 'レコード一覧', desc: '条件・列・並び順を決めて、アプリのレコードを並べる' },
+      { name: 'レコード一覧', desc: '条件・列・並び順を決めて、アプリのレコードを並べる。添付ファイルを押して開ける' },
       { name: '数値カード', desc: '件数・合計・平均・最小・最大。前期比と目標値' },
       { name: 'グラフ', desc: '棒・折れ線・円・ドーナツ・積み上げ。2つのアプリの比較も' },
       { name: 'ゲージ', desc: '目標に対する現在値を半円で見せる' },
@@ -364,7 +371,7 @@ const faqJsonLd = {
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'kintone',
           // Literal on purpose: scripts/check-plugin-summaries.mjs reads it as text. Keep equal to VERSION.
-          "softwareVersion": "1.6.0",
+          "softwareVersion": "1.7.0",
           dateModified: DATE_MODIFIED,
           url: PAGE_URL,
           downloadUrl: `https://kizuna-works.jp${ZIP}`,
@@ -387,7 +394,7 @@ const faqJsonLd = {
               description: 'プレミアム年間サポーターに追加するプラン（年額）。',
             },
           ],
-          description: 'ポータル Pro for kintone は、kintone のメインのポータルとスペースのポータルに、ウィジェットを並べた画面をドラッグ＆ドロップで組み立てるプラグイン。アプリ一覧・お知らせ・ショートカット・画像・埋め込みのほか、レコード一覧・数値カード・グラフ・ゲージ・ランキング・カレンダー・カウントダウン・自分の担当・新着の流れなど23種のウィジェットを置ける。条件に「自分」「自分の組織」「今日」を使って開いた人ごとに中身を変えられ、ポータルからレコードを登録するクイック入力、［確認しました］ボタン付きのお知らせ、よく使う順に並ぶアプリ一覧と Ctrl+K のランチャーを備える。画面作成ウィザードのひな形14種とスタイル20種、ヒーロー帯・左メニュー・最大幅で見た目を整えられ、スマホ用の画面も別に組め、ウィジェットを PC だけ・モバイルだけに出し分けられる。kintone のユーザーの言語設定に合わせて、日本語・英語・中国語（簡体字）で表示する。',
+          description: 'ポータル Pro for kintone は、kintone のメインのポータルとスペースのポータルに、ウィジェットを並べた画面をドラッグ＆ドロップで組み立てるプラグイン。アプリ一覧・お知らせ・ショートカット・画像・埋め込みのほか、レコード一覧・数値カード・グラフ・ゲージ・ランキング・カレンダー・カウントダウン・自分の担当・新着の流れなど23種のウィジェットを置ける。条件に「自分」「自分の組織」「今日」を使って開いた人ごとに中身を変えられ、ポータルからレコードを登録するクイック入力、［確認しました］ボタン付きのお知らせ、よく使う順に並ぶアプリ一覧と Ctrl+K のランチャーを備える。画面作成ウィザードのひな形14種とスタイル20種、ヒーロー帯・左メニュー・最大幅で見た目を整えられ、スマホ用の画面も別に組め、ウィジェットを PC だけ・モバイルだけに出し分けられる。文字の大きさは小・標準・大・特大から選べ、画像にはタイトルの見出しを出せ、レコード一覧では添付ファイルを押して詳細画面やファイルを開ける。kintone のユーザーの言語設定に合わせて、日本語・英語・中国語（簡体字）で表示する。',
           publisher: { '@type': 'Organization', name: 'KIZUNA Works', url: 'https://kizuna-works.jp' },
           featureList: [
             'メインのポータルとスペースのポータルに、ウィジェットを並べた画面を表示（パソコンとスマホ）',
@@ -400,6 +407,9 @@ const faqJsonLd = {
             'アプリ一覧：10の表示パターン・よく使う順などの並び順・ピン留め・非表示・分類・件数バッジ・Ctrl+K のランチャー・表示するアプリ（すべて／このスペース）・kintone に設定したアイコンの表示・分類に入れたアプリだけの表示と、絞り込んだアプリへの一括設定・タイルから開く一覧を利用者ごとに選択',
             '画面全体の期間ボタン：今月・今四半期・今年度などで、連動させたウィジェットを一括で切り替え（ウィジェットとして好きな位置に配置）',
             'スタイル20種・色のテーマ12種・見た目6種・細かい調整（見出しの形・ウィジェットの面・余白・アイコンの描き方・数値の強調・新着の印・部署の色・背景の模様）・自社スタイルの保存。コントラストの自動チェック',
+            '文字の大きさ：小・標準・大・特大から選ぶと、アプリ名・見出し・数字・札など画面のすべての文字が大きくなる',
+            '画像・バナーのタイトル：タイトルを入れたときだけ、他のウィジェットと同じ見出しを画像の上に出す',
+            'レコード一覧の添付ファイル：ファイル名を押して、レコードの詳細画面またはファイルを開く（設定で選ぶ）',
             'ページの部品：上のヒーロー帯（あいさつ・アプリ検索・重要なお知らせ）・左メニュー・全体の最大幅',
             '画面作成ウィザード：ひな形14種とスタイルを、仕上がりのサムネイルで選ぶ',
             '表示する人の限定、〇〇さんから見た画面のプレビュー、スペースごとの画面、ウィジェットごとの PC だけ・モバイルだけの出し分け',
@@ -713,7 +723,7 @@ const faqJsonLd = {
       <HeroSubBadges pluginId="kw-portal-pro" />
       <h1 class="kbp-hero-title">ポータル Pro for kintone</h1>
       <p class="kbp-tagline">開いた人の"今日"が並び、そのまま仕事が始められるポータル。</p>
-      <p class="kbp-sub">ポータル Pro for kintone は、<strong>メインのポータルとスペースのポータルに、ウィジェットを並べた画面をドラッグ＆ドロップで組み立てる</strong> kintone プラグインです。アプリ一覧・お知らせ・グラフ・クイック入力など<strong>23種のウィジェット</strong>と、<strong>スタイル20種</strong>・ヒーロー帯・左メニューで、見た目まで整えられます。ウィジェットは PC だけ・モバイルだけにも出し分けられます。</p>
+      <p class="kbp-sub">ポータル Pro for kintone は、<strong>メインのポータルとスペースのポータルに、ウィジェットを並べた画面をドラッグ＆ドロップで組み立てる</strong> kintone プラグインです。アプリ一覧・お知らせ・グラフ・クイック入力など<strong>23種のウィジェット</strong>と、<strong>スタイル20種</strong>・ヒーロー帯・左メニューで、見た目まで整えられます。ウィジェットは PC だけ・モバイルだけにも出し分けられ、文字の大きさは「特大」まで選べます。</p>
       <div class="ppp-showcase">
       <h2 class="ppp-gallery-title" id="showcase-title">どんなポータルになるか、見てみる</h2>
       <div class="ppp-showcase-tabs" role="tablist" aria-labelledby="showcase-title">
@@ -774,28 +784,37 @@ const faqJsonLd = {
       <p class="kbp-hero-note">ご利用には、プレミアム年間サポーターと KIZUNA Pro 拡張パックのご契約が必要です。ご契約が確認できるまで、設定画面にはご契約の案内だけが表示されます。<strong>30日間無料で試せます</strong>（未契約の方はプレミアムの無料体験に含まれます。プレミアム契約中の方は拡張パックだけを試せます）。</p>
     </section>
 
-    <!-- Update Info (v1.6.0) -->
+    <!-- Update Info (v1.7.0) -->
     <section class="kbp-section">
       <div class="kbp-wrap">
         <div class="update-box">
           <div class="update-head">
             <span class="update-tag">UPDATE</span>
-            <h2 class="update-title">v1.6.0：テーブルの行ごとの期限を、ポータルで確認しやすく改善しました</h2>
+            <h2 class="update-title">v1.7.0：文字の大きさ・画像の見出し・一覧の添付ファイルを改善しました</h2>
           </div>
-          <p class="update-desc">ポータル Pro for kintone を v1.6.0 にアップデートしました（2026年12月4日）。</p>
+          <p class="update-desc">ポータル Pro for kintone を v1.7.0 にアップデートしました（2026年12月5日）。</p>
           <ul class="update-list">
-            <li><strong>期限のウィジェットを、期限アラートの「行のカード」に対応して改善しました。</strong>テーブルの行ごとに判定するカードの件数を、行の数で出します。候補が500件を超えたときは「＋」と注記が付きます。件数を押すと、該当する行を含むレコードの一覧が開きます。</li>
-            <li><strong>自分の担当のウィジェットを、行ごとの表示に改善しました。</strong>担当の行を1行ずつ「業務種別：登記　期限 12/31　あと10日」の形で出します。押すと、そのレコードが開きます。</li>
-            <li><strong>期限の判定を改善しました。</strong>期限アラート v1.1.0 と同じ判定になり、月末を基準にした期限にも対応しました。英語・中国語にも対応しています。</li>
+            <li><strong>文字の大きさを改善しました。</strong>［特大］を加えました。アプリ名・見出し・数字・札など、画面のすべての文字が、選んだ大きさに合わせて大きくなります。標準の大きさは今までと同じです。</li>
+            <li><strong>画像・バナーの見出しを改善しました。</strong>タイトルを入れると、他のウィジェットと同じ見出しが画像の上に出ます。拠点ごとの画像を並べるときも見分けやすくなります。タイトルを入れないときの表示は変わりません。</li>
+            <li><strong>レコード一覧の添付ファイルを改善しました。</strong>添付ファイルの名前を押すと、レコードの詳細画面またはファイルを開けます。開き方は、設定の［添付ファイルを押したとき］で選びます（既定は詳細画面）。</li>
           </ul>
-          <div class="update-shot">
-            <Picture class="zoomable" src="/images/portal-pro-due-row-tiles.png" alt="期限のウィジェット。テーブルの行ごとの件数と、業務種別の付いた行の一覧" width="1436" height="944" />
-          </div>
-          <div class="update-shot">
-            <Picture class="zoomable" src="/images/portal-pro-due-row-mine.png" alt="自分の担当のウィジェット。担当の行が1行ずつ並ぶ" width="1436" height="944" />
-          </div>
+          {shotOk170('xlarge') && (
+            <div class="update-shot">
+              <Picture class="zoomable" src={SHOTS170.xlarge.file} alt={SHOTS170.xlarge.alt} width={SHOTS170.xlarge.width} height={SHOTS170.xlarge.height} />
+            </div>
+          )}
+          {shotOk170('imageTitle') && (
+            <div class="update-shot">
+              <Picture class="zoomable" src={SHOTS170.imageTitle.file} alt={SHOTS170.imageTitle.alt} width={SHOTS170.imageTitle.width} height={SHOTS170.imageTitle.height} />
+            </div>
+          )}
+          {shotOk170('listFile') && (
+            <div class="update-shot">
+              <Picture class="zoomable" src={SHOTS170.listFile.file} alt={SHOTS170.listFile.alt} width={SHOTS170.listFile.width} height={SHOTS170.listFile.height} />
+            </div>
+          )}
           <p class="update-desc">画像をクリックすると拡大表示します。</p>
-          <p class="update-note">既存ユーザーの方は、最新バージョン（v1.6.0）をダウンロードして kintone のシステム管理 → プラグインから上書きアップロードしてください。そのあと、<strong>設定画面の［ポータル用JS］から PC 用・スマホ用の JS をダウンロードし直し、kintone システム管理の［JavaScript / CSS でカスタマイズ］に登録し直してください。</strong>ポータルの表示はポータル用 JS に入っているため、登録し直すまでは変わりません。行のカードを使うときは、期限アラート v1.1.0 で行のカードを設定し、ポータル Pro 用のコピーを貼り付け直してください。保存済みの画面の設定は、そのまま引き継がれます。</p>
+          <p class="update-note">既存ユーザーの方は、最新バージョン（v1.7.0）をダウンロードして kintone のシステム管理 → プラグインから上書きアップロードしてください。そのあと、<strong>設定画面の［ポータル用JS］から PC 用・スマホ用の JS をダウンロードし直し、kintone システム管理の［JavaScript / CSS でカスタマイズ］に登録し直してください。</strong>ポータルの表示はポータル用 JS に入っているため、登録し直すまでは変わりません。文字の大きさを［標準］以外にしている画面は、今まで変わらなかった文字も大きくなります。保存済みの画面の設定は、そのまま引き継がれます。</p>
         </div>
       </div>
     </section>
@@ -1028,7 +1047,7 @@ const faqJsonLd = {
           <div class="kbp-feature-text">
             <h3 class="kbp-h3">画像・バナーと埋め込み</h3>
             <ul>
-              <li><strong>画像・バナー：</strong>1枚・スライド・ギャラリー・画像＋文章・ロゴの5つの形式。リンク先と掲載期間を、画像ごとに決められます。アップロードした画像は、ブラウザで自動的に圧縮します（JPEG・PNG・GIF・WebP・SVG に対応）。</li>
+              <li><strong>画像・バナー：</strong>1枚・スライド・ギャラリー・画像＋文章・ロゴの5つの形式。リンク先と掲載期間を、画像ごとに決められます。タイトルを入れると、他のウィジェットと同じ見出しが画像の上に出ます（タイトルを入れたときだけ）。アップロードした画像は、ブラウザで自動的に圧縮します（JPEG・PNG・GIF・WebP・SVG に対応）。</li>
               <li><strong>埋め込み（iframe）：</strong>URL または埋め込みコードを貼り付けます。YouTube・Google マップ・Google カレンダー・Google スライド／ドキュメント／スプレッドシート・Looker Studio・Power BI・Microsoft Forms／Google フォーム・同じドメインの kintone の画面を、プリセットから選べます。</li>
               <li>埋め込みは、管理者が登録した許可するドメインの、https のページだけを置けます。埋め込みを拒否するサイトは、新しいタブで開く案内を出します。</li>
             </ul>
@@ -1104,7 +1123,7 @@ const faqJsonLd = {
             <ul>
               <li>色のテーマは12種類。メイン・アクセント・背景の3色から、自由に作ることもできます。</li>
               <li>ウィジェットの見た目は6種類：フラット・カード・枠線・見出し帯・ガラス風・ミニマル。</li>
-              <li>ウィジェットごとに、見出しの色・背景色・文字色・角丸・影・枠線・アイコンを調整できます。画面全体の背景（単色・グラデーション・画像）・間隔・文字サイズも決められます。</li>
+              <li>ウィジェットごとに、見出しの色・背景色・文字色・角丸・影・枠線・アイコンを調整できます。画面全体の背景（単色・グラデーション・画像）・間隔・文字の大きさ（小・標準・大・特大）も決められます。文字の大きさは、アプリ名・見出し・数字・札など、画面のすべての文字に効きます。</li>
               <li>画面が2つ以上あるときのタブは、その画面のメインの色で塗られます（新しいデザイン設定の画面）。</li>
               <li>文字色と背景色の組み合わせが読みにくいときは、警告と修正案を出します（保存は止めません）。</li>
               <li>調整した見た目に名前を付けて「自社スタイル」として保存し、ほかの画面やスペースで使い回せます。</li>
@@ -1229,7 +1248,7 @@ const faqJsonLd = {
         <h3 class="kbp-h3">ウィジェット（23種）</h3>
         <ul class="kbp-list">
           <li>基本：アプリ一覧・ショートカットボタン・お知らせ・リッチテキスト・見出し・画像・リンク集</li>
-          <li>データ：レコード一覧・数値カード・グラフ・ゲージ・進捗バー・ランキング・クロス集計・カレンダー・カウントダウン・新着の流れ・一覧の表示</li>
+          <li>データ：レコード一覧（添付ファイルを押して詳細画面やファイルを開ける）・数値カード・グラフ・ゲージ・進捗バー・ランキング・クロス集計・カレンダー・カウントダウン・新着の流れ・一覧の表示</li>
           <li>業務：自分の担当・クイック入力</li>
           <li>その他：埋め込み（iframe）・時計・日付</li>
         </ul>
@@ -1252,6 +1271,7 @@ const faqJsonLd = {
           <li>スタイル20種・色のテーマ12種・見た目6種・自社スタイルの保存</li>
           <li>細かい調整：見出しの形・ウィジェットの面・余白・アイコンの描き方・数値の強調・新着の印・部署の色・背景の模様</li>
           <li>ページの部品：ヒーロー帯（あいさつ・アプリ検索・重要なお知らせ）・左メニュー・全体の最大幅</li>
+          <li>文字の大きさ：小・標準・大・特大（画面のすべての文字が変わる）</li>
           <li>画面作成ウィザード（ひな形14種）</li>
           <li>文字色と背景色のコントラストの自動チェック</li>
         </ul>
