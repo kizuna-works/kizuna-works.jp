@@ -489,6 +489,7 @@ c:\kizuna-works.jp\
 │   │   │   ├── plugin-quick-search-v1-9-0-update.md # クイックサーチ v1.9.1 アップデートのお知らせ（2026-11-11 15:00・検索対象の項目が多くても検索できる・v1.9.0 の期間の並び順を含む。同日の続けての版上げのため v1.9.0 のお知らせを書き換え・ファイル名は据え置き）
 │   │   │   ├── plugin-quick-search-v1-8-0-update.md # クイックサーチ v1.8.0 アップデートのお知らせ（2026-11-10 14:00・添付ファイルのファイル名で検索）
 │   │   │   ├── plugin-quick-search-v1-7-0-update.md # クイックサーチ v1.7.0 アップデートのお知らせ（2026-10-31 14:00・ユーザー・組織・グループの検索・日本語／英語／中国語（簡体字）に対応）
+│   │   │   ├── dashboard-v1-9-0-update.md  # ダッシュボード v1.9.0 アップデートのお知らせ（グラフで複数の数値を月ごとに積み上げ・カードの条件に「作業者」。2026-12-05）
 │   │   │   ├── dashboard-v1-8-0-update.md  # ダッシュボード v1.8.0 アップデートのお知らせ（ポータル Pro の「一覧の表示」でカードを 1 枚選んで置ける。2026-11-18）
 │   │   │   ├── quick-filter-v120.md             # クイックフィルター v1.2.0 アップデートのお知らせ（2026-10-31 14:10・帯の配色の色の欄に共通カラーパレット）
 │   │   │   ├── summary-bar-v2-5-0-update.md     # 集計サマリーバー v2.5.0 アップデートのお知らせ（2026-10-31 14:20・カードの配色の上書きに共通カラーパレット）
@@ -1256,6 +1257,7 @@ c:\kizuna-works.jp\
 │   │   ├── portal-pro-home / -editor / -applist / -data / -quickinput / -ack / -wizard / -styles / -mobile / -launcher / -config-setup / -config-js .png # 製品ページのスクショ12枚（未撮影・撮影後に置く。1440×900、mobile のみ 750×1334）＋ .webp。portal-pro-style-01〜10.png（1440×900・同じ画面をスタイル S-01〜S-10 で撮影・製品ページ冒頭のスタイル切り替えの画面例）
 │   │   ├── portal-pro-page-hero / -page-search / -magazine / -feed / -templates / -design-axes .png # v1.1.0 の新機能のスクショ6枚（1440×900・UPDATE ボックスと PART 2・3。ヒーロー帯＋左メニュー／ヒーロー検索の候補／お知らせのマガジン／新着の流れ／ひな形14種／細かい調整。撮影後に置く・各 .webp）。portal-pro-styles.png はスタイル20種に差し替え
 │   │   ├── portal-pro-v110-viewembed.png / calendar-view-v2110-01-portal-embed.png / dashboard-v180-01-portal-card.png  # 「一覧の表示」のスクショ3枚（各 UPDATE ボックス用・ポータル Pro 1155×1328／カレンダービュー 1155×768／ダッシュボード 1440×1000・各 .webp と派生画像）
+│   │   ├── dashboard-values-chart-01.png / dashboard-values-config-01.png（＋各 .webp）  # ダッシュボード v1.9.0 UPDATE ボックス：月ごとに売上予定額と売上確定額を積み上げたグラフ／設定画面「複数の数値を並べる」
 │   │   ├── portal-pro-style-11〜20.png / portal-pro-tpl-01〜14.png # v1.1.0 で増えたスタイル10種の見本と、ひな形14種で作ったポータル画面（1440×900・製品ページ「どんなポータルになるか、見てみる」のタブで切り替え）＋ .webp
 │   │   ├── portal-pro-v150-view-select / -device / -side-link .png # v1.5.0 の UPDATE ボックスのスクショ3枚（1280 幅・開く一覧の選択／表示する画面の設定／左メニューのリンク・各 .webp つき）
 │   │   ├── portal-pro-due-row-tiles / -row-mine .png（.webp 併置） # v1.6.0 の UPDATE ボックスのスクショ2枚（1436×944・期限のウィジェットの行のカードの件数と行の見出し付きの上位の行／自分の担当のウィジェットの行ごとの表示）
@@ -1849,7 +1851,8 @@ c:\kizuna-works.jp\
 │   │   ├── kw-dashboard-v1.5.1.zip                                   # ダッシュボード for kintone 配布ファイル（v1.5.1：条件の「いずれも含まない」・選択肢でエラーになる演算子の修正）
 │   │   ├── kw-dashboard-v1.5.0.zip                                   # ダッシュボード for kintone 配布ファイル（v1.5.0：カードごとの条件・日付の条件の修正・共通の広告 v2）
 │   │   ├── kw-dashboard-v1.4.0.zip                                   # ダッシュボード for kintone 配布ファイル（v1.4.0：テーブル（サブテーブル）の集計）
-│   │   ├── kw-dashboard-v1.8.0.zip                                   # ダッシュボード for kintone 配布ファイル（最新・v1.8.0：ポータル Pro の「一覧の表示」でカードを 1 枚選んで置ける・カードの一覧を知らせる）
+│   │   ├── kw-dashboard-v1.8.0.zip                                   # ダッシュボード for kintone 配布ファイル（v1.8.0：ポータル Pro の「一覧の表示」でカードを 1 枚選んで置ける・カードの一覧を知らせる）
+│   │   ├── kw-dashboard-v1.9.0.zip                                   # ダッシュボード for kintone 配布ファイル（最新・v1.9.0：グラフで複数の数値を並べて積み上げ・数値ごとの条件・カードの条件に作業者・大きな設定の分割保存。zip の配置は呼び出し元が行う）
 │   │   ├── kw-drive-connect-v1.0.0.zip                          # ドライブ連携 for kintone 配布ファイル（旧版・参考保管・プレミアム第13弾 初版）
 │   │   ├── kw-drive-connect-v1.0.1.zip                          # ドライブ連携 for kintone 配布ファイル（旧版・v1.0.1：広告 v2 への差し替え＋「バナー非表示」の案内をプレミアム年間サポーター向けに修正）
 │   │   ├── kw-drive-connect-v1.3.0.zip                          # ドライブ連携 for kintone 配布ファイル（旧版・2026-11-15・v1.3.0：多言語〔日英中〕・レコード番号のフィールドコードを変えたアプリでもフォルダ名が正しく付く・広告と設定画面の案内を共通版に）
