@@ -204,6 +204,8 @@ await kintone.api(kintone.api.url('/k/v1/records/status.json', true), 'PUT', {
 
 件数が多いときは、一覧に作業者の列を出して該当者で絞り込み、1件ずつ付け替えます。作業者を自動で決める設定（フィールドで指定する等）にしているなら、元のフィールドの値も後任に直しておかないと、次の段階でまた同じ人に戻ってしまいます。
 
+組織変更や退職のタイミングでは、レコードだけでなくプロセス管理の設定から作業者が外れることもあります。前後の段取りは[kintoneの組織変更・人事異動で管理者がやること](/blog/kintone-soshiki-henkou/)にまとめました。
+
 ## 誰がいつステータスを変えたかを確認する
 
 最後は履歴です。こちらは標準でしっかり残ります。
@@ -291,6 +293,7 @@ KIZUNA Worksでは、kintoneのプロセス管理の設計見直しや、滞留�
 - [kintone承認フローのプラグイン比較](/blog/kintone-shonin-flow-plugin-hikaku/)
 - [kintoneの一括更新の方法とプラグイン比較](/blog/kintone-ikkatsu-koushin/)
 - [kintoneの変更履歴の確認方法](/blog/kintone-henkou-rireki/)
+- [kintoneの組織変更・人事異動で管理者がやること](/blog/kintone-soshiki-henkou/)
 - [kintoneで他のアプリを自動で更新する方法](/blog/kintone-app-renkei/)
 - [ステータス一括実行 for kintone](/plugins/status-bulk-action/)
 - [サイドバー拡張 for kintone](/plugins/sidebar-enhancer/)
