@@ -409,4 +409,8 @@ export const pluginsEn: Record<string, PluginEn> = {
     name: 'Access Permission Checker for kintone',
     summary: 'Preview record screens as another user, department or group without switching accounts. Shows which permission row applied, and detects unreachable rows with how to fix them.',
   },
+  'kw-admin-assist': {
+    name: 'Admin Assist for kintone',
+    summary: 'Find process management assignees that dropped out after a reorganization by comparing recorded past states with today, with an org chart, process flow diagrams and an app list on one screen. Also lists the plugins and JavaScript/CSS customizations in your apps to find ones that need review, and exports app settings documents.',
+  },
 };

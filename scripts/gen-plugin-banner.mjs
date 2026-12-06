@@ -26,6 +26,18 @@ const GOLD = '#c9a961';
 
 /** 定義。iconSide は 'left' | 'right'（既存バナーも左右どちらもある）。 */
 const BANNERS = {
+  'admin-assist': {
+    iconSrc: 'SECRET/kintone_plugin_workspace/kw-admin-assist/kw-admin-assist_icon512.png',
+    iconSide: 'right',
+    catch: ['組織変更のあとの、', '作業者の外れを', '見つける。'],
+    name: '管理者アシスト for kintone',
+    nameSize: 40,
+    bullets: [
+      ['組織図とプロセスの', 'フロー図', 'を1画面で'],
+      ['作業者の', '設定チェック', 'で外れを洗い出す'],
+      ['記録した', '過去と今', 'を比べる']
+    ]
+  },
   'due-alert': {
     iconSrc: 'SECRET/kintone_plugin_workspace/kw-due-alert/kw-due-alert_icon512.png',
     iconSide: 'right',

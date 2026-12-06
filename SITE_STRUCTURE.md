@@ -297,6 +297,8 @@ c:\kizuna-works.jp\
 │   │   │   │   └── index.astro # 【プレミアムプラグイン】期限アラート for kintone 製品ページ（/plugins/due-alert/）v1.1.0（2026-12-04・第24弾）。期限が近い・過ぎたレコードを一覧の色と目印・件数の帯・詳細画面のお知らせと期限タブで知らせる。4つの段階・主な機能・設定4タブ・無料/プレミアム比較・手順・注意・FAQ・SecurityBox・ShareButtons。UPDATE ボックス（v1.1.0：テーブルの行ごとの判定・月末の期限。スクショ2枚）・スクショ10枚掲載（一覧・詳細・設定4タブ・チャットボタン・ブリッジ条件・サイドバー拡張タブ・ポータル Pro ウィジェット）。単品販売なし＝プレミアム年間サポーターに含む
 │   │   │   ├── acl-checker/
 │   │   │   │   └── index.astro # 【プレミアムプラグイン】アクセス権チェッカー for kintone 製品ページ（/plugins/acl-checker/）v1.0.0（2026-12-03・第25弾）。指定したユーザー・組織・グループから見たレコード画面を、ログインし直さず管理者の画面のまま確認する。再現モード・解説モード・見えない理由（設定の行まで）・並び順チェック・アクセス権ビューア・全員の権限・仮想ユーザー・他のプラグインと JavaScript の再現・無料/プレミアム比較表・手順・注意・FAQ・SecurityBox・ShareButtons。UPDATE ボックスなし（初版）。スクショは public/images/acl-checker-shot-01〜05.png。配布 zip は public/downloads/kw-acl-checker-v1.0.0.zip
+│   │   │   ├── admin-assist/
+│   │   │   │   └── index.astro # 【プレミアムプラグイン】管理者アシスト for kintone 製品ページ（/plugins/admin-assist/）v1.0.0（2026-12-06・第26弾・新規）。組織変更や異動のあと、プロセス管理の作業者が外れていないかを、記録した過去と今を比べて見つける。組織図・プロセスのフロー図・アプリ一覧・つながり図・作業者を探す・記録日の比較・作業者の設定チェック・アプリ点検・過去の組織の CSV 取り込み・詳しく記録。無料の範囲とプレミアムの範囲の比較表・FAQ（premium-faqs.ts）・SecurityBox。画面写真は未撮影（ページ内のコメントに予定のファイル名）
 │   │   │   ├── sheet-pro/
 │   │   │   │   └── index.astro # 【KIZUNA Pro プラグイン】シート Pro for kintone 製品ページ（/plugins/sheet-pro/）v1.0.1（2026-11-26・第7弾）。シート編集・エクセル一括貼り付け・コピーアシスト・横並びシートの統合＋Excel の操作・xlsx の取り込みと往復・書き出しのひな形・集計表・ポータル Pro のウィジェット表示。UPDATE ボックスなし（初版）
 │   │   │   ├── layout-pro/
@@ -428,6 +430,7 @@ c:\kizuna-works.jp\
 │   │   │   ├── plugin-due-alert-release.md      # 期限アラート v1.0.0 公開のお知らせ（2026-11-27・プレミアム第24弾）。同日のサイドバー拡張 v1.2.0・KIZUNAブリッジ v2.5.0・ポータル Pro v1.4.0・一覧スタイラー v1.6.3 を1本にまとめた
 │   │   │   ├── plugin-due-alert-v110.md         # 期限アラート v1.1.0 アップデートのお知らせ（2026-12-04・テーブルの行ごとの判定・月末の期限）。v1.0.0 のお知らせは supersededBy で製品ページへ
 │   │   │   ├── plugin-acl-checker-release.md    # アクセス権チェッカー v1.0.0 公開のお知らせ（2026-12-03・プレミアム第25弾）
+│   │   │   ├── plugin-admin-assist-release.md   # 管理者アシスト v1.0.0 公開のお知らせ（2026-12-06・プレミアム第26弾・新規）
 │   │   │   ├── bridge-v240-update.md        # KIZUNAブリッジ v2.4.0 アップデートのお知らせ（2026-11-26・ユーザー・組織・グループの欄に氏名で入れてもログイン名を案内して置き換えられる・ログイン名に空白がある人も1名として入る）
 │   │   │   ├── portal-pro-v170-update.md        # ポータル Pro v1.7.0 アップデートのお知らせ（2026-12-05・文字の大きさに特大・画像のタイトルの見出し・レコード一覧の添付ファイル）
 │   │   │   ├── portal-pro-v160-update.md        # ポータル Pro v1.6.0 アップデートのお知らせ（2026-12-04・期限アラート v1.1.0 の行のカードに対応。同日の v1.5.1〔利用状況の保存処理・［保存して戻る］の修正〕を統合し、v1.5.1 のお知らせは削除）
@@ -1278,6 +1281,22 @@ c:\kizuna-works.jp\
 │   │   ├── acl-checker-icon.png                 # アクセス権チェッカー for kintone アイコン（200×200・製品ページヒーロー・ランキング用）
 │   │   ├── acl-checker-banner.png               # アクセス権チェッカー for kintone 見出しバナー（1200×630・scripts/gen-plugin-banner.mjs acl-checker で生成）
 │   │   ├── acl-checker-shot-01.png / -02 / -03 / -04 / -05.png  # アクセス権チェッカーの画面写真（01 確認中のレコード詳細／02 見えない理由／03 解説モードの一覧／04 確認する人を選ぶダイアログ／05 設定画面）
+│   │   ├── admin-assist-icon.png                # 管理者アシスト for kintone アイコン（200×200）
+│   │   ├── admin-assist-banner.png              # 管理者アシスト for kintone 見出しバナー（1200×630・scripts/gen-plugin-banner.mjs admin-assist で生成・仮。差し替え可）
+│   │   ├── admin-assist-org-chart-01.png        # 管理者アシスト 画面写真（組織図）
+│   │   ├── admin-assist-flow-01.png             # 管理者アシスト 画面写真（プロセスのフロー図）
+│   │   ├── admin-assist-reverse-01.png          # 管理者アシスト 画面写真（作業者を探す）
+│   │   ├── admin-assist-apps-01.png             # 管理者アシスト 画面写真（アプリ一覧）
+│   │   ├── admin-assist-graph-01.png            # 管理者アシスト 画面写真（つながり図）
+│   │   ├── admin-assist-plugins-01.png          # 管理者アシスト 画面写真（「プラグイン」の見直し）
+│   │   ├── admin-assist-plugins-02.png          # 管理者アシスト 画面写真（「プラグイン」のプラグイン一覧）
+│   │   ├── admin-assist-plugins-03.png          # 管理者アシスト 画面写真（「プラグイン」のアプリ別）
+│   │   ├── admin-assist-plugins-04.png          # 管理者アシスト 画面写真（「プラグイン」のカスタマイズ）
+│   │   ├── admin-assist-doc-01.png              # 管理者アシスト 画面写真（［設定書を書き出す］のダイアログ）
+│   │   ├── admin-assist-doc-02.png              # 管理者アシスト 画面写真（書き出した設定書（HTML））
+│   │   ├── admin-assist-compare-01.png          # 管理者アシスト 画面写真（記録日の比較）
+│   │   ├── admin-assist-compare-02.png          # 管理者アシスト 画面写真（設定変更の履歴）
+│   │   ├── admin-assist-check-01.png            # 管理者アシスト 画面写真（作業者の設定チェック）
 │   │   ├── sheet-pro-icon.png                   # シート Pro アイコン（200×200・製品ページヒーロー）
 │   │   ├── layout-pro-banner.png                # レイアウト Pro for kintone 見出しバナー（1200×630・OGP/Pro枠/製品ページ共用）
 │   │   ├── layout-pro-icon.png                  # レイアウト Pro アイコン（200×200・製品ページヒーロー）
