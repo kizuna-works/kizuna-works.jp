@@ -488,6 +488,7 @@ c:\kizuna-works.jp\
 │   │   │   ├── quick-filter-v140.md             # クイックフィルター v1.4.0 アップデートのお知らせ（2026-11-09 22:30・窓ごとの初期値）
 │   │   │   ├── search-pro-v150-update.md        # サーチ Pro v1.5.0 アップデートのお知らせ（2026-11-04 10:10・テーブル内の日付の窓にも期間ボタン）
 │   │   │   ├── dashboard-v1-10-0-update.md  # ダッシュボード v1.10.0 アップデートのお知らせ（積み上げ棒の上に合計を表示・グラフに件数も表示・ボードの見出しを一覧画面に出さない設定。2026-12-06）
+│   │   │   ├── dashboard-v1-11-0-update.md  # ダッシュボード v1.11.0 アップデートのお知らせ（クロス集計表で複数の数値を並べる・行を2段にして小計を出す。2026-12-07）
 │   │   │   ├── quick-filter-v130.md             # クイックフィルター v1.3.0 アップデートのお知らせ（2026-11-04 10:00・テーブル内の日付の窓にも期間ボタン）
 │   │   │   ├── search-pro-v140-update.md        # サーチ Pro v1.4.0 アップデートのお知らせ（2026-10-31 14:30・ユーザー・組織・グループの検索・色の欄に共通カラーパレット）
 │   │   │   ├── plugin-quick-search-v1-9-0-update.md # クイックサーチ v1.9.1 アップデートのお知らせ（2026-11-11 15:00・検索対象の項目が多くても検索できる・v1.9.0 の期間の並び順を含む。同日の続けての版上げのため v1.9.0 のお知らせを書き換え・ファイル名は据え置き）
@@ -1250,6 +1251,7 @@ c:\kizuna-works.jp\
 │   │   ├── bridge-v200-{01,02,03}.png/.webp/-800.webp # KIZUNAブリッジ v2.0.0 UPDATE ボックスのスクショ（01=設定画面・足す行数＋前の行の値・02=足す行の中身［最後の行を写す］・03=ボタン1回で12行になった明細。1440×750／1440×1000）
 │   │   ├── bridge-v140-*-01.png/.webp # KIZUNAブリッジ v1.4.0 のスクショ7枚（date-contract・date-lastmonth・place-grid・duplicate・edit-top・edit-bottom・formula）。製品ページの UPDATE ボックスと guide／formula ページで使用。差し替え時は同名で上書き（元は test/v140/_hp/*.jpg）
 │   │   ├── dashboard-stacktotal-01.png / dashboard-stacktotal-config-01.png（＋各 .webp）  # ダッシュボード v1.10.0 UPDATE ボックス：積み上げ棒の上に合計を表示したグラフ／設定画面「データラベル」の行のチェック（全段テスト後にテスト担当が撮影・配置待ち）
+│   │   ├── dashboard-crosstab-values-01.png / dashboard-crosstab-row2-01.png / dashboard-crosstab-config-01.png（＋各 .webp）  # ダッシュボード v1.11.0 UPDATE ボックス：件数と成約件数を並べたクロス集計表／行2段＋小計／設定画面（未撮影。全段テスト後に撮影・配置。製品ページの該当ブロックは HTML コメントで待機中）
 │   │   ├── kizuna-pro-hero-bg.jpg / .webp           # KIZUNA Pro のヒーロー背景（紺地に金の線・製品ページと特集 /plugins/kizuna-pro/ で共用）
 │   │   ├── kizuna-pro-band-bg.jpg / .webp           # トップの「KIZUNA Pro プラグインシリーズ」帯の背景（Gemini 生成の原本 3168×1344 jpg・配信は 2200px の webp）
 │   │   ├── search-pro-banner.png                # サーチ Pro for kintone 見出しバナー（1200×630・OGP/Pro枠/製品ページ共用）＋ .webp / -800.webp
@@ -1874,7 +1876,8 @@ c:\kizuna-works.jp\
 │   │   ├── kw-dashboard-v1.4.0.zip                                   # ダッシュボード for kintone 配布ファイル（v1.4.0：テーブル（サブテーブル）の集計）
 │   │   ├── kw-dashboard-v1.8.0.zip                                   # ダッシュボード for kintone 配布ファイル（v1.8.0：ポータル Pro の「一覧の表示」でカードを 1 枚選んで置ける・カードの一覧を知らせる）
 │   │   ├── kw-dashboard-v1.9.0.zip                                   # ダッシュボード for kintone 配布ファイル（旧版・v1.9.0：グラフで複数の数値を並べて積み上げ・数値ごとの条件・カードの条件に作業者・大きな設定の分割保存）
-│   │   ├── kw-dashboard-v1.10.0.zip                                  # ダッシュボード for kintone 配布ファイル（最新・v1.10.0：積み上げ棒の上に合計を表示・ボードの見出しを一覧画面に出さない設定・データラベルの 0 の表示。zip の配置は呼び出し元が行う）
+│   │   ├── kw-dashboard-v1.10.0.zip                                  # ダッシュボード for kintone 配布ファイル（旧版・v1.10.0：積み上げ棒の上に合計を表示・ボードの見出しを一覧画面に出さない設定・データラベルの 0 の表示。zip の配置は呼び出し元が行う）
+│   │   ├── kw-dashboard-v1.11.0.zip                                  # ダッシュボード for kintone 配布ファイル（最新・v1.11.0：クロス集計表の複数の数値を並べる・行項目2。zip の配置は呼び出し元が行う。v1.10.0 は旧版）
 │   │   ├── kw-drive-connect-v1.0.0.zip                          # ドライブ連携 for kintone 配布ファイル（旧版・参考保管・プレミアム第13弾 初版）
 │   │   ├── kw-drive-connect-v1.0.1.zip                          # ドライブ連携 for kintone 配布ファイル（旧版・v1.0.1：広告 v2 への差し替え＋「バナー非表示」の案内をプレミアム年間サポーター向けに修正）
 │   │   ├── kw-drive-connect-v1.3.0.zip                          # ドライブ連携 for kintone 配布ファイル（旧版・2026-11-15・v1.3.0：多言語〔日英中〕・レコード番号のフィールドコードを変えたアプリでもフォルダ名が正しく付く・広告と設定画面の案内を共通版に）
