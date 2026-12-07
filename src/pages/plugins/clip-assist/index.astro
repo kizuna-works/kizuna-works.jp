@@ -57,10 +57,10 @@ import HeroSubBadges from '../../../components/HeroSubBadges.astro';
           "name": "コピーアシスト for kintone",
           "applicationCategory": "BusinessApplication",
           "operatingSystem": "Web (kintone)",
-          "softwareVersion": "1.1.0",
-          "dateModified": "2026-11-09",
+          "softwareVersion": "1.1.1",
+          "dateModified": "2026-12-08",
           "url": "https://kizuna-works.jp/plugins/clip-assist/",
-          "downloadUrl": "https://kizuna-works.jp/downloads/kw-clip-assist-v1.1.0.zip",
+          "downloadUrl": "https://kizuna-works.jp/downloads/kw-clip-assist-v1.1.1.zip",
           "image": "https://kizuna-works.jp/images/clip-assist-banner.png",
           "offers": {
             "@type": "Offer",
@@ -78,7 +78,7 @@ import HeroSubBadges from '../../../components/HeroSubBadges.astro';
           },
           "featureList": [
             "レコード一覧のツールバーから「選択した行」「表示中のレコード」「絞り込み結果の全件」を表としてコピー（列は一覧の表示列をそのまま使用）",
-            "レコード詳細画面でフィールドにマウスを重ねると出るアイコンから、その値だけをコピー",
+            "レコード詳細画面でフィールドにマウスを重ねると出るアイコンから、その値だけをコピー（複数行テキスト・リッチエディターの改行は、メモ帳やチャットに貼っても保たれる）",
             "レコードの全項目を縦（項目名×値の2列）または横（見出し行＋値の1行）でコピー。見出し行の有無も選択可能",
             "サブテーブルの明細を、テーブル見出し横のボタンから行×列の表としてコピー",
             "Excel では数値は数値・日付は日付として入り、そのまま合計・並べ替えができる（電話番号の先頭ゼロ、18桁の番号は文字列として保持）",
@@ -737,8 +737,58 @@ import HeroSubBadges from '../../../components/HeroSubBadges.astro';
       line-height: 1.8;
       color: var(--color-text);
     }
+    /* Update box (version highlight) */
+    .update-box {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--color-white);
+      border: 1px solid var(--color-gray-light);
+      border-left: 5px solid var(--color-green);
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      padding: 32px 32px 36px;
+    }
+    .update-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .update-tag {
+      background-color: var(--color-green);
+      color: var(--color-white);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .update-title {
+      color: var(--color-navy);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 0;
+    }
+    .update-desc {
+      color: var(--color-text);
+      font-size: 15px;
+      line-height: 1.8;
+      margin: 0 0 24px;
+    }
+    .update-desc strong { color: var(--color-navy); }
+    .update-note {
+      color: var(--color-text-light);
+      font-size: 13px;
+      line-height: 1.7;
+      margin: 18px 0 0;
+    }
     @media (max-width: 768px) {
       .dest-grid { grid-template-columns: 1fr; }
+      .update-box { padding: 24px 20px 28px; }
+      .update-title { font-size: 17px; }
     }
   </style>
 
@@ -756,12 +806,27 @@ import HeroSubBadges from '../../../components/HeroSubBadges.astro';
       />
       <div>
         <span class="hero-badge">無料配布中</span>
-        <span class="hero-version">v1.1.0</span>
+        <span class="hero-version">v1.1.1</span>
       </div>
       <HeroSubBadges pluginId="kw-clip-assist" />
       <h1 class="hero-title">コピーアシスト for kintone</h1>
       <p class="hero-copy">コピーアシスト for kintone は、<strong>レコードの値を、貼り付け先に合った形でクリップボードへ書き出す</strong>プラグインです。一覧では<strong>選択した行・表示中・絞り込み結果の全件</strong>を表として、詳細画面では<strong>フィールド1つ・レコードの全項目・サブテーブルの明細</strong>を、それぞれボタン1つでコピーします。Excel に貼れば<strong>金額は数値・日付は日付</strong>として入るのでそのまま合計でき、<strong>電話番号の先頭ゼロや18桁の番号も崩れません</strong>。</p>
-      <HeroDownload href="/downloads/kw-clip-assist-v1.1.0.zip" />
+      <HeroDownload href="/downloads/kw-clip-assist-v1.1.1.zip" />
+    </section>
+
+    <!-- Update Info (v1.1.1) -->
+    <section class="section-wrapper fade-in">
+      <div class="update-box">
+        <div class="update-head">
+          <span class="update-tag">UPDATE</span>
+          <h2 class="update-title">v1.1.1：詳細画面のフィールドのコピーで、改行を保つようにしました</h2>
+        </div>
+        <p class="update-desc">コピーアシスト for kintone を v1.1.1 にアップデートしました（2026年12月8日）。</p>
+        <p class="update-desc"><strong>複数行テキスト・リッチエディターの改行を残すようにしました。</strong>詳細画面のフィールドのコピー（📋）で、メモ帳やチャットに貼っても改行が保たれます。Excel はこれまでどおり、1つのセルの中で改行されます。</p>
+        <p class="update-note">一覧の表コピー・レコードの全項目・サブテーブルの明細は、列がずれないよう、これまでどおり改行を半角スペースにして1行にまとめます。</p>
+        <p class="update-desc" style="margin-top:18px;"><strong>そのほかにも改善しました。</strong>クリップボードへの書き込みがブラウザに拒否されたとき、手動でコピーする欄へ確実に切り替わります。設定の保存前チェックは、日本語の多い設定でも上限を超える前に案内します。</p>
+        <p class="update-note">既存ユーザーの方は、最新バージョン（v1.1.1）をダウンロードして kintone のシステム管理 → プラグインから上書きアップロードするだけで適用できます。設定はそのまま引き継がれます。</p>
+      </div>
     </section>
 
     <!-- Problem Section -->
@@ -834,12 +899,12 @@ import HeroSubBadges from '../../../components/HeroSubBadges.astro';
         </div>
         <div class="dest-card">
           <strong>メール / チャット / メモ帳に貼ると</strong>
-          <p><strong>タブ区切りのテキスト</strong>になります。改行は半角スペースにそろえて1行に収めます。</p>
+          <p><strong>タブ区切りのテキスト</strong>になります。フィールド単位のコピーは改行を保ち、一覧・レコード全項目・明細のコピーは、列がずれないよう改行を半角スペースにして1行に収めます。</p>
         </div>
       </div>
       <ul class="feature-list" style="max-width:900px;margin:0 auto;">
         <li><span><strong>一覧から複数レコードを表としてコピー</strong> — 選択した行／表示中のレコード／絞り込み結果の全件から選べます。</span></li>
-        <li><span><strong>詳細画面でフィールドを1つだけコピー</strong> — 値にマウスを重ねると右端にアイコンが出ます。電話番号や住所を1つだけチャットへ貼りたいときに。</span></li>
+        <li><span><strong>詳細画面でフィールドを1つだけコピー</strong> — 値にマウスを重ねると右端にアイコンが出ます。電話番号や住所を1つだけチャットへ貼りたいときに。複数行テキスト・リッチエディターの改行は、メモ帳やチャットに貼っても保たれます。</span></li>
         <li><span><strong>レコードの全項目をコピー</strong> — <strong>縦</strong>（項目名 × 値の2列）ならメールや Word に貼って1件分のカードに、<strong>横</strong>（見出し行＋値の1行）なら Excel の一覧に1件ずつ足していけます。</span></li>
         <li><span><strong>サブテーブルの明細をコピー</strong> — テーブルの見出し横のボタンから、その表を行 × 列でコピーします。テーブルが複数あっても、押したテーブルの内容だけが出ます。</span></li>
         <li><span><strong>値は「貼り付け先で使える形」に整えます</strong> — チェックボックスは選択肢の定義順で <code>重要, 至急</code>、ユーザー選択は表示名、リッチエディターは文字だけ、添付ファイルはファイル名だけ。画面に見えているままではなく、貼った先で扱える形に直します。</span></li>
@@ -945,7 +1010,7 @@ import HeroSubBadges from '../../../components/HeroSubBadges.astro';
       <h2 class="section-title">インストール手順</h2>
       <p class="section-subtitle">PC 版のレコード一覧・詳細画面で動作します。設定にはアプリの管理権限が必要です。</p>
       <ol class="steps-list">
-        <li><span>「プランについて」セクションのダウンロードボタンから <code>kw-clip-assist-v1.1.0.zip</code> をダウンロード</span></li>
+        <li><span>「プランについて」セクションのダウンロードボタンから <code>kw-clip-assist-v1.1.1.zip</code> をダウンロード</span></li>
         <li><span>kintone の<strong>システム管理 → プラグイン</strong>を開き、「読み込む」ボタンから ZIP をアップロード</span></li>
         <li><span>使用するアプリの<strong>アプリ設定 → プラグイン</strong>で「コピーアシスト for kintone」を追加</span></li>
         <li><span>プラグイン設定画面を開き、<strong>そのまま「保存」</strong>を押します（初期設定で一覧・詳細の全機能が有効です）</span></li>
@@ -974,7 +1039,7 @@ import HeroSubBadges from '../../../components/HeroSubBadges.astro';
               <li>✅ 利用期限なし・いつまでも無料</li>
               <li>✅ 設定画面・レコード画面に控えめな広告エリア表示あり</li>
             </ul>
-            <a href="/downloads/kw-clip-assist-v1.1.0.zip" download class="btn-primary" id="btn-download">無料でダウンロード</a>
+            <a href="/downloads/kw-clip-assist-v1.1.1.zip" download class="btn-primary" id="btn-download">無料でダウンロード</a>
           </div>
           <SupporterPlanCard pluginId="kw-clip-assist" />
         <PremiumPlanCard />
@@ -1130,10 +1195,10 @@ import HeroSubBadges from '../../../components/HeroSubBadges.astro';
         dlBtn.addEventListener('click', () => {
           if (typeof gtag === 'function') {
             gtag('event', 'file_download', {
-              file_name: 'kw-clip-assist-v1.1.0.zip',
+              file_name: 'kw-clip-assist-v1.1.1.zip',
               file_extension: 'zip',
               link_text: '無料でダウンロード',
-              link_url: '/downloads/kw-clip-assist-v1.1.0.zip'
+              link_url: '/downloads/kw-clip-assist-v1.1.1.zip'
             });
           }
         });
