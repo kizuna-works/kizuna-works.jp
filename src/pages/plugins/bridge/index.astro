@@ -11,10 +11,10 @@ import type { Plugin } from '../../../data/plugins';
 import { PREMIUM_PLAN, PRO_SET_PLAN, PRO_ADDON, yen } from '../../../data/pricing';
 import HeroSubBadges from '../../../components/HeroSubBadges.astro';
 
-const VERSION = '2.5.3';
+const VERSION = '2.6.0';
 const ZIP = `/downloads/kw-bridge-v${VERSION}.zip`;
 const PAGE_URL = 'https://kizuna-works.jp/plugins/bridge/';
-const DATE_MODIFIED = '2026-12-01';
+const DATE_MODIFIED = '2026-12-08';
 
 // Partner overview. The partner products themselves come from plugins.ts (`bridge`
 // field); this map adds, per product, which way it works with the bridge and what
@@ -246,7 +246,7 @@ const faqJsonLd = {
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'kintone',
           // Literal on purpose: scripts/check-plugin-summaries.mjs reads it as text. Keep equal to VERSION.
-          "softwareVersion": "2.5.3",
+          "softwareVersion": "2.6.0",
           dateModified: DATE_MODIFIED,
           url: PAGE_URL,
           downloadUrl: `https://kizuna-works.jp${ZIP}`,
@@ -603,20 +603,22 @@ const faqJsonLd = {
       <p class="kbp-hero-note">ご利用には、プレミアム年間サポーターと KIZUNA Pro 拡張パックのご契約が必要です。ご契約が確認できるまで、設定画面にはご契約の案内だけが表示されます。<strong>30日間無料で試せます</strong>（未契約の方はプレミアムの無料体験に含まれます。プレミアム契約中の方は拡張パックだけを試せます）。</p>
     </section>
 
-    <!-- Update Info (v2.5.3) -->
+    <!-- Update Info (v2.6.0) -->
     <section class="kbp-section">
       <div class="update-box">
         <div class="update-head">
           <span class="update-tag">UPDATE</span>
-          <h2 class="update-title">v2.5.3：「作業者以外でも実行できるアクション」で実行できるユーザーを指定していないときも、他のアプリのステータスを進めるようにしました</h2>
+          <h2 class="update-title">v2.6.0：条件の「操作している人」で、「のどれでもない」を選べるように改善しました</h2>
         </div>
-        <p class="update-desc">KIZUNAブリッジ for kintone を v2.5.3 にアップデートしました（2026年12月2日）。</p>
-        <p class="update-desc">他のアプリのステータスを進めるルールで、相手のアクションが［作業者以外でも実行できる］で、実行できるユーザーを指定していないとき（kintone ではレコードを閲覧できる人全員が実行できます）は、作業者でない人の操作でも、kintone の設定どおりステータスを進めます。v2.5.2 では、この場合も作業者でないとして止めていました。</p>
-        <p class="update-desc">以下は v2.5.2（2026年12月1日）の改善です。</p>
-        <p class="update-desc"><strong>作業者でない人が操作したときは、実行の前に分かるようになりました。</strong>他のアプリのステータスを進めるルールで、操作した人が相手のレコードの作業者でないとき（相手のアクションの［作業者以外でも実行できる］の実行できるユーザーにも入っていないとき）は、元のアクションや保存を実行する前に分かります。［今のステータスで実行できないとき］の設定どおり、止めるか、何もしないで理由をお知らせします。ルールを試す・あとから流す・一覧のボタンでも、同じ理由が表示されます。</p>
-        <p class="update-desc"><strong>あとから流すで、条件の足りないルールに注意が出るようになりました。</strong>ステータスの条件が無い「アクションを実行した後」のルールは、アクションをしていないレコードにも当たります。一覧のルール名の後ろに、その旨と絞り込みの方法が表示されます。</p>
-        <p class="update-desc"><strong>タブなどで最初は隠れている欄の横に置いたボタンが、表示されたときに正しい位置に出るようになりました。</strong>隣の入力欄の高さにそろい、右隣の欄と重なるときは下に回ります。</p>
-        <p class="update-desc">設定の形は変わりません。これまでの設定がそのまま使えます。</p>
+        <p class="update-desc">KIZUNAブリッジ for kintone を v2.6.0 にアップデートしました（2026年12月8日）。</p>
+        <p class="update-desc"><strong>「操作している人 が ○○ のどれでもない」を条件にできるようになりました。</strong>たとえば、管理者以外のときだけレコードの削除を止める、といったルールを、管理者のログイン名を入れるだけで作れます。これまでは、管理者以外の人を 1 人ずつ並べる必要がありました。ユーザー選択フィールドや作業者の条件でも、［のどれでもない］を選べます。</p>
+        <div class="update-shot">
+          <Picture src="/images/bridge-v260-01.png" alt="KIZUNAブリッジの設定画面のルールの編集欄。レコードを削除する前に、操作している人が管理者のどれでもないときはエラーを出して止める、という条件と動作が設定されている" width="759" height="892" class="zoomable" />
+          <p class="zoom-hint">画像をクリックすると拡大表示します</p>
+        </div>
+        <p class="update-desc"><strong>「操作している人」の比べ方を、［のどれか］と［のどれでもない］の 2 つに整理しました。</strong>以前の版で保存したルールは、そのまま今までどおり動きます。</p>
+        <p class="update-desc"><strong>「操作している人の組織・グループ が ○○ のどれでもない」の判定を改善しました。</strong>所属が 2 つ以上ある人でも、指定した組織・グループのどれにも入っていないときだけ当てはまります。</p>
+        <p class="update-desc">設定の形は変わりません。v2.5.3 の設定がそのまま使えます。</p>
         <p class="update-note">既存ユーザーの方は、最新版をダウンロードして kintone のシステム管理 → プラグインから上書きアップロードするだけで適用できます。アプリに保存済みのルールはそのまま引き継がれます。</p>
       </div>
     </section>
