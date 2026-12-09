@@ -7,10 +7,10 @@ import { plugins, premiumPlugins } from '../../../data/plugins';
 import { PREMIUM_PLAN, PRO_SET_PLAN, PRO_ADDON, yen } from '../../../data/pricing';
 import HeroSubBadges from '../../../components/HeroSubBadges.astro';
 
-const VERSION = '1.8.1';
+const VERSION = '1.9.0';
 const ZIP = `/downloads/kw-lookup-pro-v${VERSION}.zip`;
 const PAGE_URL = 'https://kizuna-works.jp/plugins/lookup-pro/';
-const DATE_MODIFIED = '2026-11-30';
+const DATE_MODIFIED = '2026-12-09';
 
 // The five single products this one bundles. Cards are built from plugins.ts so names and slugs never drift.
 const singleOf = (id: string) => {
@@ -82,6 +82,10 @@ const faqs: { q: string; a: string }[] = [
     q: 'ゲストスペースのアプリでも使えますか？',
     a: '使えます。',
   },
+  {
+    q: '候補を選んだのに値が取得されず、kintone の選択画面が開くのはなぜですか？',
+    a: '参照先に、選んだ値と同じ値のレコードが複数ある、または選んだ値を一部に含む別の値のレコードがあるためです。kintone の取得は、値の部分一致でレコードを数え、ルックアップの絞り込みの初期設定で除外したレコードも数えます。2 件以上あると、プラグインからは取得させられません。そのため、取得されなかったときは kintone の選択画面を自動で開きます（v1.9.0）。その値とルックアップの絞り込みの初期設定で絞った候補から、1 件を選ぶと取得できます。閉じてしまったときは、入力欄の下の案内の［選択画面を開く］で開き直せます。ほかの値と重ならない値では出ません。',
+  },
 ];
 const faqJsonLd = {
   '@context': 'https://schema.org',
@@ -97,7 +101,7 @@ const faqJsonLd = {
 <Layout
   heroBg="/images/kizuna-pro-hero-bg.webp"
   title="ルックアップ Pro for kintone｜入力・絞り込み・登録・自動反映を1つに | KIZUNA Works"
-  description="ルックアップ Pro for kintone は、ルックアップの入力中の候補表示・候補の絞り込み・マスターのその場登録・フリールックアップ・マスター更新の自動反映を1つにまとめた KIZUNA Pro プラグイン。欄ごとの一覧とまとめて設定、取得元のテーブルの行を写すテーブルのコピー、日本語・英語・中国語（簡体字）の表示にも対応します。参照先に名前が重なるレコードがあって値を取得できなかったときは、入力欄の下に案内を出します。"
+  description="ルックアップ Pro for kintone は、ルックアップの入力中の候補表示・候補の絞り込み・マスターのその場登録・フリールックアップ・マスター更新の自動反映を1つにまとめた KIZUNA Pro プラグイン。欄ごとの一覧とまとめて設定、取得元のテーブルの行を写すテーブルのコピー、日本語・英語・中国語（簡体字）の表示にも対応します。参照先に名前が重なるレコードがあって値を取得できなかったときは、kintone の選択画面を自動で開きます。"
   ogTitle="ルックアップ Pro for kintone｜入力・絞り込み・登録・自動反映を1つに | KIZUNA Works"
   ogDescription="ルックアップサジェスト・ルックアップ絞り込み・ルックアップ新規登録・フリールックアップ・ルックアップ自動同期の5機能を1つに統合。欄ごとの一覧・まとめて設定・取得元の更新のお知らせ・テーブルのコピー、機能ごとに「使う」の選択、日本語・英語・中国語（簡体字）の表示に対応する KIZUNA Pro プラグインです。"
   ogType="website"
@@ -133,7 +137,7 @@ const faqJsonLd = {
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'kintone',
           // Literal on purpose: scripts/check-plugin-summaries.mjs reads it as text. Keep equal to VERSION.
-          "softwareVersion": "1.8.1",
+          "softwareVersion": "1.9.0",
           dateModified: DATE_MODIFIED,
           url: PAGE_URL,
           downloadUrl: `https://kizuna-works.jp${ZIP}`,
@@ -172,7 +176,7 @@ const faqJsonLd = {
             'これまでのプラグインの設定を読み込んで引き継ぐ',
             '機能ごとに「使う」を選べる：使わない機能はレコード画面に何も出さず、保存済みの設定は残る。［この機能の設定を消す］で機能ごとに設定を消せる',
             '絞り込みの比べ方：ユーザー・組織・グループ選択を条件に使うとき、取得元と「コード」で比べるか「名前」で比べるかを選べる',
-            '値を取得できなかったときの案内：参照先に名前が重なるレコードが 2 件以上あり、kintone が値を取得しなかったとき、入力欄の下に案内を出す',
+            '値を取得できなかったときの選択画面：参照先に名前が重なるレコードが 2 件以上あり、kintone が値を取得しなかったとき、kintone の選択画面を自動で開く',
             '多言語：kintone のユーザーの言語設定に合わせて、日本語・英語・中国語（簡体字）で表示',
             'ゲストスペースのアプリに対応',
           ],
@@ -469,7 +473,7 @@ const faqJsonLd = {
       <HeroSubBadges pluginId="kw-lookup-pro" />
       <h1 class="kbp-hero-title">ルックアップ Pro for kintone</h1>
       <p class="kbp-tagline">ルックアップの入力・絞り込み・登録・自動反映を、1つのプラグインで。</p>
-      <p class="kbp-sub">ルックアップ Pro for kintone は、<strong>ルックアップの入力中の候補表示・候補の絞り込み・マスターのその場登録・フリールックアップ・マスター更新の自動反映を1つにまとめた</strong> kintone プラグインです。5つの機能が、<strong>1つの設定画面</strong>で扱えます。欄ごとの一覧やまとめて設定など、Pro だけの機能も加わります。参照先に名前が重なるレコードがあって値を取得できなかったときは、入力欄の下に案内を出します。</p>
+      <p class="kbp-sub">ルックアップ Pro for kintone は、<strong>ルックアップの入力中の候補表示・候補の絞り込み・マスターのその場登録・フリールックアップ・マスター更新の自動反映を1つにまとめた</strong> kintone プラグインです。5つの機能が、<strong>1つの設定画面</strong>で扱えます。欄ごとの一覧やまとめて設定など、Pro だけの機能も加わります。参照先に名前が重なるレコードがあって値を取得できなかったときは、kintone の選択画面を自動で開きます。</p>
       <div class="kbp-pillars">
         <a class="kbp-pillar" href="#pro-list"><span class="kbp-pillar-no">POINT 1</span><span class="kbp-pillar-name">欄ごとの一覧とまとめて設定</span><span class="kbp-pillar-desc">欄ごとの設定と見直しが必要な設定を1つの表で確かめ、まとめて設定</span></a>
         <a class="kbp-pillar" href="#pro-carry"><span class="kbp-pillar-no">POINT 2</span><span class="kbp-pillar-name">条件の引き継ぎと更新のお知らせ</span><span class="kbp-pillar-desc">絞り込みの条件をその場登録へ。フリールックアップの取得元の更新も知らせる</span></a>
@@ -483,27 +487,32 @@ const faqJsonLd = {
       <p class="kbp-hero-note">ご利用には、プレミアム年間サポーターと KIZUNA Pro 拡張パックのご契約が必要です。ご契約が確認できるまで、設定画面にはご契約の案内だけが表示されます。<strong>30日間無料で試せます</strong>（未契約の方はプレミアムの無料体験に含まれます。プレミアム契約中の方は拡張パックだけを試せます）。</p>
     </section>
 
-    <!-- Update Info (v1.8.0) -->
+    <!-- Update Info (v1.9.0) -->
     <section class="kbp-section">
       <div class="kbp-wrap">
         <div class="update-box">
           <div class="update-head">
             <span class="update-tag">UPDATE</span>
-            <h2 class="update-title">v1.8.0：値を取得できなかったときに、入力欄の下に案内が出るようになりました</h2>
+            <h2 class="update-title">v1.9.0：値を取得できなかったときに、kintone の選択画面が自動で開くようになりました</h2>
           </div>
-          <p class="update-desc">ルックアップ Pro for kintone を v1.8.0 にアップデートしました。</p>
-          <p class="update-desc">ルックアップサジェスト v3.7.0 とルックアップ絞り込み v1.6.0 を取り込みました。あわせて、設定画面の枠の見え方を見やすくしました。</p>
-          <h3 class="kbp-h3">ルックアップの取得を、分かりやすく改善しました</h3>
+          <p class="update-desc">ルックアップ Pro for kintone を v1.9.0 にアップデートしました。</p>
+          <p class="update-desc">ルックアップサジェスト v3.8.0 とルックアップ絞り込み v1.7.0 を取り込みました。</p>
+          <h3 class="kbp-h3">ルックアップの取得を、さらに分かりやすく改善しました</h3>
           <ul class="update-list">
-            <li><strong>値を取得できなかったときに、入力欄の下に案内を出します。</strong>参照先に、選んだ値を名前の一部に含む別のレコードが 2 件以上あると、kintone の標準では何も取得されません（例：「月末締め翌月末払い」と「紹介先入金後、月末締め翌月末払い」）。絞り込みで候補から外していても同じです。これまでは何も表示されず、保存したときに初めて「[取得]を押し、参照先からデータを取得してください。」と止まっていました。</li>
-            <li><strong>案内は、取得できたとき、または値を消したときに消えます。</strong>名前が重ならない値では出ません。</li>
-            <li><strong>日本語・英語・中国語に対応しています。</strong>パソコンでもスマートフォンでも同じです。</li>
+            <li><strong>値を取得できなかったとき、kintone の選択画面が自動で開きます。</strong>参照先に、選んだ値と同じ値のレコードが複数ある、または選んだ値を一部に含む別の値のレコードがあると、kintone の標準では何も取得されません（例：「A-100」と「A-1001」）。絞り込みで候補から外していても同じです。選択画面には、その値とルックアップの絞り込みの初期設定で絞った候補が出ます。1 件を選ぶと取得できます。</li>
+            <li><strong>案内の文言を分かりやすくしました。</strong>選択画面を閉じてしまったときは、入力欄の下の案内の［選択画面を開く］から開き直せます。</li>
+            <li><strong>ほかの値と重ならない値では、選択画面も案内も出ません。</strong></li>
           </ul>
           <figure class="update-shot">
-            <p class="shot-label">値を取得できなかったときの案内</p>
-            <Picture src="/images/lookup-pro-v180-01.png" alt="レコードの編集画面。取引先のルックアップの入力欄の下に「月末締め翌月末払い」に該当するレコードが複数あるため値を取得できなかったことと、参照先を確認する案内が表示されている" width="800" height="533" class="zoomable" />
+            <p class="shot-label">取得できなかったとき、kintone の選択画面が自動で開く</p>
+            <Picture src="/images/lookup-filter-update-1.7.0-01.png" alt="参照先に同じ値のレコードが複数あり取得できなかったとき、kintone 標準の選択画面が自動で開き、製造番号 M-2024-017 の候補（絞り込みで終了分を除いた 1 件）が表示されている画面" width="1920" height="878" class="zoomable" />
           </figure>
-          <p class="update-note">既存ユーザーの方は、最新バージョン（v1.8.0）をダウンロードして kintone のシステム管理 → プラグインから上書きアップロードするだけで適用できます。保存済みの設定は、そのまま引き継がれます。</p>
+          <figure class="update-shot">
+            <p class="shot-label">選択画面を閉じても、案内の［選択画面を開く］から開き直せる</p>
+            <Picture src="/images/lookup-filter-update-1.7.0-02.png" alt="選択画面を閉じたあと、入力欄の下に「「M-2024-017」に該当するレコードが複数あるため、自動では取得できませんでした」という案内と［選択画面を開く］ボタンが表示されている画面" width="1920" height="878" class="zoomable" />
+            <p class="zoom-hint">画像をクリックすると拡大表示します</p>
+          </figure>
+          <p class="update-note">既存ユーザーの方は、最新バージョン（v1.9.0）をダウンロードして kintone のシステム管理 → プラグインから上書きアップロードするだけで適用できます。保存済みの設定は、そのまま引き継がれます。</p>
         </div>
       </div>
     </section>
@@ -578,7 +587,7 @@ const faqJsonLd = {
               <li>スマートフォンでは、テーブルの外のルックアップに使えます。</li>
               <li>先に選んだ値と、あとから変えた条件が食い違わないよう、値を自動でクリアするか、保存時に止めるかを選べます。</li>
               <li>条件に、作業者（プロセス管理）を［ログインユーザー］または［本人］で指定できます。</li>
-              <li>参照先に、選んだ値を名前の一部に含む別のレコードが 2 件以上あって kintone が値を取得しなかったときは、入力欄の下に案内を出します（絞り込みで候補から外したレコードも同じです）。</li>
+              <li>参照先に、選んだ値を一部に含む別の値のレコードが 2 件以上あって kintone が値を取得しなかったときは、kintone の選択画面が自動で開きます（絞り込みで候補から外したレコードも同じです）。</li>
             </ul>
           </div>
           <figure class="kbp-shot">
@@ -908,6 +917,7 @@ const faqJsonLd = {
             <li>フリールックアップの取得元の更新のお知らせと、フリールックアップからのテーブルのコピーは、もとのフリールックアップが有効で設定済みのあいだは動きません。もとのプラグインを無効にするか外してください。</li>
             <li>プラグインの設定は「丸ごと保存」する仕組みのため、<strong>設定画面を2つ同時に開いて保存すると片方の変更が失われます</strong>。1つずつ保存してください。</li>
             <li>アプリからプラグインを<strong>「利用を解除」すると設定が破棄されます</strong>。一時的に止めたいだけのときは「無効にする」をお使いください。</li>
+            <li><strong>取得できないレコードがあります。</strong>kintone の取得は、値の部分一致でレコードを数え、ルックアップの絞り込みの初期設定で除外したレコードも数えます。同じ値のレコードが参照先に複数ある、または別の値がその値を一部に含むと、プラグインからは取得させられません。その場合は kintone の選択画面が自動で開くので、1 件を選んでください。</li>
             <li>本プラグインはサイボウズ社の製品ではありません。kintone はサイボウズ株式会社の登録商標です。</li>
             <li>推奨ブラウザは Google Chrome / Microsoft Edge です。</li>
             <li>本プラグインの利用により生じた損害について、当社は責任を負いかねます。配布 zip に秘密鍵（ppk）は含まれません。</li>
