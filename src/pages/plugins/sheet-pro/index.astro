@@ -7,10 +7,10 @@ import { plugins, premiumPlugins } from '../../../data/plugins';
 import { PREMIUM_PLAN, PRO_SET_PLAN, PRO_ADDON, yen } from '../../../data/pricing';
 import HeroSubBadges from '../../../components/HeroSubBadges.astro';
 
-const VERSION = '1.0.2';
+const VERSION = '1.1.0';
 const ZIP = `/downloads/kw-sheet-pro-v${VERSION}.zip`;
 const PAGE_URL = 'https://kizuna-works.jp/plugins/sheet-pro/';
-const DATE_MODIFIED = '2026-12-08';
+const DATE_MODIFIED = '2026-12-10';
 
 // The four products this one bundles. Search both free and premium lists,
 // and fail the build on a missing id instead of silently dropping the card.
@@ -134,7 +134,7 @@ const faqJsonLd = {
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'kintone',
           // Literal on purpose: scripts/check-plugin-summaries.mjs reads it as text. Keep equal to VERSION.
-          "softwareVersion": "1.0.2",
+          "softwareVersion": "1.1.0",
           dateModified: DATE_MODIFIED,
           url: PAGE_URL,
           downloadUrl: `https://kizuna-works.jp${ZIP}`,
@@ -157,11 +157,12 @@ const faqJsonLd = {
               description: 'プレミアム年間サポーターに追加するプラン（年額）。',
             },
           ],
-          description: 'シート Pro for kintone は、kintone のレコード一覧を Excel と同じ操作で使えるプラグイン。範囲の選択・範囲のコピーと貼り付け・打ち始めで上書き・日付や時刻の略記の読み替え・フィル・行の追加と削除（削除の前に控えの Excel を保存できる）・右クリックのメニュー・検索と置換・複数列の並べ替え・列幅の自動調整・集計行・計算列・シートの見出し・セルのメモに対応する。Excel ファイル（xlsx）の取り込みは、一覧形式・見出し 2 段・テーブル付き・注文書などの定型の Excel に対応し、列の自動対応づけ・取り込む前の確認・取り込みの履歴アプリを備える。書き出したファイルを Excel で直して戻すと、変わったセルだけを更新する。書き出しのひな形では、列・見出し・書式・テーブルの出し方（行を展開・別のシート・横に並べる）・戻せる形・出せる人を決められる。集計表は、行×列×値で集計し、日付を年・四半期・月・週・日にまとめ、セルを押すと絞り込んだ一覧が開く。シート編集・エクセル一括貼り付け・コピーアシスト・横並びシートの 4 つの機能も 1 つの設定画面で使える。ポータル Pro の「一覧の埋め込み」ウィジェットにシートを表示できる。Excel ファイルはブラウザの中だけで読み、外部へ送信しない。kintone のユーザーの言語設定に合わせて、日本語・英語・中国語（簡体字）で表示する。使う機能は機能ごとに選べる。',
+          description: 'シート Pro for kintone は、kintone のレコード一覧を Excel と同じ操作で使えるプラグイン。範囲の選択・範囲のコピーと貼り付け・打ち始めで上書き・日付や時刻の略記の読み替え・ユーザー・組織・グループ選択のセルの編集・フィル・行の追加と削除（削除の前に控えの Excel を保存できる）・右クリックのメニュー・検索と置換・複数列の並べ替え・列幅の自動調整・集計行・計算列・シートの見出し・セルのメモに対応する。Excel ファイル（xlsx）の取り込みは、一覧形式・見出し 2 段・テーブル付き・注文書などの定型の Excel に対応し、列の自動対応づけ・取り込む前の確認・取り込みの履歴アプリを備える。書き出したファイルを Excel で直して戻すと、変わったセルだけを更新する。書き出しのひな形では、列・見出し・書式・テーブルの出し方（行を展開・別のシート・横に並べる）・戻せる形・出せる人を決められる。集計表は、行×列×値で集計し、日付を年・四半期・月・週・日にまとめ、セルを押すと絞り込んだ一覧が開く。シート編集・エクセル一括貼り付け・コピーアシスト・横並びシートの 4 つの機能も 1 つの設定画面で使える。ポータル Pro の「一覧の埋め込み」ウィジェットにシートを表示できる。Excel ファイルはブラウザの中だけで読み、外部へ送信しない。kintone のユーザーの言語設定に合わせて、日本語・英語・中国語（簡体字）で表示する。使う機能は機能ごとに選べる。',
           publisher: { '@type': 'Organization', name: 'KIZUNA Works', url: 'https://kizuna-works.jp' },
           featureList: [
             'Excel と同じ操作：範囲の選択・範囲のコピー／切り取り／貼り付け・打ち始めで上書き・Enter／Tab／F2 などのキー操作',
             '入力の読み替え：=1200*3 などの計算・11/24 や R8.11.24 などの日付・930 などの時刻',
+            'ユーザー選択・組織選択・グループ選択のセルを、一覧から検索して選ぶ（複数可）・Excel から表示名やログイン名を貼り付けて入力',
             'フィル（連番・日付）とダブルクリックで下まで・複数列の並べ替え',
             '行の追加と削除（削除の前に控えの Excel を保存できる）',
             '右クリックのメニュー・検索と置換・選んだ範囲の合計／平均／件数',
@@ -482,6 +483,29 @@ const faqJsonLd = {
       <p class="kbp-hero-note">ご利用には、プレミアム年間サポーターと KIZUNA Pro 拡張パックのご契約が必要です。ご契約が確認できるまで、設定画面にはご契約の案内だけが表示されます。<strong>30日間無料で試せます</strong>（未契約の方はプレミアムの無料体験に含まれます。プレミアム契約中の方は拡張パックだけを試せます）。</p>
     </section>
 
+    <!-- Update Info (v1.1.0) -->
+    <section class="kbp-section">
+      <div class="update-box">
+        <div class="update-head">
+          <span class="update-tag">UPDATE</span>
+          <h2 class="update-title">v1.1.0：ユーザー・組織・グループ選択のセルを編集できるようになりました</h2>
+        </div>
+        <p class="update-desc">シート Pro for kintone を v1.1.0 にアップデートしました（2026年12月10日）。</p>
+        <ul class="update-list">
+          <li><strong>ユーザー・組織・グループ選択のセルを、一覧から検索して選べます</strong>複数選べます。停止中のユーザーは出ません。</li>
+          <li><strong>Excel から表示名・ログイン名を貼り付けて入力できます</strong>Ctrl＋D・Ctrl＋R・Delete・元に戻すにも対応しています。</li>
+          <li><strong>フィールドで選べる人を絞っている場合は、その範囲だけを選べます</strong>見つからない値や範囲外の値は、貼らずにセルを赤く示します。</li>
+          <li><strong>アクセス権で編集できない欄は、編集を始めないようにしました</strong>「編集権限がありません」と示します。</li>
+          <li><strong>確定の直後に別の行へ移ると「保存に失敗しました」と出ることがある点を修正しました</strong></li>
+        </ul>
+        <div class="update-shot">
+          <Picture src="/images/sheet-pro-v110-people.png" alt="シート Pro for kintone で担当者（ユーザー選択）のセルを編集している画面。セルの下に開いた欄に、選んだ鈴木 花子・佐藤 次郎が×付きで並び、その下の検索欄と候補の一覧（表示名とログイン名）から選べる" width="1366" height="600" class="zoomable" />
+          <p class="zoom-hint">画像をクリックすると拡大表示します</p>
+        </div>
+        <p class="update-note">使うには、設定の列で［編集可］にチェックを入れてください。最新版をダウンロードして、kintone のシステム管理 → プラグインから<strong>上書きアップロード</strong>するだけで適用されます。保存済みの設定はそのまま引き継がれます。</p>
+      </div>
+    </section>
+
     <!-- Series -->
     <div class="kbp-series">
       <div class="kbp-series-inner">
@@ -489,28 +513,6 @@ const faqJsonLd = {
         <p>ちょこっとプラグイン・プレミアムプラグインの上にある、KIZUNA Works の上位版のプラグインのシリーズです。<strong>KIZUNA Pro 拡張パック</strong>で、シート Pro をはじめ、<a href="/plugins/bridge/">KIZUNAブリッジ for kintone</a> など、今後リリースされる KIZUNA Pro プラグインもすべてお使いいただけます。</p>
       </div>
     </div>
-
-    <!-- Update -->
-    <section class="kbp-section">
-      <div class="kbp-wrap">
-        <div class="update-box">
-          <div class="update-head">
-            <span class="update-tag">UPDATE</span>
-            <h2 class="update-title">v1.0.2：詳細画面のフィールドのコピーで、改行を残すようにしました</h2>
-          </div>
-          <p class="update-desc">シート Pro for kintone を v1.0.2 にアップデートしました（2026年12月8日）。コピーアシスト v1.1.1 を取り込んでいます。</p>
-          <ul class="update-list">
-            <li><strong>複数行テキストの改行を残してコピー</strong>詳細画面のフィールドのコピー（📋）で、複数行テキスト・リッチエディターの改行を残すようにしました。メモ帳やチャットに貼っても改行が保たれます。Excel では、これまでどおり 1 つのセルの中で改行されます。
-              <ul class="update-sub">
-                <li>一覧の表コピー・レコードの全項目・サブテーブルの明細は、列がずれないよう、これまでどおり改行を半角スペースにして 1 行にまとめます。</li>
-              </ul>
-            </li>
-            <li><strong>そのほかの改善</strong>クリップボードへの書き込みがブラウザに拒否されたときは、手動でコピーする欄へ確実に切り替わります。設定の保存前チェックは、日本語の多い設定でも上限を超える前にご案内します。</li>
-          </ul>
-          <p class="update-note">これまでの設定はそのまま使えます。既存ユーザーの方は、最新バージョンをダウンロードして kintone のシステム管理 → プラグインから上書きアップロードするだけで適用できます。</p>
-        </div>
-      </div>
-    </section>
 
     <!-- Problem -->
     <section class="kbp-section">
@@ -563,6 +565,7 @@ const faqJsonLd = {
               <li><strong>範囲の選択とコピー貼り付け</strong>：ドラッグ・Shift・Ctrl＋矢印で四角い範囲を選び、Excel やスプレッドシートの表を貼れます。</li>
               <li><strong>キー操作</strong>：セルを選んで打ち始めると上書きします。Enter・Tab・F2・Ctrl＋D／R・Ctrl＋;（今日の日付）も Excel と同じに動きます。</li>
               <li><strong>入力の読み替え</strong>：<code>=1200*3</code> は計算結果、<code>11/24</code> や <code>R8.11.24</code> は日付、<code>930</code> は 9:30 に読み替えます。</li>
+              <li><strong>ユーザー・組織・グループ選択のセル</strong>：セルを開くと、一覧から検索して選べます（複数可・停止中のユーザーは出ません）。Excel から表示名やログイン名を貼り付けて入力でき、Ctrl＋D／R・Delete・元に戻すにも対応します。見つからない値は、貼らずにセルを赤く示します。設定の列で［編集可］にチェックを入れてください。</li>
               <li><strong>フィル</strong>：連番や日付を、下にも横にも伸ばせます。つまみをダブルクリックすると、下の行までまとめて埋まります。</li>
               <li><strong>検索と置換</strong>：Ctrl＋F／Ctrl＋H。すべて置換は、件数と使う APIリクエスト数を確認してから実行します。</li>
               <li><strong>複数列の並べ替え</strong>：3 つの列まで組み合わせられます。並べ替えの条件は表の上に並び、×で外せます。</li>
@@ -777,6 +780,7 @@ const faqJsonLd = {
         <ul class="kbp-list">
           <li>Excel と同じ操作：範囲の選択・範囲のコピー／切り取り／貼り付け・打ち始めで上書き・Enter／Tab／F2 などのキー</li>
           <li>入力の読み替え：計算（=1200*3）・日付（11/24、R8.11.24）・時刻（930）</li>
+          <li>ユーザー選択・組織選択・グループ選択のセルの編集：一覧から検索して選ぶ（複数可）・Excel から表示名・ログイン名を貼り付け・フィールドで選べる人を絞っていればその範囲だけ</li>
           <li>フィル（連番・日付）、ダブルクリックで下まで、複数列の並べ替え（第 3 キーまで）</li>
           <li>行の追加と削除（削除の前に控えの Excel を保存できる）</li>
           <li>右クリックのメニュー、検索と置換、選んだ範囲の合計・平均・件数</li>
