@@ -11,10 +11,10 @@ import type { Plugin } from '../../../data/plugins';
 import { PREMIUM_PLAN, PRO_SET_PLAN, PRO_ADDON, yen } from '../../../data/pricing';
 import HeroSubBadges from '../../../components/HeroSubBadges.astro';
 
-const VERSION = '2.6.0';
+const VERSION = '2.7.0';
 const ZIP = `/downloads/kw-bridge-v${VERSION}.zip`;
 const PAGE_URL = 'https://kizuna-works.jp/plugins/bridge/';
-const DATE_MODIFIED = '2026-12-08';
+const DATE_MODIFIED = '2026-12-10';
 
 // Partner overview. The partner products themselves come from plugins.ts (`bridge`
 // field); this map adds, per product, which way it works with the bridge and what
@@ -246,7 +246,7 @@ const faqJsonLd = {
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'kintone',
           // Literal on purpose: scripts/check-plugin-summaries.mjs reads it as text. Keep equal to VERSION.
-          "softwareVersion": "2.6.0",
+          "softwareVersion": "2.7.0",
           dateModified: DATE_MODIFIED,
           url: PAGE_URL,
           downloadUrl: `https://kizuna-works.jp${ZIP}`,
@@ -299,7 +299,8 @@ const faqJsonLd = {
             'ルールを試す（書き込まずに結果を確認）',
             '実行の記録と再実行・あとから流す',
             '連携の流れ（アプリのつながりと連鎖の確認）',
-            '不在カレンダーと営業日の計算',
+            '不在カレンダーと営業日の計算（日本の祝日を休みに数える設定つき）',
+            'ステータス一括実行で進めたレコードにも、「アクションを実行した後」のルールを動かせる',
             '当社のプラグインをまとめて最新版にする',
             'ゲストスペース対応・モバイルのレコード画面に対応',
           ],
@@ -589,7 +590,7 @@ const faqJsonLd = {
       <HeroSubBadges pluginId="kw-bridge" />
       <h1 class="kbp-hero-title">KIZUNAブリッジ for kintone</h1>
       <p class="kbp-tagline">アプリをまたぐ作業も、プラグインの連携も、自動化。</p>
-      <p class="kbp-sub">KIZUNAブリッジ for kintone は、<strong>保存やアクションをきっかけに、他のアプリのレコードを作る・変える・ステータスを進める</strong>処理を、ノーコードのルールで自動化する kintone プラグインです。当社のプラグインとも連携し、<strong>書き込み先での採番や通知、一括更新の実行</strong>までつなげられます。パソコンでカレンダービューのモーダルや一括更新から保存したレコードにも、<strong>採番などの処理を当て直せます</strong>。<strong>新規作成・編集の画面に置くボタン</strong>で、日付や値をその場で入れることもできます。日付のフィールドには、<strong>「先月末日」「59か月後の末日」などを、関数を書かずに選ぶだけで</strong>入れられます（<a href="/plugins/bridge/guide/">設定の手引き</a>・<a href="/plugins/bridge/formula/#date">日付の早見表</a>）。テーブルの行ごとの入力（<strong>列を変えると、その行だけを計算</strong>。工程表のように<strong>前の行の日付に日数を足す</strong>ことも、<strong>前の行の金額などを写して行を増やす</strong>ことも。前の行を直すと次の行も追従します）や、<strong>宛先を付けたコメントで担当者に知らせる</strong>ことや、<strong>総額を回数で分けた請求予定のように、回数ぶんのレコードをまとめて作る</strong>ことや、付箋ボードなど<strong>他のプラグインが書き込んだレコードをチャット通知で送る</strong>こともできます。さらに、担当者の不在や会社の休みを踏まえて日付を計算する<strong>不在カレンダー</strong>と、当社のプラグインをまとめて最新版にする<strong>プラグインの一括更新</strong>も備えます。KIZUNA Works の上位版「KIZUNA Pro プラグイン」の第1弾です。</p>
+      <p class="kbp-sub">KIZUNAブリッジ for kintone は、<strong>保存やアクションをきっかけに、他のアプリのレコードを作る・変える・ステータスを進める</strong>処理を、ノーコードのルールで自動化する kintone プラグインです。当社のプラグインとも連携し、<strong>書き込み先での採番や通知、一括更新の実行</strong>までつなげられます。パソコンでカレンダービューのモーダルや一括更新から保存したレコードにも、<strong>採番などの処理を当て直せます</strong>。<strong>新規作成・編集の画面に置くボタン</strong>で、日付や値をその場で入れることもできます。日付のフィールドには、<strong>「先月末日」「59か月後の末日」などを、関数を書かずに選ぶだけで</strong>入れられます（<a href="/plugins/bridge/guide/">設定の手引き</a>・<a href="/plugins/bridge/formula/#date">日付の早見表</a>）。テーブルの行ごとの入力（<strong>列を変えると、その行だけを計算</strong>。工程表のように<strong>前の行の日付に日数を足す</strong>ことも、<strong>前の行の金額などを写して行を増やす</strong>ことも。前の行を直すと次の行も追従します）や、<strong>宛先を付けたコメントで担当者に知らせる</strong>ことや、<strong>総額を回数で分けた請求予定のように、回数ぶんのレコードをまとめて作る</strong>ことや、付箋ボードなど<strong>他のプラグインが書き込んだレコードをチャット通知で送る</strong>ことや、<strong>ステータス一括実行で進めたレコードにも「アクションを実行した後」のルールを当てる</strong>こともできます。さらに、担当者の不在や会社の休み・日本の祝日を踏まえて日付を計算する<strong>不在カレンダー</strong>と、当社のプラグインをまとめて最新版にする<strong>プラグインの一括更新</strong>も備えます。KIZUNA Works の上位版「KIZUNA Pro プラグイン」の第1弾です。</p>
       <div class="kbp-pillars">
         <a class="kbp-pillar" href="#single"><span class="kbp-pillar-no">PART 1</span><span class="kbp-pillar-name">このアプリの中で</span><span class="kbp-pillar-desc">きっかけ・条件・動作のルールで、入力・確認・集計を自動に</span></a>
         <a class="kbp-pillar" href="#apps"><span class="kbp-pillar-no">PART 2</span><span class="kbp-pillar-name">アプリ間連携</span><span class="kbp-pillar-desc">他のアプリへの取得・作成・更新・ステータス・双方向の同期</span></a>
@@ -603,22 +604,26 @@ const faqJsonLd = {
       <p class="kbp-hero-note">ご利用には、プレミアム年間サポーターと KIZUNA Pro 拡張パックのご契約が必要です。ご契約が確認できるまで、設定画面にはご契約の案内だけが表示されます。<strong>30日間無料で試せます</strong>（未契約の方はプレミアムの無料体験に含まれます。プレミアム契約中の方は拡張パックだけを試せます）。</p>
     </section>
 
-    <!-- Update Info (v2.6.0) -->
+    <!-- Update Info (v2.7.0) -->
     <section class="kbp-section">
       <div class="update-box">
         <div class="update-head">
           <span class="update-tag">UPDATE</span>
-          <h2 class="update-title">v2.6.0：条件の「操作している人」で、「のどれでもない」を選べるように改善しました</h2>
+          <h2 class="update-title">v2.7.0：営業日の計算で、日本の祝日を休みに数えられるように改善しました</h2>
         </div>
-        <p class="update-desc">KIZUNAブリッジ for kintone を v2.6.0 にアップデートしました（2026年12月8日）。</p>
-        <p class="update-desc"><strong>「操作している人 が ○○ のどれでもない」を条件にできるようになりました。</strong>たとえば、管理者以外のときだけレコードの削除を止める、といったルールを、管理者のログイン名を入れるだけで作れます。これまでは、管理者以外の人を 1 人ずつ並べる必要がありました。ユーザー選択フィールドや作業者の条件でも、［のどれでもない］を選べます。</p>
+        <p class="update-desc">KIZUNAブリッジ for kintone を v2.7.0 にアップデートしました（2026年12月10日）。</p>
+        <p class="update-desc"><strong>日本の祝日を登録しなくても、営業日の計算で飛ばせるようになりました。</strong>基本設定の［不在・在席］→［営業日の計算に使う休み］で［日本の祝日を休みに数える］をオンにします。2020〜2035年の祝日（振替休日・国民の休日を含む）を、土日と同じく営業日から外します。「値を入れる」の日付を指定（営業日で数える）、式の営業日加算・営業日数、テーブルの分割の休みの日に使えます。</p>
         <div class="update-shot">
-          <Picture src="/images/bridge-v260-01.png" alt="KIZUNAブリッジの設定画面のルールの編集欄。レコードを削除する前に、操作している人が管理者のどれでもないときはエラーを出して止める、という条件と動作が設定されている" width="759" height="892" class="zoomable" />
+          <Picture src="/images/bridge-v270-01.png" alt="KIZUNAブリッジの基本設定の不在・在席タブ。営業日の計算に使う休みの欄に、日本の祝日を休みに数えるのチェックがオンで表示されている" width="1400" height="1100" class="zoomable" />
           <p class="zoom-hint">画像をクリックすると拡大表示します</p>
         </div>
-        <p class="update-desc"><strong>「操作している人」の比べ方を、［のどれか］と［のどれでもない］の 2 つに整理しました。</strong>以前の版で保存したルールは、そのまま今までどおり動きます。</p>
-        <p class="update-desc"><strong>「操作している人の組織・グループ が ○○ のどれでもない」の判定を改善しました。</strong>所属が 2 つ以上ある人でも、指定した組織・グループのどれにも入っていないときだけ当てはまります。</p>
-        <p class="update-desc">設定の形は変わりません。v2.5.3 の設定がそのまま使えます。</p>
+        <p class="update-desc">新しく設定するときはオンで始まります。v2.6.0 以前に保存した設定はオフのままなので、結果は変わりません。使うときはオンにして保存してください。非稼働日マスタを選んでいるときは、マスタに登録した日だけを使います。</p>
+        <p class="update-desc"><strong>ステータス一括実行でも、「アクションを実行した後」のルールを動かせるように改善しました。</strong>ルールの［ステータス一括実行でこのアクションを実行したときも動かす］をオンにすると、一覧でまとめてアクションを実行したレコードにも、同じルールを当てます。一括のときは進めたあとに当てるため、エラーでアクションを止めることはできません。</p>
+        <div class="update-shot">
+          <Picture src="/images/bridge-v270-02.png" alt="KIZUNAブリッジのルールの編集欄。きっかけがアクションを実行した後のときに、ステータス一括実行でこのアクションを実行したときも動かすのチェックが表示されている" width="1400" height="1100" class="zoomable" />
+          <p class="zoom-hint">画像をクリックすると拡大表示します</p>
+        </div>
+        <p class="update-desc">設定の形は変わりません。v2.6.0 の設定がそのまま使えます。</p>
         <p class="update-note">既存ユーザーの方は、最新版をダウンロードして kintone のシステム管理 → プラグインから上書きアップロードするだけで適用できます。アプリに保存済みのルールはそのまま引き継がれます。</p>
       </div>
     </section>
@@ -722,7 +727,7 @@ const faqJsonLd = {
         <div class="kbp-feature">
           <div class="kbp-feature-text">
             <h3 class="kbp-h3">不在カレンダーと営業日</h3>
-            <p>休暇や出張の予定を<strong>不在カレンダー</strong>に登録しておくと、レコードの詳細画面で担当者の不在を知らせたり、アクションの前に「次の作業者は不在です」と確かめたりできます（プロセス管理を使っているアプリで使えます）。ルールの式では、土日と全社の休業日を除いた<strong>営業日</strong>で期日を数えられます（組織・グループごとの休みは、営業日の計算には使いません）。</p>
+            <p>休暇や出張の予定を<strong>不在カレンダー</strong>に登録しておくと、レコードの詳細画面で担当者の不在を知らせたり、アクションの前に「次の作業者は不在です」と確かめたりできます（プロセス管理を使っているアプリで使えます）。ルールの式では、土日と全社の休業日、そして<strong>日本の祝日</strong>（設定でオンにしたとき）を除いた<strong>営業日</strong>で期日を数えられます（組織・グループごとの休みは、営業日の計算には使いません）。</p>
           </div>
           <figure class="kbp-shot">
             <Picture src="/images/bridge-config-absence-01.png" alt="設定画面の不在・在席タブ。不在カレンダーの作成と、詳細画面での知らせ方・アクション前の確認の設定が表示されている" width="1400" height="1010" class="zoomable" />
@@ -967,7 +972,8 @@ const faqJsonLd = {
           <li>ルールを試す（書き込まずに結果を確認）</li>
           <li>実行の記録と再実行・あとから流す</li>
           <li>連携の流れ（つながりと連鎖の輪の警告）</li>
-          <li>不在カレンダーと営業日の計算</li>
+          <li>不在カレンダーと営業日の計算（日本の祝日を休みに数える設定つき）</li>
+          <li>ステータス一括実行で進めたレコードにも、「アクションを実行した後」のルールを動かせる</li>
           <li>当社のプラグインをまとめて最新版にする</li>
           <li>ゲストスペースのアプリ・モバイルのレコード画面に対応</li>
         </ul>
