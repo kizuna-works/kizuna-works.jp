@@ -1,7 +1,7 @@
 ---
 title: "ポータル Pro for kintone を v1.8.0 にアップデートしました"
 description: "ポータル Pro for kintone を v1.8.0 にアップデートしました。表示する場所や左メニュー、アプリの選び方など設定を分かりやすくし、管理者が作成したポータルが隠れる場合があった点と、隠れたウィジェットの場所が空白になる場合があった点も修正しました。"
-pubDate: 2026-12-08T12:00:00+09:00
+pubDate: 2026-12-09T12:00:00+09:00
 category: update
 ogImage: "/images/portal-pro-banner.png"
 ---
