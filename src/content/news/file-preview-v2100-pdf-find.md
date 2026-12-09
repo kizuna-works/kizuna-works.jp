@@ -1,7 +1,7 @@
 ---
 title: "添付ファイルプレビュー for kintone を v2.10.0 にアップデートしました"
 description: "PDF の中の検索・リンク・文字のコピーを、プレビューのまま使えるように改善しました。ツールバーの［検索］か Ctrl ＋ F で、PDF の中の語を探せます。"
-pubDate: 2026-12-10T10:00:00+09:00
+pubDate: 2026-12-10T04:55:00+09:00
 category: update
 ogImage: "/images/file-preview-banner.png"
 ---

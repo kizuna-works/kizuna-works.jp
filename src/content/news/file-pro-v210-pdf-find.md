@@ -1,7 +1,7 @@
 ---
 title: "添付ファイル Pro for kintone を v2.1.0 にアップデートしました"
 description: "PDF の中の検索・リンク・文字のコピーを、プレビューのまま使えるように改善しました。ダウンロードの制限の対象の人は、文字の選択とコピーもできません。"
-pubDate: 2026-12-10T10:10:00+09:00
+pubDate: 2026-12-10T04:56:00+09:00
 category: update
 ogImage: "/images/file-pro-banner.png"
 ---
