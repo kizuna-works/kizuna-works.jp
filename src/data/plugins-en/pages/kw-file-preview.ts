@@ -55,6 +55,10 @@ const page: PluginEnPage = {
       desc: 'Zoom from 25% to 400% with the toolbar, Ctrl + mouse wheel or Ctrl + plus/minus/0, or fit to width. PDFs are redrawn at each zoom level so small text stays sharp.',
     },
     {
+      title: 'Search, links and copy in PDFs',
+      desc: 'Search inside a PDF without leaving the preview, from the Search button or Ctrl + F. Matches are highlighted with a count, and Enter / Shift + Enter move to the next or previous one. Links in the PDF can be clicked, and text can be selected and copied.',
+    },
+    {
       title: 'Print PDFs and images',
       desc: 'Print from the toolbar. PDFs print as the original file with all pages, and the toolbar shows the current page number. You can choose which users, organizations or groups see the Print button.',
     },

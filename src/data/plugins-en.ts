@@ -136,7 +136,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-file-preview': {
     name: 'File Preview for kintone',
-    summary: 'Preview attached images, PDF, Excel, Word, PowerPoint and text files full-screen without downloading. Zoom, print, browse several files in a row, and open password-protected files in the browser.',
+    summary: 'Preview attached images, PDF, Excel, Word, PowerPoint and text files full-screen without downloading. Zoom, print, search inside PDFs, browse several files in a row, and open password-protected files in the browser.',
     page: filePreview,
   },
   'kw-quick-toc': {
@@ -289,7 +289,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-file-pro': {
     name: 'File Pro for kintone',
-    summary: 'Attachment preview, list icons, ZIP export, image compression and PDF editing in one plugin, plus storage reports, attachment search and download restrictions. The preview can also be turned on for kintone mobile.',
+    summary: 'Attachment preview, list icons, ZIP export, image compression and PDF editing in one plugin, plus storage reports, attachment search and download restrictions. The preview can search inside PDFs and can also be turned on for kintone mobile.',
   },
   'kw-design-pro': {
     name: 'Design Pro for kintone',
