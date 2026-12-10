@@ -1,0 +1,709 @@
+---
+import Layout from '../../../../layouts/Layout.astro';
+import { plugins, premiumOnlyPlugins, proPlugins } from '../../../../data/plugins';
+
+// 受け付けの GAS（formType: 'supporter-voice'）ができるまでは false。
+// false の間は送信せず、「プレビューのため送信していません」と表示する。
+const VOICE_FORM_LIVE = true;
+
+const groups = [
+  { label: 'ちょこっとプラグイン', items: plugins },
+  { label: 'プレミアムプラグイン', items: premiumOnlyPlugins },
+  { label: 'KIZUNA Pro プラグイン', items: proPlugins },
+].filter((g) => g.items.length > 0);
+---
+
+<Layout
+  title="サポーターの声 投稿フォーム | KIZUNA Works"
+  description="KIZUNA Works のサポーター企業さま専用の、サポーターの声の投稿フォームです。おすすめのプラグインと、そのおすすめポイントをお寄せください。"
+  ogTitle="サポーターの声 投稿フォーム | KIZUNA Works"
+  ogDescription="サポーター企業さま専用の、サポーターの声の投稿フォームです。"
+  ogUrl="https://kizuna-works.jp/plugins/supporter/voice/"
+  ogType="website"
+  canonical="https://kizuna-works.jp/plugins/supporter/voice/"
+>
+  <Fragment slot="head">
+    <meta name="robots" content="noindex, nofollow" />
+  </Fragment>
+
+  <style is:global>
+    body { background-color: #F0F4F8; }
+
+    .vf-hero {
+      background: linear-gradient(135deg, rgba(27,58,107,0.6) 0%, rgba(46,139,46,0.55) 100%),
+                  url('/images/plugins-bg.webp') center center / cover no-repeat;
+      background-color: #1B3A6B;
+      padding: 72px 5%;
+      text-align: center;
+      color: #FFFFFF;
+    }
+    .vf-hero h1 { font-size: 2rem; font-weight: 700; margin: 0 0 14px; letter-spacing: 0.05em; }
+    .vf-hero p { font-size: 1rem; max-width: 720px; margin: 0 auto; font-weight: 500; line-height: 1.7; }
+    .vf-gradient-line { height: 6px; background: linear-gradient(to right, #1B3A6B, #2E8B2E); display: block; }
+
+    .vf-section { max-width: 760px; margin: 0 auto; padding: 44px 5% 80px; }
+    .vf-card {
+      background-color: #FFFFFF;
+      border-radius: 12px;
+      padding: 40px 36px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+    .vf-preview-band {
+      background: #fff8e1;
+      border: 1px solid #ffe082;
+      color: #6d4c00;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      line-height: 1.6;
+      margin: 0 0 20px;
+    }
+    .vf-intro {
+      background-color: #f4faf4;
+      border-left: 4px solid #2E8B2E;
+      padding: 14px 18px;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: #333333;
+      margin: 0 0 12px;
+    }
+    .vf-intro ul { margin: 6px 0 0; padding-left: 1.2em; }
+    .vf-intro a { color: #1B3A6B; font-weight: 700; }
+
+    /* Fieldset blocks */
+    .vf-block { border: none; margin: 34px 0 0; padding: 0; min-width: 0; }
+    .vf-block-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1B3A6B;
+      padding: 0 0 10px;
+      margin: 0 0 18px;
+      border-bottom: 2px solid #e2e8f0;
+      width: 100%;
+    }
+    .vf-step {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #1B3A6B;
+      color: #FFFFFF;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .vf-block-note { font-size: 0.88rem; color: #64748b; margin: -8px 0 16px; line-height: 1.7; }
+
+    .vf-group { margin-bottom: 22px; min-width: 0; }
+    .vf-row { display: block; }
+    .vf-consent-head {
+      margin: 10px 0 0;
+      padding: 10px 2px 0;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      color: #333333;
+    }
+    .vf-label { display: block; font-weight: 700; color: #1B3A6B; margin-bottom: 6px; font-size: 0.95rem; }
+    .vf-required, .vf-optional, .vf-private {
+      margin-left: 6px;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-weight: 700;
+      vertical-align: middle;
+    }
+    .vf-required { color: #e74c3c; background-color: #fdecea; }
+    .vf-optional { color: #64748b; background-color: #f0f4f8; font-weight: 600; }
+    .vf-private { color: #1B3A6B; background-color: #e8eef7; font-weight: 600; }
+
+    .vf-input, .vf-select, .vf-textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-family: inherit;
+      background-color: #FFFFFF;
+      color: #333333;
+      box-sizing: border-box;
+      max-width: 100%;
+    }
+    .vf-input:focus, .vf-select:focus, .vf-textarea:focus {
+      outline: none;
+      border-color: #2E8B2E;
+      box-shadow: 0 0 0 3px rgba(46, 139, 46, 0.15);
+    }
+    .vf-textarea { min-height: 200px; max-height: 70vh; resize: vertical; line-height: 1.7; }
+    .vf-textarea-short { min-height: 110px; }
+    .vf-filter { margin-bottom: 8px; font-size: 0.95rem; padding: 9px 12px; }
+
+    .vf-help { color: #64748b; font-size: 0.85rem; margin: 8px 0 0; line-height: 1.6; }
+    .vf-help code { background-color: #eef2f7; padding: 1px 5px; border-radius: 4px; font-size: 0.85em; }
+    .vf-help strong { color: #333333; }
+    .vf-error { color: #e74c3c; font-size: 0.85rem; margin: 6px 0 0; min-height: 1em; }
+    .vf-counter { font-size: 0.8rem; color: #64748b; text-align: right; margin-top: 4px; }
+
+    .vf-domain-confirm { margin: 8px 0 0; padding: 8px 12px; border-radius: 6px; font-size: 0.85rem; line-height: 1.6; word-break: break-all; }
+    .vf-domain-confirm[data-state='ok'] { background-color: #eaf6ea; color: #1f6b1f; }
+    .vf-domain-confirm[data-state='warn'] { background-color: #fdf3e3; color: #8a5a00; }
+
+    .vf-choice-list { display: flex; flex-direction: column; gap: 8px; }
+    .vf-choice {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      min-width: 0;
+    }
+    .vf-choice:has(input:checked) { border-color: #2E8B2E; background: #f4faf4; }
+    .vf-choice input { margin-top: 5px; flex-shrink: 0; }
+    .vf-choice-sub { display: block; font-size: 0.82rem; color: #64748b; }
+
+    /* How the name will appear on the voices page */
+    .vf-name-preview {
+      margin: 12px 0 0;
+      padding: 10px 14px;
+      border-radius: 6px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      font-size: 0.9rem;
+      color: #333333;
+      word-break: break-all;
+    }
+    .vf-name-preview b { color: #1B3A6B; }
+
+    /* Logo drop area */
+    .vf-file {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding: 14px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+    .vf-file > * { min-width: 0; }
+    .vf-file-thumb {
+      width: 200px;
+      height: 100px;
+      border-radius: 6px;
+      background: #FFFFFF;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      font-size: 0.8rem;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .vf-file-thumb img { max-width: 88%; max-height: 80%; object-fit: contain; }
+    .vf-file-body { flex: 1 1 220px; font-size: 0.88rem; color: #64748b; line-height: 1.6; }
+    .vf-file-body input[type="file"] { max-width: 100%; margin-bottom: 6px; font-size: 0.88rem; }
+
+    .vf-consent { background: #f8fafc; border-radius: 8px; padding: 16px; }
+    .vf-consent .vf-choice { background: #FFFFFF; }
+
+    .vf-submit {
+      display: block;
+      width: 100%;
+      padding: 14px 20px;
+      margin-top: 28px;
+      background-color: #2E8B2E;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 6px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.3s;
+    }
+    .vf-submit:hover:not(:disabled) { background-color: #1B3A6B; transform: translateY(-2px); }
+    .vf-submit:disabled { background-color: #94a3b8; cursor: not-allowed; transform: none; }
+    .vf-waiting {
+      margin: 14px 0 0;
+      padding: 12px 16px;
+      background-color: #fff8e1;
+      border: 1px solid #ffe082;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: #6d4c00;
+      text-align: center;
+    }
+    .vf-message { padding: 28px 24px; border-radius: 8px; text-align: center; font-size: 1rem; line-height: 1.8; }
+    .vf-message-success { background-color: #e6f4ea; color: #1e6b3a; border: 1px solid #2E8B2E; }
+    .vf-message-error { background-color: #fdecea; color: #c0392b; border: 1px solid #e74c3c; margin-top: 16px; }
+    .vf-message a { color: #1B3A6B; font-weight: 700; }
+
+    @media (max-width: 768px) {
+      .vf-hero { padding: 56px 5%; }
+      .vf-hero h1 { font-size: 1.5rem; }
+      .vf-section { padding: 28px 4% 60px; }
+      .vf-card { padding: 26px 18px; }
+      .vf-row { grid-template-columns: 1fr; }
+      .vf-file-thumb { width: 100%; }
+    }
+  </style>
+
+  <main>
+    <section class="vf-hero">
+      <h1>サポーターの声 投稿フォーム</h1>
+      <p>おすすめのプラグインと、そのおすすめポイントをお聞かせください。<br />いただいた声は「サポーターの声」のページでご紹介します。</p>
+    </section>
+    <div class="vf-gradient-line"></div>
+
+    <section class="vf-section">
+      <div class="vf-card">
+        {!VOICE_FORM_LIVE && (
+          <p class="vf-preview-band">このフォームは準備中です（表示の確認用）。送信しても内容は届きません。</p>
+        )}
+
+        <div class="vf-intro">
+          このフォームは <strong>サポーター企業さま専用</strong>です。ご入力の kintone ドメインをサポーター台帳と照合します。
+          <ul>
+            <li>いただいた文章は、読みやすいように表現を整えてから掲載します。整えた文は、<strong>掲載前にメールでお送りして確認をいただきます</strong>（確認が不要な場合は、最後の欄で「確認は不要」を選べます）。</li>
+            <li>掲載は<strong>社名の五十音順</strong>です。投稿の順番や回数による優劣はありません。</li>
+            <li>同じ方が別のプラグインについて何度でも投稿できます。同じ会社の別の方からの投稿も歓迎します。</li>
+            <li>掲載後も、いつでも修正・取り下げができます（info@kizuna-works.jp までご連絡ください）。</li>
+          </ul>
+        </div>
+
+        <form id="vf-form" novalidate>
+          <!-- 1. Company -->
+          <fieldset class="vf-block">
+            <legend class="vf-block-title"><span class="vf-step">1</span>会社の情報</legend>
+
+            <div class="vf-group">
+              <label for="vf-companyName" class="vf-label">会社・団体名<span class="vf-required">必須</span></label>
+              <input type="text" id="vf-companyName" name="companyName" class="vf-input" autocomplete="organization" placeholder="例：〇〇株式会社" />
+              <p class="vf-error" data-error-for="companyName"></p>
+            </div>
+
+            <div class="vf-group">
+              <label for="vf-domain" class="vf-label">kintone ドメイン（フルドメイン）<span class="vf-required">必須</span><span class="vf-private">非掲載</span></label>
+              <input type="text" id="vf-domain" name="domain" class="vf-input" placeholder="例：abc.cybozu.com" autocomplete="off" />
+              <p class="vf-help">kintone にログインしたときの URL をそのまま貼り付けてください。<code>https://</code> や <code>/k/</code> は自動で取り除きます。</p>
+              <p class="vf-domain-confirm" id="vf-domain-confirm" hidden></p>
+              <p class="vf-error" data-error-for="domain"></p>
+            </div>
+
+            <div class="vf-row">
+              <div class="vf-group">
+                <label for="vf-industry" class="vf-label">業種<span class="vf-optional">任意</span></label>
+                <input type="text" id="vf-industry" name="industry" class="vf-input" placeholder="例：製造業、物流、会計事務所" />
+              </div>
+              <div class="vf-group">
+                <label for="vf-url" class="vf-label">Web サイトの URL<span class="vf-optional">任意</span></label>
+                <input type="url" id="vf-url" name="url" class="vf-input" placeholder="https://" autocomplete="url" />
+                <p class="vf-error" data-error-for="url"></p>
+              </div>
+            </div>
+            <p class="vf-help" style="margin-top:-14px;margin-bottom:20px;">URL をいただいた場合は、ロゴと社名から貴社サイトへリンクします。</p>
+
+            <div class="vf-group">
+              <span class="vf-label">会社のロゴ<span class="vf-optional">任意</span></span>
+              <div class="vf-file">
+                <div class="vf-file-thumb" id="vf-logo-thumb">ロゴの見本</div>
+                <div class="vf-file-body">
+                  <input type="file" id="vf-logo" name="logo" accept="image/png,image/jpeg,image/svg+xml,image/webp" />
+                  PNG・JPG・SVG・WebP、2MB まで。<strong>横長で、余白の少ないもの</strong>がきれいに表示されます。<br />
+                  2回目以降の投稿で、前回と同じロゴのままでよければ空欄で構いません。<br />
+                  ロゴがない場合は、社名だけで掲載します。
+                </div>
+              </div>
+              <p class="vf-error" data-error-for="logo"></p>
+            </div>
+          </fieldset>
+
+          <!-- 2. Person -->
+          <fieldset class="vf-block">
+            <legend class="vf-block-title"><span class="vf-step">2</span>ご担当者</legend>
+
+            <div class="vf-row">
+              <div class="vf-group">
+                <label for="vf-dept" class="vf-label">部署・役職<span class="vf-optional">任意</span></label>
+                <input type="text" id="vf-dept" name="dept" class="vf-input" placeholder="例：生産管理部 課長" />
+              </div>
+              <div class="vf-group">
+                <label for="vf-personName" class="vf-label">お名前（ご連絡用）<span class="vf-required">必須</span></label>
+                <input type="text" id="vf-personName" name="personName" class="vf-input" autocomplete="name" placeholder="例：山田 太郎" />
+                <p class="vf-error" data-error-for="personName"></p>
+              </div>
+            </div>
+
+            <div class="vf-group">
+              <span class="vf-label">掲載するときのお名前の出し方<span class="vf-required">必須</span></span>
+              <div class="vf-choice-list" id="vf-nameStyle-group">
+                <label class="vf-choice"><input type="radio" name="nameStyle" value="full" /><span>フルネーム<span class="vf-choice-sub">例：生産管理部 課長 山田 太郎 様</span></span></label>
+                <label class="vf-choice"><input type="radio" name="nameStyle" value="family" /><span>姓のみ<span class="vf-choice-sub">例：生産管理部 課長 山田 様</span></span></label>
+                <label class="vf-choice"><input type="radio" name="nameStyle" value="initial" /><span>イニシャル（表記を指定）<span class="vf-choice-sub">例：生産管理部 課長 T.Y. 様／Y.T. 様／T・Y 様</span></span></label>
+                <label class="vf-choice"><input type="radio" name="nameStyle" value="nickname" /><span>ニックネーム<span class="vf-choice-sub">例：生産管理部 課長 やまちゃん 様</span></span></label>
+                <label class="vf-choice"><input type="radio" name="nameStyle" value="none" /><span>名前は出さない（部署・役職のみ）<span class="vf-choice-sub">例：生産管理部 課長 ご担当者 様</span></span></label>
+              </div>
+              <p class="vf-help">「お名前（ご連絡用）」は、フルネーム・姓のみを選んだときだけ掲載します。</p>
+              <p class="vf-error" data-error-for="nameStyle"></p>
+            </div>
+
+            <div class="vf-group" id="vf-initial-group" hidden>
+              <label for="vf-initial" class="vf-label">掲載するイニシャル<span class="vf-required">必須</span></label>
+              <input type="text" id="vf-initial" name="initial" class="vf-input" placeholder="例：T.Y." maxlength="10" />
+              <p class="vf-help">書いたとおりに掲載します（順番・区切りの記号も自由です）。</p>
+              <p class="vf-error" data-error-for="initial"></p>
+            </div>
+
+            <div class="vf-group" id="vf-nickname-group" hidden>
+              <label for="vf-nickname" class="vf-label">掲載するニックネーム<span class="vf-required">必須</span></label>
+              <input type="text" id="vf-nickname" name="nickname" class="vf-input" placeholder="例：やまちゃん" maxlength="20" />
+              <p class="vf-help">20字まで。書いたとおりに掲載します。</p>
+              <p class="vf-error" data-error-for="nickname"></p>
+            </div>
+
+            <p class="vf-name-preview" id="vf-name-preview">掲載時の表示：<b>—</b></p>
+
+            <div class="vf-group" style="margin-top:22px;">
+              <label for="vf-email" class="vf-label">メールアドレス<span class="vf-required">必須</span><span class="vf-private">非掲載</span></label>
+              <input type="email" id="vf-email" name="email" class="vf-input" autocomplete="email" />
+              <p class="vf-help">掲載前の確認のメールをこちらへお送りします。</p>
+              <p class="vf-error" data-error-for="email"></p>
+            </div>
+          </fieldset>
+
+          <!-- 3. Voice -->
+          <fieldset class="vf-block">
+            <legend class="vf-block-title"><span class="vf-step">3</span>おすすめのプラグイン</legend>
+
+            <div class="vf-group">
+              <label for="vf-plugin" class="vf-label">プラグイン<span class="vf-required">必須</span></label>
+              <input type="text" id="vf-plugin-filter" class="vf-input vf-filter" placeholder="キーワードで絞り込み（例：一覧、ルックアップ）" autocomplete="off" aria-controls="vf-plugin" />
+              <select id="vf-plugin" name="pluginId" class="vf-select">
+                <option value="">選択してください</option>
+                {groups.map((g) => (
+                  <optgroup label={g.label}>
+                    {g.items.map((p) => <option value={p.id}>{p.formName}</option>)}
+                  </optgroup>
+                ))}
+              </select>
+              <p class="vf-error" data-error-for="pluginId"></p>
+            </div>
+
+            <div class="vf-group">
+              <label for="vf-body" class="vf-label">おすすめのポイント<span class="vf-required">必須</span></label>
+              <textarea id="vf-body" name="body" class="vf-textarea" maxlength="1200" placeholder="例：どんな業務で使っているか／使う前に困っていたこと／使ってみて変わったこと／どんな方におすすめか"></textarea>
+              <p class="vf-counter"><span id="vf-body-count">0</span> / 1200</p>
+              <p class="vf-help">箇条書きや短いメモでも構いません。こちらで読みやすく整えます。<strong>お客様の名前や金額など、社外に出せない内容は書かないでください。</strong></p>
+              <p class="vf-error" data-error-for="body"></p>
+            </div>
+
+            <div class="vf-group">
+              <label for="vf-message" class="vf-label">KIZUNA Works へのひとこと<span class="vf-optional">任意</span></label>
+              <textarea id="vf-message" name="message" class="vf-textarea vf-textarea-short" maxlength="300" placeholder="例：要望への対応が早く、相談しやすいです"></textarea>
+              <p class="vf-counter"><span id="vf-message-count">0</span> / 300</p>
+              <p class="vf-help">ご担当者ごとに1つ掲載します。2回目以降に書いた場合は、新しいものに差し替えます。</p>
+            </div>
+          </fieldset>
+
+          <!-- 4. Consent -->
+          <fieldset class="vf-block">
+            <legend class="vf-block-title"><span class="vf-step">4</span>掲載の確認</legend>
+            <div class="vf-consent vf-choice-list">
+              <label class="vf-choice"><input type="checkbox" name="agreePublish" /><span>社名・ロゴ・URL・上記のお名前の出し方で、サポーターの声のページに掲載することに同意します。<span class="vf-choice-sub">社内で掲載の了承が必要な場合は、了承を得てからお送りください。</span></span></label>
+              <p class="vf-consent-head">いただいた文は、読みやすいように表現を整えてから掲載します。整えた文の確認について、どちらかを選んでください。</p>
+              <label class="vf-choice"><input type="radio" name="confirmMode" value="confirm" /><span>確認してから掲載してほしい<span class="vf-choice-sub">整えた文をメールでお送りします。確認をいただいてから掲載します。</span></span></label>
+              <label class="vf-choice"><input type="radio" name="confirmMode" value="skip" /><span>確認は不要（お任せします）<span class="vf-choice-sub">整えた文を確認なしで掲載し、掲載したときにお知らせします。言い回しを大きく変えた場合だけ、確認をお願いします。</span></span></label>
+            </div>
+            <p class="vf-error" data-error-for="agree"></p>
+          </fieldset>
+
+          <button type="submit" id="vf-submit" class="vf-submit">送信する</button>
+          <p id="vf-waiting" class="vf-waiting" hidden>送信処理中です。画面が切り替わるまで、そのままお待ちください。</p>
+        </form>
+
+        <div id="vf-success" class="vf-message vf-message-success" hidden>
+          <span id="vf-success-text">サポーターの声を受け付けました。ありがとうございます。<br />表現を整えた文を、ご入力のメールアドレスへお送りします。確認をいただいてから掲載します。</span>
+        </div>
+        <div id="vf-error-msg" class="vf-message vf-message-error" hidden>
+          送信に失敗しました。時間をおいて再度お試しいただくか、info@kizuna-works.jp までご連絡ください。
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script is:inline define:vars={{ VOICE_FORM_LIVE }}>
+    (function () {
+      const form = document.getElementById('vf-form');
+      if (!form) return;
+
+      // 「サポーターの声台帳」に付けた GAS（SECRET/GAS/SupporterVoice.gs）のウェブアプリ URL。
+      // ライセンス管理台帳の GAS とは別。デプロイ後に URL を入れ、VOICE_FORM_LIVE を true にする。
+      const ENDPOINT =
+        'https://script.google.com/macros/s/AKfycbxOjO6Gwapeu-5W38Mr482T_GI5cIMneawQ55ft46EjBHDWtl6BUImHrsoS9BdKZoRawA/exec';
+      const LOGO_MAX_BYTES = 2 * 1024 * 1024;
+      const STORE_KEY = 'kwVoiceForm.v1';
+
+      const $ = (id) => document.getElementById(id);
+      const setError = (name, msg) => {
+        const el = form.querySelector('[data-error-for="' + name + '"]');
+        if (el) el.textContent = msg || '';
+      };
+      const radioValue = (name) => {
+        const c = form.querySelector('input[name="' + name + '"]:checked');
+        return c ? c.value : '';
+      };
+
+      // ---- domain (same rules as the request form) ----
+      const DOMAIN_BASES = ['cybozu.com', 'kintone.com', 'cybozu-dev.com', 'cybozu.cn'];
+      const normalizeDomainHost = (raw) => {
+        let h = String(raw == null ? '' : raw);
+        if (typeof h.normalize === 'function') h = h.normalize('NFKC');
+        h = h.trim().toLowerCase().replace(/^[a-z]+:\/\//, '');
+        h = h.split('/')[0].split('?')[0].split('#')[0];
+        h = h.split('@').pop().split(':')[0];
+        return h.replace(/\.+$/, '');
+      };
+      const isFullKintoneDomain = (host) =>
+        DOMAIN_BASES.some((base) =>
+          new RegExp('^[a-z0-9][a-z0-9-]*(\\.s)?\\.' + base.replace(/\./g, '\\.') + '$').test(host)
+        );
+      const domainInput = $('vf-domain');
+      const domainConfirm = $('vf-domain-confirm');
+      const refreshDomain = () => {
+        const host = normalizeDomainHost(domainInput.value);
+        if (host && host !== domainInput.value) domainInput.value = host;
+        if (!host) { domainConfirm.hidden = true; return; }
+        const ok = isFullKintoneDomain(host);
+        domainConfirm.hidden = false;
+        domainConfirm.setAttribute('data-state', ok ? 'ok' : 'warn');
+        domainConfirm.textContent = ok
+          ? '✓ このドメインでサポーター台帳と照合します： ' + host
+          : '⚠ フルドメインになっていません（現在の入力： ' + host + '）。abc.cybozu.com のように .cybozu.com まで含めてご入力ください。';
+      };
+      domainInput.addEventListener('blur', refreshDomain);
+      domainInput.addEventListener('change', refreshDomain);
+
+      // ---- display name preview ----
+      const initialGroup = $('vf-initial-group');
+      const namePreview = $('vf-name-preview');
+      const displayName = () => {
+        const dept = form.dept.value.trim();
+        const name = form.personName.value.trim().replace(/　/g, ' ');
+        const style = radioValue('nameStyle');
+        let who = '';
+        if (style === 'full') who = name;
+        else if (style === 'family') who = name.split(/\s+/)[0] || '';
+        else if (style === 'initial') who = form.initial.value.trim();
+        else if (style === 'nickname') who = form.nickname.value.trim();
+        else if (style === 'none') who = 'ご担当者';
+        if (!style) return '';
+        return [dept, who].filter(Boolean).join(' ') + (who || dept ? ' 様' : '');
+      };
+      const refreshName = () => {
+        initialGroup.hidden = radioValue('nameStyle') !== 'initial';
+        $('vf-nickname-group').hidden = radioValue('nameStyle') !== 'nickname';
+        const text = displayName();
+        namePreview.innerHTML = '';
+        namePreview.append('掲載時の表示：');
+        const b = document.createElement('b');
+        b.textContent = text || '—';
+        namePreview.appendChild(b);
+      };
+      ['dept', 'personName', 'initial', 'nickname'].forEach((n) => form[n].addEventListener('input', refreshName));
+      form.querySelectorAll('input[name="nameStyle"]').forEach((r) => r.addEventListener('change', refreshName));
+
+      // ---- logo ----
+      const logoInput = $('vf-logo');
+      const logoThumb = $('vf-logo-thumb');
+      let logoData = null;
+      logoInput.addEventListener('change', () => {
+        setError('logo', '');
+        logoData = null;
+        logoThumb.textContent = 'ロゴの見本';
+        const f = logoInput.files && logoInput.files[0];
+        if (!f) return;
+        if (f.size > LOGO_MAX_BYTES) {
+          setError('logo', 'ファイルが 2MB を超えています。小さくしてからお選びください。');
+          logoInput.value = '';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          const url = String(reader.result);
+          logoData = { name: f.name, type: f.type, base64: url.split(',')[1] || '' };
+          logoThumb.textContent = '';
+          const img = document.createElement('img');
+          img.src = url;
+          img.alt = 'ロゴのプレビュー';
+          logoThumb.appendChild(img);
+        };
+        reader.readAsDataURL(f);
+      });
+
+      // ---- plugin picker filter ----
+      const pluginSelect = $('vf-plugin');
+      const pluginFilter = $('vf-plugin-filter');
+      const pluginGroups = Array.from(pluginSelect.querySelectorAll('optgroup')).map((g) => ({
+        label: g.label,
+        items: Array.from(g.querySelectorAll('option')).map((o) => ({ id: o.value, name: o.textContent })),
+      }));
+      const renderPlugins = (query) => {
+        const q = String(query || '').trim().toLowerCase();
+        const keep = pluginSelect.value;
+        pluginSelect.innerHTML = '<option value="">選択してください</option>';
+        pluginGroups.forEach((g) => {
+          const hits = g.items.filter((p) => !q || p.name.toLowerCase().includes(q) || p.id === keep);
+          if (!hits.length) return;
+          const og = document.createElement('optgroup');
+          og.label = g.label;
+          hits.forEach((p) => {
+            const o = document.createElement('option');
+            o.value = p.id;
+            o.textContent = p.name;
+            og.appendChild(o);
+          });
+          pluginSelect.appendChild(og);
+        });
+        if (keep) pluginSelect.value = keep;
+      };
+      pluginFilter.addEventListener('input', function () { renderPlugins(this.value); });
+      pluginFilter.addEventListener('keydown', (e) => { if (e.key === 'Enter') e.preventDefault(); });
+
+      // ---- counters ----
+      [['body', 'vf-body-count'], ['message', 'vf-message-count']].forEach(([n, id]) => {
+        form[n].addEventListener('input', function () { $(id).textContent = this.value.length; });
+      });
+
+      // ---- initial values: URL params first, then this browser's last input ----
+      // Only company-level fields are remembered (no person name or email: shared PCs).
+      const readStore = () => {
+        try { return JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; } catch (e) { return {}; }
+      };
+      const writeStore = (v) => {
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(v)); } catch (e) { /* ignore */ }
+      };
+      const params = new URLSearchParams(location.search);
+      const saved = readStore();
+      const initDomain = params.get('domain') || saved.domain || '';
+      if (initDomain) { domainInput.value = initDomain; refreshDomain(); }
+      ['companyName', 'industry', 'url'].forEach((n) => {
+        if (saved[n] && !form[n].value) form[n].value = saved[n];
+      });
+      const initPlugin = params.get('plugin') || '';
+      if (initPlugin) {
+        pluginSelect.value = initPlugin;
+        if (pluginSelect.value !== initPlugin) pluginSelect.value = '';
+      }
+      refreshName();
+
+      // ---- validate & submit ----
+      const validate = (d) => {
+        let ok = true;
+        const need = (cond, name, msg) => { if (!cond) { setError(name, msg); ok = false; } };
+        need(d.companyName, 'companyName', '会社・団体名を入力してください');
+        need(d.domain, 'domain', 'ドメインを入力してください');
+        if (d.url && !/^https?:\/\/[^\s]+\.[^\s]+/.test(d.url)) {
+          setError('url', 'https:// から始まる URL を入力してください');
+          ok = false;
+        }
+        need(d.personName, 'personName', 'お名前を入力してください');
+        need(d.nameStyle, 'nameStyle', 'お名前の出し方を選んでください');
+        if (d.nameStyle === 'initial') need(d.initial, 'initial', 'イニシャルを入力してください');
+        if (d.nameStyle === 'nickname') need(d.nickname, 'nickname', 'ニックネームを入力してください');
+        need(d.email, 'email', 'メールアドレスを入力してください');
+        if (d.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) {
+          setError('email', '正しいメールアドレスの形式で入力してください');
+          ok = false;
+        }
+        need(d.pluginId, 'pluginId', 'プラグインを選んでください');
+        need(d.body, 'body', 'おすすめのポイントを入力してください');
+        if (!d.agreePublish || !d.confirmMode) {
+          setError('agree', !d.agreePublish
+            ? '掲載への同意にチェックを入れてください'
+            : '整えた文の確認について、どちらかを選んでください');
+          ok = false;
+        }
+        return ok;
+      };
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        form.querySelectorAll('.vf-error').forEach((el) => { el.textContent = ''; });
+        $('vf-error-msg').hidden = true;
+
+        const v = (n) => String(form[n].value || '').trim();
+        const data = {
+          formType: 'supporter-voice',
+          companyName: v('companyName'),
+          domain: v('domain'),
+          industry: v('industry'),
+          url: v('url'),
+          dept: v('dept'),
+          personName: v('personName'),
+          nameStyle: radioValue('nameStyle'),
+          initial: v('initial'),
+          nickname: v('nickname'),
+          displayName: displayName(),
+          email: v('email'),
+          pluginId: pluginSelect.value,
+          pluginName: pluginSelect.value ? pluginSelect.options[pluginSelect.selectedIndex].textContent : '',
+          body: v('body'),
+          message: v('message'),
+          agreePublish: form.agreePublish.checked,
+          confirmMode: radioValue('confirmMode'),
+          logo: logoData,
+        };
+        if (!validate(data)) {
+          const first = Array.from(form.querySelectorAll('.vf-error')).find((el) => el.textContent);
+          if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        const btn = $('vf-submit');
+        const label = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = '送信中...';
+        $('vf-waiting').hidden = false;
+
+        if (data.confirmMode === 'skip') {
+          $('vf-success-text').innerHTML =
+            'サポーターの声を受け付けました。ありがとうございます。<br />表現を整えて掲載し、掲載したときにご入力のメールアドレスへお知らせします。';
+        }
+
+        try {
+          if (VOICE_FORM_LIVE) {
+            await fetch(ENDPOINT, {
+              method: 'POST',
+              mode: 'no-cors',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(data),
+            });
+          } else {
+            console.info('[preview] supporter-voice payload (not sent):', { ...data, logo: logoData ? { name: logoData.name, type: logoData.type, bytes: logoData.base64.length } : null });
+            $('vf-success-text').textContent = '（プレビューのため送信していません）入力内容の確認は問題ありませんでした。';
+          }
+          writeStore({ domain: data.domain, companyName: data.companyName, industry: data.industry, url: data.url });
+          form.hidden = true;
+          $('vf-success').hidden = false;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } catch (err) {
+          console.error('Supporter voice submit error:', err);
+          $('vf-error-msg').hidden = false;
+          btn.disabled = false;
+          btn.textContent = label;
+          $('vf-waiting').hidden = true;
+        }
+      });
+    })();
+  </script>
+</Layout>

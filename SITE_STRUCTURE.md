@@ -130,6 +130,7 @@ c:\kizuna-works.jp\
 │   │   │   │   └── index.astro # プラグイン ダウンロードランキング全件ページ（/plugins/ranking/）― GAS から全件取得し順位付け表示。同数時はリリース日が古い方を上位
 │   │   │   ├── supporter/
 │   │   │   │   └── index.astro # 年間サポーターライセンス案内＆申込フォーム（/plugins/supporter/）
+│   │   │   │   └── voice/index.astro # サポーターの声の投稿フォーム（/plugins/supporter/voice/）― サポーター向け・noindex・sitemap 除外・サイト内リンクなし（依頼メールから案内）。送信先は GAS（サポーターの声台帳）。ドメインで契約を確かめ、契約外は「未受理」
 │   │   │   ├── update/
 │   │   │   │   └── index.astro # プラグインの更新方法・広告が消えないときの対処（/plugins/update/）― 全製品共通の更新手順ページ。①冒頭で Chrome 拡張機能「KW Plugin Updater for kintone」を案内（更新に気づく手段・スクショ=extensions/kw-plugin-updater/01-popup-update.png・ストアと製品ページへのCTA）②設定画面サイドバーの「新しいバージョンがあります」カードで要否を判断（スクショ=plugin-update-notice.png）②上書きアップロード3ステップ（設定は保持・アプリ再追加や再デプロイ不要・1回で全アプリ反映）③サポーター加入済みでも旧版だと広告が出る原因と対処4手順。HowTo＋FAQPage＋BreadcrumbList JSON-LD。hero背景=plugins-bg.webp。導線＝共通FAQ（全製品ページ）／/plugins/supporter/ のFAQと注意事項／/plugins/ の導入手順／お知らせ。#bulk「たくさん入れているなら、まとめて更新」＝KIZUNAブリッジの［プラグインの更新］タブの画面写真と手作業との比較表（2026-10-27）
 │   │   │   ├── premium-trial/

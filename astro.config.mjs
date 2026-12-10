@@ -193,6 +193,8 @@ export default defineConfig({
         // application confirmation and contact-change pages (noindex; reached from emails or the supporter page)
         !page.includes('/apply/') &&
         !page.includes('/plugins/supporter/request/') &&
+        // supporter voice submission form (noindex; reached from the request email)
+        !page.includes('/plugins/supporter/voice/') &&
         !page.includes('/news/blog-') &&
         !noindexBlogPaths.some((p) => page.endsWith(p)) &&
         !supersededGlossaryPaths.some((p) => page.endsWith(p)) &&
