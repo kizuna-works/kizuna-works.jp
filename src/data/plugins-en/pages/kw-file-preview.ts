@@ -59,6 +59,10 @@ const page: PluginEnPage = {
       desc: 'Search inside a PDF without leaving the preview, from the Search button or Ctrl + F. Matches are highlighted with a count, and Enter / Shift + Enter move to the next or previous one. Links in the PDF can be clicked, and text can be selected and copied.',
     },
     {
+      title: 'Copy a link to this spot',
+      desc: 'On the record details screen, the Copy link to this spot button in the toolbar copies a link that includes the file, the PDF page and the search term. Opening the link opens the preview at that spot: a PDF jumps to the page, or to the first match of the term. It also works for files in subtables. It is not available on list screens, related record lists or mobile, and the button can be turned off in the settings.',
+    },
+    {
       title: 'Print PDFs and images',
       desc: 'Print from the toolbar. PDFs print as the original file with all pages, and the toolbar shows the current page number. You can choose which users, organizations or groups see the Print button.',
     },
@@ -125,6 +129,10 @@ const page: PluginEnPage = {
     {
       q: 'Can I print the PDF or image I am previewing?',
       a: 'Yes. While previewing a PDF or image, Print in the toolbar opens the browser\'s print dialog. PDFs print as the original file with all pages, and you choose the page range in the print dialog. Password-protected PDFs print the pages shown (up to the first 50). Excel, Word, PowerPoint and text files cannot be printed.',
+    },
+    {
+      q: 'Can I share a link to a specific page or word in a PDF?',
+      a: 'Yes (v2.11.0). On the record details screen, open the preview, move to the page you want (and enter a word in the search bar if needed), then press Copy link to this spot in the toolbar. Paste the link into an email, chat or comment. When someone opens it, the record details screen opens and the preview starts at that page, or at the first match of the word. For files other than PDF, the file simply opens.',
     },
     {
       q: 'Can I keep working on the record while the preview is open?',
