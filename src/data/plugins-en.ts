@@ -243,7 +243,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-link-assist': {
     name: 'Link Assist for kintone',
-    summary: 'Clean URLs on save: remove tracking parameters and normalize scheme, www, trailing slash and query order to prevent duplicates. Turns mail and phone values into links, and copies or suggests references such as "DOC-1 Title".',
+    summary: 'Clean URLs on save: remove tracking parameters and normalize scheme, www, trailing slash and query order to prevent duplicates. Turns mail and phone values into links, and copies or suggests references such as "MANUAL-1 Title".',
   },
   'kw-clip-assist': {
     name: 'Copy Assist for kintone',

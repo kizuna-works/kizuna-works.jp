@@ -1052,10 +1052,10 @@ c:\kizuna-works.jp\
 │   │   ├── link-assist-config-02.png      # 製品ページ：設定②除去する追跡パラメータ＋ .webp
 │   │   ├── link-assist-config-03.png      # 製品ページ：設定③URL正規化ルール（ライブ例つき）＋ .webp
 │   │   ├── link-assist-config-04.png      # 製品ページ：設定⑤リンクにするフィールド＋ .webp
-│   │   ├── link-assist-config-applink.png # 製品ページ：設定⑦アプリコードのリンク（v1.2.0・画面全体）＋ .webp
+│   │   ├── link-assist-config-applink.png # 製品ページ：設定⑦アプリコードのリンク（v1.2.1・画面全体）＋ .webp
 │   │   ├── link-assist-applink-copy.png   # 製品ページ UPDATE：詳細画面の［レコードのリンクをコピー］と「コピーしました」（v1.2.0）＋ .webp
-│   │   ├── link-assist-applink-suggest.png # 製品ページ UPDATE：編集画面で「DOC-」を打つと候補 DOC-1〜4 が出る（v1.2.0）＋ .webp
-│   │   ├── link-assist-applink-result.png # 製品ページ UPDATE：保存後の詳細で「DOC-3 就業規則」がリンクになっている（v1.2.0）＋ .webp
+│   │   ├── link-assist-applink-suggest.png # 製品ページ UPDATE：編集画面で「MANUAL-」を打つと候補 MANUAL-1〜4 が出る（v1.2.0）＋ .webp
+│   │   ├── link-assist-applink-result.png # 製品ページ UPDATE：保存後の詳細で「MANUAL-1 経費精算の手順」がリンクになっている（v1.2.0）＋ .webp
 │   │   ├── clip-assist-banner.png         # コピーアシスト for kintone 見出しバナー（Gemini で作成・OGP/グリッド/製品ページ共用・1200×630）＋ .webp / -800.webp
 │   │   ├── clip-assist-icon.png           # コピーアシスト 正方形アイコン（200×200 RGBA・ランキング/製品ページヒーロー用）＋ .webp
 │   │   ├── clip-assist-list-01.png        # 製品ページ：一覧のコピーボタン＋行頭チェックボックス列（3行選択中）＋ .webp
@@ -1803,7 +1803,8 @@ c:\kizuna-works.jp\
 │   │   ├── kw-attribute-filter-v2.1.0.zip                        # 属性制御フィルター for kintone 配布ファイル（旧版・参考保管・v2.1.0 保管アプリ不要の直接取得を既定化＋所属組織ごとの出し分けを対応表で記述）
 │   │   ├── kw-attribute-filter-v2.1.1.zip                        # 属性制御フィルター for kintone 配布ファイル（最新・手動配置・v2.1.1 対象フィールドを別の型で作り直したとき、そのフィールドの絞り込みと保存時チェックを行わない。設定画面に注意帯を表示し保存を拒否）
 │   │   ├── kw-link-assist-v1.0.1.zip      # リンクアシスト 配布用プラグイン zip（旧版・参考保管・v1.0.1 連携に備えた内部の改善・お知らせなし）
-│   │   ├── kw-link-assist-v1.2.0.zip      # リンクアシスト 配布用プラグイン zip（最新・2026-12-10・v1.2.0：詳細画面の［レコードのリンクをコピー］と、作成・編集画面でアプリコードを打つと候補から入力できる機能を追加・配置は呼び出し元がテスト合格後に行う）
+│   │   ├── kw-link-assist-v1.2.1.zip      # リンクアシスト 配布用プラグイン zip（最新・2026-12-10・v1.2.1：設定画面の例の文言を一般的な例に差し替え）
+│   │   ├── kw-link-assist-v1.2.0.zip      # リンクアシスト 配布用プラグイン zip（2026-12-10・v1.2.0：詳細画面の［レコードのリンクをコピー］と、作成・編集画面でアプリコードを打つと候補から入力できる機能を追加・配置は呼び出し元がテスト合格後に行う）
 │   │   ├── kw-link-assist-v1.1.0.zip      # リンクアシスト 配布用プラグイン zip（旧版・2026-11-19・v1.1.0：日本語・英語・中国語（簡体字）の表示に対応・広告を共通版（閉じてから3時間で再表示）に更新）
 │   │   ├── kw-link-assist-v1.0.0.zip      # リンクアシスト 配布用プラグイン zip（旧版）
 │   │   ├── kw-clip-assist-v1.0.0.zip      # コピーアシスト for kintone 配布ファイル（旧版・参考保管）

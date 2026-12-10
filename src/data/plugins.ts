@@ -1217,7 +1217,7 @@ export const plugins: Plugin[] = [
     bridge: 'ブリッジが他のアプリに書いたレコードでも、保存したときと同じように URL を整えます。',
     categories: ['入力チェック', '一覧表示'],
     description:
-      '保存時にURLの追跡パラメータ（utm_source等）を除き、http/https・www有無・末尾スラッシュ・クエリ順序をそろえて重複登録を防ぎます。日本語URLはエンコードでリンクを機能させ、メール・電話・長いURLもリンクにします。「DOC-1 資料名」のようなアプリコード付きの参照は、コピーと候補入力ができます。',
+      '保存時にURLの追跡パラメータ（utm_source等）を除き、http/https・www有無・末尾スラッシュ・クエリ順序をそろえて重複登録を防ぎます。日本語URLはエンコードでリンクを機能させ、メール・電話・長いURLもリンクにします。「MANUAL-1 経費精算の手順」のようなアプリコード付きの参照は、コピーと候補入力ができます。',
     image: '/images/link-assist-banner.png',
     imageWebp: '/images/link-assist-banner.webp',
     imageAlt:
@@ -1226,7 +1226,7 @@ export const plugins: Plugin[] = [
     imageHeight: 630,
     status: 'available',
     cardDescription:
-      '汚れたURLも、壊れたリンクも自動でキレイに。保存時に追跡パラメータを除き、http/https・www・末尾スラッシュなどの表記ゆれをそろえて重複登録を防ぎます。日本語URL・長いURL・メール・電話もリンクにし、「DOC-1 資料名」のコピーと候補入力もできます。',
+      '汚れたURLも、壊れたリンクも自動でキレイに。保存時に追跡パラメータを除き、http/https・www・末尾スラッシュなどの表記ゆれをそろえて重複登録を防ぎます。日本語URL・長いURL・メール・電話もリンクにし、「MANUAL-1 経費精算の手順」のコピーと候補入力もできます。',
     problemTitle: 'URLが広告のゴミだらけで、同じページが重複登録される',
     problemDesc:
       '広告メールから貼ったURLに utm_source が付いたまま残り、http/https や www の違いだけで同じページが別レコードになる。日本語や長すぎるURLはクリックしても違う場所に飛ぶ',
