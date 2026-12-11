@@ -40,7 +40,7 @@ const page: PluginEnPage = {
     },
     {
       title: 'Attachments in related records and subtables',
-      desc: 'Preview attachments of the source app shown in a related records field, with no plugin needed in that app. Attachments inside subtables can be previewed on the record details screen.',
+      desc: 'Preview attachments of the source app shown in a related records field, with no plugin needed in that app. Attachments inside subtables can be previewed on the record details screen, and on the record list once you expand the table with the Show button (v2.12.0).',
     },
     {
       title: 'Browse several files in a row',
@@ -140,7 +140,7 @@ const page: PluginEnPage = {
     },
     {
       q: 'Does it work on mobile or in calendar views?',
-      a: 'It works on the record list and record details screen (desktop). It does not work on kintone mobile or in calendar and custom views. Attachments inside subtables can be previewed on the record details screen, not on the record list.',
+      a: 'It works on the record list and record details screen (desktop). It does not work on kintone mobile or in calendar and custom views. Attachments inside subtables can be previewed on the record details screen, and on the record list once you expand the table with the Show button (v2.12.0).',
     },
   ],
   dateModified: '2026-11-23',

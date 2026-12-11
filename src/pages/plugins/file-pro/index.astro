@@ -8,10 +8,10 @@ import { PREMIUM_PLAN, PRO_SET_PLAN, PRO_ADDON, yen } from '../../../data/pricin
 import BridgeUpdateNote from '../../../components/BridgeUpdateNote.astro';
 import HeroSubBadges from '../../../components/HeroSubBadges.astro';
 
-const VERSION = '2.2.0';
+const VERSION = '2.3.0';
 const ZIP = `/downloads/kw-file-pro-v${VERSION}.zip`;
 const PAGE_URL = 'https://kizuna-works.jp/plugins/file-pro/';
-const DATE_MODIFIED = '2026-12-10';
+const DATE_MODIFIED = '2026-12-11';
 
 // The five single products this one bundles. Cards are built from plugins.ts so names and slugs never drift.
 const singleOf = (id: string) => {
@@ -142,7 +142,7 @@ const faqJsonLd = {
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'kintone',
           // Literal on purpose: scripts/check-plugin-summaries.mjs reads it as text. Keep equal to VERSION.
-          "softwareVersion": "2.2.0",
+          "softwareVersion": "2.3.0",
           dateModified: DATE_MODIFIED,
           url: PAGE_URL,
           downloadUrl: `https://kizuna-works.jp${ZIP}`,
@@ -184,6 +184,7 @@ const faqJsonLd = {
             'まとめ：添付欄ごとに、5つの機能が効いているかを1つの表で確認し、対象欄をまとめてそろえる（アイコン表示はテーブルの中の欄を対象にできない）',
             'これまでのプラグインの設定を読み込んで引き継ぐ',
             'プレビューの拡大・縮小：PDF と画像を 25〜400% で拡大・縮小。PDF は倍率に合わせて描き直すので小さな文字もにじまない。右に並べる・別ウインドウの表示でも使える',
+            'テーブル内の添付のプレビュー：詳細画面では行の多いテーブルや見出しが同じテーブルが複数あるアプリでも全行で開き、一覧画面では「表示する」で展開したテーブル内の添付もプレビューで開く',
             'この箇所のリンクをコピー：詳細画面のプレビューのツールバーの［この箇所のリンクをコピー］で、ファイル・PDF のページ・検索語を含むリンクをコピー。リンクを開くとその箇所でプレビューが開き、PDF は指定のページ・検索語の位置へ移る。サブテーブル内の添付、右に並べる・別ウインドウにも対応',
             'PDF の中の検索・リンク・文字のコピー：プレビューのまま、［検索］または Ctrl ＋ F で PDF の中の語を探せる（件数・前後へ移動・色付き・ファイルを切り替えても同じ語で探し直す）。PDF の中のリンク（Web ページ・メール）を押せて、PDF 内のページへのリンクはそのページへ移る。文字を選んでコピーもできる（ダウンロードの制限の対象の人は選択・コピーも止まる）',
             'プレビューを右に並べる：レコードを見ながら、プレビューを画面の右側に並べて表示。境目をドラッグして幅を変えられ、幅は記憶される',
@@ -529,28 +530,20 @@ const faqJsonLd = {
       <p class="kbp-hero-note">ご利用には、プレミアム年間サポーターと KIZUNA Pro 拡張パックのご契約が必要です。ご契約が確認できるまで、設定画面にはご契約の案内だけが表示されます。<strong>30日間無料で試せます</strong>（未契約の方はプレミアムの無料体験に含まれます。プレミアム契約中の方は拡張パックだけを試せます）。</p>
     </section>
 
-    <!-- Update Info (v2.2.0) -->
+    <!-- Update Info (v2.3.0) -->
     <section class="kbp-section">
       <div class="kbp-wrap">
         <div class="update-box">
           <div class="update-head">
             <span class="update-tag">UPDATE</span>
-            <h2 class="update-title">v2.2.0：見ている箇所へのリンクを、コピーして共有できるように改善しました</h2>
+            <h2 class="update-title">v2.3.0：テーブル内の添付ファイルを、一覧画面でもプレビューできるように改善しました</h2>
           </div>
-          <p class="update-desc">添付ファイル Pro for kintone を v2.2.0 にアップデートしました。</p>
+          <p class="update-desc">添付ファイル Pro for kintone を v2.3.0 にアップデートしました。添付ファイルプレビュー v2.12.0 を取り込みました。</p>
           <ul class="update-list">
-            <li><strong>プレビューの［この箇所のリンクをコピー］で、見ている箇所へのリンクを作れます。</strong>詳細画面のプレビューのツールバーにあるボタンです。ファイル・PDF のページ・検索欄の語が入ったリンクをコピーし、メールやチャット、コメントに貼れます。サブテーブルの中の添付ファイルにも使え、右に並べる・別ウインドウでも使えます。
-            <div class="update-shot">
-              <Picture class="zoomable" src="/images/file-preview-anchor-01.png" alt="添付ファイルプレビューで PDF を開いた画面。検索欄の「損害賠償」が強調され、ツールバーに［この箇所のリンクをコピー］のボタンがある。ツールバーの下に「リンクをコピーしました」の帯が出ている" width="1400" height="860" />
-            </div></li>
-            <li><strong>リンクを開くと、その箇所でプレビューが開きます。</strong>PDF は指定のページへ、検索語が入っていればその最初の一致の位置へ移ります。画像や Excel などは、ファイルが開きます。
-            <div class="update-shot">
-              <Picture class="zoomable" src="/images/file-preview-anchor-02.png" alt="コピーしたリンクを開いた直後の画面。プレビューが自動で開き、2/2 ページの「損害賠償」の位置が表示されている" width="1400" height="860" />
-            </div>
-            <p class="zoom-hint" style="text-align:center;color:#64748b;font-size:12px;margin:10px 0 0;">画像をクリックすると拡大表示します</p></li>
-            <li><strong>同じ名前のファイルが 2 つある欄でも、クリックしたほうが開きます。</strong></li>
+            <li><strong>一覧画面のテーブルに対応：</strong>一覧で「表示する」を押して展開したテーブル内の添付ファイルを、ファイル名を押すだけでプレビューできるようになりました。</li>
+            <li><strong>テーブル内の添付ファイルの表示を改善：</strong>行の多いテーブルや、見出しが同じテーブルが複数あるアプリでも、すべての行の添付ファイルがプレビューで開くようにしました。</li>
           </ul>
-          <p class="update-note">リンクのボタンは、プレビューの設定の「この箇所のリンクをコピーするボタンを出す」で出さないこともできます（既定は出す）。既存の設定は、そのまま今までどおり動きます。<br>
+          <p class="update-note">設定の追加はありません。既存の設定は、そのまま今までどおり動きます。<br>
           既存ユーザーの方は、最新版をダウンロードして kintone のシステム管理 → プラグインから上書きアップロードするだけで適用できます。保存済みの設定はそのまま引き継がれます。</p>
           <BridgeUpdateNote />
         </div>
@@ -615,6 +608,7 @@ const faqJsonLd = {
 
           <div class="kfp-panel" role="tabpanel" id="kfp-panel-0" aria-labelledby="kfp-tab-0">
             <div class="kfp-panel-text">
+                <li>テーブルの中の添付も開けます。詳細画面では行の多いテーブルや、見出しが同じテーブルが複数あるアプリでも、すべての行で開きます。一覧画面では、「表示する」を押して展開したテーブルの添付も開けます。</li>
               <h3>プレビュー</h3>
               <p>添付ファイルのリンクを押すと、画像・PDF・Word・Excel などを、ダウンロードせずにその場で開きます。次のファイルへ送る操作もできます。</p>
               <ul>
@@ -977,6 +971,7 @@ const faqJsonLd = {
           <li>ZIP で画像を縮小：ZIP に入れる画像だけを縮める（レコードの画像は変わらない）</li>
           <li>一覧のアイコンを押すと、そのレコードの添付をプレビューで開く</li>
           <li>添付を検索：添付のファイル名とファイルの中の語（kintone の添付ファイルの検索で当たる範囲）から探し、サムネイルのカードで並べる（語を空にするとギャラリー）</li>
+          <li>テーブル内の添付のプレビュー：詳細画面で行の多いテーブル・見出しが同じテーブルでも全行、一覧画面では「表示する」で展開したテーブル内も</li>
           <li>PDFにまとめる：PDF・画像を 1 つの PDF にして、ダウンロードまたはテーブルの外の添付欄へ保存</li>
           <li>ファイル名をそろえる：保存時に、新しく添付したファイルの名前を型どおりに付け直す</li>
           <li>添付のきまり：添付欄ごとに、使える形式・1ファイルの上限・点数の上限を決めて確かめる</li>
