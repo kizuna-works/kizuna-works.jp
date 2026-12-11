@@ -7,7 +7,7 @@ import ShareButtons from '../../../../components/ShareButtons.astro';
 
 const PAGE_URL = 'https://kizuna-works.jp/plugins/bridge/formula/';
 const PRODUCT_URL = 'https://kizuna-works.jp/plugins/bridge/';
-const DATE_MODIFIED = '2026-11-06';
+const DATE_MODIFIED = '2026-12-11';
 
 const TITLE = 'KIZUNAブリッジの計算式と日付の指定｜当月末日・先月末日・○か月後の末日 | KIZUNA Works';
 const DESCRIPTION =
@@ -131,7 +131,7 @@ const funcs: { cat: string; rows: [string, string, string][] }[] = [
       <p class="bd-crumb"><a href="/plugins/">kintoneプラグイン</a> ／ <a href="/plugins/bridge/">KIZUNAブリッジ for kintone</a> ／ 計算式と日付の指定</p>
       <h1>KIZUNAブリッジの計算式と日付の指定</h1>
       <p><strong>日付は、関数を書かなくても指定できます。</strong>「当月1日」「先月末日」「59か月後の末日」などは、選ぶだけで入ります。選び方は<a href="#date">日付の早見表</a>にあります。</p>
-      <p>文字をつなぐ、営業日を数えるなど、もっと複雑な指定は<a href="#basic">計算式</a>で書きます。</p>
+      <p>文字をつなぐ、営業日を数えるなど、もっと複雑な指定は<a href="#basic">計算式</a>で書きます。20日締めのような<a href="#closing">締日で売上月を出す式</a>もあります。</p>
     </section>
 
     <section class="bd-section">
@@ -139,6 +139,7 @@ const funcs: { cat: string; rows: [string, string, string][] }[] = [
         <div class="bd-card">
           <ul class="bd-toc" aria-label="このページの内容">
             <li><a href="#date">日付の早見表</a></li>
+            <li><a href="#closing">締日で売上月（年月）を出す</a></li>
             <li><a href="#basic">計算式の書き方</a></li>
             <li><a href="#funcs">関数の一覧</a></li>
           </ul>
@@ -208,6 +209,47 @@ const funcs: { cat: string; rows: [string, string, string][] }[] = [
               </tbody>
             </table>
           </div>
+        </div>
+
+        <div class="bd-card">
+          <h2 id="closing">締日で売上月（年月）を出す</h2>
+          <p>KIZUNAブリッジの計算式で、締日のある会社の「売上月」「請求月」を、申込日などの日付から自動で入れられます。たとえば<strong>20日締め</strong>で、11月21日〜12月20日を「2026-12」、12月21日〜1月20日を「2027-01」とする場合は、次の式です。</p>
+          <pre><code>{'日付書式(月加算(日付加算({申込日}, -20), 1), "YYYY-MM")'}</code></pre>
+          <p>申込日から20日さかのぼると、21日〜翌月20日がちょうど1つの月（1日〜末日）に収まります。そこに1か月を足して「年-月」の形にしています。</p>
+          <h3>結果の例（20日締め）</h3>
+          <div class="bd-scroll">
+            <table class="bd-table">
+              <thead><tr><th>申込日</th><th>売上月</th></tr></thead>
+              <tbody>
+                <tr><td>2026-11-20</td><td>2026-11</td></tr>
+                <tr><td>2026-11-21</td><td>2026-12</td></tr>
+                <tr><td>2026-12-20</td><td>2026-12</td></tr>
+                <tr><td>2026-12-21</td><td>2027-01</td></tr>
+                <tr><td>2027-01-20</td><td>2027-01</td></tr>
+                <tr><td>2027-02-21</td><td>2027-03</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>ルールの設定</h3>
+          <div class="bd-scroll">
+            <table class="bd-table">
+              <thead><tr><th>項目</th><th>設定</th></tr></thead>
+              <tbody>
+                <tr><td>きっかけ</td><td>保存する前（画面：新規作成・編集）</td></tr>
+                <tr><td>条件</td><td>申込日 が空でない</td></tr>
+                <tr><td>動かす内容</td><td>値を入れる</td></tr>
+                <tr><td>入れるフィールド</td><td>売上月（文字列（1行））</td></tr>
+                <tr><td>入れる値</td><td>計算式（上の式）</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>締日を変えるとき</strong>は、式の <code>-20</code> を締日の数に変えます。15日締めなら <code>-15</code>、25日締めなら <code>-25</code> です（1〜28日の締日で使えます）。</li>
+            <li><strong>末日締め</strong>なら、締日の計算は要りません。<code>{'日付書式({申込日}, "YYYY-MM")'}</code> で、その日の年月になります。</li>
+            <li>「2026/12」「2026年12月」の形にしたいときは、書式を <code>"YYYY/MM"</code> や <code>"YYYY年M月"</code> に変えます。</li>
+            <li>入れる先は、文字列（1行）のフィールドにします（年月を文字として入れるため）。</li>
+            <li>申込日を入れた時点で売上月も表示したいときは、同じ内容のルールを、きっかけ［フィールドの値を変えたとき］（申込日）でもう1つ作ります。</li>
+          </ul>
         </div>
 
         <div class="bd-card">

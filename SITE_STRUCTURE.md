@@ -281,7 +281,7 @@ c:\kizuna-works.jp\
 │   │   │   │   ├── guide/
 │   │   │   │   │   └── index.astro # KIZUNAブリッジの設定の手引き（/plugins/bridge/guide/・2026-11-06）。ルールの作り方・きっかけ #trigger・条件 #condition・動かす内容 #action・値の入れ方 #value（値を入力／フィールドの値／日付を指定／計算式）・ルールの複製。設定画面の［？］（HELP_URL）のリンク先。JSON-LD は WebPage・BreadcrumbList・HowTo
 │   │   │   │   └── formula/
-│   │   │   │       └── index.astro # KIZUNAブリッジの計算式と日付の指定（/plugins/bridge/formula/・2026-11-06）。日付の早見表 #date（日付を指定の選び方を先に、計算式はあと）・計算式の書き方 #basic・関数の一覧 #funcs。設定画面の［？］のリンク先
+│   │   │   │       └── index.astro # KIZUNAブリッジの計算式と日付の指定（/plugins/bridge/formula/・2026-11-06）。日付の早見表 #date（日付を指定の選び方を先に、計算式はあと）・締日で売上月（年月）を出す #closing（2026-12-11 追加・20日締めの式と締日の変え方）・計算式の書き方 #basic・関数の一覧 #funcs。設定画面の［？］のリンク先
 │   │   │   ├── kizuna-pro/
 │   │   │   │   └── index.astro # 【KIZUNA Pro プラグイン一覧（特集ページ）】/plugins/kizuna-pro/ 2026-10-25 公開（ブリッジと同時）— シリーズの説明・proPlugins（plugins.ts の tier:'pro'）から自動生成する製品カード＋製品ごとの「Pro だけ」の機能・プランと料金（pricing.ts）・30日間無料体験・FAQ（FAQPage）。トップの KIZUNA Pro 帯と /plugins/ の KIZUNA Pro 枠からリンク
 │   │   │   ├── search-pro/
