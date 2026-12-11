@@ -311,7 +311,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   // ---- Premium plugins -------------------------------------------------------
   'kw-report-designer': {
     name: 'Report Designer for kintone',
-    summary: 'Place record values and subtable rows on your own PDF or a blank page to create printable forms and reports. Shapes, tables, check marks and stamps.',
+    summary: 'Place record values, subtable rows and related record lists on your own PDF or a blank page to create printable forms and reports. Shapes, tables, check marks and stamps.',
   },
   'kw-dashboard': {
     name: 'Dashboard for kintone',

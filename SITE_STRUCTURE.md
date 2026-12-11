@@ -359,6 +359,7 @@ c:\kizuna-works.jp\
 │   │   │   ├── plugin-lookup-filter-v130.md   # ルックアップ絞り込み v1.3.0 のお知らせ（2026-10-10 14:00・［取得］の画面を kintone の設定どおりに・文字列以外も検索・プレビュー）
 │   │   │   ├── plugin-lookup-filter-v140.md   # ルックアップ絞り込み v1.4.0 のお知らせ（2026-10-30 16:00・［取得］の画面の数値の書式と添付サムネイル・コード／名前で比べる・設定画面の改善）
 │   │   │   ├── plugin-report-designer-v1100.md  # 帳票デザイナー v1.10.0 のお知らせ（2026-12-03・一覧帳票の縞模様をレコードごとに切り替え）
+│   │   │   ├── plugin-report-designer-v1110.md  # 帳票デザイナー v1.11.0 のお知らせ（2026-12-12・関連レコード一覧を明細として出力）
 │   │   │   ├── plugin-lookup-filter-v160.md   # ルックアップ絞り込み v1.6.0 のお知らせ（2026-11-18 22:30・値を取得できなかったときに入力欄の下へ案内）
 │   │   │   ├── plugin-lookup-filter-v132.md   # ルックアップ絞り込み v1.3.2 のお知らせ（2026-10-20 14:00・絞り込みの初期設定とソートを保存し直さなくても反映）
 │   │   │   ├── plugin-lookup-suggest-v320.md  # ルックアップサジェスト v3.2.0 のお知らせ（2026-10-10 14:10・候補を kintone の設定どおりに・文字列以外も検索・設定画面の見直し）
@@ -1619,6 +1620,8 @@ c:\kizuna-works.jp\
 │   │   ├── report-designer-v1100-01-zebra-record.png  # 帳票デザイナー 一覧帳票の縞模様「レコードごと」（v1.10.0・UPDATE ボックス用・.webp あり）
 │   │   ├── report-designer-v1100-02-zebra-row.png  # 帳票デザイナー 一覧帳票の縞模様「1行ごと」比較（v1.10.0・UPDATE ボックス用・.webp あり）
 │   │   ├── report-designer-v1100-03-config.png  # 帳票デザイナー 設定画面「色を変える単位」（v1.10.0・UPDATE ボックス用・.webp あり）
+│   │   ├── report-designer-v1110-01.png  # 帳票デザイナー 設定画面・明細の対象に関連レコード一覧を選ぶ（v1.11.0・UPDATE ボックス用）
+│   │   ├── report-designer-v1110-02.png  # 帳票デザイナー 印刷結果・関連レコード一覧の明細（v1.11.0・UPDATE ボックス用）
 │   │   ├── report-designer-config-10.png   # 帳票デザイナー 捺印の置き方を選ぶダイアログ（v1.3.0）
 │   │   ├── report-designer-config-11.png   # 帳票デザイナー 決裁欄の列設定（欄名・担当者・押印日時／v1.3.0）
 │   │   ├── report-designer-config-12.png   # 帳票デザイナー 設定画面全体（STEP1保管アプリ／STEP2帳票テンプレート・v1.4.0）
