@@ -123,7 +123,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-summary-bar': {
     name: 'Summary Bar for kintone',
-    summary: 'Show sum, average, max, min and count cards above the record list. Recalculates as you filter, totals hours and minutes, and colors cards by value.',
+    summary: 'Show sum, average, max, min and count cards above the record list. Recalculates as you filter, totals hours and minutes, sets decimals and rounding per card, and colors cards by value.',
   },
   'kw-csv-export': {
     name: 'Easy CSV Export for kintone',

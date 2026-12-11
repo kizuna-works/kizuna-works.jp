@@ -7,10 +7,10 @@ import { plugins, premiumPlugins } from '../../../data/plugins';
 import { PREMIUM_PLAN, PRO_SET_PLAN, PRO_ADDON, yen } from '../../../data/pricing';
 import HeroSubBadges from '../../../components/HeroSubBadges.astro';
 
-const VERSION = '1.13.0';
+const VERSION = '1.14.0';
 const ZIP = `/downloads/kw-search-pro-v${VERSION}.zip`;
 const PAGE_URL = 'https://kizuna-works.jp/plugins/search-pro/';
-const DATE_MODIFIED = '2026-12-08';
+const DATE_MODIFIED = '2026-12-11';
 
 // The four products this one bundles, plus the two it can start a bulk run in.
 // Search both free and premium lists, and fail the build on a missing id instead of silently dropping the card.
@@ -99,9 +99,9 @@ const faqJsonLd = {
 <Layout
   heroBg="/images/kizuna-pro-hero-bg.webp"
   title="サーチ Pro for kintone｜検索・絞り込み・集計・CSVを、ひとつの条件でつなぐ | KIZUNA Works"
-  description="サーチ Pro for kintone は、kintone の一覧の検索・絞り込み・集計・CSV出力をひとつの条件でつなぐ KIZUNA Pro プラグイン。効いている条件を帯で確認・解除、よく使う条件の保存、集計カードを押して絞り込み、絞った結果をそのまま CSV や一括処理へ。検索窓の長さ・高さを選べ、ユーザー・組織・グループの名前や添付ファイル名でも探せます。CSV は出力できる人を限定できます。指定した人には、検索窓と絞り込みの窓を大きな文字で表示できます。集計カードの絞り込みには、関連レコード一覧の項目も使えます。使う機能は機能ごとに選べます。日本語・英語・中国語（簡体字）の表示にも対応します。"
+  description="サーチ Pro for kintone は、kintone の一覧の検索・絞り込み・集計・CSV出力をひとつの条件でつなぐ KIZUNA Pro プラグイン。効いている条件を帯で確認・解除、よく使う条件の保存、集計カードを押して絞り込み、絞った結果をそのまま CSV や一括処理へ。検索窓の長さ・高さを選べ、ユーザー・組織・グループの名前や添付ファイル名でも探せます。CSV は出力できる人を限定できます。指定した人には、検索窓と絞り込みの窓を大きな文字で表示できます。集計カードの絞り込みには、関連レコード一覧の項目も使え、集計値の小数桁と丸め方も選べます。使う機能は機能ごとに選べます。日本語・英語・中国語（簡体字）の表示にも対応します。"
   ogTitle="サーチ Pro for kintone｜検索・絞り込み・集計・CSVを、ひとつの条件でつなぐ | KIZUNA Works"
-  ogDescription="検索・絞り込み・集計・CSV出力が、ひとつの条件でつながる。条件の帯・保存した検索・集計カードから絞り込み・絞った結果を一括処理へ。指定した人には入力を大きく表示。集計カードは関連レコードの項目でも絞り込めます。使う機能は機能ごとに選べ、日本語・英語・中国語（簡体字）の表示に対応する KIZUNA Pro プラグインです。"
+  ogDescription="検索・絞り込み・集計・CSV出力が、ひとつの条件でつながる。条件の帯・保存した検索・集計カードから絞り込み・絞った結果を一括処理へ。指定した人には入力を大きく表示。集計カードは関連レコードの項目でも絞り込め、小数桁と丸め方も選べます。使う機能は機能ごとに選べ、日本語・英語・中国語（簡体字）の表示に対応する KIZUNA Pro プラグインです。"
   ogType="website"
   ogUrl={PAGE_URL}
   ogImage="https://kizuna-works.jp/images/search-pro-banner.png"
@@ -135,7 +135,7 @@ const faqJsonLd = {
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'kintone',
           // Literal on purpose: scripts/check-plugin-summaries.mjs reads it as text. Keep equal to VERSION.
-          "softwareVersion": "1.13.0",
+          "softwareVersion": "1.14.0",
           dateModified: DATE_MODIFIED,
           url: PAGE_URL,
           downloadUrl: `https://kizuna-works.jp${ZIP}`,
@@ -168,6 +168,7 @@ const faqJsonLd = {
             '保存した検索（自分用・全員用）',
             '帯から、絞り込んだレコードにかんたん一括更新・ステータス一括実行をかける',
             'KIZUNAブリッジ for kintone から、保存した検索の結果を CSV にして添付ファイル欄に入れる',
+            '集計カードの集計値の小数桁（0〜6桁）と丸め方（四捨五入・切り捨て・切り上げ）をカードごとに指定できる',
             '集計カードの絞り込みに、関連レコード一覧の項目（表示するフィールド）を指定できる（を含む・と等しい・のいずれかを含む・数値の比較・日付の期間・ログインユーザー・が空）',
             '入力を大きく表示：指定した人（全員も選べる）が、検索窓を押すと大きな入力欄で入力でき、絞り込みの窓のパネルも大きな文字で表示（中・大・特大から選べる）',
             '検索バー：キーワード（AND／OR）・語句検索・完全一致で、複数のフィールドを横断して探す（検索窓の長さ・高さを大・中・小から選べる）',
@@ -487,42 +488,35 @@ const faqJsonLd = {
       <p class="kbp-hero-note">ご利用には、プレミアム年間サポーターと KIZUNA Pro 拡張パックのご契約が必要です。ご契約が確認できるまで、設定画面にはご契約の案内だけが表示されます。<strong>30日間無料で試せます</strong>（未契約の方はプレミアムの無料体験に含まれます。プレミアム契約中の方は拡張パックだけを試せます）。</p>
     </section>
 
-    <!-- Update Info (v1.13.0) -->
+    <!-- Update Info (v1.14.0) -->
     <section class="kbp-section">
       <div class="kbp-wrap">
         <div class="update-box">
           <div class="update-head">
             <span class="update-tag">UPDATE</span>
-            <h2 class="update-title">v1.13.0：集計カードの絞り込みに、関連レコード一覧の項目と「空」を使えるようになりました</h2>
+            <h2 class="update-title">v1.14.0：集計カードの小数桁と丸め方を、カードごとに選べるようになりました</h2>
           </div>
-          <p class="update-desc">サーチ Pro for kintone を v1.13.0 にアップデートしました（2026年12月8日）。集計サマリーバー v2.9.0 を取り込みました。</p>
-          <h3 class="kbp-h3">関連レコード一覧の項目で、集計カードを絞り込めるようになりました（Pro だけ）</h3>
+          <p class="update-desc">サーチ Pro for kintone を v1.14.0 にアップデートしました（2026年12月11日）。集計サマリーバー v3.0.0 を取り込みました。</p>
+          <h3 class="kbp-h3">小数桁と丸め方を、カードごとに選べるようになりました</h3>
           <ul class="update-list">
-            <li>設定画面で、カードの「集計対象の絞り込み」のフィールドに「関連レコード一覧：〇〇」が加わりました。関連レコード一覧の「表示するフィールド」に入れた項目から選べます。</li>
-            <li>選べる条件は、を含む・と等しい・のいずれかを含む・数値の比較・日付の期間・ログインユーザー・が空です。</li>
-            <li>関連レコードのうち1件でも条件に合えば（空の条件は、1件でも空なら）、そのレコードを集計の対象にします。関連レコードが1件も無いレコードは、空の条件でも対象になりません。</li>
-            <li>同じ関連レコード一覧に複数の条件を付けたときは、同じ1件の関連レコードがすべての条件を満たす必要があります。</li>
-            <li>関連先のアプリを閲覧できない人には、そのカードに「関連先を参照できません」と出ます。ほかのカードは、そのまま表示されます。</li>
+            <li>合計・平均・最大・最小のカードで、「小数桁」（0〜6桁）と「丸め方」（四捨五入・切り捨て・切り上げ）を指定できます。</li>
+            <li>たとえば、金額の合計は整数で、平均は小数第1位までで表示できます。</li>
+            <li>負の数も、Excel の ROUND・ROUNDDOWN・ROUNDUP と同じ結果になります。</li>
+            <li>「指定しない」のままなら、これまでと同じ表示です。</li>
           </ul>
           <div class="update-shot">
-            <Picture src="/images/search-pro-v1130-related-01.png" alt="サーチ Pro の設定画面。「電話の対応履歴がある案件」の集計カードで、「集計対象の絞り込み」に関連レコード一覧の項目「区分」が「電話」と等しいという条件を設定している" width="1500" height="1100" class="zoomable" />
-            <p class="zoom-hint">画像をクリックすると拡大表示します</p>
+            <Picture src="/images/summary-bar-v300-decimals-01.png" alt="集計サマリーバーの設定画面。カードの「数値の表示」の下に、「小数桁」が「0桁（整数）」、「丸め方」が「四捨五入」と設定されている" width="1500" height="1100" class="zoomable" />
           </div>
-          <h3 class="kbp-h3">集計カードの絞り込みに「が空」「が空でない」を使えるようにしました</h3>
-          <ul class="update-list">
-            <li>作成者・更新者を除く、すべての種類のフィールドで選べます。値は入力しません。</li>
-            <li>「担当者が空」のレコードだけを数える、のようなカードを作れます。数値の 0 は、空ではありません。</li>
-          </ul>
           <div class="update-shot">
-            <Picture src="/images/search-pro-v1130-blank-01.png" alt="一覧の上の集計カード。「担当者が空」の件数カードと、全件の件数カードが並んでいる" width="1400" height="800" class="zoomable" />
+            <Picture src="/images/summary-bar-v300-decimals-02.png" alt="一覧の上に並んだ5枚の集計カード。同じ「工数」の合計が、そのままの 27.663人月、0桁四捨五入の 28人月、0桁切り捨ての 27人月、1桁切り上げの 27.7人月で表示され、最後に平均2桁の 1.84人月が並んでいる" width="1400" height="800" class="zoomable" />
             <p class="zoom-hint">画像をクリックすると拡大表示します</p>
           </div>
-          <h3 class="kbp-h3">設定画面と、ゲストユーザーの集計を改善しました</h3>
+          <h3 class="kbp-h3">平均の丸めを改善しました</h3>
           <ul class="update-list">
-            <li>設定画面のタブの文字を、読みやすくしました。</li>
-            <li>ゲストユーザーの画面で、「ログインユーザーを含む」の条件が本人のレコードを数えるようにしました。</li>
+            <li>平均を四捨五入するとき、1.005 のような境目の値が 1 小さく丸まることがあったのを改善しました。</li>
+            <li>設定画面の「数値表示の設定」の説明も、実際の動きに合わせました。</li>
           </ul>
-          <p class="update-note">既存ユーザーの方は、最新バージョン（v1.13.0）をダウンロードして kintone のシステム管理 → プラグインから上書きアップロードするだけで適用できます。設定はそのまま引き継がれます。</p>
+          <p class="update-note">既存ユーザーの方は、最新バージョン（v1.14.0）をダウンロードして kintone のシステム管理 → プラグインから上書きアップロードするだけで適用できます。設定はそのまま引き継がれます。</p>
         </div>
       </div>
     </section>
@@ -684,7 +678,7 @@ const faqJsonLd = {
             <ul>
               <li><strong>検索バー</strong>：キーワード（AND／OR）で、複数のフィールドを横断して探します。語句検索にも対応し、語の頭に <code>=</code> を付けると完全一致で探せます。完全一致は、文字列（複数行）とリッチエディターの項目を対象外とします。ユーザー選択・組織選択・グループ選択・作成者・更新者の欄は、名前またはコードで探せます（組織は下位の組織も含みます）。添付ファイルの欄は、ファイル名の一部で探せます（文字を読み取れる PDF などは中身の文字でも当たります。完全一致の対象外）。検索窓の長さ・高さも選べます。</li>
               <li><strong>絞り込みの窓</strong>：フィールドごとの窓を開き、値の一覧から選ぶだけで絞り込めます。窓ごとの初期値も決められ、［絞り込む］ボタンで反映できます。</li>
-              <li><strong>集計カード</strong>：合計・平均・件数などを一覧の上に並べ、絞り込みに合わせて再集計します。</li>
+              <li><strong>集計カード</strong>：合計・平均・件数などを一覧の上に並べ、絞り込みに合わせて再集計します。小数桁と丸め方も、カードごとに選べます。</li>
               <li><strong>CSV出力</strong>：用途別のテンプレートで、絞り込んだ結果をワンクリックで CSV にします。テンプレートごとに、出力できる人を限定することもできます。</li>
             </ul>
             <p>サーチ Pro では、窓の数・設定セットの数に、もとのプラグインの無料プランのような制限はありません。</p>
