@@ -740,7 +740,7 @@ export const plugins: Plugin[] = [
     problemTitle: 'レコードから定型メールを毎回手作業で作っている',
     problemDesc: '宛先・会社名・担当者名をメーラーにコピペし、定型文を打ち直している・申請者や承認者など関係者の宛先を毎回そろえている・アプリごとに同じテンプレートを作り直している・表や添付を毎回つけ直している・同じ案内を全員に送るのが手間',
     releaseDate: '2026-06-26',
-    summaryVersion: '2.1.0',
+    summaryVersion: '2.2.0',
     multilingual: true,
   },
   {
