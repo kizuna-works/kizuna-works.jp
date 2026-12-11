@@ -7,10 +7,10 @@ import { plugins, premiumPlugins } from '../../../data/plugins';
 import { PREMIUM_PLAN, PRO_SET_PLAN, PRO_ADDON, yen } from '../../../data/pricing';
 import HeroSubBadges from '../../../components/HeroSubBadges.astro';
 
-const VERSION = '1.9.0';
+const VERSION = '1.10.0';
 const ZIP = `/downloads/kw-lookup-pro-v${VERSION}.zip`;
 const PAGE_URL = 'https://kizuna-works.jp/plugins/lookup-pro/';
-const DATE_MODIFIED = '2026-12-09';
+const DATE_MODIFIED = '2026-12-12';
 
 // The five single products this one bundles. Cards are built from plugins.ts so names and slugs never drift.
 const singleOf = (id: string) => {
@@ -72,7 +72,7 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: 'スマートフォンでも使えますか？',
-    a: 'フリールックアップとテーブルのコピーは、スマートフォンでも使えます。入力中の候補表示と候補の絞り込みは、スマートフォンではテーブルの外のルックアップだけに使えます（テーブルの中は、パソコンのみです）。マスターのその場登録・マスター更新の自動反映・取得元の更新のお知らせは、パソコンのみです。設定画面もパソコンのみです。',
+    a: 'フリールックアップとテーブルのコピーは、スマートフォンでも使えます。候補の絞り込みは、スマートフォンでもテーブルの外・中のどちらのルックアップにも使えます。入力中の候補表示は、スマートフォンではテーブルの外のルックアップだけに使えます（テーブルの中は、パソコンのみです）。マスターのその場登録・マスター更新の自動反映・取得元の更新のお知らせは、パソコンのみです。設定画面もパソコンのみです。',
   },
   {
     q: 'テーブルのコピーでは、何が写り、何が写りませんか？',
@@ -137,7 +137,7 @@ const faqJsonLd = {
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'kintone',
           // Literal on purpose: scripts/check-plugin-summaries.mjs reads it as text. Keep equal to VERSION.
-          "softwareVersion": "1.9.0",
+          "softwareVersion": "1.10.0",
           dateModified: DATE_MODIFIED,
           url: PAGE_URL,
           downloadUrl: `https://kizuna-works.jp${ZIP}`,
@@ -487,32 +487,27 @@ const faqJsonLd = {
       <p class="kbp-hero-note">ご利用には、プレミアム年間サポーターと KIZUNA Pro 拡張パックのご契約が必要です。ご契約が確認できるまで、設定画面にはご契約の案内だけが表示されます。<strong>30日間無料で試せます</strong>（未契約の方はプレミアムの無料体験に含まれます。プレミアム契約中の方は拡張パックだけを試せます）。</p>
     </section>
 
-    <!-- Update Info (v1.9.0) -->
+    <!-- Update Info (v1.10.0) -->
     <section class="kbp-section">
       <div class="kbp-wrap">
         <div class="update-box">
           <div class="update-head">
             <span class="update-tag">UPDATE</span>
-            <h2 class="update-title">v1.9.0：値を取得できなかったときに、kintone の選択画面が自動で開くようになりました</h2>
+            <h2 class="update-title">v1.10.0：スマートフォンのテーブルの中でも、絞り込みの選択画面を使えるようになりました</h2>
           </div>
-          <p class="update-desc">ルックアップ Pro for kintone を v1.9.0 にアップデートしました。</p>
-          <p class="update-desc">ルックアップサジェスト v3.8.0 とルックアップ絞り込み v1.7.0 を取り込みました。</p>
-          <h3 class="kbp-h3">ルックアップの取得を、さらに分かりやすく改善しました</h3>
+          <p class="update-desc">ルックアップ Pro for kintone を v1.10.0 にアップデートしました。</p>
+          <p class="update-desc">ルックアップ絞り込み v1.8.0 を取り込みました。</p>
+          <h3 class="kbp-h3">スマートフォンのテーブルの中のルックアップを、使いやすく改善しました</h3>
           <ul class="update-list">
-            <li><strong>値を取得できなかったとき、kintone の選択画面が自動で開きます。</strong>参照先に、選んだ値と同じ値のレコードが複数ある、または選んだ値を一部に含む別の値のレコードがあると、kintone の標準では何も取得されません（例：「A-100」と「A-1001」）。絞り込みで候補から外していても同じです。選択画面には、その値とルックアップの絞り込みの初期設定で絞った候補が出ます。1 件を選ぶと取得できます。</li>
-            <li><strong>案内の文言を分かりやすくしました。</strong>選択画面を閉じてしまったときは、入力欄の下の案内の［選択画面を開く］から開き直せます。</li>
-            <li><strong>ほかの値と重ならない値では、選択画面も案内も出ません。</strong></li>
+            <li><strong>テーブルの中のルックアップでも、絞り込みの選択画面が開きます。</strong>スマートフォンの追加・編集画面で、テーブルの中のルックアップの［取得］から、「キーワードで絞り込む」と絞り込み条件の付いた選択画面が開きます。選んだ値は押した行に入ります。これまでテーブルの中では、kintone 標準の選択画面が開いていました。</li>
+            <li><strong>テーブルの外の欄とテーブルの中の列が同じ名前でも、設定が混ざりません。</strong>スマートフォンで、テーブルの外の欄の設定がテーブルの中にも効いてしまうことがありました。これを修正しました。</li>
           </ul>
-          <figure class="update-shot">
-            <p class="shot-label">取得できなかったとき、kintone の選択画面が自動で開く</p>
-            <Picture src="/images/lookup-filter-update-1.7.0-01.png" alt="参照先に同じ値のレコードが複数あり取得できなかったとき、kintone 標準の選択画面が自動で開き、製造番号 M-2024-017 の候補（絞り込みで終了分を除いた 1 件）が表示されている画面" width="1920" height="878" class="zoomable" />
-          </figure>
-          <figure class="update-shot">
-            <p class="shot-label">選択画面を閉じても、案内の［選択画面を開く］から開き直せる</p>
-            <Picture src="/images/lookup-filter-update-1.7.0-02.png" alt="選択画面を閉じたあと、入力欄の下に「「M-2024-017」に該当するレコードが複数あるため、自動では取得できませんでした」という案内と［選択画面を開く］ボタンが表示されている画面" width="1920" height="878" class="zoomable" />
+          <figure class="update-shot" style="max-width:320px;">
+            <p class="shot-label">スマートフォンのテーブルの中から開いた選択画面</p>
+            <Picture src="/images/lookup-filter-update-1.8.0-01.png" alt="スマートフォンのテーブルの中のルックアップから開いた選択画面。キーワードで絞り込む入力欄と絞り込み条件が表示されている" width="1170" height="2532" class="zoomable" />
             <p class="zoom-hint">画像をクリックすると拡大表示します</p>
           </figure>
-          <p class="update-note">既存ユーザーの方は、最新バージョン（v1.9.0）をダウンロードして kintone のシステム管理 → プラグインから上書きアップロードするだけで適用できます。保存済みの設定は、そのまま引き継がれます。</p>
+          <p class="update-note">既存ユーザーの方は、最新バージョン（v1.10.0）をダウンロードして kintone のシステム管理 → プラグインから上書きアップロードするだけで適用できます。保存済みの設定は、そのまま引き継がれます。</p>
         </div>
       </div>
     </section>
@@ -584,7 +579,7 @@ const faqJsonLd = {
               <li>場面ごとに、絞り方を変えられます（最大10通り）。</li>
               <li>［取得］の画面では、数値・計算の列を単位記号・桁区切り・小数点以下の表示桁数どおりに表示し、添付ファイルの画像をサムネイルで表示します。</li>
               <li>マスターが数千件以上あっても、キーワードを入れると参照先から探します（最大1万件まで）。［取得］の一覧に並べる件数は、300・500・1000件から選べます。</li>
-              <li>スマートフォンでは、テーブルの外のルックアップに使えます。</li>
+              <li>スマートフォンでは、テーブルの外・中のどちらのルックアップにも使えます。</li>
               <li>先に選んだ値と、あとから変えた条件が食い違わないよう、値を自動でクリアするか、保存時に止めるかを選べます。</li>
               <li>条件に、作業者（プロセス管理）を［ログインユーザー］または［本人］で指定できます。</li>
               <li>参照先に、選んだ値を一部に含む別の値のレコードが 2 件以上あって kintone が値を取得しなかったときは、kintone の選択画面が自動で開きます（絞り込みで候補から外したレコードも同じです）。</li>
