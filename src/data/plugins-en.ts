@@ -267,7 +267,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-date-assist': {
     name: 'Date Input Assist for kintone',
-    summary: 'Speed up date and time entry: quick-pick buttons such as "end of last month", business-day aware calendars and shorthand like +3. Works in subtables and on mobile.',
+    summary: 'Speed up date and time entry: quick-pick buttons such as "end of last month", business-day aware calendars and shorthand like +3. Works in subtables and on mobile. Can also show dates in the Japanese era calendar on detail, list and print screens.',
   },
   'kw-my-shortcut': {
     name: 'My Shortcut for kintone',
