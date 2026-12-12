@@ -16,7 +16,7 @@ import BridgeUpdateNote from '../../../components/BridgeUpdateNote.astro';
 
 <Layout
   title="リンクアシスト for kintone - URLの追跡パラメータ除去・表記ゆれ統一プラグイン | KIZUNA Works"
-  description="kintone のURLを保存時に整えるプラグイン。utm_source などの追跡パラメータを取り除き、http/https・www有無・末尾スラッシュ・クエリ順序の表記ゆれをそろえて重複登録を防ぎます。日本語URLはエンコードでリンクを機能させ、メール・電話・長いURLもリンク化。アプリコード（MANUAL-1 など）の入力とコピーもできます。kintone完結・外部API不使用・ゲストスペース対応。"
+  description="kintone のURLを保存時に整えるプラグイン。utm_source などの追跡パラメータを取り除き、http/https・www有無・末尾スラッシュ・クエリ順序の表記ゆれをそろえて重複登録を防ぎます。日本語URLはエンコードでリンクを機能させ、メール・電話・長いURLもリンク化。アプリコード（MANUAL-1 など）の入力とコピー、設定の別アプリへのコピーもできます。kintone完結・外部API不使用・ゲストスペース対応。"
   ogTitle="リンクアシスト for kintone - URLの追跡パラメータ除去・表記ゆれ統一プラグイン | KIZUNA Works"
   ogDescription="汚れたURLも、壊れたリンクも、まるごとキレイに。保存時に追跡パラメータを除いて表記ゆれをそろえ、日本語URL・長いURL・メール・電話をクリックできるリンクにし、「MANUAL-1 経費精算の手順」の入力とコピーもできる kintone プラグイン。"
   ogType="website"
@@ -60,10 +60,10 @@ import BridgeUpdateNote from '../../../components/BridgeUpdateNote.astro';
           "name": "リンクアシスト for kintone",
           "applicationCategory": "BusinessApplication",
           "operatingSystem": "Web (kintone)",
-          "softwareVersion": "1.2.1",
-          "dateModified": "2026-12-10",
+          "softwareVersion": "1.3.0",
+          "dateModified": "2026-12-12",
           "url": "https://kizuna-works.jp/plugins/link-assist/",
-          "downloadUrl": "https://kizuna-works.jp/downloads/kw-link-assist-v1.2.1.zip",
+          "downloadUrl": "https://kizuna-works.jp/downloads/kw-link-assist-v1.3.0.zip",
           "image": "https://kizuna-works.jp/images/link-assist-banner.png",
           "offers": {
             "@type": "Offer",
@@ -88,6 +88,8 @@ import BridgeUpdateNote from '../../../components/BridgeUpdateNote.astro';
             "kintone が800文字を超えてリンクにできない長いURLも、取りこぼしだけを補ってリンク化",
             "詳細画面の［レコードのリンクをコピー］で、アプリコード・レコード番号・タイトル（例：MANUAL-1 経費精算の手順）をコピー",
             "作成・編集画面で「MANUAL-」のようにアプリコードを打つと、そのアプリのレコードの候補を表示して入力",
+            "設定画面で、リンク先のアプリをアプリ名・アプリコード・アプリ ID の一部で検索して選択（アプリ ID の直接入力も可）",
+            "設定をファイルに書き出し、別のアプリへ読み込めるエクスポート／インポート（フィールドはフィールドコードで対応づけ）",
             "保存されている値は書き換えずに表示だけを変えるリンク化・リッチエディターの装飾や既存リンクも保持・kintone完結・ゲストスペース対応"
           ]
         }
@@ -793,38 +795,34 @@ import BridgeUpdateNote from '../../../components/BridgeUpdateNote.astro';
       />
       <div>
         <span class="hero-badge">無料配布中</span>
-        <span class="hero-version">v1.2.1</span>
+        <span class="hero-version">v1.3.0</span>
       </div>
       <HeroSubBadges pluginId="kw-link-assist" />
       <h1 class="hero-title">リンクアシスト for kintone</h1>
-      <p class="hero-copy">リンクアシスト for kintone は、<strong>URLまわりの表記ゆれとリンク切れをまとめて解消する</strong>プラグインです。保存するときに <strong>utm_source などの追跡パラメータを取り除き</strong>、http/https・www の有無・末尾スラッシュ・クエリの順序を<strong>そろえて重複登録を防ぎます</strong>。日本語を含むURLは自動でエンコードして<strong>途中で切れていたリンクを直し</strong>、メールアドレス・電話番号・kintone がリンクにできない長いURLは<strong>クリックできるリンク</strong>に変えて表示します。さらに、<strong>「MANUAL-1 経費精算の手順」のようなアプリコード付きの参照</strong>を、コピーと候補から入力できます。</p>
-      <HeroDownload href="/downloads/kw-link-assist-v1.2.1.zip" />
+      <p class="hero-copy">リンクアシスト for kintone は、<strong>URLまわりの表記ゆれとリンク切れをまとめて解消する</strong>プラグインです。保存するときに <strong>utm_source などの追跡パラメータを取り除き</strong>、http/https・www の有無・末尾スラッシュ・クエリの順序を<strong>そろえて重複登録を防ぎます</strong>。日本語を含むURLは自動でエンコードして<strong>途中で切れていたリンクを直し</strong>、メールアドレス・電話番号・kintone がリンクにできない長いURLは<strong>クリックできるリンク</strong>に変えて表示します。さらに、<strong>「MANUAL-1 経費精算の手順」のようなアプリコード付きの参照</strong>を、コピーと候補から入力できます。設定は<strong>ファイルに書き出して、別のアプリへ読み込めます</strong>。</p>
+      <HeroDownload href="/downloads/kw-link-assist-v1.3.0.zip" />
     </section>
     <BridgeBadge as="note" pluginId="kw-link-assist" />
 
-    <!-- Update Info (v1.2.0) -->
+    <!-- Update Info (v1.3.0) -->
     <section class="section-wrapper fade-in">
       <div class="update-box">
         <div class="update-head">
           <span class="update-tag">UPDATE</span>
-          <h2 class="update-title">v1.2.0：アプリコード付きの参照を、番号を調べずに入力できるようになりました</h2>
+          <h2 class="update-title">v1.3.0：アプリ名で選べて、設定を別のアプリへコピーできるようになりました</h2>
         </div>
-        <p class="update-desc">リンクアシスト for kintone を v1.2.0 にアップデートしました（2026年12月10日）。</p>
-        <p class="update-desc"><strong>レコードのリンクをコピーできます。</strong>マニュアルなどを載せたアプリの詳細画面に<strong>［レコードのリンクをコピー］</strong>を追加しました。押すと「MANUAL-1 経費精算の手順」のように、アプリコード・レコード番号・タイトルがコピーされます。リンクの範囲は、番号だけ／全体から選べます。</p>
+        <p class="update-desc">リンクアシスト for kintone を v1.3.0 にアップデートしました（2026年12月12日）。</p>
+        <p class="update-desc"><strong>リンク先のアプリを、名前やコードで選べます。</strong>アプリコードのリンクで候補の対象アプリを指定するとき、アプリ名・アプリコード・アプリ ID の一部を入力すると、候補が最大20件出ます。アプリ ID を覚えていなくても選べます。アプリ ID の直接入力も、これまでどおりできます。ゲストスペースのアプリでは、そのゲストスペースのアプリが候補に出ます。</p>
         <div class="update-shot">
-          <Picture class="zoomable" src="/images/link-assist-applink-copy.png" alt="リンクアシスト 詳細画面 — 業務マニュアルのアプリのレコード詳細の上に［レコードのリンクをコピー］ボタンがあり、押すと「コピーしました」と表示されている" width="1280" height="320" />
+          <Picture class="zoomable" src="/images/link-assist-v130-picker.png" alt="リンクアシスト 設定画面 — 候補の対象アプリの欄にアプリ名の一部を入力すると、アプリ名・アプリコード・アプリ ID の候補が一覧で表示されている" width="1600" height="1000" />
           <p class="zoom-hint">画像をクリックすると拡大表示します</p>
         </div>
-        <p class="update-desc"><strong>「MANUAL-」と打つと、候補から入力できます。</strong>指定したフィールドでアプリコードとハイフンを打つと、そのアプリのレコードが候補に出ます。選ぶと「MANUAL-1 経費精算の手順」のように番号とタイトルがまとめて入ります。リッチエディターでも使えます。</p>
+        <p class="update-desc"><strong>設定を、別のアプリへコピーできます。</strong>設定画面の上部に［設定をエクスポート］［設定をインポート］を追加しました。リンクアシストの設定をファイルに書き出し、ほかのアプリで読み込めます。たくさんのアプリに同じ設定を入れる手間を減らせます。設定の共有ではなくコピーなので、読み込んだあとにそのアプリだけ直しても、ほかのアプリには影響しません。フィールドはフィールドコードで対応づけます。</p>
         <div class="update-shot">
-          <Picture class="zoomable" src="/images/link-assist-applink-suggest.png" alt="リンクアシスト 編集画面 — フィールドに「MANUAL-」と打つと、MANUAL-1 から MANUAL-4 までのマニュアルの候補が一覧で表示されている" width="1000" height="340" />
+          <Picture class="zoomable" src="/images/link-assist-v130-transfer.png" alt="リンクアシスト 設定画面 — 画面上部に［設定をエクスポート］と［設定をインポート］のボタンが並んでいる" width="1600" height="1000" />
           <p class="zoom-hint">画像をクリックすると拡大表示します</p>
         </div>
-        <div class="update-shot">
-          <Picture class="zoomable" src="/images/link-assist-applink-result.png" alt="リンクアシスト 保存後の詳細画面 — 候補から選んだ「MANUAL-1 経費精算の手順」が、レコードへのリンクとして表示されている" width="1280" height="370" />
-          <p class="zoom-hint">画像をクリックすると拡大表示します</p>
-        </div>
-        <p class="update-note">設定画面の［アプリコードのリンク］でオンにします。使わなければ何も変わりません。アプリコードは、kintone のアプリの設定で決めておいてください。<br>既存ユーザーの方は、最新バージョン（v1.2.0）をダウンロードして kintone のシステム管理 → プラグインから上書きアップロードするだけで適用できます。設定はそのまま引き継がれます。</p>
+        <p class="update-note">インポートしても、保存するまでは設定は変わりません。内容を確かめて［保存］を押してください。読み込み先のアプリに無いフィールドは空になり、一覧でお知らせします。<br>既存ユーザーの方は、最新バージョン（v1.3.0）をダウンロードして kintone のシステム管理 → プラグインから上書きアップロードするだけで適用できます。設定はそのまま引き継がれます。</p>
         <BridgeUpdateNote />
       </div>
     </section>
@@ -891,6 +889,8 @@ import BridgeUpdateNote from '../../../components/BridgeUpdateNote.astro';
           <li><span><strong>長すぎてリンクにならないURLも救う</strong> — kintone が文字列フィールドでリンクにするのは<strong>800文字まで</strong>。通販サイトの商品URLなどはこれを超えて素のテキストのまま残ります。その取りこぼしだけをリンクにします。</span></li>
           <li><span><strong>レコードのリンクを、ワンクリックでコピー</strong> — マニュアルなどを載せたアプリの詳細画面に［レコードのリンクをコピー］を出します。押すと「<code>MANUAL-1 経費精算の手順</code>」のように、アプリコード・レコード番号・タイトルがコピーされます。</span></li>
           <li><span><strong>「MANUAL-」と打つと、レコードの候補が出る</strong> — 指定したフィールドでアプリコードとハイフンを打つと、そのアプリのレコードを候補に出します。選ぶと番号とタイトルがまとめて入るので、番号を調べにアプリを開く必要がありません。</span></li>
+          <li><span><strong>リンク先のアプリを、名前やコードで選べる</strong> — 設定画面で、アプリ名・アプリコード・アプリ ID の一部を入力すると候補が最大20件出ます。アプリ ID を覚えていなくても指定できます。ID の直接入力もできます。</span></li>
+          <li><span><strong>設定を、別のアプリへコピーできる</strong> — 設定画面の［設定をエクスポート］［設定をインポート］で、設定をファイルに書き出して別のアプリへ読み込めます。たくさんのアプリに同じ設定を入れる手間を減らせます。</span></li>
         </ul>
       </div>
     </section>
@@ -1015,7 +1015,7 @@ import BridgeUpdateNote from '../../../components/BridgeUpdateNote.astro';
       <h2 class="section-title">インストール手順</h2>
       <p class="section-subtitle">PC 版のレコード追加・編集・詳細・一覧・印刷画面で動作します。設定にはアプリの管理権限が必要です。</p>
       <ol class="steps-list">
-        <li><span>「プランについて」セクションのダウンロードボタンから <code>kw-link-assist-v1.2.1.zip</code> をダウンロード</span></li>
+        <li><span>「プランについて」セクションのダウンロードボタンから <code>kw-link-assist-v1.3.0.zip</code> をダウンロード</span></li>
         <li><span>kintone の<strong>システム管理 → プラグイン</strong>を開き、「読み込む」ボタンから ZIP をアップロード</span></li>
         <li><span>使用するアプリの<strong>アプリ設定 → プラグイン</strong>で「リンクアシスト for kintone」を追加</span></li>
         <li><span>プラグイン設定画面で<strong>URLを整えるフィールド</strong>を選び、適用する機能にチェックを入れて「保存」</span></li>
@@ -1044,7 +1044,7 @@ import BridgeUpdateNote from '../../../components/BridgeUpdateNote.astro';
               <li>✅ 利用期限なし・いつまでも無料</li>
               <li>✅ 設定画面・レコード画面に控えめな広告エリア表示あり</li>
             </ul>
-            <a href="/downloads/kw-link-assist-v1.2.1.zip" download class="btn-primary" id="btn-download">無料でダウンロード</a>
+            <a href="/downloads/kw-link-assist-v1.3.0.zip" download class="btn-primary" id="btn-download">無料でダウンロード</a>
           </div>
           <SupporterPlanCard pluginId="kw-link-assist" />
         <PremiumPlanCard />
@@ -1198,10 +1198,10 @@ import BridgeUpdateNote from '../../../components/BridgeUpdateNote.astro';
         dlBtn.addEventListener('click', () => {
           if (typeof gtag === 'function') {
             gtag('event', 'file_download', {
-              file_name: 'kw-link-assist-v1.2.1.zip',
+              file_name: 'kw-link-assist-v1.3.0.zip',
               file_extension: 'zip',
               link_text: '無料でダウンロード',
-              link_url: '/downloads/kw-link-assist-v1.2.1.zip'
+              link_url: '/downloads/kw-link-assist-v1.3.0.zip'
             });
           }
         });

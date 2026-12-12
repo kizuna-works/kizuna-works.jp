@@ -56,11 +56,11 @@ const page: PluginEnPage = {
     },
     {
       title: 'Search, links and copy in PDFs',
-      desc: 'Search inside a PDF without leaving the preview, from the Search button or Ctrl + F. Matches are highlighted with a count, and Enter / Shift + Enter move to the next or previous one. Links in the PDF can be clicked, and text can be selected and copied.',
+      desc: 'Search inside a PDF without leaving the preview, from the Search button or Ctrl + F. Matches are highlighted with a count, and Enter / Shift + Enter move to the next or previous one. Links in the PDF can be clicked. Text can be selected by dragging or double-clicking and copied, and selected text is filled into the search box when you open search (v2.13.0).',
     },
     {
       title: 'Copy a link to this spot',
-      desc: 'On the record details screen, the Copy link to this spot button in the toolbar copies a link that includes the file, the PDF page and the search term. Opening the link opens the preview at that spot: a PDF jumps to the page, or to the first match of the term. It also works for files in subtables. It is not available on list screens, related record lists or mobile, and the button can be turned off in the settings.',
+      desc: 'On the record details screen, the Copy link to this spot button in the toolbar copies a link that includes the file, the PDF page and the search term. Opening the link opens the preview at that spot: a PDF jumps to the first match of the term on or after the page. If you select text in the PDF before pressing the button, the link points to exactly that spot, even when the same word appears many times on a page (v2.13.0). It also works for files in subtables. It is not available on list screens, related record lists or mobile, and the button can be turned off in the settings.',
     },
     {
       title: 'Print PDFs and images',
@@ -132,7 +132,7 @@ const page: PluginEnPage = {
     },
     {
       q: 'Can I share a link to a specific page or word in a PDF?',
-      a: 'Yes (v2.11.0). On the record details screen, open the preview, move to the page you want (and enter a word in the search bar if needed), then press Copy link to this spot in the toolbar. Paste the link into an email, chat or comment. When someone opens it, the record details screen opens and the preview starts at that page, or at the first match of the word. For files other than PDF, the file simply opens.',
+      a: 'Yes (v2.11.0). On the record details screen, open the preview, move to the page you want (and enter a word in the search bar if needed), then press Copy link to this spot in the toolbar. To point to an exact spot, select the text in the PDF first (v2.13.0). Paste the link into an email, chat or comment. When someone opens it, the record details screen opens and the preview starts at the selected spot, or at the first match of the word on or after that page. For files other than PDF, the file simply opens.',
     },
     {
       q: 'Can I keep working on the record while the preview is open?',
