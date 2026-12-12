@@ -1,0 +1,146 @@
+---
+/**
+ * Supporter page (/plugins/supporter/) block: "KIZUNA Works へのひとこと" from
+ * supporter companies, one per company, shown as speech-bubble quotes.
+ * Data comes from src/data/supporter-voices.ts. Companies with the newest
+ * voice come first, up to 3. Hidden while the voices are the sample set.
+ * Rendered as a .content-section so it inherits the supporter page layout.
+ */
+import {
+  VOICES_ARE_SAMPLE,
+  voiceCompanies,
+  supporterVoices,
+} from '../data/supporter-voices';
+
+const MAX = 3;
+
+const latestDate = (companyId: string) =>
+  supporterVoices
+    .filter((v) => v.companyId === companyId)
+    .reduce((d, v) => (v.date > d ? v.date : d), '');
+
+const quotes = voiceCompanies
+  .map((c, i) => {
+    const person = c.people.find((p) => p.message);
+    if (!person?.message) return null;
+    return {
+      i,
+      date: latestDate(c.id),
+      company: c.name,
+      person: person.label,
+      text: person.message.split(/\n\n+/)[0],
+    };
+  })
+  .filter((q): q is NonNullable<typeof q> => q !== null)
+  .sort((a, b) => (a.date === b.date ? a.i - b.i : a.date < b.date ? 1 : -1))
+  .slice(0, MAX);
+
+const show = !VOICES_ARE_SAMPLE && quotes.length > 0;
+---
+
+{show && (
+  <section class="content-section sv-quotes" aria-labelledby="sv-quotes-title">
+    <h2 id="sv-quotes-title">サポーター企業の声</h2>
+    <p class="sv-quotes-lead">年間サポーターをご契約いただいている企業の方から、KIZUNA Works へのひとことをお寄せいただきました。</p>
+    <ul class="sv-quotes-list">
+      {quotes.map((q) => (
+        <li class="sv-quotes-item">
+          <blockquote class="sv-quotes-bubble">
+            <p>{q.text}</p>
+          </blockquote>
+          <p class="sv-quotes-who">
+            <span class="sv-quotes-company">{q.company}</span>
+            <span class="sv-quotes-person">{q.person}</span>
+          </p>
+        </li>
+      ))}
+    </ul>
+    <p class="sv-quotes-more">
+      <a href="/plugins/supporter/voices/">おすすめのプラグインも含めて、サポーターの声をすべて見る →</a>
+    </p>
+  </section>
+)}
+
+<style>
+  .sv-quotes-lead {
+    color: #64748b;
+    line-height: 1.8;
+    margin: 0 0 24px;
+  }
+  .sv-quotes-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .sv-quotes-item {
+    min-width: 0;
+  }
+  /* speech bubble with a tail on the lower left */
+  .sv-quotes-bubble {
+    position: relative;
+    margin: 0;
+    background: #fff;
+    border: 1px solid #dbe3ee;
+    border-left: 5px solid #2E8B2E;
+    border-radius: 12px;
+    padding: 18px 22px;
+    color: #333;
+    line-height: 1.85;
+  }
+  .sv-quotes-bubble p {
+    margin: 0;
+  }
+  .sv-quotes-bubble::after {
+    content: '';
+    position: absolute;
+    left: 34px;
+    bottom: -9px;
+    width: 16px;
+    height: 16px;
+    background: #fff;
+    border-right: 1px solid #dbe3ee;
+    border-bottom: 1px solid #dbe3ee;
+    transform: rotate(45deg);
+  }
+  .sv-quotes-who {
+    margin: 14px 0 0 24px;
+    font-size: 0.88rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  .sv-quotes-company {
+    color: #1B3A6B;
+    font-weight: 700;
+  }
+  .sv-quotes-person {
+    color: #64748b;
+  }
+  .sv-quotes-more {
+    margin: 22px 0 0;
+    text-align: right;
+  }
+  .sv-quotes-more a {
+    color: #1B3A6B;
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 2px solid #2E8B2E;
+  }
+  .sv-quotes-more a:hover {
+    color: #2E8B2E;
+  }
+  @media (max-width: 600px) {
+    .sv-quotes-bubble {
+      padding: 14px 16px;
+    }
+    .sv-quotes-who {
+      margin-left: 12px;
+    }
+    .sv-quotes-more {
+      text-align: left;
+    }
+  }
+</style>

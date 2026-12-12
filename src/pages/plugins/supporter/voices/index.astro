@@ -1,0 +1,653 @@
+---
+import Layout from '../../../../layouts/Layout.astro';
+import Picture from '../../../../components/Picture.astro';
+import { allPlugins } from '../../../../data/plugins';
+import {
+  VOICES_ARE_SAMPLE,
+  voiceCompanies,
+  supporterVoices,
+  bornFromVoices,
+} from '../../../../data/supporter-voices';
+
+const PAGE_URL = 'https://kizuna-works.jp/plugins/supporter/voices/';
+const PAGE_TITLE = 'サポーターの声 - kintone プラグインのおすすめポイント | KIZUNA Works';
+const PAGE_DESC =
+  'KIZUNA Works の kintone プラグインを使っているサポーター企業から寄せられた声を紹介します。担当者がおすすめするプラグインと、業務で役立っているポイントを掲載。サポーター企業のリクエストから生まれたプラグインも一覧で紹介しています。';
+
+const pluginById = new Map(allPlugins.map((p) => [p.id, p]));
+
+// Plugins newly built because a supporter asked for them (same source as the badge).
+const bornFromRequest = allPlugins.filter((p) => p.bornFrom === 'supporter-request');
+
+// Company -> people -> voices.
+// Companies: gojuon order by kana, so the order never reads as a ranking and
+// does not shift when someone posts. People: registration order (array order).
+// Voices: newest first. A person with neither a voice nor a message is hidden.
+const groups = [...voiceCompanies]
+  .sort((a, b) => a.kana.localeCompare(b.kana, 'ja'))
+  .map((c) => {
+    const people = c.people
+      .map((person) => ({
+        person,
+        voices: supporterVoices
+          .filter((v) => v.companyId === c.id && v.personId === person.id && pluginById.has(v.pluginId))
+          .sort((a, b) => b.date.localeCompare(a.date)),
+      }))
+      .filter((g) => g.voices.length > 0 || !!g.person.message);
+    return { company: c, people };
+  })
+  .filter((g) => g.people.some((p) => p.voices.length > 0));
+
+const fmtDate = (d: string) => d.replace(/-/g, '.');
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': PAGE_URL,
+      url: PAGE_URL,
+      name: PAGE_TITLE,
+      description: PAGE_DESC,
+      dateModified: '2026-12-12',
+      isPartOf: { '@type': 'WebSite', name: 'KIZUNA Works', url: 'https://kizuna-works.jp/' },
+    },
+    {
+      '@type': 'ItemList',
+      name: 'サポーター企業のリクエストから生まれた kintone プラグイン',
+      itemListElement: bornFromRequest.map((p, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: `https://kizuna-works.jp/plugins/${p.slug}/`,
+        name: p.name,
+      })),
+    },
+  ],
+};
+---
+
+<Layout
+  title={PAGE_TITLE}
+  description={PAGE_DESC}
+  ogTitle={PAGE_TITLE}
+  ogDescription={PAGE_DESC}
+  ogUrl={PAGE_URL}
+  ogType="website"
+  canonical={PAGE_URL}
+>
+  <Fragment slot="head">
+    {VOICES_ARE_SAMPLE && <meta name="robots" content="noindex, nofollow" />}
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+
+  <style is:global>
+    body { background-color: #F0F4F8; }
+
+    .sv-hero {
+      background: linear-gradient(135deg, rgba(27,58,107,0.62) 0%, rgba(46,139,46,0.55) 100%),
+                  url('/images/plugins-bg.webp') center center / cover no-repeat;
+      background-color: #1B3A6B;
+      padding: 72px 5% 64px;
+      text-align: center;
+      color: #fff;
+    }
+    .sv-hero h1 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      margin: 0 0 14px;
+      letter-spacing: 0.06em;
+    }
+    .sv-hero p {
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: 1rem;
+      line-height: 1.8;
+      font-weight: 500;
+    }
+    .sv-hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+    .sv-hero-stat {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 999px;
+      padding: 6px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .sv-hero-stat strong { font-size: 1.15rem; margin: 0 2px; }
+    .sv-gradient-line {
+      height: 6px;
+      background: linear-gradient(to right, #1B3A6B, #2E8B2E);
+    }
+
+    .sv-sample-band {
+      max-width: 1100px;
+      margin: 24px auto 0;
+      padding: 12px 18px;
+      background: #fff8e6;
+      border: 1px solid #f0d48a;
+      border-radius: 8px;
+      color: #7a5a00;
+      font-size: 0.92rem;
+      line-height: 1.7;
+      box-sizing: border-box;
+      width: calc(100% - 10%);
+    }
+
+    .sv-main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 5% 80px;
+      box-sizing: border-box;
+    }
+    .sv-section { margin-bottom: 64px; }
+    .sv-section-head { text-align: center; margin-bottom: 28px; }
+    .sv-section-head h2 {
+      display: inline-block;
+      font-size: 1.6rem;
+      color: #1B3A6B;
+      margin: 0 0 10px;
+      padding-bottom: 8px;
+      border-bottom: 3px solid #2E8B2E;
+    }
+    .sv-section-head .sv-order-note {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+    .sv-section-head p {
+      color: #64748b;
+      margin: 0 auto;
+      max-width: 720px;
+      line-height: 1.7;
+    }
+
+    /* Born-from-request plugin cards */
+    .sv-born-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .sv-born-card {
+      min-width: 0;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .sv-born-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    }
+    .sv-born-card a {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      color: inherit;
+      text-decoration: none;
+    }
+    .sv-born-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1200 / 630;
+      object-fit: cover;
+    }
+    .sv-born-body { padding: 14px 16px 18px; }
+    .sv-born-badge {
+      display: inline-block;
+      background: #e8f5e8;
+      color: #2E8B2E;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .sv-born-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #1B3A6B;
+      margin: 0 0 6px;
+      line-height: 1.5;
+    }
+    .sv-born-desc {
+      font-size: 0.85rem;
+      color: #555;
+      line-height: 1.65;
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .sv-born-voices {
+      background: #f4faf4;
+      border-left: 3px solid #2E8B2E;
+      border-radius: 4px;
+      padding: 10px 12px;
+    }
+    .sv-born-voices-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #2E8B2E;
+      margin: 0 0 6px;
+    }
+    .sv-born-quote {
+      font-size: 0.85rem;
+      color: #333;
+      line-height: 1.7;
+      margin: 0;
+    }
+    .sv-born-quote::before { content: '\300C'; }
+    .sv-born-quote::after { content: '\300D'; }
+    .sv-born-quote + .sv-born-quote { margin-top: 6px; }
+
+    /* Voice cards (one card per company) */
+    .sv-voice-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .sv-company {
+      min-width: 0;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      overflow: clip; /* clip keeps rounded corners without breaking position: sticky */
+    }
+    .sv-company-head {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 26px 30px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .sv-logo {
+      flex-shrink: 0;
+      width: 260px;
+      height: 130px;
+      padding: 14px 18px;
+      box-sizing: border-box;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background: #fff;
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    a.sv-logo:hover {
+      border-color: #2E8B2E;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    .sv-logo img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .sv-company-info { min-width: 0; }
+    .sv-company-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #1B3A6B;
+      margin: 0 0 4px;
+    }
+    .sv-company-name { font-size: 1.3rem; }
+    .sv-company-name a { color: inherit; text-decoration: none; }
+    .sv-company-name a:hover { color: #2E8B2E; }
+    .sv-company-site {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 10px;
+      padding: 6px 14px;
+      border: 1px solid #1B3A6B;
+      border-radius: 999px;
+      color: #1B3A6B;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s;
+    }
+    .sv-company-site:hover { background: #1B3A6B; color: #fff; }
+    .sv-company-meta {
+      font-size: 0.88rem;
+      color: #64748b;
+      margin: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+    }
+    .sv-industry {
+      background: #F0F4F8;
+      color: #1B3A6B;
+      padding: 1px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .sv-person + .sv-person { border-top: 2px solid #e2e8f0; }
+    .sv-person-name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+      padding: 18px 26px 0;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #1B3A6B;
+    }
+    .sv-person-name::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #2E8B2E;
+      flex-shrink: 0;
+    }
+    .sv-message {
+      margin: 12px 26px 4px;
+      padding: 16px 20px;
+      background: #F0F4F8;
+      border-radius: 10px;
+      border-left: 4px solid #1B3A6B;
+    }
+    .sv-message-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #1B3A6B;
+      margin: 0 0 6px;
+    }
+    .sv-message-text + .sv-message-text { margin-top: 0.6em; }
+    .sv-message-text {
+      font-size: 0.95rem;
+      line-height: 1.85;
+      color: #333;
+      margin: 0;
+    }
+
+    /* Voice row: plugin banner column (tinted, full height) + text column */
+    .sv-voice {
+      padding: 22px 26px 24px;
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: 0 26px;
+      align-items: stretch;
+    }
+    .sv-voice > * { min-width: 0; }
+    .sv-voice-aside {
+      background: #f4f7fb;
+      border-radius: 10px;
+      padding: 10px;
+    }
+    /* Banner follows the reader through long comments, below the sticky site header */
+    .sv-voice-banner {
+      position: sticky;
+      top: 96px;
+      display: block;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      background: #fff;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .sv-voice-banner:hover { border-color: #2E8B2E; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .sv-voice-banner img { width: 100%; height: auto; display: block; }
+    .sv-voice-main { display: flex; flex-direction: column; }
+    .sv-voice-main .sv-voice-date { margin-top: auto; }
+    .sv-voice + .sv-voice { border-top: 1px dashed #d5dde8; }
+    .sv-voice-plugin {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 10px;
+      margin: 0 0 10px;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .sv-voice-plugin-label {
+      background: #2E8B2E;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.75rem;
+      padding: 2px 10px;
+      border-radius: 4px;
+    }
+    .sv-voice-plugin a {
+      color: #1B3A6B;
+      font-weight: 700;
+      font-size: 0.98rem;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(27,58,107,0.3);
+    }
+    .sv-voice-plugin a:hover { color: #2E8B2E; border-bottom-color: #2E8B2E; }
+    .sv-voice-body p {
+      margin: 0 0 10px;
+      line-height: 1.85;
+      color: #333;
+      font-size: 0.95rem;
+    }
+    .sv-voice-date {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      margin: 4px 0 0;
+      text-align: right;
+    }
+
+    /* Call to action */
+    .sv-cta {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      padding: 36px 28px;
+      text-align: center;
+      border-top: 5px solid #2E8B2E;
+    }
+    .sv-cta h2 {
+      font-size: 1.4rem;
+      color: #1B3A6B;
+      margin: 0 0 12px;
+    }
+    .sv-cta p {
+      color: #555;
+      line-height: 1.8;
+      margin: 0 auto 22px;
+      max-width: 680px;
+    }
+    .sv-cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .sv-btn {
+      display: inline-block;
+      padding: 13px 30px;
+      border-radius: 8px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .sv-btn:hover { opacity: 0.85; }
+    .sv-btn-primary { background: #1B3A6B; color: #fff; }
+    .sv-btn-secondary { background: #fff; color: #1B3A6B; border: 2px solid #1B3A6B; }
+    .sv-cta-note {
+      font-size: 0.82rem;
+      color: #64748b;
+      margin: 16px 0 0;
+    }
+
+    @media (max-width: 768px) {
+      .sv-hero { padding: 52px 20px 44px; }
+      .sv-hero h1 { font-size: 1.7rem; }
+      .sv-section-head h2 { font-size: 1.35rem; }
+      .sv-company-head { flex-direction: column; align-items: stretch; padding: 18px; gap: 14px; }
+      .sv-logo { width: 100%; height: 120px; }
+      .sv-voice { padding: 18px; }
+      .sv-voice { grid-template-columns: minmax(0, 1fr); gap: 14px 0; }
+      .sv-voice-aside { padding: 8px; }
+      .sv-voice-banner { position: static; max-width: 360px; margin: 0 auto; }
+      .sv-message { margin: 10px 18px 4px; padding: 14px 16px; }
+      .sv-person-name { padding: 16px 18px 0; }
+      .sv-cta { padding: 28px 18px; }
+      .sv-btn { width: 100%; box-sizing: border-box; }
+    }
+  </style>
+
+  <section class="sv-hero">
+    <h1>サポーターの声</h1>
+    <p>
+      KIZUNA Works の kintone プラグインを使っているサポーター企業の皆さまに、
+      おすすめのプラグインと、業務で役立っているポイントを伺いました。
+    </p>
+    <div class="sv-hero-stats">
+      <span class="sv-hero-stat">声から生まれたプラグイン <strong>{bornFromRequest.length}</strong> 製品</span>
+    </div>
+  </section>
+  <div class="sv-gradient-line"></div>
+
+  {VOICES_ARE_SAMPLE && (
+    <div class="sv-sample-band" role="note">
+      このページは<strong>掲載イメージ</strong>です。掲載している会社・担当者・コメントはすべて架空のものです。
+    </div>
+  )}
+
+  <main class="sv-main">
+    <section class="sv-section" aria-labelledby="sv-voice-title">
+      <div class="sv-section-head">
+        <h2 id="sv-voice-title">サポーターの声</h2>
+        <p>ご担当者がおすすめするプラグインと、そのおすすめポイントです。</p>
+        <p class="sv-order-note">掲載は社名の五十音順です。</p>
+      </div>
+      <div class="sv-voice-list">
+        {groups.map(({ company, people }) => (
+          <article class="sv-company">
+            <header class="sv-company-head">
+              {company.logo && (() => {
+                const logo = <img src={company.logo} alt={`${company.name}のロゴ`} loading="lazy" decoding="async" />;
+                return company.url ? (
+                  <a class="sv-logo" href={company.url} target="_blank" rel="noopener" aria-label={`${company.name}のWebサイト`}>{logo}</a>
+                ) : (
+                  <div class="sv-logo">{logo}</div>
+                );
+              })()}
+              <div class="sv-company-info">
+                <p class="sv-company-name">
+                  {company.url ? (
+                    <a href={company.url} target="_blank" rel="noopener">{company.name}</a>
+                  ) : company.name}
+                </p>
+                {company.industry && (
+                  <p class="sv-company-meta">
+                    <span class="sv-industry">{company.industry}</span>
+                  </p>
+                )}
+                {company.url && (
+                  <a class="sv-company-site" href={company.url} target="_blank" rel="noopener">
+                    Webサイトを見る
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M7 7h10v10"></path></svg>
+                  </a>
+                )}
+              </div>
+            </header>
+            {people.map(({ person, voices }) => (
+              <section class="sv-person">
+                <p class="sv-person-name">{person.label}</p>
+                {person.message && (
+                  <div class="sv-message">
+                    <p class="sv-message-label">KIZUNA Works へのひとこと</p>
+                    {person.message.split(/\n\n+/).map((para) => <p class="sv-message-text">{para}</p>)}
+                  </div>
+                )}
+                {voices.map((v) => {
+                  const p = pluginById.get(v.pluginId)!;
+                  return (
+                    <div class="sv-voice">
+                      <div class="sv-voice-aside">
+                        <a class="sv-voice-banner" href={`/plugins/${p.slug}/`} tabindex="-1" aria-hidden="true">
+                          <Picture src={p.image} alt="" width={p.imageWidth} height={p.imageHeight} card />
+                        </a>
+                      </div>
+                      <div class="sv-voice-main">
+                      <p class="sv-voice-plugin">
+                        <span class="sv-voice-plugin-label">おすすめ</span>
+                        <a href={`/plugins/${p.slug}/`}>{p.name}</a>
+                      </p>
+                      <div class="sv-voice-body">
+                        {v.body.split(/\n\n+/).map((para) => <p>{para}</p>)}
+                      </div>
+                      <p class="sv-voice-date">掲載日 {fmtDate(v.date)}</p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </section>
+            ))}
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="sv-section" aria-labelledby="sv-born-title">
+      <div class="sv-section-head">
+        <h2 id="sv-born-title">サポーターの声から生まれたプラグイン</h2>
+        <p>
+          次の {bornFromRequest.length} 製品は、サポーター企業からいただいたリクエストをもとに開発したプラグインです。
+        </p>
+      </div>
+      <ul class="sv-born-grid">
+        {bornFromRequest.map((p) => (
+          <li class="sv-born-card">
+            <a href={`/plugins/${p.slug}/`}>
+              <Picture
+                src={p.image}
+                alt={p.imageAlt}
+                width={p.imageWidth}
+                height={p.imageHeight}
+                card
+              />
+              <div class="sv-born-body">
+                <span class="sv-born-badge">リクエストから誕生</span>
+                <h3 class="sv-born-name">{p.name}</h3>
+                {bornFromVoices[p.id] ? (
+                  <div class="sv-born-voices">
+                    <p class="sv-born-voices-label">きっかけになった声</p>
+                    {bornFromVoices[p.id].map((t) => <p class="sv-born-quote">{t}</p>)}
+                  </div>
+                ) : (
+                  <p class="sv-born-desc">{p.cardDescription}</p>
+                )}
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="sv-cta" aria-labelledby="sv-cta-title">
+      <h2 id="sv-cta-title">サポーターの声をお寄せください</h2>
+      <p>
+        サポーター企業の皆さまの「このプラグインのここが便利」を募集しています。
+        お使いのプラグインごとに、何度でもお送りいただけます。2回目からはロゴの送付は不要です。
+      </p>
+      <div class="sv-cta-buttons">
+        <a class="sv-btn sv-btn-primary" href="/plugins/supporter/voice/">声を送る</a>
+        <a class="sv-btn sv-btn-secondary" href="/plugins/supporter/">年間サポーターについて</a>
+      </div>
+      <p class="sv-cta-note">お送りいただいた内容は、表現を整えたうえで掲載します。ご希望の場合は、整えた文を掲載前にご確認いただけます。</p>
+    </section>
+  </main>
+</Layout>

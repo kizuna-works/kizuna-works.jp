@@ -3,11 +3,17 @@ import Layout from '../../../layouts/Layout.astro';
 import SupporterForm from '../../../components/SupporterForm.astro';
 import ApplyFlow from '../../../components/ApplyFlow.astro';
 import TrialBanner from '../../../components/TrialBanner.astro';
+import SupporterVoicesQuotes from '../../../components/SupporterVoicesQuotes.astro';
+import Picture from '../../../components/Picture.astro';
 import { plugins, premiumPlugins, premiumOnlyPlugins, proPlugins } from '../../../data/plugins';
 import { PRICE_REVISION_LIVE, PRICE_REVISION_DATE, CHOKO_PLAN, PREMIUM_PLAN, SUPPORTER_PLAN, SUPPORTER_PLAN_TYPE, PRO_SET_PLAN, PRO_ADDON, PRO_ADDON_DESCRIPTION, yen } from '../../../data/pricing';
 
 // Proof for the "いただいたご要望を開発に反映します" promise. Derived from the
 // catalogue so this list and the badges on /plugins/ can never disagree.
+const iconFor = (slug: string) =>
+  slug === 'kw-conditional-numbering' ? '/images/conditional-numbering-icon.png' : `/images/${slug}-icon.png`;
+const shortName = (name: string) => name.replace(/\s*for kintone$/, '');
+
 const bornFromRequest = [...plugins, ...premiumPlugins].filter(
   (p) => p.bornFrom === 'supporter-request'
 );
@@ -1069,11 +1075,12 @@ const metaDesc = PRICE_REVISION_LIVE
       padding: 0;
       margin: 0;
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
+      gap: 10px;
     }
 
     .supported-plugins-list li {
+      min-width: 0;
       background-color: var(--color-white);
       border-radius: 10px;
       box-shadow: var(--shadow-card);
@@ -1086,38 +1093,56 @@ const metaDesc = PRICE_REVISION_LIVE
     }
 
     .supported-plugins-list a {
-      display: block;
-      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      height: 100%;
+      padding: 14px 8px 12px;
       text-decoration: none;
       color: var(--color-text-main);
+      box-sizing: border-box;
+    }
+
+    .supported-plugin-icon,
+    .supported-plugins-list img {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      flex-shrink: 0;
     }
 
     .supported-plugin-name {
-      display: block;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
       font-weight: 700;
       color: var(--color-navy);
-      font-size: 1rem;
-      margin-bottom: 4px;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      text-align: center;
+      overflow-wrap: anywhere;
+      min-width: 0;
+      max-width: 100%;
     }
 
-    .supported-plugin-name::after {
-      content: ' →';
-      color: var(--color-green);
-      font-weight: 700;
-    }
-
-    .supported-plugin-desc {
-      display: block;
-      font-size: 0.83rem;
-      color: var(--color-text-muted);
-      line-height: 1.5;
+    .supported-plugin-crown {
+      margin-right: 2px;
     }
 
     @media (max-width: 640px) {
       .supported-plugins-list {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+        gap: 8px;
+      }
+      .supported-plugin-icon,
+      .supported-plugins-list img {
+        width: 48px;
+        height: 48px;
       }
     }
+
 
     /* FAQ (details/summary accordion) */
     .supporter-faq-list {
@@ -1225,6 +1250,8 @@ const metaDesc = PRICE_REVISION_LIVE
     <div style="margin: 40px 0;">
       <TrialBanner />
     </div>
+
+    <SupporterVoicesQuotes />
 
     <section class="plan-cards-section">
       <h2 class="plan-cards-heading">プランを選ぶ</h2>
@@ -1480,9 +1507,9 @@ const metaDesc = PRICE_REVISION_LIVE
           <ul class="supported-plugins-list">
             {proPlugins.map((p) => (
               <li>
-                <a href={`/plugins/${p.slug}/`}>
-                  <span class="supported-plugin-name">{p.name}</span>
-                  <span class="supported-plugin-desc">{p.cardDescription}</span>
+                <a href={`/plugins/${p.slug}/`} title={p.cardDescription}>
+                  <Picture src={iconFor(p.slug)} alt="" width={56} height={56} class="supported-plugin-icon" />
+                  <span class="supported-plugin-name">{shortName(p.name)}</span>
                 </a>
               </li>
             ))}
@@ -1504,9 +1531,9 @@ const metaDesc = PRICE_REVISION_LIVE
           <ul class="supported-plugins-list">
             {premiumOnlyPlugins.map((p) => (
               <li>
-                <a href={`/plugins/${p.slug}/`}>
-                  <span class="supported-plugin-name">👑 {p.name}</span>
-                  <span class="supported-plugin-desc">{p.cardDescription}</span>
+                <a href={`/plugins/${p.slug}/`} title={p.cardDescription}>
+                  <Picture src={iconFor(p.slug)} alt="" width={56} height={56} class="supported-plugin-icon" />
+                  <span class="supported-plugin-name"><span class="supported-plugin-crown" aria-label="プレミアム">👑</span>{shortName(p.name)}</span>
                 </a>
               </li>
             ))}
@@ -1518,11 +1545,11 @@ const metaDesc = PRICE_REVISION_LIVE
       <ul class="supported-plugins-list">
         {plugins.map((p) => (
           <li>
-            <a href={`/plugins/${p.slug}/`}>
-              <span class="supported-plugin-name">{p.name}</span>
-              <span class="supported-plugin-desc">{p.cardDescription}</span>
-            </a>
-          </li>
+                <a href={`/plugins/${p.slug}/`} title={p.cardDescription}>
+                  <Picture src={iconFor(p.slug)} alt="" width={56} height={56} class="supported-plugin-icon" />
+                  <span class="supported-plugin-name">{shortName(p.name)}</span>
+                </a>
+              </li>
         ))}
       </ul>
     </section>
@@ -1560,6 +1587,7 @@ const metaDesc = PRICE_REVISION_LIVE
         </div>
       )}
     </section>
+
 
     <section class="content-section">
       <h2>よくある質問</h2>

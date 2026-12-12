@@ -62,6 +62,8 @@ c:\kizuna-works.jp\
 │   │   ├── SupporterPlanCard.astro # ちょこっと製品ページのプラン欄2枚目（年間サポーター）。料金は src/data/pricing.ts から出し、PRICE_REVISION_LIVE で改定前（1 製品・¥3,300）と改定後（ちょこっとプラグインすべて・¥8,250）を切り替える。props は pluginId（申込フォームへ渡す）と features（ページごとの機能の行）
 │   │   ├── ResellerCard.astro  # プラン欄の下に出る「販売代理店からのご購入」カード（全63製品ページ共通）。掲載先は src/data/resellers.ts。登録0件のあいだは何も出力しない＝契約締結前に社名が出ない。ページ側CSSに依存せず自前のスコープ付きCSSで完結
 │   │   ├── ExtensionNotice.astro # Chrome拡張「KW Plugin Updater」の案内帯。トップ（プラグインセクション直後）・/plugins/（リードと絞り込みバーの間）・/plugins/ranking/（一覧直下）の3か所で使用。見出しと本文だけ props で差し替え、ストアURLは extensions.ts から取得。CTAクリックで GA4 の ext_updater_click（surface/link_kind）を送る。下段に「更新が見つかったら」＝KIZUNAブリッジの一括更新（/plugins/bridge/#plugin-update）への1行（bridge={false} で非表示・2026-10-27）
+│   │   ├── SupporterVoicesBand.astro # トップページの「サポーターの声」の帯。supporter-voices.ts から新しい順に3件（各声の最初の段落）を出し、/plugins/supporter/voices/ へ案内する。VOICES_ARE_SAMPLE が true の間は出さない
+│   │   ├── SupporterVoicesQuotes.astro # サポーターのページの「サポーター企業の声」。supporter-voices.ts から1社1件（担当者の「KIZUNA Works へのひとこと」の最初の段落）を吹き出しで出し、声のページへ案内する。VOICES_ARE_SAMPLE が true の間は出さない
 │   │   ├── RequestOriginBadge.astro # 「リクエストから誕生」バッジ（サポーターのリクエストで**新しく開発した**製品にだけ付ける）。`as="badge"` はヒーロー用の半透明ピル、`as="note"` はヒーロー直下の1行ボックス（サポーターページへ導線）。**一覧カードだけは `/plugins/index.astro` 側の `.badge-request-origin` を副題（「プレミアムプラグイン」等）の右に置き、ピルの枠とアイコンを外して紺の太字＋緑の下線にする**（枠が上のカテゴリチップと競合するため。枠とアイコンを落とした分の幅で全文が副題行に収まる＝3カラム時で余裕15px）。表示の有無は plugins.ts の `bornFrom: 'supporter-request'` が単一の情報源＝/plugins/ の件数・/plugins/supporter/ の実績一覧とズレない。**要望で機能追加しただけの製品には付けない**（それは製品ページの UPDATE ボックスの役割）
 │   │   ├── HeroDownload.astro # 製品ページのヒーロー（ページ上部）に置く「無料でダウンロード」ボタン（2026-10-22）。料金欄のボタン（#btn-download）は残し、上部にも同じ zip を置く。クリックは GA4 の file_download（link_position: hero）で計測。無料・プレミアム58ページで使用（ヒーローに元からボタンがあるプレミアム製品は対象外）。premium を付けると「プレミアム年間サポーターを見る（?plan=all）＋無料でダウンロード」の2ボタンで出す（2026-10-26・プレミアム10本）
 │   │   ├── ProPlanNote.astro  # プレミアム製品ページのプラン欄の下（ResellerCard の直前）に出す「上位版の KIZUNA Pro 年間サポーター」の一言（2026-10-26・プレミアム23ページ）。プラン名と金額は pricing.ts の PRO_SET_PLAN。自前のスコープ付きCSSで完結
@@ -131,6 +133,7 @@ c:\kizuna-works.jp\
 │   │   │   ├── supporter/
 │   │   │   │   └── index.astro # 年間サポーターライセンス案内＆申込フォーム（/plugins/supporter/）
 │   │   │   │   └── voice/index.astro # サポーターの声の投稿フォーム（/plugins/supporter/voice/）― サポーター向け・noindex・sitemap 除外・サイト内リンクなし（依頼メールから案内）。送信先は GAS（サポーターの声台帳）。ドメインで契約を確かめ、契約外は「未受理」
+│   │   │   │   └── voices/index.astro # サポーターの声（/plugins/supporter/voices/）― 会社ごとに担当者の声（おすすめのプラグイン・ポイント・ひとこと）を社名の五十音順に表示。左に製品バナー（sticky）。下に「サポーターの声から生まれたプラグイン」（plugins.ts の bornFrom と bornFromVoices）。データは src/data/supporter-voices.ts（VOICES_ARE_SAMPLE＝true で noindex と「掲載イメージ」の帯）、ロゴは public/images/supporter-voices/。ヘッダー「もっと見る」からリンク
 │   │   │   ├── update/
 │   │   │   │   └── index.astro # プラグインの更新方法・広告が消えないときの対処（/plugins/update/）― 全製品共通の更新手順ページ。①冒頭で Chrome 拡張機能「KW Plugin Updater for kintone」を案内（更新に気づく手段・スクショ=extensions/kw-plugin-updater/01-popup-update.png・ストアと製品ページへのCTA）②設定画面サイドバーの「新しいバージョンがあります」カードで要否を判断（スクショ=plugin-update-notice.png）②上書きアップロード3ステップ（設定は保持・アプリ再追加や再デプロイ不要・1回で全アプリ反映）③サポーター加入済みでも旧版だと広告が出る原因と対処4手順。HowTo＋FAQPage＋BreadcrumbList JSON-LD。hero背景=plugins-bg.webp。導線＝共通FAQ（全製品ページ）／/plugins/supporter/ のFAQと注意事項／/plugins/ の導入手順／お知らせ。#bulk「たくさん入れているなら、まとめて更新」＝KIZUNAブリッジの［プラグインの更新］タブの画面写真と手作業との比較表（2026-10-27）
 │   │   │   ├── premium-trial/
