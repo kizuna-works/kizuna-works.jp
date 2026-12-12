@@ -273,6 +273,10 @@ export const pluginsEn: Record<string, PluginEn> = {
     name: 'My Shortcut for kintone',
     summary: 'Register values you type often to your own shortcut keys, then fill a field by pressing the key. Personal and shared entries, up to 5,000 characters each.',
   },
+  'kw-option-search': {
+    name: 'Option Search for kintone',
+    summary: 'Type to filter the options of drop-down, multi-choice and checkbox fields, and pick with the keyboard alone. Find options by aliases such as readings or codes, and see recently used options first.',
+  },
 
   // ---- KIZUNA Pro ------------------------------------------------------------
   'kw-bridge': {

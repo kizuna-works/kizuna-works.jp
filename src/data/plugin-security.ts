@@ -405,6 +405,15 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       },
     ],
   },
+  'kw-option-search': {
+    extraComm: [
+      {
+        label: 'フィールド情報の取得（自ドメイン内）',
+        detail:
+          '設定画面では対象にできるフィールドの一覧を、レコード画面では選択肢の並びと必須かどうかを、自ドメインの kintone REST API（/k/v1/app/form/fields・/k/v1/app/form/layout）から読み取ります。読み取りだけで、レコードの値は書き込みません。絞り込みの検索はブラウザ内で行い、選んだ値は kintone の画面内の仕組み（record.get / record.set）で入れます。最近使った選択肢は、お使いのブラウザの中だけに保存し、外部には送りません。',
+      },
+    ],
+  },
   'kw-text-join': {
     extraComm: [
       {
