@@ -1223,11 +1223,11 @@ c:\kizuna-works.jp\
 │   │   ├── search-pro-v1120-zoom-01.png / -02.png / -03.png # サーチ Pro v1.12.0 UPDATE ボックスのスクショ（大きな入力の窓・拡大した絞り込みのパネル・設定画面の「入力を大きく表示」。撮影は app1449）＋ .webp
 │   │   ├── search-pro-v1130-related-01.png / search-pro-v1130-blank-01.png（＋各 .webp） # サーチ Pro v1.13.0 UPDATE ボックスのスクショ（集計カードの絞り込みに関連レコード一覧の項目・「担当者が空」の件数カード）
 │   │   ├── dashboard-period-config-01.png / dashboard-related-filter-01.png  # ダッシュボード v1.13.0 UPDATE ボックス：日付の条件で「期間（本日・今月など）」を選ぶ／関連レコード一覧の項目を条件に選ぶ（未撮影。実機テスト合格後に追加。ファイルがあるときだけ表示）
+│   │   ├── dashboard-v1150-duplicate.png / dashboard-v1150-toc.png  # ダッシュボード v1.15.0 UPDATE ボックス：カード見出しの「↑」「↓」「複製」「削除」／複製してできたカードが目次に並んだ状態
 │   │   ├── dashboard-week-crosstab-01.png / dashboard-week-unit-config-01.png / dashboard-week-start-config-01.png  # ダッシュボード v1.14.0 UPDATE ボックス：行を週ごとに集計したクロス集計表（見出しの下に期間）／行項目の単位で「週（月の何週目）」を選ぶ／ボードの詳細設定の「週の始まり」
 │   │   ├── summary-bar-v290-blank-01.png / -02.png（＋各 .webp） # 集計サマリーバー v2.9.0 UPDATE ボックスのスクショ（絞り込みの「が空」・「担当者が空」の件数カード）
 │   │   ├── search-pro-v160-initial-config-01.png / search-pro-v160-initial-list-01.png # サーチ Pro v1.6.0 UPDATE ボックスのスクショ（同上）＋ .webp
 │   │   ├── quick-filter-add-01.png          # クイックフィルター ［＋ 絞り込みを追加］のフィールド選択パネル（プレミアム）＋ .webp
-│   │   ├── dashboard-v1150-duplicate.png / dashboard-v1150-toc.png  # ダッシュボード v1.15.0 UPDATE ボックス：カード見出しの「↑」「↓」「複製」「削除」／複製してできたカードが目次に並んだ状態
 │   │   ├── quick-filter-combo-01.png        # クイックフィルター クイックサーチ・集計サマリーバーとの併用（小計 632,250・件数 10）。クイックサーチ・集計サマリーバーの製品ページの併用の節でも使用 ＋ .webp
 │   │   ├── quick-filter-combo-02.png        # クイックフィルター クイックサーチ・集計サマリーバー・かんたんCSV出力との4製品併用（［CSV出力］ボタンあり・10件）。クイックフィルターとかんたんCSV出力の製品ページで使用 ＋ .webp
 │   │   ├── quick-filter-v150-apply-01.png / -02.png / -03.png # クイックフィルター v1.5.0 UPDATE ボックスのスクショ（選択式の窓の［絞り込む］・日付の窓・［＋ 絞り込みを追加］の案内。サーチ Pro v1.9.0 の UPDATE ボックスも 01／03 を共用）＋ .webp
