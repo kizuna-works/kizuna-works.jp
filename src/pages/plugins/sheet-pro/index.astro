@@ -7,10 +7,10 @@ import { plugins, premiumPlugins } from '../../../data/plugins';
 import { PREMIUM_PLAN, PRO_SET_PLAN, PRO_ADDON, yen } from '../../../data/pricing';
 import HeroSubBadges from '../../../components/HeroSubBadges.astro';
 
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 const ZIP = `/downloads/kw-sheet-pro-v${VERSION}.zip`;
 const PAGE_URL = 'https://kizuna-works.jp/plugins/sheet-pro/';
-const DATE_MODIFIED = '2026-12-10';
+const DATE_MODIFIED = '2026-12-14';
 
 // The four products this one bundles. Search both free and premium lists,
 // and fail the build on a missing id instead of silently dropping the card.
@@ -134,7 +134,7 @@ const faqJsonLd = {
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'kintone',
           // Literal on purpose: scripts/check-plugin-summaries.mjs reads it as text. Keep equal to VERSION.
-          "softwareVersion": "1.1.0",
+          "softwareVersion": "1.2.0",
           dateModified: DATE_MODIFIED,
           url: PAGE_URL,
           downloadUrl: `https://kizuna-works.jp${ZIP}`,
@@ -157,12 +157,14 @@ const faqJsonLd = {
               description: 'プレミアム年間サポーターに追加するプラン（年額）。',
             },
           ],
-          description: 'シート Pro for kintone は、kintone のレコード一覧を Excel と同じ操作で使えるプラグイン。範囲の選択・範囲のコピーと貼り付け・打ち始めで上書き・日付や時刻の略記の読み替え・ユーザー・組織・グループ選択のセルの編集・フィル・行の追加と削除（削除の前に控えの Excel を保存できる）・右クリックのメニュー・検索と置換・複数列の並べ替え・列幅の自動調整・集計行・計算列・シートの見出し・セルのメモに対応する。Excel ファイル（xlsx）の取り込みは、一覧形式・見出し 2 段・テーブル付き・注文書などの定型の Excel に対応し、列の自動対応づけ・取り込む前の確認・取り込みの履歴アプリを備える。書き出したファイルを Excel で直して戻すと、変わったセルだけを更新する。書き出しのひな形では、列・見出し・書式・テーブルの出し方（行を展開・別のシート・横に並べる）・戻せる形・出せる人を決められる。集計表は、行×列×値で集計し、日付を年・四半期・月・週・日にまとめ、セルを押すと絞り込んだ一覧が開く。シート編集・エクセル一括貼り付け・コピーアシスト・横並びシートの 4 つの機能も 1 つの設定画面で使える。ポータル Pro の「一覧の埋め込み」ウィジェットにシートを表示できる。Excel ファイルはブラウザの中だけで読み、外部へ送信しない。kintone のユーザーの言語設定に合わせて、日本語・英語・中国語（簡体字）で表示する。使う機能は機能ごとに選べる。',
+          description: 'シート Pro for kintone は、kintone のレコード一覧を Excel と同じ操作で使えるプラグイン。範囲の選択・範囲のコピーと貼り付け・打ち始めで上書き・日付や時刻の略記の読み替え・ユーザー・組織・グループ選択のセルの編集・フィル・行の追加と削除（削除の前に控えの Excel を保存できる）・テーブルの一致した行だけの表示・テーブルの欄を条件にした行ごとの色付けと編集不可・右クリックのメニュー・検索と置換・複数列の並べ替え・列幅の自動調整・集計行・計算列・シートの見出し・セルのメモに対応する。Excel ファイル（xlsx）の取り込みは、一覧形式・見出し 2 段・テーブル付き・注文書などの定型の Excel に対応し、列の自動対応づけ・取り込む前の確認・取り込みの履歴アプリを備える。書き出したファイルを Excel で直して戻すと、変わったセルだけを更新する。書き出しのひな形では、列・見出し・書式・テーブルの出し方（行を展開・別のシート・横に並べる）・戻せる形・出せる人を決められる。集計表は、行×列×値で集計し、日付を年・四半期・月・週・日にまとめ、セルを押すと絞り込んだ一覧が開く。シート編集・エクセル一括貼り付け・コピーアシスト・横並びシートの 4 つの機能も 1 つの設定画面で使える。ポータル Pro の「一覧の埋め込み」ウィジェットにシートを表示できる。Excel ファイルはブラウザの中だけで読み、外部へ送信しない。kintone のユーザーの言語設定に合わせて、日本語・英語・中国語（簡体字）で表示する。使う機能は機能ごとに選べる。',
           publisher: { '@type': 'Organization', name: 'KIZUNA Works', url: 'https://kizuna-works.jp' },
           featureList: [
             'Excel と同じ操作：範囲の選択・範囲のコピー／切り取り／貼り付け・打ち始めで上書き・Enter／Tab／F2 などのキー操作',
             '入力の読み替え：=1200*3 などの計算・11/24 や R8.11.24 などの日付・930 などの時刻',
             'ユーザー選択・組織選択・グループ選択のセルを、一覧から検索して選ぶ（複数可）・Excel から表示名やログイン名を貼り付けて入力',
+            'テーブルの列の絞り込みで、一致した行だけを表示（複数の列はすべてに合う行だけ・Excel 出力も一致した行だけ）',
+            '条件ルールにテーブルの欄を指定：条件に合った行のテーブルの欄だけに色・編集不可（日付は TODAY／TODAY±N で期限切れ・期限が近い行を色分け）',
             'フィル（連番・日付）とダブルクリックで下まで・複数列の並べ替え',
             '行の追加と削除（削除の前に控えの Excel を保存できる）',
             '右クリックのメニュー・検索と置換・選んだ範囲の合計／平均／件数',
@@ -483,26 +485,28 @@ const faqJsonLd = {
       <p class="kbp-hero-note">ご利用には、プレミアム年間サポーターと KIZUNA Pro 拡張パックのご契約が必要です。ご契約が確認できるまで、設定画面にはご契約の案内だけが表示されます。<strong>30日間無料で試せます</strong>（未契約の方はプレミアムの無料体験に含まれます。プレミアム契約中の方は拡張パックだけを試せます）。</p>
     </section>
 
-    <!-- Update Info (v1.1.0) -->
+    <!-- Update Info (v1.2.0) -->
     <section class="kbp-section">
       <div class="update-box">
         <div class="update-head">
           <span class="update-tag">UPDATE</span>
-          <h2 class="update-title">v1.1.0：ユーザー・組織・グループ選択のセルを編集できるようになりました</h2>
+          <h2 class="update-title">v1.2.0：テーブルの行の絞り込みと、テーブルの欄での色付けができるようになりました</h2>
         </div>
-        <p class="update-desc">シート Pro for kintone を v1.1.0 にアップデートしました（2026年12月10日）。</p>
+        <p class="update-desc">シート Pro for kintone を v1.2.0 にアップデートしました（2026年12月14日）。</p>
         <ul class="update-list">
-          <li><strong>ユーザー・組織・グループ選択のセルを、一覧から検索して選べます</strong>複数選べます。停止中のユーザーは出ません。</li>
-          <li><strong>Excel から表示名・ログイン名を貼り付けて入力できます</strong>Ctrl＋D・Ctrl＋R・Delete・元に戻すにも対応しています。</li>
-          <li><strong>フィールドで選べる人を絞っている場合は、その範囲だけを選べます</strong>見つからない値や範囲外の値は、貼らずにセルを赤く示します。</li>
-          <li><strong>アクセス権で編集できない欄は、編集を始めないようにしました</strong>「編集権限がありません」と示します。</li>
-          <li><strong>確定の直後に別の行へ移ると「保存に失敗しました」と出ることがある点を修正しました</strong></li>
+          <li><strong>テーブルの行を、条件に合う行だけ表示できます</strong>テーブルの列の ▾ の絞り込みで［一致した行だけ表示］にチェックを入れます。複数の列で使うと、すべてに合う行だけを表示します。</li>
+          <li><strong>テーブルの欄を条件にして、行ごとに色を付けたり編集不可にしたりできます</strong>条件ルールで「テーブル名：欄名」を選べます。日付の欄なら TODAY を使って、期限切れや期限が近い行を色分けできます（例：支払期限 &lt; TODAY を赤、支払期限 &lt;= TODAY+3 を黄）。</li>
+          <li><strong>編集した直後に元に戻す操作の保存を改善しました</strong>自動保存が終わる前に Ctrl＋Z で戻しても、戻した値が保存されます。</li>
         </ul>
         <div class="update-shot">
-          <Picture src="/images/sheet-pro-v110-people.png" alt="シート Pro for kintone で担当者（ユーザー選択）のセルを編集している画面。セルの下に開いた欄に、選んだ鈴木 花子・佐藤 次郎が×付きで並び、その下の検索欄と候補の一覧（表示名とログイン名）から選べる" width="1366" height="600" class="zoomable" />
+          <Picture src="/images/sheet-pro-v120-rows.png" alt="シート Pro for kintone でテーブルの業種の列を絞り込み、各レコードの一致した行だけを表示している画面" width="1366" height="562" class="zoomable" />
           <p class="zoom-hint">画像をクリックすると拡大表示します</p>
         </div>
-        <p class="update-note">使うには、設定の列で［編集可］にチェックを入れてください。最新版をダウンロードして、kintone のシステム管理 → プラグインから<strong>上書きアップロード</strong>するだけで適用されます。保存済みの設定はそのまま引き継がれます。</p>
+        <div class="update-shot">
+          <Picture src="/images/sheet-pro-v120-rule.png" alt="シート Pro for kintone でテーブルの支払期限の条件ルールにより、期限切れの行を赤、期限が近い行を黄で色付けした画面" width="1366" height="919" class="zoomable" />
+          <p class="zoom-hint">画像をクリックすると拡大表示します</p>
+        </div>
+        <p class="update-note">使うには、テーブルを展開したシートで、テーブルの列の ▾ を開いてください。色付けは、設定の［条件ルール］で選びます。最新版をダウンロードして、kintone のシステム管理 → プラグインから<strong>上書きアップロード</strong>するだけで適用されます。保存済みの設定はそのまま引き継がれます。</p>
       </div>
     </section>
 
@@ -781,6 +785,8 @@ const faqJsonLd = {
           <li>Excel と同じ操作：範囲の選択・範囲のコピー／切り取り／貼り付け・打ち始めで上書き・Enter／Tab／F2 などのキー</li>
           <li>入力の読み替え：計算（=1200*3）・日付（11/24、R8.11.24）・時刻（930）</li>
           <li>ユーザー選択・組織選択・グループ選択のセルの編集：一覧から検索して選ぶ（複数可）・Excel から表示名・ログイン名を貼り付け・フィールドで選べる人を絞っていればその範囲だけ</li>
+          <li>テーブルの行の絞り込み：テーブルの列の ▾ で［一致した行だけ表示］。複数の列はすべてに合う行だけ・Excel 出力も一致した行だけ</li>
+          <li>条件ルールにテーブルの欄：条件に合った行のテーブルの欄だけに色・編集不可。日付は TODAY／TODAY±N で期限切れ・期限が近い行を色分け</li>
           <li>フィル（連番・日付）、ダブルクリックで下まで、複数列の並べ替え（第 3 キーまで）</li>
           <li>行の追加と削除（削除の前に控えの Excel を保存できる）</li>
           <li>右クリックのメニュー、検索と置換、選んだ範囲の合計・平均・件数</li>
