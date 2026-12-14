@@ -1414,7 +1414,7 @@ export const plugins: Plugin[] = [
     problemDesc:
       '見積や日報で、あいさつ文・住所・部署名・定型の説明文を毎回コピーして貼り付けている。人によってよく使う文が違うので管理者が一律には設定できず、社内で決まった文を全員に使わせたくても徹底できない。明細行で同じ値を何度も入れる手間もかかる',
     releaseDate: '2026-11-20',
-    summaryVersion: '1.0.0',
+    summaryVersion: '1.1.0',
   },
   {
     id: 'kw-option-search',
