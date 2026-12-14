@@ -8,10 +8,10 @@ import ShareButtons from '../../../components/ShareButtons.astro';
 import { PREMIUM_PLAN, PRO_SET_PLAN, PRO_ADDON, yen } from '../../../data/pricing';
 import HeroSubBadges from '../../../components/HeroSubBadges.astro';
 
-const VERSION = '1.8.0';
+const VERSION = '2.0.0';
 const ZIP = `/downloads/kw-portal-pro-v${VERSION}.zip`;
 const PAGE_URL = 'https://kizuna-works.jp/plugins/portal-pro/';
-const DATE_MODIFIED = '2026-12-08';
+const DATE_MODIFIED = '2026-12-14';
 
 // Screenshots are added later. A figure is drawn only when its file exists in public/images,
 // so the page never shows a broken image while the shots are still being taken.
@@ -131,14 +131,14 @@ const SHOTS: Record<string, { file: string; alt: string; width: number; height: 
     caption: 'ポータル用JS。ダウンロードして、kintone の全体のカスタマイズに登録します。',
   },
 };
-// v1.8.0 UPDATE box shots. Each figure is drawn only when its file exists.
-const SHOTS180: Record<string, { file: string; alt: string; width: number; height: number }> = {
-  place: { file: '/images/portal-pro-v180-place.png', alt: 'ウィジェットの設定の「表示する場所」。トップのポータルと、名前で絞り込んだスペースにチェックを入れ、この画面を表示する場所が一文で示されている', width: 332, height: 358 },
-  leftMenu: { file: '/images/portal-pro-v180-left-menu.png', alt: 'ポータルの左メニュー。グループの下に見出し・区切り線・アプリが並び、アイコンと名前で表示されている', width: 252, height: 404 },
-  menuTree: { file: '/images/portal-pro-v180-menu-tree.png', alt: 'アプリ一覧を［メニュー（分類を開閉）］で表示した画面。分類「営業」を開いて 3 件のアプリが並び、「管理」は閉じている', width: 1432, height: 420 },
-  embedFill: { file: '/images/portal-pro-v180-embed-fill.png', alt: 'Google マップの埋め込み。高さを［枠いっぱい］にして、地図がウィジェットの枠いっぱいに表示されている', width: 1432, height: 628 },
+// v2.0.0 UPDATE box shots. Each figure is drawn only when its file exists (shots are taken after the test passes).
+const SHOTS200: Record<string, { file: string; alt: string; width: number; height: number }> = {
+  edit: { file: '/images/portal-pro-v200-edit.png', alt: 'ポータルの編集モード。画面の上に［ウィジェットを追加］［アプリの区画］［初期設定に戻す］［完了］の帯が出て、固定されていないウィジェットに移動と大きさの取っ手が付き、固定したウィジェットには鍵の印が付いている', width: 1432, height: 800 },
+  add: { file: '/images/portal-pro-v200-add.png', alt: '［ウィジェットを追加］のメニュー。［管理者が用意したもの］と、［自分で作る］のレコード一覧・数値カード・グラフ・アプリ一覧・ショートカット・リンク・一覧の表示が並んでいる', width: 640, height: 480 },
+  side: { file: '/images/portal-pro-v200-side.png', alt: 'アプリの区画を上に置いた画面。グループごとの見出しが横に並び、押すとアプリのプルダウンが開く', width: 1432, height: 600 },
+  admin: { file: '/images/portal-pro-v200-admin.png', alt: 'エディタの「利用者のカスタマイズ」。利用者が自分用に編集できるようにするチェックと、自分で作れるウィジェットの種類が並んでいる', width: 1440, height: 900 },
 };
-const shotOk180 = (k: string) => fs.existsSync(path.join(process.cwd(), 'public', SHOTS180[k].file));
+const shotOk200 = (k: string) => fs.existsSync(path.join(process.cwd(), 'public', SHOTS200[k].file));
 const shotOk = (k: string) => fs.existsSync(path.join(process.cwd(), 'public', 'images', SHOTS[k].file));
 const shotClass = (k: string, extra = '') => `kbp-feature ${extra}${shotOk(k) ? '' : ' noshot'}`.trim();
 
@@ -314,6 +314,18 @@ const faqs: { q: string; a: string }[] = [
   },
 {    q: 'kintone の一覧を、そのままポータルに置けますか？',    a: 'ウィジェット「一覧の表示」で置けます。アプリと一覧を選ぶと、kintone の上のバーとパンくずを除いた一覧画面が、ポータルやスペースの中に表示されます。標準の一覧・カスタマイズビュー・カレンダービュー・ダッシュボード・シート編集・横並びシートに対応しています。ダッシュボードはボード全体も 1 枚のカードだけも置けます（ダッシュボード v1.8.0 以降）。カレンダービューは月表示が枠に収まります（カレンダービュー v2.11.0 以降）。1 つのウィジェットが一覧画面を 1 つ読み込むため、置く数が多いと表示が遅くなります。',  },
   {
+    q: '利用者が、自分でポータルを編集できますか？',
+    a: 'できます。管理者が画面ごとに許可すると（既定はオフ）、利用者が［自分用に編集］で、ウィジェットの移動・大きさの変更・非表示・追加ができます。管理者が固定したウィジェットは動かせません。変えた内容は本人だけに効き、ほかの人の画面は変わりません。パソコンのポータルだけで使え、スマホの画面は変わりません。',
+  },
+  {
+    q: '自分用の画面は、別のパソコンでも同じになりますか？',
+    a: '同じになります。内容はポータル利用ログアプリに保存します。そのためには、ポータル利用ログアプリに「自分の画面」の欄が必要です。無いときは、設定画面の「不足している欄」の案内から追加してください。欄が無いあいだは、その端末にだけ保存されます。',
+  },
+  {
+    q: '利用者が自分で作ったウィジェットで、見られないレコードは出ますか？',
+    a: '出ません。見る人の権限でデータを取得するため、閲覧権限のあるアプリとレコードだけが表示されます。',
+  },
+  {
     q: '無料で試せますか？',
     a: 'はい、30日間無料で試せます（カード登録不要・自動課金なし・1ドメインにつき1回まで。新しい KIZUNA Pro プラグインが出たときは、もう一度お試しいただけます）。プレミアム年間サポーターを未契約の方は、プレミアム年間サポーターの無料体験に KIZUNA Pro プラグインが含まれます。プレミアム年間サポーターをご契約中の方は、KIZUNA Pro 拡張パックだけを30日間無料でお試しいただけます。体験が終わると機能は止まりますが、設定は消えません。',
   },
@@ -338,7 +350,7 @@ const faqJsonLd = {
   title="ポータル Pro for kintone｜開いた人の今日が並ぶポータルを組み立てる | KIZUNA Works"
   description="ポータル Pro for kintone は、メインのポータルとスペースのポータルに、アプリ一覧・お知らせ・グラフ・クイック入力などのウィジェットをドラッグ＆ドロップで並べる KIZUNA Pro プラグイン。開いた人ごとに中身が変わり、スタイル20種とページの部品で見た目も整えられます。"
   ogTitle="ポータル Pro for kintone｜開いた人の今日が並ぶポータルを組み立てる | KIZUNA Works"
-  ogDescription="メインのポータルとスペースのポータルを、ウィジェットで組み立てる KIZUNA Pro プラグイン。23種のウィジェット、開いた人ごとに変わる「その人の今日」、ポータルから直接登録するクイック入力、確認ボタン付きのお知らせ、スタイル20種とヒーロー帯・左メニューのデザイン、スマホ画面（ウィジェットの PC・モバイルの出し分け）、表示する場所を選びやすい設定画面、日本語・英語・中国語（簡体字）の表示に対応します。"
+  ogDescription="メインのポータルとスペースのポータルを、ウィジェットで組み立てる KIZUNA Pro プラグイン。23種のウィジェット、開いた人ごとに変わる「その人の今日」、ポータルから直接登録するクイック入力、確認ボタン付きのお知らせ、スタイル20種とヒーロー帯・左メニューのデザイン、スマホ画面（ウィジェットの PC・モバイルの出し分け）、利用者が自分用に並べ替えられる画面、表示する場所を選びやすい設定画面、日本語・英語・中国語（簡体字）の表示に対応します。"
   ogType="website"
   ogUrl={PAGE_URL}
   ogImage="https://kizuna-works.jp/images/portal-pro-banner.png"
@@ -372,7 +384,7 @@ const faqJsonLd = {
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'kintone',
           // Literal on purpose: scripts/check-plugin-summaries.mjs reads it as text. Keep equal to VERSION.
-          "softwareVersion": "1.8.0",
+          "softwareVersion": "2.0.0",
           dateModified: DATE_MODIFIED,
           url: PAGE_URL,
           downloadUrl: `https://kizuna-works.jp${ZIP}`,
@@ -395,7 +407,7 @@ const faqJsonLd = {
               description: 'プレミアム年間サポーターに追加するプラン（年額）。',
             },
           ],
-          description: 'ポータル Pro for kintone は、kintone のメインのポータルとスペースのポータルに、ウィジェットを並べた画面をドラッグ＆ドロップで組み立てるプラグイン。アプリ一覧・お知らせ・ショートカット・画像・埋め込みのほか、レコード一覧・数値カード・グラフ・ゲージ・ランキング・カレンダー・カウントダウン・自分の担当・新着の流れなど23種のウィジェットを置ける。条件に「自分」「自分の組織」「今日」を使って開いた人ごとに中身を変えられ、ポータルからレコードを登録するクイック入力、［確認しました］ボタン付きのお知らせ、よく使う順に並ぶアプリ一覧と Ctrl+K のランチャーを備える。画面作成ウィザードのひな形14種とスタイル20種、ヒーロー帯・左メニュー・最大幅で見た目を整えられ、スマホ用の画面も別に組め、ウィジェットを PC だけ・モバイルだけに出し分けられる。文字の大きさは小・標準・大・特大から選べ、画像にはタイトルの見出しを出せ、レコード一覧では添付ファイルを押して詳細画面やファイルを開ける。kintone のユーザーの言語設定に合わせて、日本語・英語・中国語（簡体字）で表示する。',
+          description: 'ポータル Pro for kintone は、kintone のメインのポータルとスペースのポータルに、ウィジェットを並べた画面をドラッグ＆ドロップで組み立てるプラグイン。アプリ一覧・お知らせ・ショートカット・画像・埋め込みのほか、レコード一覧・数値カード・グラフ・ゲージ・ランキング・カレンダー・カウントダウン・自分の担当・新着の流れなど23種のウィジェットを置ける。条件に「自分」「自分の組織」「今日」を使って開いた人ごとに中身を変えられ、ポータルからレコードを登録するクイック入力、［確認しました］ボタン付きのお知らせ、よく使う順に並ぶアプリ一覧と Ctrl+K のランチャーを備える。画面作成ウィザードのひな形14種とスタイル20種、ヒーロー帯・左メニュー・最大幅で見た目を整えられ、スマホ用の画面も別に組め、ウィジェットを PC だけ・モバイルだけに出し分けられる。管理者が許可した画面では、利用者が自分用にウィジェットの移動・大きさの変更・非表示・追加ができ（管理者が固定したウィジェットは動かせない）、アプリの区画の位置や kintone 標準の部品の表示・非表示も選べる（PC のみ）。文字の大きさは小・標準・大・特大から選べ、画像にはタイトルの見出しを出せ、レコード一覧では添付ファイルを押して詳細画面やファイルを開ける。kintone のユーザーの言語設定に合わせて、日本語・英語・中国語（簡体字）で表示する。',
           publisher: { '@type': 'Organization', name: 'KIZUNA Works', url: 'https://kizuna-works.jp' },
           featureList: [
             'メインのポータルとスペースのポータルに、ウィジェットを並べた画面を表示（パソコンとスマホ）',
@@ -409,6 +421,7 @@ const faqJsonLd = {
             '画面全体の期間ボタン：今月・今四半期・今年度などで、連動させたウィジェットを一括で切り替え（ウィジェットとして好きな位置に配置）',
             'スタイル20種・色のテーマ12種・見た目6種・細かい調整（見出しの形・ウィジェットの面・余白・アイコンの描き方・数値の強調・新着の印・部署の色・背景の模様）・自社スタイルの保存。コントラストの自動チェック',
             '文字の大きさ：小・標準・大・特大から選ぶと、アプリ名・見出し・数字・札など画面のすべての文字が大きくなる',
+            '利用者が自分用に編集：管理者が画面ごとに許可（既定はオフ）。固定したウィジェットは動かせず、それ以外は移動・大きさの変更・非表示ができる。候補のウィジェットや、自分で作るウィジェット（レコード一覧・数値カード・グラフ・アプリ一覧・ショートカット・リンク集・一覧の表示）を追加でき、アプリの区画を左・右・上から選べ、［初期設定に戻す］もある。内容は利用ログアプリに保存され、別の PC でも同じになる（PC のみ）',
             '設定のしかた：表示する場所を名前の一覧から選ぶ・設定画面の先頭にはじめの手順・右の設定欄のタブと折りたたみ・アプリ一覧の［選んだアプリだけ］・埋め込みの高さは既定で枠いっぱい',
             '画像・バナーのタイトル：タイトルを入れたときだけ、他のウィジェットと同じ見出しを画像の上に出す',
             'レコード一覧の添付ファイル：ファイル名を押して、レコードの詳細画面またはファイルを開く（設定で選ぶ）',
@@ -725,7 +738,7 @@ const faqJsonLd = {
       <HeroSubBadges pluginId="kw-portal-pro" />
       <h1 class="kbp-hero-title">ポータル Pro for kintone</h1>
       <p class="kbp-tagline">開いた人の"今日"が並び、そのまま仕事が始められるポータル。</p>
-      <p class="kbp-sub">ポータル Pro for kintone は、<strong>メインのポータルとスペースのポータルに、ウィジェットを並べた画面をドラッグ＆ドロップで組み立てる</strong> kintone プラグインです。アプリ一覧・お知らせ・グラフ・クイック入力など<strong>23種のウィジェット</strong>と、<strong>スタイル20種</strong>・ヒーロー帯・左メニューで、見た目まで整えられます。ウィジェットは PC だけ・モバイルだけにも出し分けられ、文字の大きさは「特大」まで選べます。表示する場所は名前の一覧から選べ、設定は［内容］［見た目］［表示する人・画面］のタブで進められます。</p>
+      <p class="kbp-sub">ポータル Pro for kintone は、<strong>メインのポータルとスペースのポータルに、ウィジェットを並べた画面をドラッグ＆ドロップで組み立てる</strong> kintone プラグインです。アプリ一覧・お知らせ・グラフ・クイック入力など<strong>23種のウィジェット</strong>と、<strong>スタイル20種</strong>・ヒーロー帯・左メニューで、見た目まで整えられます。ウィジェットは PC だけ・モバイルだけにも出し分けられ、文字の大きさは「特大」まで選べます。管理者が許可した画面では、<strong>利用者が自分用にウィジェットを並べ替え・追加</strong>できます（管理者が固定したものは動かせません）。表示する場所は名前の一覧から選べ、設定は［内容］［見た目］［表示する人・画面］のタブで進められます。</p>
       <div class="ppp-showcase">
       <h2 class="ppp-gallery-title" id="showcase-title">どんなポータルになるか、見てみる</h2>
       <div class="ppp-showcase-tabs" role="tablist" aria-labelledby="showcase-title">
@@ -786,42 +799,43 @@ const faqJsonLd = {
       <p class="kbp-hero-note">ご利用には、プレミアム年間サポーターと KIZUNA Pro 拡張パックのご契約が必要です。ご契約が確認できるまで、設定画面にはご契約の案内だけが表示されます。<strong>30日間無料で試せます</strong>（未契約の方はプレミアムの無料体験に含まれます。プレミアム契約中の方は拡張パックだけを試せます）。</p>
     </section>
 
-    <!-- Update Info (v1.8.0) -->
+    <!-- Update Info (v2.0.0) -->
     <section class="kbp-section">
       <div class="kbp-wrap">
         <div class="update-box">
           <div class="update-head">
             <span class="update-tag">UPDATE</span>
-            <h2 class="update-title">v1.8.0：設定のしかた・左メニュー・ポータルの表示を改善しました</h2>
+            <h2 class="update-title">v2.0.0：利用者が自分用にポータルを編集できるようになりました</h2>
           </div>
-          <p class="update-desc">ポータル Pro for kintone を v1.8.0 にアップデートしました。</p>
+          <p class="update-desc">ポータル Pro for kintone を v2.0.0 にアップデートしました。</p>
           <ul class="update-list">
-            <li><strong>設定のしかたを改善しました。</strong>画面を出す場所を、トップのポータルかスペースの名前の一覧から選べます。設定画面の先頭に、はじめの手順を 4 段で出しました。ウィジェットの設定は［内容］［見た目］［表示する人・画面］のタブに分け、細かい項目は［くわしい設定］に畳みました。アプリ一覧は［選んだアプリだけ］で、スペースで絞り込んでまとめて選べます。埋め込みは、新しく置くと枠いっぱいに広がります。</li>
-            <li><strong>左メニューとアプリ一覧を改善しました。</strong>左メニューに、見出し・区切り線・スペースのアプリ・よく使うアプリ・最近使ったアプリを置け、アプリをまとめて追加できます。見た目は、アイコン＋名前・名前だけ・アイコンだけから選べ、グループの開閉と件数バッジも使えます。アプリ一覧には、縦 1 列のパターン［メニュー］［メニュー（分類を開閉）］を加えました。</li>
-            <li><strong>ポータルの表示を改善しました。</strong>「kintone 標準の表示」を［選んだものだけ隠す］にしたとき、管理者が作成したポータルのウィジェットまで隠れる場合があったのを修正しました。ウィジェットを PC だけ・モバイルだけにしたときや、表示する人を限定したときに、隠れたウィジェットの場所が空白になる場合があったのも修正しました。隠れた分は上に詰めて表示します。</li>
+            <li><strong>利用者が、自分用に画面を編集できるようにしました。</strong>管理者が画面ごとに許可します（既定はオフ）。許可した画面では、利用者が［自分用に編集］で、ウィジェットの移動・大きさの変更・非表示ができます。管理者が固定したウィジェットは動かせません。管理者が用意した候補から追加したり、閲覧権限のあるアプリで自分用のウィジェット（レコード一覧・数値カード・グラフ・アプリ一覧・ショートカット・リンク集・一覧の表示）を作ったりもできます。［初期設定に戻す］で、管理者の画面に戻せます。</li>
+            <li><strong>アプリの区画を、左・右・上から選べるようにしました。</strong>どこに置くかは管理者が決め、利用者に選ばせることもできます。利用者は、自分用のアプリのグループも作れます。</li>
+            <li><strong>kintone 標準の部品の表示・非表示を、利用者が選べるようにしました。</strong>お知らせ・アプリ一覧・スレッドなどの部品ごとに、利用者が切り替えられるかを管理者が決めます。</li>
           </ul>
-          {shotOk180('place') && (
+          {shotOk200('admin') && (
             <div class="update-shot">
-              <Picture class="zoomable" src={SHOTS180.place.file} alt={SHOTS180.place.alt} width={SHOTS180.place.width} height={SHOTS180.place.height} />
+              <Picture class="zoomable" src={SHOTS200.admin.file} alt={SHOTS200.admin.alt} width={SHOTS200.admin.width} height={SHOTS200.admin.height} />
             </div>
           )}
-          {shotOk180('leftMenu') && (
+          {shotOk200('edit') && (
             <div class="update-shot">
-              <Picture class="zoomable" src={SHOTS180.leftMenu.file} alt={SHOTS180.leftMenu.alt} width={SHOTS180.leftMenu.width} height={SHOTS180.leftMenu.height} />
+              <Picture class="zoomable" src={SHOTS200.edit.file} alt={SHOTS200.edit.alt} width={SHOTS200.edit.width} height={SHOTS200.edit.height} />
             </div>
           )}
-          {shotOk180('menuTree') && (
+          {shotOk200('add') && (
             <div class="update-shot">
-              <Picture class="zoomable" src={SHOTS180.menuTree.file} alt={SHOTS180.menuTree.alt} width={SHOTS180.menuTree.width} height={SHOTS180.menuTree.height} />
+              <Picture class="zoomable" src={SHOTS200.add.file} alt={SHOTS200.add.alt} width={SHOTS200.add.width} height={SHOTS200.add.height} />
             </div>
           )}
-          {shotOk180('embedFill') && (
+          {shotOk200('side') && (
             <div class="update-shot">
-              <Picture class="zoomable" src={SHOTS180.embedFill.file} alt={SHOTS180.embedFill.alt} width={SHOTS180.embedFill.width} height={SHOTS180.embedFill.height} />
+              <Picture class="zoomable" src={SHOTS200.side.file} alt={SHOTS200.side.alt} width={SHOTS200.side.width} height={SHOTS200.side.height} />
             </div>
           )}
           <p class="update-desc">画像をクリックすると拡大表示します。</p>
-          <p class="update-note">既存ユーザーの方は、最新バージョン（v1.8.0）をダウンロードして kintone のシステム管理 → プラグインから上書きアップロードしてください。そのあと、<strong>設定画面の［ポータル用JS］から PC 用・スマホ用の JS をダウンロードし直し、kintone システム管理の［JavaScript / CSS でカスタマイズ］に登録し直してください。</strong>ポータルの表示はポータル用 JS に入っているため、登録し直すまでは変わりません。保存済みの画面の設定は、そのまま引き継がれます。新しく置く埋め込みの高さは枠いっぱいになります。保存済みの埋め込みの高さは変わりません。</p>
+          <p class="update-note">利用者の編集はパソコンだけで使えます。内容は、ポータル利用ログアプリに保存され、別のパソコンでも同じになります。そのためには、ポータル利用ログアプリに「自分の画面」の欄が必要です。無いときは、設定画面の「不足している欄」の案内から追加してください。欄が無いあいだは、その端末にだけ保存されます。</p>
+          <p class="update-note">既存ユーザーの方は、最新バージョン（v2.0.0）をダウンロードして kintone のシステム管理 → プラグインから上書きアップロードしてください。そのあと、<strong>設定画面の［ポータル用JS］から PC 用・スマホ用の JS をダウンロードし直し、kintone システム管理の［JavaScript / CSS でカスタマイズ］に登録し直してください。</strong>ポータルの表示はポータル用 JS に入っているため、登録し直すまでは変わりません。保存済みの画面は、そのまま引き継がれます。利用者の編集は、画面ごとに許可するまで使えません。</p>
         </div>
       </div>
     </section>
@@ -1252,6 +1266,7 @@ const faqJsonLd = {
           <li>画面全体の期間ボタン（今月・今四半期・今年度など）で、連動するウィジェットを一括で切り替え</li>
           <li>スマホ用の画面を、PC とは別に並べる</li>
           <li>ウィジェットごとに、PC だけ・モバイルだけに出し分け</li>
+          <li>利用者が自分用に編集（管理者が画面ごとに許可・PC のみ）：固定したウィジェットは動かせず、それ以外は移動・大きさの変更・非表示。候補や自分で作るウィジェットの追加。アプリの区画は左・右・上から選べ、自分のアプリのグループも作れる。［初期設定に戻す］あり。内容は利用ログアプリに保存し、別の PC でも同じ</li>
           <li>表示する場所（トップのポータル・スペース）を名前の一覧から選ぶ。設定画面の先頭に、はじめの手順。右の設定欄は［内容］［見た目］［表示する人・画面］のタブと、［くわしい設定］の折りたたみ</li>
         </ul>
         <h3 class="kbp-h3">ウィジェット（23種）</h3>
@@ -1273,6 +1288,7 @@ const faqJsonLd = {
         <ul class="kbp-list">
           <li>トップのポータル（お知らせ・通知・未処理・スペース・アプリ）とスペース（お知らせ本文・スレッド・アプリ・ピープル・関連リンク）の標準の部品を、［隠さない］［すべて隠す］［選んだものだけ隠す］から選んで隠す</li>
           <li>隠しているときは、画面の一番下の「kintone 標準の表示を開く」で、その間だけ戻せる</li>
+          <li>欄ごとに、利用者が表示・非表示を選べるかを管理者が決められる（利用者の編集を許可した画面で）</li>
           <li>kintone システム管理の「アップデートオプション」（ポータル画面・スペース画面のフロントエンド基盤の刷新）を有効にしていても無効でも、PC・スマホとも設定どおりに隠せる</li>
         </ul>
         <h3 class="kbp-h3">デザイン</h3>
@@ -1404,6 +1420,7 @@ const faqJsonLd = {
             <li>非公開スペースは、kintone の作りの都合でポータル Pro の描画先が無いため、標準の表示を隠す設定の対象外です。</li>
             <li>ポータル用 JS の登録は、kintone システム管理者が手で行います。プラグインを更新したときも、ポータル用 JS をもう一度登録してください。</li>
             <li>データのウィジェットは、見る人の権限で取得するため、人によって件数・合計が異なります。「集計結果を全員に同じにする」を ON にしたウィジェットは、見る人の権限に関係なく、同じ数字が表示されます。</li>
+            <li>利用者が自分用に編集できるのは、パソコンのポータルだけです。スマホの画面は変わりません。内容はポータル利用ログアプリに保存します。「自分の画面」の欄が無いあいだは、その端末にだけ保存され、別のパソコンには引き継がれません。固定・候補は表示の制御で、セキュリティの機能ではありません。</li>
             <li>ウィジェット単位の出し分けは、表示の切り替えで、セキュリティの機能ではありません。見せたくない内容は、画面単位の表示範囲（レコードのアクセス権）で守ってください。</li>
             <li>クイック入力は REST API で登録するため、対象アプリのレコード追加画面のカスタマイズや、他のプラグインの保存時の処理は動きません。ルックアップ・テーブル・添付ファイルは対象外です。</li>
             <li>非公開スペースの画面に書いたお知らせやリッチテキストは、設定アプリに保存されるため、スペースのメンバー以外が API で読める可能性があります。非公開スペースを選ぶと、確認が出ます。メンバー限定の内容は、スペース内のアプリのレコードに置いてください。</li>
