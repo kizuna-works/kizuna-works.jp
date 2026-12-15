@@ -271,7 +271,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-my-shortcut': {
     name: 'My Shortcut for kintone',
-    summary: 'Register values you type often to your own shortcut keys, then fill a field by pressing the key. Personal and shared entries, up to 5,000 characters each.',
+    summary: 'Register values you type often to your own shortcut keys, then fill a field by pressing the key. Personal and shared entries, up to 5,000 characters each. Entries without a key can be picked from the list.',
   },
   'kw-option-search': {
     name: 'Option Search for kintone',
