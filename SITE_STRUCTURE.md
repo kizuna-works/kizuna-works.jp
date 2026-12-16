@@ -110,7 +110,7 @@ c:\kizuna-works.jp\
 │   │   ├── terms.astro         # 利用規約（/terms/）
 │   │   ├── tokushoho.astro     # 特定商取引法に基づく表記（/tokushoho/）
 │   │   ├── security/
-│   │   │   └── index.astro     # セキュリティ・データの取り扱い（/security/）— 全プラグイン共通のセキュリティ方針・外部通信内訳・F12検証手順・FAQ。フッターからリンク
+│   │   │   └── index.astro     # セキュリティ・データの取り扱い（/security/）— 全プラグイン共通のセキュリティ方針・外部通信内訳・F12検証手順・FAQ（サーバー側ソフトの脆弱性・サーバー証明書の失効を含む）。フッターとお問い合わせページからリンク
 │   │   ├── rss.xml.js          # RSSフィード生成（/rss.xml）
 │   │   ├── partner/            # 販売代理店向け（noindex・sitemap除外。一般の導線からはリンクしない）
 │   │   │   ├── order/
