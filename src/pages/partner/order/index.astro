@@ -24,7 +24,7 @@ import Layout from '../../../layouts/Layout.astro';
       <p class="po-eyebrow">KIZUNA Works 販売代理店</p>
       <h1 class="po-title">ライセンス申込</h1>
       <p class="po-lead">
-        プレミアム年間サポーターライセンスのお申し込みフォームです。<br />
+        KIZUNA Works のライセンスのお申し込みフォームです。<br />
         内容を確認のうえ、当社から登録完了のご連絡をお送りします。ライセンスは<strong>発行日に自動で有効</strong>になります。
       </p>
 
@@ -82,7 +82,43 @@ import Layout from '../../../layouts/Layout.astro';
         <!-- ------------------------------------------------------ 申込内容 -->
         <h2 class="po-section">お申し込みの内容</h2>
 
-        <label class="po-check po-check-box">
+        <fieldset class="po-plans">
+          <legend>プラン <span class="po-req">必須</span></legend>
+          <label class="po-plan">
+            <input type="radio" name="po-plan" value="premium" />
+            <span>
+              <strong>プレミアム年間サポーター</strong>
+              ちょこっとプラグインとプレミアムプラグインが対象です。
+            </span>
+          </label>
+          <label class="po-plan">
+            <input type="radio" name="po-plan" value="pro" />
+            <span>
+              <strong>KIZUNA Pro 年間サポーター</strong>
+              プレミアム年間サポーターの対象に、KIZUNA Pro プラグインを加えたプランです。
+            </span>
+          </label>
+          <label class="po-plan">
+            <input type="radio" name="po-plan" value="pack" />
+            <span>
+              <strong>KIZUNA Pro 拡張パック（追加）</strong>
+              御社経由でご契約中のプレミアム年間サポーターに、KIZUNA Pro プラグインを追加します。
+            </span>
+          </label>
+          <p class="po-note">お取り扱いいただけるプランは、ご契約の内容によって異なります</p>
+          <p class="po-err" data-err="plan"></p>
+        </fieldset>
+
+        <div class="po-pack-info po-hidden" id="po-pack-info">
+          <p>拡張パックの期間と卸価格は、発行日の時点のプレミアム年間サポーターの残り期間で決まります。</p>
+          <ul>
+            <li><strong>残り9か月以下</strong>：プレミアムの終了日まで。月割りの価格です（1か月未満は切り上げ）</li>
+            <li><strong>残り9か月超</strong>：発行日から1年間。プレミアムの終了日も、追加の費用なしで同じ日まで延長します</li>
+          </ul>
+          <p>確定した期間と卸価格は、お申し込みの完了画面とメールでお知らせします。</p>
+        </div>
+
+        <label class="po-check po-check-box" id="po-renewal-box">
           <input type="checkbox" id="po-renewal" />
           <span>
             <strong>更新申込です</strong><br />
@@ -331,6 +367,90 @@ import Layout from '../../../layouts/Layout.astro';
     background-color: #f0f4f8;
   }
 
+  .po-plans {
+    margin: 0 0 20px;
+    padding: 0;
+    border: none;
+    min-width: 0;
+  }
+
+  .po-plans legend {
+    margin-bottom: 8px;
+    padding: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1b3a6b;
+  }
+
+  .po-plan {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 8px;
+    padding: 12px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: #333333;
+    cursor: pointer;
+  }
+
+  .po-plan:has(input:checked) {
+    border-color: #1b3a6b;
+    background-color: #f0f4f8;
+    box-shadow: 0 0 0 1px #1b3a6b;
+  }
+
+  .po-plan:has(input:focus-visible) {
+    box-shadow: 0 0 0 3px rgba(27, 58, 107, 0.25);
+  }
+
+  .po-plan input {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+    margin: 4px 0 0;
+    accent-color: #1b3a6b;
+  }
+
+  .po-plan span {
+    min-width: 0;
+  }
+
+  .po-plan strong {
+    display: block;
+    font-size: 15px;
+    color: #1b3a6b;
+  }
+
+  .po-pack-info {
+    margin-bottom: 20px;
+    padding: 14px 16px;
+    border-left: 3px solid #2e8b2e;
+    border-radius: 0 8px 8px 0;
+    background-color: #eaf6ea;
+    font-size: 13.5px;
+    line-height: 1.8;
+    color: #333333;
+  }
+
+  .po-pack-info p {
+    margin: 0;
+  }
+
+  .po-pack-info ul {
+    margin: 6px 0;
+    padding-left: 1.3em;
+    list-style: disc;
+  }
+
+  /* Placed after the box styles so that it wins over their display values */
+  .po-pack-info.po-hidden,
+  .po-check-box.po-hidden {
+    display: none;
+  }
+
   .po-btn {
     display: block;
     width: 100%;
@@ -471,7 +591,7 @@ import Layout from '../../../layouts/Layout.astro';
       if (el) el.textContent = msg || '';
     };
     var clearErrs = function () {
-      ['code', 'key', 'refNo', 'customer', 'domain', 'issueDate', 'person', 'email', 'form']
+      ['plan', 'code', 'key', 'refNo', 'customer', 'domain', 'issueDate', 'person', 'email', 'form']
         .forEach(function (n) { setErr(n, ''); });
     };
 
@@ -514,6 +634,28 @@ import Layout from '../../../layouts/Layout.astro';
         : MIN_AHEAD_DAYS + '日後から' + MAX_AHEAD_DAYS + '日先までご指定いただけます';
       updateBill();
     };
+
+    // プラン。拡張パックは追加だけで、単独の更新はない（継続は KIZUNA Pro の更新で受ける）。
+    var planInputs = Array.prototype.slice.call(document.querySelectorAll('input[name="po-plan"]'));
+    var PLAN_LABELS = {
+      premium: 'プレミアム年間サポーター',
+      pro: 'KIZUNA Pro 年間サポーター',
+      pack: 'KIZUNA Pro 拡張パック（追加）',
+    };
+    var getPlan = function () {
+      var hit = planInputs.filter(function (r) { return r.checked; })[0];
+      return hit ? hit.value : '';
+    };
+    var applyPlan = function () {
+      var pack = getPlan() === 'pack';
+      $('po-pack-info').classList.toggle('po-hidden', !pack);
+      $('po-renewal-box').classList.toggle('po-hidden', pack);
+      if (pack && renewal.checked) {
+        renewal.checked = false;
+        applyRenewal();
+      }
+    };
+    planInputs.forEach(function (r) { r.addEventListener('change', function () { setErr('plan', ''); applyPlan(); }); });
 
     renewal.addEventListener('change', applyRenewal);
     date.addEventListener('change', updateBill);
@@ -590,6 +732,7 @@ import Layout from '../../../layouts/Layout.astro';
         customer: $('po-customer').value.trim(),
         domain: $('po-domain').value.trim().toLowerCase(),
         refNo: $('po-refno').value.trim(),
+        plan: getPlan(),
         renewal: renewal.checked,
         issueDate: date.value,
         person: $('po-person').value.trim(),
@@ -612,6 +755,7 @@ import Layout from '../../../layouts/Layout.astro';
       else if (/[\s@\/]/.test(v.domain) || v.domain.indexOf('.') === -1) {
         bad('domain', '顧客ドメイン', 'example.cybozu.com の形式でご入力ください。');
       }
+      if (!v.plan) bad('plan', 'プラン', 'お選びください。');
       if (!v.renewal) {
         if (!v.issueDate) bad('issueDate', 'ライセンス発行日', 'ご指定ください。');
         else if (v.issueDate < date.min || v.issueDate > date.max) {
@@ -637,6 +781,7 @@ import Layout from '../../../layouts/Layout.astro';
         customer: v.customer,
         domain: v.domain,
         refNo: v.refNo,
+        plan: v.plan,
         renewal: v.renewal,
         issueDate: v.issueDate,
         person: v.person,
@@ -673,11 +818,19 @@ import Layout from '../../../layouts/Layout.astro';
       var rows = [
         ['顧客名', r.customer || v.customer],
         ['ドメイン', r.domain || v.domain],
-        ['申込種別', v.renewal ? '更新' : '新規'],
+        ['プラン', PLAN_LABELS[v.plan]],
+        ['申込種別', v.plan === 'pack' ? '追加' : v.renewal ? '更新' : '新規'],
         ['管理番号', v.refNo || '（未入力）'],
         ['発行日', r.issueDate || '確認のうえ確定します'],
         ['請求月', r.billMonth || '確認のうえ確定します'],
       ];
+      if (r.pack) {
+        rows.push(['卸価格', Number(r.pack.price).toLocaleString('ja-JP') + '円（税抜）／' + r.pack.label]);
+        rows.push(['拡張パックの終了日', r.pack.endDate]);
+        if (r.pack.extended) {
+          rows.push(['プレミアムの終了日', r.pack.endDate + '（' + r.pack.premiumEnd + ' から延長・追加の費用はありません）']);
+        }
+      }
       $('po-summary').innerHTML = rows
         .map(function (p) {
           var esc = function (s) {
@@ -696,7 +849,9 @@ import Layout from '../../../layouts/Layout.astro';
     $('po-again').addEventListener('click', function () {
       ['po-customer', 'po-domain', 'po-refno', 'po-note'].forEach(function (id) { $(id).value = ''; });
       renewal.checked = false;
+      planInputs.forEach(function (r) { r.checked = false; });
       date.value = '';
+      applyPlan();
       applyRenewal();
       clearErrs();
       reset();
@@ -705,6 +860,7 @@ import Layout from '../../../layouts/Layout.astro';
       $('po-customer').focus();
     });
 
+    applyPlan();
     applyRenewal();
   })();
 </script>
