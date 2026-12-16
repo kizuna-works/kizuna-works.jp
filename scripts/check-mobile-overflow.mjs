@@ -28,6 +28,7 @@
  *   CHROME_PATH       Chrome の実行ファイル（未指定なら既定の場所を探す）
  *   MOBILE_CHECK_ONLY 検査するパスをカンマ区切りで限定（例：/plugins/,/blog/）
  */
+import { spawnSync } from 'node:child_process';
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -181,6 +182,20 @@ const withTimeout = (p, ms) => Promise.race([
   new Promise((_, rej) => setTimeout(() => rej(new Error(`timeout ${ms}ms`)), ms)),
 ]);
 
+// Chrome 160（Windows）では browser.close() が戻らず、検査が終わっているのにビルドが止まる
+// （2026-12-17）。5 秒待って戻らなければ強制終了する。
+async function closeBrowser() {
+  const closed = await withTimeout(browser.close().then(() => true), 5000).catch(() => false);
+  if (closed) return;
+  const proc = browser.process();
+  // Windows の kill は子プロセス（crashpad 等）を残すので、木ごと止める
+  if (process.platform === 'win32' && proc?.pid) {
+    spawnSync('taskkill', ['/T', '/F', '/PID', String(proc.pid)], { stdio: 'ignore' });
+  } else {
+    proc?.kill('SIGKILL');
+  }
+}
+
 const failures = [];
 const errors = [];
 let cursor = 0;
@@ -233,7 +248,7 @@ try {
     if (flaky.length) console.warn(`[check-mobile-overflow] 測り直しで解消（一過性）: ${flaky.map((f) => f.url).join(', ')}`);
   }
 } finally {
-  await browser.close();
+  await closeBrowser();
   server.close();
 }
 const secs = ((Date.now() - started) / 1000).toFixed(1);
@@ -259,3 +274,5 @@ if (failures.length) {
 }
 
 console.log(`[check-mobile-overflow] OK: ${pages.length} ページ・${VIEWPORT.width}px 幅ではみ出しなし（${secs}秒）`);
+// 閉じきれなかった接続が残っていても、ここで必ず終わる
+process.exit(0);
