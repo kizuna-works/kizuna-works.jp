@@ -111,7 +111,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-address-assist': {
     name: 'Address Assist for kintone',
-    summary: 'Fill in addresses from Japanese postal codes and the other way round, embed a Google Maps preview and copy addresses in one click. Designed for Japanese addresses.',
+    summary: 'Fill in addresses from Japanese postal codes and the other way round, embed a Google Maps preview and copy addresses in one click. Sort addresses into regions such as the 8 regions of Japan or your own sales areas. Designed for Japanese addresses.',
   },
   'kw-quick-history-view': {
     name: 'Quick History View for kintone',
