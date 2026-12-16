@@ -1243,6 +1243,7 @@ c:\kizuna-works.jp\
 │   │   ├── search-pro-v1130-related-01.png / search-pro-v1130-blank-01.png（＋各 .webp） # サーチ Pro v1.13.0 UPDATE ボックスのスクショ（集計カードの絞り込みに関連レコード一覧の項目・「担当者が空」の件数カード）
 │   │   ├── dashboard-period-config-01.png / dashboard-related-filter-01.png  # ダッシュボード v1.13.0 UPDATE ボックス：日付の条件で「期間（本日・今月など）」を選ぶ／関連レコード一覧の項目を条件に選ぶ（未撮影。実機テスト合格後に追加。ファイルがあるときだけ表示）
 │   │   ├── dashboard-v1150-duplicate.png / dashboard-v1150-toc.png  # ダッシュボード v1.15.0 UPDATE ボックス：カード見出しの「↑」「↓」「複製」「削除」／複製してできたカードが目次に並んだ状態
+│   │   ├── dashboard-coltotal-top-01.png / dashboard-coltotal-config-01.png  # ダッシュボード v1.16.0 UPDATE ボックス：上端の列合計を固定したまま途中までスクロールしたクロス集計表／設定画面の表示オプション「列合計」の位置
 │   │   ├── dashboard-week-crosstab-01.png / dashboard-week-unit-config-01.png / dashboard-week-start-config-01.png  # ダッシュボード v1.14.0 UPDATE ボックス：行を週ごとに集計したクロス集計表（見出しの下に期間）／行項目の単位で「週（月の何週目）」を選ぶ／ボードの詳細設定の「週の始まり」
 │   │   ├── summary-bar-v290-blank-01.png / -02.png（＋各 .webp） # 集計サマリーバー v2.9.0 UPDATE ボックスのスクショ（絞り込みの「が空」・「担当者が空」の件数カード）
 │   │   ├── search-pro-v160-initial-config-01.png / search-pro-v160-initial-list-01.png # サーチ Pro v1.6.0 UPDATE ボックスのスクショ（同上）＋ .webp
@@ -1981,7 +1982,8 @@ c:\kizuna-works.jp\
 │   │   ├── kw-dashboard-v1.11.0.zip                                  # ダッシュボード for kintone 配布ファイル（旧版・v1.11.0：クロス集計表の複数の数値を並べる・行項目2。zip の配置は呼び出し元が行う。v1.10.0 は旧版）
 │   │   ├── kw-dashboard-v1.12.0.zip                                  # ダッシュボード for kintone 配布ファイル（旧版・v1.12.0：合計の件数から 0 の行を外す・必ず 0 になる条件を設定画面で赤字で知らせる・条件の説明を例つきに）
 │   │   ├── kw-dashboard-v1.13.0.zip                                  # ダッシュボード for kintone 配布ファイル（旧版・v1.13.0：日付の条件に期間・関連レコード一覧の項目の条件。zip の配置は呼び出し元）
-│   │   ├── kw-dashboard-v1.15.0.zip                                  # ダッシュボード for kintone 配布ファイル（最新・v1.15.0：設定画面のカード見出しに「複製」ボタン。実機テスト合格後に配置）
+│   │   ├── kw-dashboard-v1.16.0.zip                                  # ダッシュボード for kintone 配布ファイル（最新・v1.16.0：クロス集計表の列合計を表の上端にも出せる）
+│   │   ├── kw-dashboard-v1.15.0.zip                                  # ダッシュボード for kintone 配布ファイル（旧版・v1.15.0：設定画面のカード見出しに「複製」ボタン）
 │   │   ├── kw-dashboard-v1.14.0.zip                                  # ダッシュボード for kintone 配布ファイル（v1.14.0：軸の単位に「週（月の何週目）」・ボードの詳細設定に「週の始まり」）
 │   │   ├── kw-drive-connect-v1.0.0.zip                          # ドライブ連携 for kintone 配布ファイル（旧版・参考保管・プレミアム第13弾 初版）
 │   │   ├── kw-drive-connect-v1.0.1.zip                          # ドライブ連携 for kintone 配布ファイル（旧版・v1.0.1：広告 v2 への差し替え＋「バナー非表示」の案内をプレミアム年間サポーター向けに修正）
