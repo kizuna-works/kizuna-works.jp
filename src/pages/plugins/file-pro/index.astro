@@ -8,7 +8,7 @@ import { PREMIUM_PLAN, PRO_SET_PLAN, PRO_ADDON, yen } from '../../../data/pricin
 import BridgeUpdateNote from '../../../components/BridgeUpdateNote.astro';
 import HeroSubBadges from '../../../components/HeroSubBadges.astro';
 
-const VERSION = '2.5.0';
+const VERSION = '2.6.0';
 const ZIP = `/downloads/kw-file-pro-v${VERSION}.zip`;
 const PAGE_URL = 'https://kizuna-works.jp/plugins/file-pro/';
 const DATE_MODIFIED = '2026-12-17';
@@ -76,6 +76,10 @@ const faqs: { q: string; a: string }[] = [
     a: 'なりません。レコードの画像はそのままで、ZIP に入れるものだけが縮みます。透過の無い PNG は JPEG になり、名前は「写真_png.jpg」のように元の形式が残ります。縮めても小さくならないときは、元のファイルを入れます。',
   },
   {
+    q: 'ZIP出力のテンプレートを、出力のたびに選べますか？',
+    a: 'レコードの詳細画面の「ファイルを選んで出力」で選べます。選択画面の上部の「テンプレート」の選択欄に、そのレコードで出力される点数が出ます。切り替えると、対象のファイル・フォルダ構成・ファイル名が選んだテンプレートのものに変わり、共通のファイルの選択は残ります。一覧の行ごとの「⤓」メニューも、テンプレートごとの見出しと項目になります。設定画面の「使うテンプレート」で特定のテンプレートを指定していると、選択欄は出ず、そのテンプレートで出力されます。テンプレートが 1 つだけのときも、画面は変わりません。',
+  },
+  {
     q: '無料で試せますか？',
     a: 'はい、30日間無料で試せます（カード登録不要・自動課金なし・1ドメインにつき1回まで。新しい KIZUNA Pro プラグインが出たときは、もう一度お試しいただけます）。プレミアム年間サポーターを未契約の方は、プレミアム年間サポーターの無料体験に KIZUNA Pro プラグインが含まれます。プレミアム年間サポーターをご契約中の方は、KIZUNA Pro 拡張パックだけを30日間無料でお試しいただけます。体験が終わると機能は止まりますが、設定は消えません。',
   },
@@ -106,7 +110,7 @@ const faqJsonLd = {
 <Layout
   heroBg="/images/kizuna-pro-hero-bg.webp"
   title="添付ファイル Pro for kintone｜見る・まとめる・軽くするを1つに | KIZUNA Works"
-  description="添付ファイル Pro for kintone は、添付ファイルのプレビュー・アイコン表示・ZIP出力・画像圧縮・PDFへの書き込みを1つにまとめた KIZUNA Pro プラグイン。レコードの添付の一覧表示・添付の検索・PDFにまとめる・ファイル名をそろえる・添付のきまり・ダウンロードの制限にも対応。使う機能を機能ごとに選べます。プレビューの拡大・縮小、PDF の中の検索と文字の選択、見ている箇所・選んだ文字の箇所のリンクのコピー、画面の右に並べる・別ウインドウで開く、ファイル名クリックの開き方（プレビュー・別タブ・別ウインドウ）の選択、スマートフォン・タブレット（kintone モバイル）の詳細画面でのプレビュー、日本語・英語・中国語（簡体字）の表示にも対応します。"
+  description="添付ファイル Pro for kintone は、添付ファイルのプレビュー・アイコン表示・ZIP出力・画像圧縮・PDFへの書き込みを1つにまとめた KIZUNA Pro プラグイン。レコードの添付の一覧表示・添付の検索・PDFにまとめる・ファイル名をそろえる・添付のきまり・ダウンロードの制限にも対応。使う機能を機能ごとに選べます。ZIP出力は、詳細画面で出力のたびにテンプレートを選べます。プレビューの拡大・縮小、PDF の中の検索と文字の選択、見ている箇所・選んだ文字の箇所のリンクのコピー、画面の右に並べる・別ウインドウで開く、ファイル名クリックの開き方（プレビュー・別タブ・別ウインドウ）の選択、スマートフォン・タブレット（kintone モバイル）の詳細画面でのプレビュー、日本語・英語・中国語（簡体字）の表示にも対応します。"
   ogTitle="添付ファイル Pro for kintone｜見る・まとめる・軽くするを1つに | KIZUNA Works"
   ogDescription="添付ファイルプレビュー・アイコン表示・ZIP出力・画像圧縮・PDF編集アシストの5機能を1つに統合。このレコードの添付・添付の容量・添付の検索・PDFにまとめる・ファイル名をそろえる・添付のきまり・ダウンロードの制限に対応する KIZUNA Pro プラグインです。"
   ogType="website"
@@ -142,7 +146,7 @@ const faqJsonLd = {
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'kintone',
           // Literal on purpose: scripts/check-plugin-summaries.mjs reads it as text. Keep equal to VERSION.
-          "softwareVersion": "2.5.0",
+          "softwareVersion": "2.6.0",
           dateModified: DATE_MODIFIED,
           url: PAGE_URL,
           downloadUrl: `https://kizuna-works.jp${ZIP}`,
@@ -170,7 +174,7 @@ const faqJsonLd = {
           featureList: [
             'プレビュー：添付ファイルのリンクを押すと、画像・PDF・Word・Excel などをその場で開く',
             'アイコン表示：一覧に、添付の有無・種類・件数をアイコンで出す',
-            'ZIP出力：一覧や詳細の添付ファイルを、まとめて ZIP で保存する',
+            'ZIP出力：一覧や詳細の添付ファイルを、まとめて ZIP で保存する。詳細画面では出力のたびにテンプレートを選べる',
             '画像圧縮：保存した画像を、自動で軽くする',
             'PDFへの書き込み：添付の PDF に、文字・図形・押印を書き込んで保存する',
             'このレコードの添付：詳細画面で、テーブルの中も含む全添付を並べて、見る・PDFに書き込む・ZIPで保存・画像を圧縮',
@@ -516,7 +520,7 @@ const faqJsonLd = {
       <HeroSubBadges pluginId="kw-file-pro" />
       <h1 class="kbp-hero-title">添付ファイル Pro for kintone</h1>
       <p class="kbp-tagline">見る・見分ける・まとめる・軽くする。添付ファイルの操作を、ひとつに。</p>
-      <p class="kbp-sub">添付ファイル Pro for kintone は、<strong>添付ファイルのプレビュー・一覧のアイコン表示・ZIP出力・画像圧縮・PDFへの書き込みを1つにまとめた</strong> kintone プラグインです。5つの機能が、<strong>1つの設定画面</strong>で扱えます。PDF のプレビューは、中の語の検索やリンク、文字の選択もそのまま使え、見ている箇所や選んだ文字の箇所のリンクを（一覧画面からも）コピーして共有もできます。レコードの添付の一覧表示・添付の検索・PDFにまとめる・ファイル名をそろえる・ダウンロードの制限など、Pro だけの機能も加わります。</p>
+      <p class="kbp-sub">添付ファイル Pro for kintone は、<strong>添付ファイルのプレビュー・一覧のアイコン表示・ZIP出力・画像圧縮・PDFへの書き込みを1つにまとめた</strong> kintone プラグインです。5つの機能が、<strong>1つの設定画面</strong>で扱えます。ZIP出力は、詳細画面で<strong>出力のたびにテンプレートを選べます</strong>。PDF のプレビューは、中の語の検索やリンク、文字の選択もそのまま使え、見ている箇所や選んだ文字の箇所のリンクを（一覧画面からも）コピーして共有もできます。レコードの添付の一覧表示・添付の検索・PDFにまとめる・ファイル名をそろえる・ダウンロードの制限など、Pro だけの機能も加わります。</p>
       <div class="kbp-pillars">
         <a class="kbp-pillar" href="#pro-panel"><span class="kbp-pillar-no">POINT 1</span><span class="kbp-pillar-name">このレコードの添付と容量</span><span class="kbp-pillar-desc">テーブルの中も含む添付を並べて見る。一覧で添付の容量も確かめる</span></a>
         <a class="kbp-pillar" href="#pro-find"><span class="kbp-pillar-no">POINT 2</span><span class="kbp-pillar-name">添付の検索と PDF へのまとめ</span><span class="kbp-pillar-desc">ファイル名とファイルの中の語で探す。PDF と画像を1つの PDF に</span></a>
@@ -530,20 +534,30 @@ const faqJsonLd = {
       <p class="kbp-hero-note">ご利用には、プレミアム年間サポーターと KIZUNA Pro 拡張パックのご契約が必要です。ご契約が確認できるまで、設定画面にはご契約の案内だけが表示されます。<strong>30日間無料で試せます</strong>（未契約の方はプレミアムの無料体験に含まれます。プレミアム契約中の方は拡張パックだけを試せます）。</p>
     </section>
 
-    <!-- Update Info (v2.5.0) -->
+    <!-- Update Info (v2.6.0) -->
     <section class="kbp-section">
       <div class="kbp-wrap">
         <div class="update-box">
           <div class="update-head">
             <span class="update-tag">UPDATE</span>
-            <h2 class="update-title">v2.5.0：PDF の段落をトリプルクリックで選べ、一覧画面でも箇所のリンクをコピーできるようになりました</h2>
+            <h2 class="update-title">v2.6.0：ZIP出力で、出力のたびにテンプレートを選べるように改善しました</h2>
           </div>
-          <p class="update-desc">添付ファイル Pro for kintone を v2.5.0 にアップデートしました（2026年12月17日）。添付ファイルプレビュー v2.14.0 を取り込みました。</p>
+          <p class="update-desc">添付ファイル Pro for kintone を v2.6.0 にアップデートしました（2026年12月17日）。添付ファイル出力 v1.3.0 を取り込みました。</p>
           <ul class="update-list">
-            <li><strong>PDF の段落を選べるように改善しました：</strong>PDF の本文をトリプルクリックすると、クリックした位置の段落をまとめて選べます。選んだ段落は、コピーしたり、［この箇所のリンクをコピー］でリンクにしたりできます。右に並べる・別ウインドウのプレビューでも使えます。段落は文字の位置から推定するため、段組みや表などでは、段落どおりに選べないことがあります。</li>
-            <li><strong>一覧画面でも箇所のリンクをコピーできるように改善しました：</strong>一覧画面から開いたプレビューにも、［この箇所のリンクをコピー］が出ます。コピーしたリンクを開くと、そのレコードの詳細画面でプレビューが開きます。カレンダー形式の一覧では表示されません。</li>
+            <li><strong>出力のたびにテンプレートを選べるように改善しました：</strong>レコード詳細画面の「ファイルを選んで出力」で使えるのは、これまで既定のテンプレートだけでした。選択画面の上部に「テンプレート」の選択欄を追加しました。選択肢にはそのレコードで出力される点数が出て、切り替えると対象のファイル・フォルダ構成・ファイル名が選んだテンプレートのものに変わります。共通のファイルの選択は、切り替えても残ります。</li>
+            <li><strong>一覧の行ごとの「⤓」メニューを、テンプレートごとに改善しました：</strong>アイコン表示と連携した行ごとの「⤓」メニューに、テンプレートごとの見出しと項目が並びます。押した項目のテンプレートで出力されます。列見出し▾の「添付のある行を選ぶ」も、その一覧で使えるすべてのテンプレートの対象ファイルを見て行を選びます。</li>
+            <li><strong>薄い文字を読みやすく改善しました：</strong>選択画面のファイルの補足などの薄い文字を、読みやすい濃さにしました。</li>
           </ul>
-          <p class="update-note">設定の追加はありません。既存の設定は、そのまま今までどおり動きます。<br>
+          <div class="update-shot">
+            <Picture class="zoomable" src="/images/file-export-v130-01.png" alt="レコード詳細画面の「出力するファイルを選ぶ」。上部にテンプレートの選択欄（すべての添付ファイル・6点）があり、下に見積書・請求書・工事費内訳・現場写真のカードが並んでいる" width="964" height="722" />
+            <p class="zoom-hint">画像をクリックすると拡大表示します</p>
+          </div>
+          <div class="update-shot">
+            <Picture class="zoomable" src="/images/file-export-v130-02.png" alt="レコード一覧の行ごとの「⤓」メニュー。「見積書・請求書」「現場写真」「すべての添付ファイル」の見出しごとに、すべて・画像・PDF・Office の項目と点数が並んでいる" width="1400" height="443" />
+            <p class="zoom-hint">画像をクリックすると拡大表示します</p>
+          </div>
+          <p class="update-note">設定画面の「使うテンプレート」の先頭は「出力するときに選ぶ（最初は既定テンプレート）」になりました。特定のテンプレートを指定していれば、これまでどおりそのテンプレートで出力され、選択欄は出ません。テンプレートが 1 つだけのときも、画面は変わりません。<br>
+          <strong>更新時の注意：</strong>「使うテンプレート」を既定のまま使っていて、テンプレートが 2 つ以上あるアプリでは、更新後に選択欄が表示されます。これまでどおり 1 つに固定したいときは、設定画面で使うテンプレートを指定してください。<br>
           既存ユーザーの方は、最新版をダウンロードして kintone のシステム管理 → プラグインから上書きアップロードするだけで適用できます。保存済みの設定はそのまま引き継がれます。</p>
           <BridgeUpdateNote />
         </div>
@@ -652,7 +666,7 @@ const faqJsonLd = {
               <h3>ZIP出力</h3>
               <p>一覧や詳細の添付ファイルを、まとめて ZIP で保存します。</p>
               <ul>
-                <li>テンプレートで、ZIP の中の名前の付け方を決めます。</li>
+                <li>テンプレートで、ZIP の中の名前の付け方を決めます。複数あるときは、詳細画面で出力のたびに選べます。</li>
                 <li>一覧では、いまの絞り込みのレコードの添付をまとめて保存できます。</li>
               </ul>
             </div>
@@ -992,7 +1006,7 @@ const faqJsonLd = {
         <ul class="kbp-list">
           <li>プレビュー：添付ファイルのリンクを押すと、その場で開く</li>
           <li>アイコン表示：一覧に、添付の有無・種類・件数をアイコンで出す</li>
-          <li>ZIP出力：一覧や詳細の添付ファイルを、まとめて ZIP で保存</li>
+          <li>ZIP出力：一覧や詳細の添付ファイルを、まとめて ZIP で保存（テンプレートは出力のたびに選べる）</li>
           <li>画像圧縮：保存した画像を、自動で軽くする</li>
           <li>PDFへの書き込み：添付の PDF に、文字・図形・押印を書き込んで保存</li>
           <li>ゲストスペースのアプリに対応</li>

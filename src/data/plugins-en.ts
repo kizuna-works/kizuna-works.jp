@@ -293,7 +293,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-file-pro': {
     name: 'File Pro for kintone',
-    summary: 'Attachment preview, list icons, ZIP export, image compression and PDF editing in one plugin, plus storage reports, attachment search and download restrictions. The preview can search inside PDFs, copy a link to the spot or selected text you are viewing, and can also be turned on for kintone mobile.',
+    summary: 'Attachment preview, list icons, ZIP export, image compression and PDF editing in one plugin, plus storage reports, attachment search and download restrictions. On the record detail screen you can pick the export template each time. The preview can search inside PDFs, copy a link to the spot or selected text you are viewing, and can also be turned on for kintone mobile.',
   },
   'kw-design-pro': {
     name: 'Design Pro for kintone',
