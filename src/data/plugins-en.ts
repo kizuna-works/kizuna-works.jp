@@ -115,7 +115,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-quick-history-view': {
     name: 'Quick History View for kintone',
-    summary: 'Record who changed which field, from what to what and when, on every save, and show it as a timeline table on the record details screen.',
+    summary: 'Record who changed which field, from what to what and when, on every save, and show it as a timeline table on the record details screen. Subtable row edits, additions and deletions are recorded too, and you can switch the view to show only edits to entered values.',
   },
   'kw-related-record-popup': {
     name: 'Related Records Popup for kintone',

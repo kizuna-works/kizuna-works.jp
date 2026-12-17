@@ -179,7 +179,7 @@ c:\kizuna-works.jp\
 │   │   │   ├── address-assist/
 │   │   │   │   └── index.astro # 住所アシストプラグイン製品ページ（/plugins/address-assist/）— 郵便番号⇔住所の双方向自動入力＋住所セット（複数住所）＋レコード詳細画面に Google マップ直接プレビュー（差別化）。v1.3.0（2026-10-15）＝「住所が入っているとき」の3択（常に上書き／郵便番号と合う住所なら残す／空のときだけ入力）・セットごとの自動入力オフ・編集/追加画面でのコピーボタン表示・保存後は「アプリの設定」へ戻る。条件分岐フォームへの内部リンクあり。v1.5.0（2026-12-16）＝住所から地域を自動で分類（8地方のひな形・独自グループの表・分類ごとの条件・一覧の「地域分類を更新」ボタン）・「郡」を含む市名（小郡市・蒲郡市）の読み取り改善。UPDATE ボックスを v1.5.0 の1件に差し替え（スクショ4枚）。お知らせ src/content/news/plugin-address-assist-v1-5-0-update.md
 │   │   │   ├── quick-history-view/
-│   │   │   │   └── index.astro # クイック履歴ビュープラグイン製品ページ（/plugins/quick-history-view/）— レコード変更履歴を自動記録し詳細画面に時系列テーブル表示・kintone 完結
+│   │   │   │   └── index.astro # クイック履歴ビュープラグイン製品ページ（/plugins/quick-history-view/）v1.2.0（2026-12-17・UPDATE ボックス＝テーブルの変更の記録・履歴の表示切り替え・表示と記録の改善）— レコード変更履歴を自動記録し詳細画面に時系列テーブル表示・kintone 完結
 │   │   │   ├── related-record-popup/
 │   │   │   │   └── index.astro # 関連レコードポップアップ表示プラグイン製品ページ（/plugins/related-record-popup/）— 一覧画面のアイコンにホバーで関連レコード一覧をポップアップ表示・タブ切替・ページネーション対応
 │   │   │   ├── summary-bar/
@@ -873,6 +873,8 @@ c:\kizuna-works.jp\
 │   │   ├── quick-history-view-config-03.png # クイック履歴ビュー 設定画面スクショ③ — 表示設定タブ テーブルの色設定（5色）＋フォント種類・サイズ
 │   │   ├── quick-history-view-config-04.png # クイック履歴ビュー 設定画面スクショ④ — 表示設定タブ ライブプレビュー（実際の設定が反映されたサンプルテーブル）
 │   │   ├── quick-history-view-action-01.png # クイック履歴ビュー 動作画面スクショ① — レコード詳細画面に変更履歴テーブルが時系列降順で表示されている状態（締切日・確度・商談フェーズの3変更）
+│   │   ├── quick-history-view-v120-table-01.png # クイック履歴ビュー v1.2.0 UPDATE 用スクショ① — テーブルの値の変更・行の追加・行の削除が並んだ履歴の表
+│   │   ├── quick-history-view-v120-view-01.png # クイック履歴ビュー v1.2.0 UPDATE 用スクショ② — 「書き換えのみ」を選んだ履歴の表
 │   │   ├── related-record-popup-icon.png    # 関連レコードポップアップ表示 for kintone プラグイン アイコン（200×200・ヒーロー画像用）
 │   │   ├── related-record-popup-banner.png  # 関連レコードポップアップ表示 for kintone バナー（1200×675・OGP/グリッド共用）
 │   │   ├── related-record-popup-action-01.png # 関連レコードポップアップ表示 動作画面スクショ① — レコード一覧画面で行のアイコンにホバーし、「活動履歴(3) / 関連レコード一覧(5)」タブ付きポップアップが表示された状態（活動履歴タブが選択され、対応日付・対応者・対応種別・内容・添付ファイルの5カラムで3件表示）
@@ -2356,6 +2358,7 @@ c:\kizuna-works.jp\
 │   │   ├── kw-quick-history-view-v1.0.1.zip                      # クイック履歴ビュー for kintone 配布ファイル（旧版・参考保管）
 │   │   ├── kw-quick-history-view-v1.0.2.zip                      # クイック履歴ビュー for kintone 配布ファイル（手動配置・v1.0.2 でゲストスペース対応）
 │   │   ├── kw-quick-history-view-v1.0.3.zip                      # クイック履歴ビュー for kintone 配布ファイル（手動配置・v1.0.3 ライセンス認証の内部改修＋設定画面レイアウト統一）
+│   │   ├── kw-quick-history-view-v1.2.0.zip                      # クイック履歴ビュー for kintone 配布ファイル（手動配置・v1.2.0 でテーブルの変更の記録・履歴の表示切り替え）
 │   │   ├── kw-quick-filter-v1.4.0.zip  # クイックフィルター for kintone 配布ファイル（最新・2026-11-09・v1.4.0：窓ごとの初期値）
 │   │   ├── kw-quick-filter-v1.5.1.zip  # クイックフィルター for kintone 配布ファイル（最新・v1.5.1：最新版を入れても設定画面に「新しいバージョンがあります」が出続けていたのを修正・版上げのみ・お知らせなし）
 │   │   ├── kw-quick-filter-v1.5.0.zip  # クイックフィルター for kintone 配布ファイル（旧版・2026-11-14・v1.5.0：窓の［絞り込む］ボタン・反映のしかたの案内）
