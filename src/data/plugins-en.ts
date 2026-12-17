@@ -391,7 +391,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-horizontal-sheet': {
     name: 'Horizontal Sheet for kintone',
-    summary: 'A custom view that lays records out as columns under up to three header levels, with in-place editing, aggregate columns and conditional formatting.',
+    summary: 'A custom view that lays records out as columns under up to three header levels, with in-place editing, Excel-style column filtering, aggregate columns and conditional formatting.',
   },
   'kw-free-lookup': {
     name: 'Free Lookup for kintone',
