@@ -227,7 +227,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-file-export': {
     name: 'Attachment Export for kintone',
-    summary: 'Download the attachments of filtered or selected records as one ZIP with your own folder structure and file names. Type filter, size estimate and automatic splitting.',
+    summary: 'Download the attachments of filtered or selected records as one ZIP with your own folder structure and file names. Type filter, size estimate and automatic splitting. On the record details screen you can pick the template each time you export.',
   },
   'kw-after-save': {
     name: 'After-Save Navigation for kintone',
