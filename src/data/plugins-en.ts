@@ -136,7 +136,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-file-preview': {
     name: 'File Preview for kintone',
-    summary: 'Preview attached images, PDF, Excel, Word, PowerPoint and text files full-screen without downloading. Zoom, print, search inside PDFs, copy a link to the page or the selected text you are viewing, browse several files in a row, and open password-protected files in the browser.',
+    summary: 'Preview attached images, PDF, Excel, Word, PowerPoint and text files full-screen without downloading. Zoom, print, search inside PDFs, copy a link to the page or the selected text you are viewing (also from the record list), browse several files in a row, and open password-protected files in the browser.',
     page: filePreview,
   },
   'kw-quick-toc': {
