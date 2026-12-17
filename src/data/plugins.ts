@@ -1759,7 +1759,7 @@ export const premiumPlugins: Plugin[] = [
     problemTitle: '見たい数字が複数画面に散らばっている',
     problemDesc: '標準グラフは1グラフ1画面。明細テーブルの数値（特定の品目だけ等）も含めて、複数指標・複数アプリの数字を1枚で一望し、ポータルに常設したい',
     releaseDate: '2026-06-27',
-    summaryVersion: '1.16.0',
+    summaryVersion: '1.17.0',
     multilingual: true,
   },
   {
