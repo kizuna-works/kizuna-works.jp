@@ -360,7 +360,7 @@ export const plugins: Plugin[] = [
     problemTitle: 'フィールドに入力ルールを表示したい',
     problemDesc: 'フィールド名だけでは伝わらないヘルプや注意書きを、欄ごと・見出しごと・テーブルの列ごとに簡単に出したい',
     releaseDate: '2026-05-18',
-    summaryVersion: '1.4.0',
+    summaryVersion: '1.5.0',
   },
   {
     id: 'kw-theme-styler',
@@ -639,7 +639,7 @@ export const plugins: Plugin[] = [
     problemTitle: '打ち直し・表記ゆれ・入力漏れ・二重登録と、狭い欄の入力',
     problemDesc: '過去に入れた値を毎回手入力して表記もばらつく・貼り付けた値の全角半角や「（株）」「3,000円」を手で直している・明細表の狭い欄では入力中の全文が見えない・入力漏れや重複に保存後まで気づけない・請求日と取引先と金額が同じ請求書を二重に登録してしまい標準の「値の重複を禁止する」では1項目しか見られない・新規作成では空欄でよい項目にまで未入力の警告が出る・区分などの値によって入力する項目が違うのに、入力順ガイドと未入力チェックは全項目に出てしまう・初期値の入るラジオボタンを入力済みとみなして入力順ガイドが飛ばしてしまう・条件分岐フォームで非表示にした項目にまでガイドが止まる',
     releaseDate: '2026-06-08',
-    summaryVersion: '2.7.0',
+    summaryVersion: '2.8.0',
   },
   {
     id: 'kw-conditional-form',
@@ -868,7 +868,7 @@ export const plugins: Plugin[] = [
     problemTitle: '同じ取引先が別表記で二重登録される',
     problemDesc: '「株式会社◯◯」と「◯◯（株）」のような表記ゆれで、標準の重複禁止（完全一致）では防げない重複登録が起きている',
     releaseDate: '2026-07-06',
-    summaryVersion: '1.1.0',
+    summaryVersion: '1.2.0',
     multilingual: true,
   },
   {
@@ -1440,7 +1440,7 @@ export const plugins: Plugin[] = [
     problemDesc:
       'ドロップダウンの選択肢が何十件もあり、毎回スクロールして目的の値を探している。漢字の選択肢は読み仮名やコードでは探せず、チェックボックスは選択肢が多いとフォームが縦に長くなる。毎回同じ選択肢を選ぶのに、そのたびに探し直している',
     releaseDate: '2026-12-12',
-    summaryVersion: '1.0.0',
+    summaryVersion: '1.1.0',
   },
 ];
 
@@ -1710,6 +1710,42 @@ export const premiumPlugins: Plugin[] = [
       { id: 'kw-accordion-tab', role: 'アコーディオンタブ' },
       { id: 'kw-split-view', role: '分割ビュー' },
       { id: 'kw-sidebar-enhancer', role: 'サイドバー拡張' },
+    ],
+  },
+  {
+    id: 'kw-input-guide-pro',
+    pluginId: 'igjbbdnhepopgmgofabboiidpceiompn',
+    name: '入力ガイド Pro for kintone',
+    formName: '入力ガイド Pro for kintone',
+    subtitle: 'KIZUNA Pro プラグイン',
+    slug: 'input-guide-pro',
+    multilingual: true,
+    bornFrom: 'supporter-request',
+    categories: ['入力チェック', '自動入力', '表示・編集制御'],
+    description:
+      '入力の手助けを、1 つの設定画面で組み立てます。入力アシスト・日付入力アシスト・フィールドコメント・注釈アシスト・選択肢サーチ・あいまい照合の 6 つを 1 本にまとめ、フィールドごとの一括設定もできます。保存前のまとめてチェック、表記ゆれの統一、フィールドの説明の自動表示、入力の進み具合バー、よく使う選択肢の優先表示に対応。すでに単品を使っている場合は、設定を読み込んで引き継げます。',
+    image: '/images/input-guide-pro-banner.png',
+    imageWebp: '/images/input-guide-pro-banner.webp',
+    imageAlt:
+      '入力ガイド Pro for kintone バナー — 入力の手助けを、1 か所で組み立てる。KIZUNA Pro プラグイン',
+    imageWidth: 1200,
+    imageHeight: 630,
+    status: 'available',
+    tier: 'pro',
+    cardDescription:
+      '入力の手助けを 1 つの設定画面で組み立てる上位版。入力アシスト・日付入力アシスト・フィールドコメント・注釈アシスト・選択肢サーチ・あいまい照合の 6 つが 1 つにまとまり、保存前のまとめてチェック、表記ゆれの統一、説明の自動表示、入力の進み具合バーを使えます。単品の設定は読み込んで引き継げます。',
+    problemTitle: '入力のルールや手助けを何本ものプラグインで設定していて、入力ミスや書き方のばらつきが残る',
+    problemDesc:
+      '入力の補助、日付の入力、項目の説明、注釈、選択肢の検索をそれぞれ別のプラグインで設定していて、画面の数も設定の手間も多い。保存してから入力漏れや表記のばらつきに気づく。項目が多いレコードで、どこまで入力したか分からない。',
+    releaseDate: '2026-12-19',
+    summaryVersion: '1.0.0',
+    bundles: [
+      { id: 'kw-input-assist', role: '入力アシスト' },
+      { id: 'kw-date-assist', role: '日付入力アシスト' },
+      { id: 'kw-field-comment', role: 'フィールドコメント' },
+      { id: 'kw-annotation', role: '注釈アシスト' },
+      { id: 'kw-option-search', role: '選択肢サーチ' },
+      { id: 'kw-ambiguous-match', role: 'あいまい照合' },
     ],
   },
   {
@@ -2158,7 +2194,7 @@ export const premiumPlugins: Plugin[] = [
     problemDesc:
       '「この欄は空欄のまま保存しないで」「回答したらステータスを進めて」と一言書きたいのに、kintone のラベルはフォームの中にしか置けない。ボタンの隣にも画面の上部にも置けないので、結局マニュアルに書いて、読まれないまま同じ間違いが繰り返される',
     releaseDate: '2026-09-25',
-    summaryVersion: '1.8.0',
+    summaryVersion: '1.9.0',
   },
   {
     id: 'kw-sheets-sync',

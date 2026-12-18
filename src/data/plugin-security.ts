@@ -754,6 +754,40 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       },
     ],
   },
+  'kw-input-guide-pro': {
+    extraComm: [
+      {
+        label: 'レコードの読み取り（自ドメイン内）',
+        scope: 'internal',
+        detail:
+          'ご利用中の kintone ドメイン内の REST API だけを使います。入力サジェストの候補、重複チェック、あいまい照合、よく使う選択肢の使用回数のために、対象のフィールドだけを読み取ります（GET /k/v1/records・カーソル）。レコードの値を書き換える処理はありません。数えた結果は、お使いのブラウザの中（sessionStorage）に、設定した時間だけ保存します。',
+      },
+      {
+        label: 'フォームの定義と参照先アプリの読み取り（自ドメイン内）',
+        scope: 'internal',
+        detail:
+          '設定画面で、フィールドの一覧と位置を知るために、アプリのフォームの定義（/k/v1/app/form/fields・/k/v1/app/form/layout）と、参照先アプリの一覧（/k/v1/apps）を読み取ります。アプリのフォームは変更しません。',
+      },
+      {
+        label: '注釈に貼った画像の保管（自ドメイン内）',
+        scope: 'internal',
+        detail:
+          '注釈に画像を貼ると、その画像を保管するためのアプリ（「注釈アシスト管理」）をご利用中の kintone ドメイン内に作成し、そこへ添付します（/k/v1/file.json・/k/v1/record.json・/k/v1/preview/app ほか）。作成は画像を初めて使うときだけで、画像を使わなければ作成しません。保管アプリはお客様のものなので、中身の確認も削除もお客様の操作で行えます。いずれも自ドメイン内で完結し、外部へは送信しません。',
+      },
+      {
+        label: 'ユーザー・組織・グループの確認（自ドメイン内）',
+        scope: 'internal',
+        detail:
+          '注釈の「見せる相手」の判定と、保管アプリのアクセス権の設定のために、閲覧している方の所属組織・グループと、組織・グループの一覧を確認します（/v1/organizations.json・/v1/groups.json ほか）。返ってくるのは名前と親子関係だけで、レコードの値は含みません。',
+      },
+      {
+        label: 'ブラウザ内への保存（お使いのブラウザ内）',
+        scope: 'internal',
+        detail:
+          '最近使った選択肢とヘルプボタンのオン・オフを、お使いのブラウザの保存領域（localStorage）に記憶します。レコードの値は保存せず、サーバーへは送りません。',
+      },
+    ],
+  },
 
   'kw-record-acl-assist': {
     extraComm: [

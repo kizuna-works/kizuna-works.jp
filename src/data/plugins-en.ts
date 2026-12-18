@@ -311,6 +311,10 @@ export const pluginsEn: Record<string, PluginEn> = {
     name: 'Layout Pro for Kintone',
     summary: 'Build the record screen layout in one settings screen: left and right panes, tabs, accordions and the table of contents. Step-by-step input, a list of unfilled required fields, and section links. Includes Quick TOC, Quick Tab, Accordion Tab, Split View and Sidebar Enhancer.',
   },
+  'kw-input-guide-pro': {
+    name: 'Input Guide Pro for kintone',
+    summary: 'Set up input help in one settings screen: input assist, date input, field comments, annotations, option search and fuzzy matching. Check everything before saving, unify spelling variants, show field descriptions automatically and see a progress bar. Settings of the single plugins can be imported.',
+  },
 
   // ---- Premium plugins -------------------------------------------------------
   'kw-report-designer': {
