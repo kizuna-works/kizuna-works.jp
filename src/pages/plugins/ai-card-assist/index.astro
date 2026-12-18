@@ -1,0 +1,792 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Picture from '../../../components/Picture.astro';
+import ResellerCard from '../../../components/ResellerCard.astro';
+import ProPlanNote from '../../../components/ProPlanNote.astro';
+import SecurityBox from '../../../components/SecurityBox.astro';
+import PremiumFaqSection from '../../../components/PremiumFaqSection.astro';
+import ShareButtons from '../../../components/ShareButtons.astro';
+import TrialBanner from '../../../components/TrialBanner.astro';
+import HeroDownload from '../../../components/HeroDownload.astro';
+import HeroSubBadges from '../../../components/HeroSubBadges.astro';
+---
+
+<Layout
+  title="AI名刺アシスト for Kintone｜撮影した名刺を AI が読み取り、名刺アプリへ登録 | KIZUNA Works"
+  description="名刺を撮影すると、お客様が契約している生成 AI（Gemini・OpenAI・Claude・Azure OpenAI）が内容を読み取り、確認画面で確かめてから Kintone の名刺アプリに登録できるプラグインです。スマホならその場で登録でき、名刺の画像は弊社に送られません。多言語に対応したプレミアムプラグインです。"
+  ogTitle="AI名刺アシスト for Kintone｜撮影した名刺を AI が読み取り、名刺アプリへ登録 | KIZUNA Works"
+  ogDescription="名刺を撮影すると、お客様が契約している生成 AI（Gemini・OpenAI・Claude・Azure OpenAI）が内容を読み取り、確認画面で確かめてから Kintone の名刺アプリに登録できるプラグインです。スマホならその場で登録でき、名刺の画像は弊社に送られません。多言語に対応したプレミアムプラグインです。"
+  ogType="website"
+  ogUrl="https://kizuna-works.jp/plugins/ai-card-assist/"
+  ogImage="https://kizuna-works.jp/images/ai-card-assist-banner.png"
+  canonical="https://kizuna-works.jp/plugins/ai-card-assist/"
+>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://kizuna-works.jp/plugins/ai-card-assist/",
+          "url": "https://kizuna-works.jp/plugins/ai-card-assist/",
+          "name": "AI名刺アシスト for Kintone｜撮影した名刺を AI が読み取り、名刺アプリへ登録 | KIZUNA Works",
+          "description": "名刺を撮影すると、お客様が契約している生成 AI が内容を読み取り、確認画面で確かめてから Kintone の名刺アプリに登録できるプラグイン。スマホならその場で登録でき、名刺の画像は KIZUNA Works に送られません。",
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://kizuna-works.jp/images/ai-card-assist-banner.png",
+            "width": 1200,
+            "height": 630
+          },
+          "isPartOf": { "@type": "WebSite", "name": "KIZUNA Works", "url": "https://kizuna-works.jp/" }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://kizuna-works.jp/" },
+            { "@type": "ListItem", "position": 2, "name": "kintoneプラグイン", "item": "https://kizuna-works.jp/plugins/" },
+            { "@type": "ListItem", "position": 3, "name": "AI名刺アシスト for Kintone", "item": "https://kizuna-works.jp/plugins/ai-card-assist/" }
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "AI名刺アシスト for Kintone",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "kintone",
+          "softwareVersion": "1.0.0",
+          "dateModified": "2026-12-19",
+          "url": "https://kizuna-works.jp/plugins/ai-card-assist/",
+          "downloadUrl": "https://kizuna-works.jp/downloads/kw-ai-card-assist-v1.0.0.zip",
+          "image": "https://kizuna-works.jp/images/ai-card-assist-banner.png",
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "無料プラン",
+              "price": "0",
+              "priceCurrency": "JPY",
+              "availability": "https://schema.org/InStock",
+              "description": "名刺（表面）の読み取り・確認・登録を、枚数の制限なくお使いいただけます（利用期限なし）。AI の利用料はお客様が AI 事業者へ直接支払います。"
+            },
+            {
+              "@type": "Offer",
+              "name": "プレミアム年間サポーター（ちょこっと＆プレミアムプラグインすべて込み）",
+              "price": "16500",
+              "priceCurrency": "JPY",
+              "availability": "https://schema.org/InStock",
+              "description": "プレミアム年間サポーター（税込 ¥16,500/年）に加入すると、両面の読み取り・まとめて読み取り・異動履歴・社内の知り合いの表示・人脈マップ・インポート・一括エクスポートなどが使え、広告非表示になり、ちょこっと＆プレミアムプラグインすべても利用できます。単品販売はありません。"
+            }
+          ],
+          "description": "名刺を撮影またはファイルで選ぶと、お客様が契約している生成 AI（Gemini・OpenAI・Claude・Azure OpenAI）が読み取り、確認画面で直してから Kintone の名刺アプリへ登録する Kintone プラグイン。スマホのカメラからその場で登録でき、取引先マスタへの紐づけ、同じ人が登録済みのときのお知らせ、vCard の書き出しに対応する。名刺の画像は Kintone のプロキシを経由して、お客様が選んだ AI 事業者へだけ送られ、KIZUNA Works のサーバーは通らない。Gemini の無料枠は入力が Google の改善に使われるため使えない。AI の利用料はお客様が AI 事業者へ直接支払い、名刺 1 枚あたりおおよそ 0.1〜2 円が目安。日本語・英語・中国語（簡体字）で表示できる。",
+          "publisher": { "@type": "Organization", "name": "KIZUNA Works", "url": "https://kizuna-works.jp" },
+          "featureList": [
+            "名刺を撮影またはファイルで選び、お客様が契約している生成 AI（Gemini・OpenAI・Claude・Azure OpenAI）で読み取る",
+            "確認画面で、画像と読み取り結果を並べて直してから名刺アプリへ登録（自動では保存しない）",
+            "スマホのカメラからその場で登録",
+            "名刺アプリと取引先マスタをプラグインから自動で作成",
+            "取引先マスタへの紐づけ（社名で判定）と、同じ人が登録済みのときのお知らせ",
+            "詳細画面から vCard を書き出し、スマホの連絡先へ追加",
+            "名刺の画像は Kintone のプロキシを経由して、選んだ AI 事業者へだけ送信（KIZUNA Works には送らない）",
+            "Gemini の無料枠は入力が Google の改善に使われるため使用不可（有料枠の確認が必須）",
+            "表と裏の両面の読み取り、最大 50 枚のまとめて読み取り（プレミアム）",
+            "同じ人の異動履歴、社内の知り合いの表示、人脈マップ（プレミアム）",
+            "CSV・vCard の取り込みと、一覧の絞り込み結果の一括エクスポート（プレミアム）",
+            "住所の整形、読み取り項目の追加、部署・役職の分類（プレミアム）",
+            "日本語・英語・中国語（簡体字）に対応。ゲストスペースにも対応"
+          ]
+        }
+      ]
+    }
+    </script>
+  </Fragment>
+
+  <style is:global>
+    body { background-color: #F0F4F8; }
+    :root {
+      --color-navy: #1B3A6B;
+      --color-green: #2E8B2E;
+      --color-bg-light: #F0F4F8;
+      --color-text-main: #333333;
+      --color-text-muted: #64748b;
+      --color-white: #FFFFFF;
+      --shadow-card: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .afp-hero {
+      background: linear-gradient(135deg, rgba(21,41,77,0.72) 0%, rgba(27,58,107,0.55) 60%, rgba(46,139,46,0.5) 130%),
+                  url('/images/premium-plugins-bg.png') center center / cover no-repeat;
+      background-color: #1B3A6B;
+      color: #fff;
+      padding: 56px 5% 48px;
+      text-align: center;
+    }
+    .afp-hero-icon {
+      width: 132px; height: 132px; object-fit: contain; display: block; margin: 0 auto 16px;
+      background: rgba(255,255,255,0.14); border-radius: 24px; padding: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+    .afp-hero-badges { display: flex; gap: 10px; justify-content: center; align-items: center; margin-bottom: 14px; }
+    .afp-badge-premium {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.5);
+      color: #fff; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.06em;
+      padding: 6px 14px; border-radius: 20px; line-height: 1;
+    }
+    /* Crown and label are separate flex items with line-height:1 so the emoji
+       centres against the text instead of sitting on its baseline. */
+    .afp-badge-premium .crown { display: block; line-height: 1; font-size: 1.02em; }
+    .afp-badge-premium .label { display: block; line-height: 1; }
+    /* The crown is a separate flex item with line-height:1 so it centres against
+       the label instead of sitting on the text baseline. */
+    .afp-badge-premium .crown { display: block; line-height: 1; font-size: 1.02em; }
+    .afp-badge-premium .label { display: block; line-height: 1; }
+    .afp-hero-version {
+      display: inline-flex; align-items: center; line-height: 1;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.4);
+      color: #fff; font-weight: 700; font-size: 0.82rem; padding: 6px 12px; border-radius: 20px;
+    }
+    .afp-hero h1 { font-size: 2.1rem; font-weight: 700; margin: 0 0 10px; letter-spacing: 0.04em; }
+    .afp-hero .afp-tagline { font-size: 1.15rem; font-weight: 600; margin: 0 0 8px; }
+    .afp-hero .afp-sub { font-size: 1rem; opacity: 0.92; margin: 0 auto; max-width: 720px; line-height: 1.8; }
+    .afp-hero-gradient-line { height: 6px; background: linear-gradient(to right, var(--color-navy), var(--color-green)); }
+
+    .afp-wrap { max-width: 1100px; margin: 0 auto; padding: 0 5%; }
+    .afp-section { padding: 56px 0; }
+    .afp-section.alt { background: #fff; }
+    .afp-h2 {
+      font-size: 1.7rem; color: var(--color-navy); margin: 0 0 28px; padding-left: 16px;
+      border-left: 5px solid var(--color-green);
+    }
+    .afp-lead {
+      font-size: 1.08rem; line-height: 1.9; color: var(--color-text-main);
+      background: #fff; border-radius: 12px; padding: 28px 32px; box-shadow: var(--shadow-card);
+      /* The lead is itself a white card, so keep a gap below it */
+      margin: 0 0 26px;
+    }
+    .afp-lead strong { color: var(--color-navy); }
+
+    .afp-feature { display: grid; grid-template-columns: 1.05fr 1fr; gap: 32px; align-items: center; margin-bottom: 48px; }
+    .afp-feature:last-child { margin-bottom: 0; }
+    .afp-feature.reverse { grid-template-columns: 1fr 1.05fr; }
+    .afp-feature.reverse .afp-feature-text { order: 2; }
+    .afp-feature picture, .afp-feature img { width: 100%; height: auto; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: var(--shadow-card); background: #fff; display: block; }
+    .afp-feature img { cursor: zoom-in; }
+    .afp-feature h3 { font-size: 1.25rem; color: var(--color-navy); margin: 0 0 12px; }
+    .afp-feature p { font-size: 1rem; line-height: 1.8; margin: 0; }
+
+    .afp-grid-feats { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+    .afp-feat-card { background: #fff; border-radius: 10px; padding: 24px; box-shadow: var(--shadow-card); }
+    .afp-feat-card h3 { font-size: 1.1rem; color: var(--color-navy); margin: 0 0 10px; }
+    .afp-feat-card p { font-size: 0.95rem; line-height: 1.75; margin: 0; }
+
+    .afp-shot { max-width: 960px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; box-shadow: var(--shadow-card); overflow: hidden; }
+    .afp-shot img { width: 100%; height: auto; display: block; background: #F0F4F8; cursor: zoom-in; }
+    .afp-shot-cap { text-align: center; font-size: 0.9rem; color: var(--color-text-muted); margin: 12px 0 0; }
+
+    .afp-tablewrap { overflow-x: auto; }
+    table.afp-compare { border-collapse: collapse; width: 100%; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow-card); min-width: 520px; }
+    table.afp-compare th, table.afp-compare td { border: 1px solid #e2e8f0; padding: 12px 14px; text-align: left; }
+    table.afp-compare thead th { background: var(--color-navy); color: #fff; }
+    table.afp-compare td.c, table.afp-compare th.c { text-align: center; }
+    table.afp-compare tbody tr:nth-child(even) { background: #f8fafc; }
+
+    .afp-plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 44px; align-items: stretch; }
+    .afp-plan-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 34px 28px 30px; box-shadow: var(--shadow-card); position: relative; text-align: center; display: flex; flex-direction: column; }
+    .afp-plan-card.recommended { border: 2px solid var(--color-green); }
+    .afp-plan-badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--color-green); color: #fff; font-weight: 700; font-size: 0.82rem; padding: 6px 18px; border-radius: 20px; white-space: nowrap; }
+    .afp-plan-name { font-size: 1.3rem; color: var(--color-navy); margin: 0 0 18px; }
+    .afp-plan-price { margin-bottom: 6px; }
+    .afp-plan-price .amt { font-size: 2.4rem; font-weight: 700; color: var(--color-navy); }
+    .afp-plan-price .unit { font-size: 0.95rem; color: var(--color-text-muted); margin-left: 4px; }
+    .afp-plan-discount { color: var(--color-green); font-weight: 700; font-size: 0.92rem; margin-bottom: 16px; }
+    .afp-plan-features { list-style: none; padding: 0; margin: 18px 0 24px; text-align: left; flex-grow: 1; }
+    .afp-plan-features li { font-size: 0.95rem; line-height: 1.7; padding: 9px 0; border-bottom: 1px solid #eef2f7; }
+    .afp-plan-cta { display: block; background: var(--color-navy); color: #fff; font-weight: 700; padding: 14px 20px; border-radius: 8px; text-decoration: none; transition: background .2s, transform .2s, box-shadow .2s; }
+    .afp-plan-card.recommended .afp-plan-cta { background: var(--color-green); }
+    .afp-plan-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.16); }
+    .afp-plan-compare-head { font-size: 1.15rem; color: var(--color-navy); margin: 8px 0 16px; padding-left: 12px; border-left: 4px solid var(--color-green); }
+
+    .afp-note { background: #fff8e6; border-left: 4px solid #e0a400; padding: 14px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; line-height: 1.7; }
+    .afp-cautions { background: #fff; border-radius: 10px; padding: 24px 28px; box-shadow: var(--shadow-card); }
+    .afp-cautions li { margin: 8px 0; line-height: 1.7; }
+
+    .afp-cta { background: linear-gradient(135deg, #15294d 0%, #1B3A6B 60%, #2E8B2E 140%); color: #fff; text-align: center; padding: 56px 5%; }
+    .afp-cta h2 { font-size: 1.6rem; margin: 0 0 12px; }
+    .afp-cta p { font-size: 1.05rem; opacity: 0.95; max-width: 640px; margin: 0 auto 24px; line-height: 1.8; }
+    .afp-cta-btn { display: inline-block; background: #fff; color: var(--color-navy); font-weight: 700; font-size: 1.05rem; padding: 16px 36px; border-radius: 10px; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+    .afp-cta-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,0.3); }
+
+    .afp-blog-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .afp-blog-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: var(--shadow-card); overflow: hidden; text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+    .afp-blog-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,0.14); }
+    .afp-blog-card img { width: 100%; height: auto; display: block; aspect-ratio: 1200 / 630; object-fit: cover; background: #F0F4F8; }
+    .afp-blog-body { padding: 18px 20px 20px; }
+    .afp-blog-body h3 { font-size: 1.05rem; color: var(--color-navy); margin: 0 0 10px; line-height: 1.5; }
+    .afp-blog-body p { font-size: 0.9rem; line-height: 1.7; color: var(--color-text-main); margin: 0 0 12px; }
+    .afp-blog-link { color: var(--color-green); font-weight: 700; font-size: 0.9rem; }
+
+    .zoomable { cursor: zoom-in; }
+
+    /* Update box (version highlight) */
+    .update-box {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--color-white);
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid var(--color-green);
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      padding: 32px 32px 36px;
+    }
+    .update-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .update-tag {
+      background-color: var(--color-green);
+      color: var(--color-white);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .update-title {
+      color: var(--color-navy);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 0;
+    }
+    .update-desc {
+      color: var(--color-text-main);
+      font-size: 15px;
+      line-height: 1.8;
+      margin: 0 0 24px;
+    }
+    .update-desc strong { color: var(--color-navy); }
+    .update-note {
+      color: var(--color-text-muted);
+      font-size: 13px;
+      line-height: 1.7;
+      margin: 18px 0 0;
+    }
+    /* Smaller, centered screenshot inside the update box */
+    .update-shot {
+      max-width: 640px;
+      margin: 0 auto 24px;
+    }
+    .update-shot img { width: 100%; height: auto; display: block; }
+    .update-shot .zoom-hint {
+      text-align: center;
+      color: var(--color-text-muted);
+      font-size: 12px;
+      margin: 10px 0 0;
+    }
+    /* Screenshot frame used inside the update box */
+    .screenshot-frame {
+      max-width: 980px;
+      margin: 0 auto;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+    .screenshot-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .afp-steps { counter-reset: afpstep; list-style: none; padding: 0; margin: 8px 0 4px; }
+    .steps-list li { display: flex; gap: 20px; align-items: flex-start; padding: 18px 0; border-top: 1px dashed #d7dee8; line-height: 1.9; }
+    .steps-list li:first-child { border-top: none; }
+    .steps-list li::before {
+      counter-increment: afpstep; content: counter(afpstep);
+      flex-shrink: 0; width: 38px; height: 38px; background: var(--color-navy); color: #fff;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px;
+    }
+    .steps-list li > span { flex: 1; min-width: 0; font-size: 14.5px; }
+
+    .afp-cfgstep { margin-bottom: 40px; }
+    .afp-cfgstep:last-child { margin-bottom: 0; }
+    .afp-cfgstep-head { display: flex; align-items: flex-start; gap: 14px; margin: 0 auto 16px; max-width: 960px; }
+    .afp-cfgstep-badge { flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: var(--color-navy); color: #fff; font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; }
+    .afp-cfgstep-body h3 { font-size: 1.2rem; color: var(--color-navy); margin: 4px 0 6px; }
+    .afp-cfgstep-body p { font-size: 0.98rem; line-height: 1.8; margin: 0; color: var(--color-text-main); }
+    .afp-cfgstep-body p strong { color: var(--color-navy); }
+
+    .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 24px; cursor: zoom-out; }
+    .lightbox.is-open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 92vh; width: auto; height: auto; border-radius: 8px; box-shadow: 0 12px 48px rgba(0,0,0,0.5); }
+    .lightbox-close { position: absolute; top: 14px; right: 22px; width: 44px; height: 44px; background: rgba(255,255,255,0.12); border: none; color: #fff; font-size: 28px; line-height: 1; border-radius: 50%; cursor: pointer; }
+    .lightbox-close:hover { background: rgba(255,255,255,0.25); }
+
+    @media (max-width: 768px) {
+      .afp-hero h1 { font-size: 1.6rem; }
+      .afp-feature, .afp-feature.reverse { grid-template-columns: 1fr; }
+      .afp-feature.reverse .afp-feature-text { order: 0; }
+      .afp-plan-grid { grid-template-columns: 1fr; }
+      .afp-blog-grid { grid-template-columns: 1fr; }
+      .afp-h2 { font-size: 1.4rem; }
+      .update-box { padding: 24px 20px 28px; }
+      .update-title { font-size: 17px; }
+    }
+
+
+    /* Product-specific blocks */
+    .aca-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 0 0 24px; }
+    .aca-box { background: #fff; border-radius: 10px; box-shadow: var(--shadow-card); padding: 20px 22px; border-top: 5px solid var(--color-navy); min-width: 0; }
+    .aca-box.g { border-top-color: var(--color-green); }
+    .aca-box h3 { font-size: 1.1rem; margin: 0 0 8px; color: var(--color-navy); }
+    .aca-box p { font-size: 0.95rem; line-height: 1.75; margin: 0; }
+    .aca-box p + p { margin-top: 8px; }
+    .aca-shot { min-width: 0; }
+    .aca-shot.is-phone { max-width: 360px; }
+    .aca-shot.is-tall { max-width: 720px; }
+    .aca-links { margin: 12px 0 0; padding-left: 1.2em; line-height: 1.9; font-size: 0.95rem; }
+    .aca-links a { color: var(--color-navy); word-break: break-all; }
+    .aca-price { background: #fff; border-radius: 12px; box-shadow: var(--shadow-card); padding: 28px 32px; border-left: 5px solid #e0a400; }
+    .aca-price .big { font-size: 1.15rem; line-height: 1.8; margin: 0 0 14px; color: var(--color-text-main); }
+    .aca-price .big strong { color: var(--color-navy); }
+    .aca-price p { font-size: 0.97rem; line-height: 1.85; margin: 0 0 12px; }
+    .aca-price h3 { font-size: 1rem; color: var(--color-navy); margin: 18px 0 4px; }
+    td.aca-ng { color: #b42318; font-weight: 700; }
+  </style>
+
+  <main>
+    <!-- Hero -->
+    <section class="afp-hero">
+      <img class="afp-hero-icon" src="/images/ai-card-assist-icon.png" alt="AI名刺アシスト for Kintone アイコン" width="200" height="200" loading="eager" />
+      <div class="afp-hero-badges">
+        <span class="afp-badge-premium"><span class="crown" aria-hidden="true">👑</span><span class="label">PREMIUM PLUGIN</span></span>
+        <span class="afp-hero-version">v1.0.0</span>
+      </div>
+      <HeroSubBadges pluginId="kw-ai-card-assist" />
+      <h1>AI名刺アシスト for Kintone</h1>
+      <p class="afp-tagline">名刺を撮るだけで、AI が読み取って顧客台帳に。</p>
+      <p class="afp-sub">名刺を撮影すると、お客様が契約している生成 AI（Gemini・OpenAI・Claude・Azure OpenAI）が内容を読み取ります。読み取った結果を確認画面で確かめてから、Kintone の名刺アプリに登録できます。スマホならその場で登録でき、取引先マスタへの紐づけや、同じ人がすでに登録されているときのお知らせにも対応しています。名刺の画像は、お客様が選んだ AI 事業者にだけ送られ、KIZUNA Works には送られません。両面の読み取り、まとめての読み取り、異動履歴、社内の知り合いの表示などは、プレミアムでお使いいただけます。日本語・英語・中国語（簡体字）に対応しています。</p>
+      <HeroDownload href="/downloads/kw-ai-card-assist-v1.0.0.zip" premium />
+    </section>
+    <div class="afp-hero-gradient-line"></div>
+
+    <!-- 定義（結論ファースト） -->
+    <section class="afp-section">
+      <div class="afp-wrap">
+        <p class="afp-lead">
+          <strong>AI名刺アシスト for Kintone</strong> は、名刺を撮影またはファイルで選ぶと、<strong>お客様が契約している生成 AI</strong>が会社名・氏名・連絡先などを読み取り、確認画面で直してから Kintone の名刺アプリへ登録する Kintone プラグインです。専用の名刺管理サービスを契約しなくても、<strong>お客様が使っている AI と Kintone だけ</strong>で名刺をデータ化できます。登録した名刺は取引先ごとにまとまり、同じ人が登録済みなら知らせます。名刺の画像は Kintone を経由して、お客様が選んだ AI 事業者へだけ送られ、<strong>KIZUNA Works は画像も読み取り結果も受け取りません</strong>。KIZUNA Works のプレミアムプラグインで、無料でも名刺（表面）の読み取り・確認・登録を枚数の制限なく使えます。
+        </p>
+      </div>
+    </section>
+
+    <!-- 使い方の流れ -->
+    <section class="afp-section">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">撮る、確認する、登録する。3 ステップ</h2>
+        <div class="aca-two">
+          <div class="aca-box"><h3>1. 撮影する・ファイルを選ぶ</h3><p>一覧や追加画面の［名刺を読み取る］を押します。パソコンでは画像の選択とドラッグ、スマホでは撮影です。送る前に、画像の向きと大きさを整えます。</p></div>
+          <div class="aca-box"><h3>2. 確認画面で直す</h3><p>名刺の画像と読み取り結果が並びます。違うところは、その場で直せます。形式のおかしい欄は色で知らせます。自動では保存しません。</p></div>
+          <div class="aca-box g"><h3>3. 登録する</h3><p>［登録］を押すと名刺アプリに登録され、詳細画面に移ります。取引先マスタがあれば、社名で紐づけます。同じ人が登録済みなら、確認画面で知らせます。</p></div>
+        </div>
+        <div class="afp-shot aca-shot">
+          <Picture class="zoomable" src="/images/ai-card-assist-shot-01.png" alt="AI名刺アシストの確認画面。左に名刺の画像、右に AI が読み取った会社名・部署・役職・氏名・電話・メール・住所の欄が並び、［登録］ボタンがある" width="1280" height="1440" />
+        </div>
+        <p class="afp-shot-cap">確認画面。名刺の画像と読み取り結果を並べて、違うところを直します。画像をクリックすると拡大表示します</p>
+        <div class="afp-shot aca-shot" style="margin-top:28px;">
+          <Picture class="zoomable" src="/images/ai-card-assist-shot-02.png" alt="登録後の名刺の詳細画面。会社名は名刺の表記のまま、取引先名（マスタ）の欄に取引先マスタの正式名が入り、画面の上に「内容を確かめて、違うところは編集して直してください」と表示されている" width="1280" height="860" />
+        </div>
+        <p class="afp-shot-cap">登録したあとの詳細画面。会社名は名刺の表記のまま残り、取引先マスタの正式名は「取引先名（マスタ）」に入ります</p>
+        <div class="afp-shot aca-shot is-phone" style="margin-top:28px;">
+          <Picture class="zoomable" src="/images/ai-card-assist-shot-03.png" alt="スマホで名刺を読み取り、確認画面で読み取り結果を確かめている画面" width="780" height="1500" />
+        </div>
+        <p class="afp-shot-cap">スマホでも、撮影から登録まで同じ流れです</p>
+      </div>
+    </section>
+
+    <!-- 主な機能 -->
+    <section class="afp-section alt">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">主な機能</h2>
+        <div class="afp-grid-feats">
+          <div class="afp-feat-card">
+            <h3>4 社の AI から選べる</h3>
+            <p>Gemini・OpenAI・Claude・Azure OpenAI から、お客様が契約している AI を選びます。初期のモデルは、Gemini が gemini-3.5-flash-lite、Claude が claude-haiku-5-5 です。AI の契約と API キーは、お客様が用意します。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>名刺アプリを自動で作れる</h3>
+            <p>名刺アプリと取引先マスタを、プラグインから作れます。いま使っているアプリに、足りない項目を追加することもできます。取引先マスタは使わなくても構いません。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>取引先への紐づけと、重複のお知らせ</h3>
+            <p>社名で取引先マスタに紐づけます。同じ人が登録済みなら、確認画面で知らせます（無料）。メールドメインや日英の別名での判定は、プレミアムです。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>会社名は名刺の表記のまま</h3>
+            <p>会社名は、名刺に書かれた表記のまま残します。取引先マスタの正式名は、「取引先名（マスタ）」の欄に入ります。英語だけの名刺は、日本語の会社名・氏名の欄にも英語の名前を入れます。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>スマホの連絡先に追加</h3>
+            <p>詳細画面の［連絡先に追加］で、vCard を書き出せます。iPhone と Android での手順は、下の「スマホの連絡先に追加する」にあります。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>交換日・交換者を自動で入れる</h3>
+            <p>登録するときに、名刺を交換した日と交換した人を自動で入れます。イベント名もまとめて設定できます。読み取りに使った AI・モデル・トークン数・日時は、名刺のレコードに記録します。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>表と裏の両面を読み取る（プレミアム）</h3>
+            <p>日本語面と英語面を、1 件にまとめます。確認画面の［裏面を追加］から読み込み、食い違いがあれば選べます。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>まとめて読み取る（プレミアム）</h3>
+            <p>一覧から最大 50 枚を選ぶと、同時に 2 件ずつ読み取ります。一覧の形で内容を確かめ、直して、まとめて登録できます。展示会のあとの入力に向いています。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>異動履歴（プレミアム）</h3>
+            <p>同じ人の名刺を登録し直すと、既存のレコードを更新し、前の所属・役職を異動履歴に残します。昇進や異動のたびに、同じ人のレコードが増えません。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>社内の知り合いと人脈マップ（プレミアム）</h3>
+            <p>同じ会社の名刺を持つ社内の人を、詳細画面と一覧に表示します。人脈マップは、相手の会社の部署のツリーと、社内の交換者のつながりを描きます（パソコンのみ）。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>取り込みと書き出し（プレミアム）</h3>
+            <p>ほかの名刺サービスの CSV や vCard を、列の対応を確かめてから取り込めます（最大 500 件・AI は使いません）。一覧の絞り込みのまま、CSV や vCard で一括して書き出すこともできます。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>住所の整形・項目の追加・分類（プレミアム）</h3>
+            <p>郵便番号と住所の補完、ハイフンの統一。SNS・資格・手書きメモなど、読み取りたい項目の追加（最大 10 件）。部署・役職の階級や部門の分類。いずれも設定で決めます。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>KIZUNA ブリッジ連携（プレミアム）</h3>
+            <p>ブリッジのルールから、「取引先に紐づける」を実行できます。名刺の登録・更新を、ブリッジに知らせることもできます。名刺の読み取りは、課金が発生するため、ブリッジからは実行しません。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>日本語・英語・中国語に対応</h3>
+            <p>画面と設定画面が、Kintone の表示言語に合わせて<strong>日本語・英語・中国語（簡体字）</strong>で表示されます。ゲストスペースにも対応します。</p>
+          </div>
+        </div>
+        <div class="afp-shot aca-shot" style="margin-top:28px;">
+          <Picture class="zoomable" src="/images/ai-card-assist-shot-05.png" alt="両面の読み取りの確認画面。日本語の表面と英語の裏面を 1 件にまとめ、食い違う項目はどちらを使うか選べる" width="1280" height="1440" />
+        </div>
+        <p class="afp-shot-cap">両面の読み取り。日本語面と英語面を 1 件にまとめます</p>
+        <div class="afp-shot aca-shot" style="margin-top:28px;">
+          <Picture class="zoomable" src="/images/ai-card-assist-shot-06.png" alt="まとめて読み取る画面。読み取った複数枚の名刺が一覧の形で並び、内容を確かめて登録するものにチェックを付けられる" width="1600" height="860" />
+        </div>
+        <p class="afp-shot-cap">まとめて読み取る。一覧の形で確かめて、まとめて登録します</p>
+        <div class="afp-shot aca-shot" style="margin-top:28px;">
+          <Picture class="zoomable" src="/images/ai-card-assist-shot-07.png" alt="人脈マップ。相手の会社の部署のツリーと、社内の交換者のつながりが線で描かれている" width="1280" height="860" />
+        </div>
+        <p class="afp-shot-cap">人脈マップ。相手の部署のツリーと、社内のつながりが分かります</p>
+      </div>
+    </section>
+
+    <!-- データの取り扱い -->
+    <section class="afp-section" id="data-handling">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">データの取り扱い。名刺は、どこへ送られるのか</h2>
+        <p style="margin:-8px 0 24px;line-height:1.9;">名刺は個人情報です。送り先と、AI 事業者での扱いを、先に確かめてからお使いください。</p>
+        <div class="aca-two">
+          <div class="aca-box g">
+            <h3>送り先は、お客様が選んだ AI 事業者だけ</h3>
+            <p>名刺の画像は、Kintone のサーバー（プラグインのプロキシ）を経由して、お客様が選んだ AI 事業者へだけ送られます。<strong>KIZUNA Works のサーバーは通りません。</strong>弊社は、画像も読み取り結果も受け取りません。</p>
+            <p>読み取った結果は、お客様の Kintone に保存されるだけです。</p>
+          </div>
+          <div class="aca-box g">
+            <h3>API キーの保管</h3>
+            <p>API キーは、プラグインのプロキシ設定に保存します。利用者の画面（レコード画面）からは読めません。プラグインの設定画面を開ける管理者は、参照できます。</p>
+            <p>設定画面には、キーの末尾 4 桁だけを表示します。</p>
+          </div>
+        </div>
+
+        <h3 class="afp-plan-compare-head">AI 事業者での、入力の扱い</h3>
+        <div class="afp-tablewrap">
+          <table class="afp-compare">
+            <thead>
+              <tr><th>AI 事業者</th><th>入力（名刺の画像）の扱い</th><th>規約・資料</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Gemini（有料枠）</td><td>入力を、製品の改善に使いません。</td><td><a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">Gemini API 追加利用規約</a></td></tr>
+              <tr><td>Gemini（無料枠）</td><td class="aca-ng">入力が Google の製品の改善に使われます。このプラグインでは使えません。</td><td><a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">Gemini API 追加利用規約</a></td></tr>
+              <tr><td>Claude（Anthropic API）</td><td>既定では、学習に使いません。不正利用の監視のため、約 30 日間保存されます。</td><td><a href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention" target="_blank" rel="noopener noreferrer">API とデータの保持（Anthropic）</a></td></tr>
+              <tr><td>OpenAI API</td><td>既定では、学習に使いません。不正利用の監視のため、約 30 日間保存されます。</td><td><a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener noreferrer">Data controls（OpenAI）</a></td></tr>
+              <tr><td>Azure OpenAI</td><td>学習に使いません。</td><td><a href="https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy" target="_blank" rel="noopener noreferrer">データ、プライバシー、セキュリティ（Microsoft）</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="afp-note"><strong>Gemini の無料枠は、使えないようにしています。</strong>設定画面で、有料枠（請求先アカウントを設定したプロジェクト）のキーであることの確認チェックを入れないと、接続テストも保存もできません。保存したあとでも、読み取りの途中で無料枠と分かったときは、読み取りを止めて案内を出します。API キーからは課金の状態を調べられないため、確認チェックはお客様の申告です。</div>
+        <p style="margin:16px 0 0;line-height:1.9;">各社の扱いは、変わることがあります。ご契約の前に、各社の規約でご確認ください。</p>
+        <div class="afp-note" style="margin-top:20px;"><strong>社内の規定で、外部の AI を使えない場合は、Azure OpenAI を選べます。</strong>お客様ご自身の Azure の契約の中で動かせるため、社内で承認済みのクラウドの範囲に収められる場合があります。お使いになれるかは、社内の規定に沿ってご確認ください。</div>
+      </div>
+    </section>
+
+    <!-- AI の利用料の目安 -->
+    <section class="afp-section alt" id="ai-cost">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">AI の利用料の目安</h2>
+        <div class="aca-price">
+          <p class="big">名刺 1 枚の読み取りにかかる AI の利用料は、<strong>おおよそ 0.1〜2 円</strong>です（1,000 枚で 100 円〜2,000 円程度）。</p>
+          <p>選ぶ AI とモデル、表だけか裏も読むか、為替によって変わります。AI の利用料はドル建てのため、円安になると高くなります。初期値の軽量なモデルを使ったときの目安で、上位のモデルを選ぶとさらに高くなります。</p>
+          <p>利用料は、お客様が AI 事業者へ直接支払います。正確な単価は、各社の料金表でご確認ください。設定画面の接続テストで、1 枚分のトークン数を確かめられます。</p>
+          <h3>各社の料金表</h3>
+          <ul class="aca-links">
+            <li>Gemini：<a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer">https://ai.google.dev/gemini-api/docs/pricing</a></li>
+            <li>OpenAI：<a href="https://openai.com/api/pricing/" target="_blank" rel="noopener noreferrer">https://openai.com/api/pricing/</a></li>
+            <li>Anthropic：<a href="https://www.anthropic.com/pricing" target="_blank" rel="noopener noreferrer">https://www.anthropic.com/pricing</a></li>
+            <li>Azure OpenAI：<a href="https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/" target="_blank" rel="noopener noreferrer">https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 設定 -->
+    <section class="afp-section">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">設定は 6 つのタブ。AI のキーを入れれば使えます</h2>
+        <p style="text-align:center;margin:-8px auto 34px;max-width:760px;line-height:1.8;color:var(--color-text-muted);">はじめに必要なのは、①のアプリの準備と、②の AI 接続です。③以降は、必要になったときに調整します。</p>
+        <div class="afp-cfgstep">
+          <div class="afp-cfgstep-head">
+            <div class="afp-cfgstep-badge">1</div>
+            <div class="afp-cfgstep-body">
+              <h3>初期設定</h3>
+              <p>名刺アプリと取引先マスタを、このプラグインから自動で作るか、既存のアプリを使うかを選びます。</p>
+            </div>
+          </div>
+          <div class="afp-cfgstep-head">
+            <div class="afp-cfgstep-badge">2</div>
+            <div class="afp-cfgstep-body">
+              <h3>AI 接続</h3>
+              <p>AI 事業者を選び、API キーを入れて［接続テストを行う］を押します。Gemini は、有料枠であることの確認チェックが必要です。接続テストでは、架空の名刺を 1 枚読み取り、1 枚分のトークン数を確かめられます（AI の利用料がごくわずかかかります）。</p>
+            </div>
+          </div>
+          <div class="afp-cfgstep-head">
+            <div class="afp-cfgstep-badge">3</div>
+            <div class="afp-cfgstep-body">
+              <h3>読み取り項目</h3>
+              <p>項目ごとに、登録先のフィールドを選びます。自動で当てはめるので、違うところだけ直します。</p>
+            </div>
+          </div>
+          <div class="afp-cfgstep-head">
+            <div class="afp-cfgstep-badge">4</div>
+            <div class="afp-cfgstep-body">
+              <h3>登録の動き</h3>
+              <p>交換日・交換者・イベント名、重複のお知らせ、画像の保存、一覧のボタンの位置などを選びます。</p>
+            </div>
+          </div>
+          <div class="afp-cfgstep-head">
+            <div class="afp-cfgstep-badge">5</div>
+            <div class="afp-cfgstep-body">
+              <h3>書き出し・取り込み（プレミアム）</h3>
+              <p>CSV の文字コード（UTF-8 BOM 付き／Shift-JIS）と、取り込みの列の対応を設定します。</p>
+            </div>
+          </div>
+          <div class="afp-cfgstep-head">
+            <div class="afp-cfgstep-badge">6</div>
+            <div class="afp-cfgstep-body">
+              <h3>記録・連携</h3>
+              <p>読み取りの記録と、KIZUNA ブリッジとの連携（はじめは OFF）を設定します。</p>
+            </div>
+          </div>
+          <div class="afp-shot aca-shot is-tall">
+            <Picture class="zoomable" src="/images/ai-card-assist-shot-04.png" alt="設定画面の AI 接続タブ。AI 事業者の選択、API キー（設定済みで末尾 4 桁だけ表示）、モデル名、Gemini の有料枠の確認チェック、接続テストの結果（トークン数）が表示されている" width="1440" height="1500" />
+          </div>
+          <p class="afp-shot-cap">設定画面の AI 接続。キーは末尾 4 桁だけを表示します</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- スマホの連絡先に追加 -->
+    <section class="afp-section alt">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">スマホの連絡先に追加する</h2>
+        <p style="margin:-8px 0 24px;line-height:1.9;">名刺の詳細画面の［連絡先に追加］で、その人を連絡先に入れられます。使っている端末によって、手順が違います。</p>
+        <div class="aca-two">
+          <div class="aca-box"><h3>パソコン</h3><p>［連絡先に追加］を押すと、vCard（.vcf）のファイルがダウンロードされます。</p></div>
+          <div class="aca-box g">
+            <h3>iPhone</h3>
+            <p>［連絡先に追加］を押すと、共有メニューが開きます（Kintone アプリでも Safari でも同じです）。</p>
+            <p>「"ファイル"に保存」を選んで保存し、ファイルアプリで、保存したファイルを開いて連絡先に追加します。</p>
+          </div>
+          <div class="aca-box">
+            <h3>Android</h3>
+            <p>Kintone アプリからは、連絡先に追加できません。押すと案内が出るので、Chrome で Kintone を開いて、［連絡先に追加］を押してください。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- プランについて -->
+    <section class="afp-section">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">プランについて</h2>
+        <p style="margin:-12px 0 30px;line-height:1.8;">無料プランでも、<strong>名刺（表面）の読み取り・確認・登録を、枚数の制限なく</strong>お使いいただけます。<strong>両面の読み取り・まとめて読み取り・異動履歴・社内の知り合いの表示・人脈マップ・インポート・一括エクスポート・住所の整形・読み取り項目の追加・部署と役職の分類</strong>と広告非表示は、<strong>プレミアム年間サポーター</strong>で解放されます（単品販売はありません）。AI の利用料は、どちらのプランでもお客様が AI 事業者へ直接支払います。</p>
+
+        <div class="afp-plan-grid">
+          <div class="afp-plan-card">
+            <h3 class="afp-plan-name">無料プラン</h3>
+            <div class="afp-plan-price"><span class="amt">¥0</span><span class="unit">/ 完全無料</span></div>
+            <ul class="afp-plan-features">
+              <li>✅ 名刺（表面）の読み取り・確認・登録（枚数の制限なし）</li>
+              <li>✅ アプリの準備・取引先の紐づけ（社名で判定）</li>
+              <li>✅ 交換日・交換者の自動セット・重複のお知らせ</li>
+              <li>✅ 詳細画面からの vCard の書き出し</li>
+              <li>✅ 利用期限なし（レコード一覧画面に控えめな広告あり）</li>
+            </ul>
+            <a href="/downloads/kw-ai-card-assist-v1.0.0.zip" download class="afp-plan-cta" id="btn-download">無料でダウンロード</a>
+          </div>
+
+          <div class="afp-plan-card recommended">
+            <span class="afp-plan-badge">👑 全機能を解放</span>
+            <h3 class="afp-plan-name">プレミアム年間サポーター</h3>
+            <div class="afp-plan-price"><span class="amt">¥16,500</span><span class="unit">/年（税込）</span></div>
+            <div class="afp-plan-discount">税抜 ¥15,000 ／ 月額換算 約 1,250 円</div>
+            <ul class="afp-plan-features">
+              <li>✅ <strong>表と裏の両面の読み取り・まとめて読み取り（最大 50 枚）</strong></li>
+              <li>✅ 異動履歴・社内の知り合いの表示・人脈マップ</li>
+              <li>✅ CSV・vCard の取り込み、一括エクスポート</li>
+              <li>✅ 住所の整形・読み取り項目の追加・部署と役職の分類</li>
+              <li>✅ プラグイン内の<strong>広告非表示</strong></li>
+              <li>✅ ちょこっと＆プレミアムプラグイン<strong>すべて</strong>も対象（契約期間中に新しく公開されるちょこっと・プレミアムプラグインも追加料金なし）</li>
+            </ul>
+            <a href="/plugins/supporter/?plan=all" class="afp-plan-cta">プレミアム年間サポーターを申し込む →</a>
+          </div>
+        </div>
+
+        <div style="margin: 0 0 32px;">
+          <TrialBanner />
+        </div>
+
+        <ProPlanNote />
+
+        <ResellerCard />
+
+        <h3 class="afp-plan-compare-head">機能の詳細比較</h3>
+        <div class="afp-tablewrap">
+          <table class="afp-compare">
+            <thead>
+              <tr><th>機能</th><th class="c">無料プラン</th><th class="c">プレミアム年間サポーター</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>名刺（表面）の読み取り・確認・登録</td><td class="c">○（枚数の制限なし）</td><td class="c">○</td></tr>
+              <tr><td>取引先の紐づけ（社名で判定）</td><td class="c">○</td><td class="c">○</td></tr>
+              <tr><td>取引先の高度な判定（メールドメイン・日英の別名）</td><td class="c">－</td><td class="c">○</td></tr>
+              <tr><td>既存の名刺の一括紐づけ</td><td class="c">－</td><td class="c">○</td></tr>
+              <tr><td>交換日・交換者の自動セット</td><td class="c">○</td><td class="c">○</td></tr>
+              <tr><td>重複のお知らせ</td><td class="c">○</td><td class="c">○</td></tr>
+              <tr><td>vCard の書き出し（詳細画面）</td><td class="c">○</td><td class="c">○</td></tr>
+              <tr><td>表と裏の両面の読み取り</td><td class="c">－</td><td class="c">○</td></tr>
+              <tr><td>まとめて読み取る（最大 50 枚）</td><td class="c">－</td><td class="c">○</td></tr>
+              <tr><td>異動履歴（同じ人の名寄せ）</td><td class="c">－</td><td class="c">○</td></tr>
+              <tr><td>社内の知り合いの表示・人脈マップ</td><td class="c">－</td><td class="c">○</td></tr>
+              <tr><td>CSV・vCard の取り込み（最大 500 件）</td><td class="c">－</td><td class="c">○</td></tr>
+              <tr><td>一括エクスポート（最大 500 件）</td><td class="c">－</td><td class="c">○</td></tr>
+              <tr><td>住所の整形・読み取り項目の追加・部署と役職の分類</td><td class="c">－</td><td class="c">○</td></tr>
+              <tr><td>KIZUNA ブリッジ連携</td><td class="c">－</td><td class="c">○</td></tr>
+              <tr><td>レコード一覧画面の広告</td><td class="c">あり</td><td class="c">なし</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin:16px 0 0;line-height:1.8;">50 枚・500 件の上限は、技術上の安全装置です（ライセンスによる制限ではありません）。プレミアム年間サポーターの契約が終わっても、設定と登録済みの名刺は消えません。無料の範囲で動き続けます。</p>
+      </div>
+    </section>
+
+    <!-- インストール手順 -->
+    <section class="afp-section alt">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">インストール手順</h2>
+        <ol class="afp-steps steps-list">
+          <li><span>システム管理者で Kintone にログインし、<strong>歯車アイコン → Kintone システム管理 → プラグイン</strong> を開き、<strong>「読み込む」</strong>からプラグイン zip をアップロードします。</span></li>
+          <li><span>名刺を登録したいアプリ（または、新しく作るアプリ）で <strong>アプリの設定 → プラグイン → 「＋追加する」</strong> から「AI名刺アシスト」を追加します。</span></li>
+          <li><span>プラグインの設定画面を開き、<strong>①初期設定</strong>でアプリの準備を選び、<strong>②AI 接続</strong>で AI 事業者を選んで API キーを入れ、［接続テストを行う］を押します。</span></li>
+          <li><span><strong>「アプリを更新」</strong>を実行して反映します。</span></li>
+          <li><span>アプリの一覧で<strong>［名刺を読み取る］</strong>を押し、名刺の画像を選びます（スマホでは撮影）。確認画面で内容を直して<strong>［登録］</strong>を押します。</span></li>
+        </ol>
+        <div class="afp-note">AI 事業者との契約と、API キーの発行は、お客様ご自身で行ってください。Gemini は、請求先アカウントを設定したプロジェクト（有料枠）のキーが必要です。アプリを自動で作るには、アプリ作成の権限が必要です。</div>
+      </div>
+    </section>
+
+    <!-- 注意事項 -->
+    <section class="afp-section">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">ご利用にあたっての注意</h2>
+        <div class="afp-cautions">
+          <ul>
+            <li>AI の読み取りには、誤りがありえます。<strong>登録の前に、確認画面で内容をご確認ください</strong>（自動では保存しません）。読み取りの結果は、名刺のデザインや撮影の状態、選んだ AI によって変わります。設定画面の接続テストで、見本の名刺を使って読み取りを試せます。</li>
+            <li>AI の契約・利用料・利用規約は、お客様と AI 事業者との間のものです。KIZUNA Works は、AI の契約・課金に関与しません。</li>
+            <li>名刺の画像は、お客様が選んだ AI 事業者へ送られます。送信先の扱いは、各社の規約に従います。<a href="#data-handling">データの取り扱い</a>をご確認ください。</li>
+            <li>名刺ではない画像は、「名刺として読み取れませんでした」と知らせます。名刺を枠いっぱいに、影が入らないように撮り直してください。</li>
+            <li>Microsoft 365 Copilot には、対応していません。社内で Microsoft のサービスしか使えない場合は、Azure OpenAI をお使いください。</li>
+            <li>一覧からの登録では、Kintone の保存のイベント（create.submit）は発火しません。</li>
+            <li>カレンダー形式の一覧・カスタマイズビューでは、［名刺を読み取る］のボタンを出しません。</li>
+            <li>人脈マップ・インポート・一括エクスポート・設定は、パソコンだけで使えます。</li>
+            <li>住所の整形は、郵便番号のデータを kizuna-works.jp から取得します。インターネットに出られない環境では、住所の補完が働きません（読み取りと登録は使えます）。</li>
+            <li>Kintone のスタンダードコース以上が必要です（ライトコースはプラグインを使えません）。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <PremiumFaqSection
+      pluginId="kw-ai-card-assist"
+      pageUrl="https://kizuna-works.jp/plugins/ai-card-assist/"
+      headingClass="afp-h2"
+      alt
+    />
+
+    <!-- セキュリティ -->
+    <section class="afp-section">
+      <div class="afp-wrap">
+        <SecurityBox pluginId="kw-ai-card-assist" />
+        <ShareButtons title="AI名刺アシスト for Kintone" />
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="afp-cta">
+      <h2>プレミアム年間サポーターで使ってみる</h2>
+      <p>AI名刺アシストをはじめ、ちょこっと＆プレミアムプラグインすべてをご利用いただけます。年額 ¥16,500（税込）。まずは無料プランでお試しいただけます（利用期限なし）。</p>
+      <a class="afp-cta-btn" href="/plugins/supporter/?plan=all">プレミアム年間サポーターを申し込む →</a>
+    </section>
+  </main>
+
+  <div class="lightbox" id="aca-lightbox" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="閉じる">×</button>
+    <img src="" alt="拡大画像" />
+  </div>
+
+  <script is:inline>
+    (function () {
+      var lb = document.getElementById('aca-lightbox');
+      var lbImg = lb ? lb.querySelector('img') : null;
+      function closeLb() { if (!lb) return; lb.classList.remove('is-open'); lb.setAttribute('aria-hidden', 'true'); if (lbImg) lbImg.src = ''; }
+      if (lb && lbImg) {
+        document.querySelectorAll('img.zoomable').forEach(function (img) {
+          img.addEventListener('click', function () {
+            lbImg.src = img.currentSrc || img.src;
+            lbImg.alt = img.alt || '拡大画像';
+            lb.classList.add('is-open');
+            lb.setAttribute('aria-hidden', 'false');
+          });
+        });
+        lb.addEventListener('click', closeLb);
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
+      }
+    })();
+    (function () {
+      var dl = document.getElementById('btn-download');
+      if (dl && typeof gtag === 'function') {
+        dl.addEventListener('click', function () {
+          gtag('event', 'file_download', {
+            file_name: 'kw-ai-card-assist-v1.0.0.zip',
+            file_extension: 'zip',
+            link_text: '無料でダウンロード',
+            link_url: '/downloads/kw-ai-card-assist-v1.0.0.zip'
+          });
+        });
+      }
+    })();
+  </script>
+</Layout>

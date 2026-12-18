@@ -1016,6 +1016,42 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       },
     ],
   },
+  'kw-ai-card-assist': {
+    outbound: {
+      title: '名刺の画像を、お客様が選んだ AI 事業者へ送信します',
+      detail:
+        'このプラグインは「名刺の画像を AI で読み取る」ことが目的のため、名刺の画像が Kintone の外に出ます。送信先は、管理者ご自身が設定画面で選んだ AI 事業者（Google Gemini・OpenAI・Anthropic Claude・Microsoft Azure OpenAI のいずれか）だけです。画像は Kintone のサーバー（プラグインのプロキシ）を経由して送られ、KIZUNA Works のサーバーは通りません。弊社は画像も読み取り結果も受け取りません。読み取った結果は、お客様の Kintone に保存されるだけです。API キーはプラグインのプロキシ設定に保存し、利用者の画面からは読めません（設定画面を開ける管理者は参照でき、画面には末尾 4 桁だけを表示します）。AI 事業者での入力の扱い（学習への利用・保存）は、各社の規約に従います。Gemini の無料枠は入力が Google の製品の改善に使われるため、このプラグインでは使えません（設定画面で有料枠の確認が必要です）。',
+      control:
+        '読み取りは、利用者が［名刺を読み取る］［まとめて読み取る］を押したときだけ行います。AI 事業者は管理者が選び、API キーを消せば送信は止まります。社内の規定で外部の AI を使えない場合は、Azure OpenAI（自社の Azure の契約内）を選べます。',
+    },
+    extraComm: [
+      {
+        label: '名刺の画像の AI 読み取り（Gemini・OpenAI・Claude・Azure OpenAI のうち管理者が選んだ 1 社）',
+        scope: 'external',
+        detail:
+          '名刺の画像（長辺 1600px に縮小した JPEG）と読み取りの指示文を、管理者が選んだ AI 事業者の API（generativelanguage.googleapis.com・api.openai.com・api.anthropic.com・管理者が指定した Azure OpenAI のエンドポイント）へ送ります。通信は Kintone のプロキシ（kintone.plugin.app.proxy）を経由し、KIZUNA Works のサーバーは介在しません。送るのは名刺の画像と指示文だけで、Kintone のほかのレコードの値は送りません。',
+      },
+      {
+        label: '郵便番号データの取得（住所の整形・当社サーバーからのダウンロードのみ）',
+        scope: 'external',
+        detail:
+          '住所の整形（プレミアム）を使うときだけ、日本郵便の公開データを加工した郵便番号ファイルを当社サーバー（kizuna-works.jp）から取得します。これは「ダウンロード」であり、名刺の住所などレコードの値を送信することはありません。住所の整形を使わない場合、この通信は発生しません。',
+      },
+      {
+        label: '名刺アプリ・取引先マスタ・レコードの読み書き（自ドメイン内）',
+        detail:
+          'ご利用中の Kintone ドメイン内の REST API だけを使います。名刺の登録・更新、取引先マスタの照合、同じ人の検索、アプリの自動作成（アプリ作成権限が必要）を行います。外部へは送信しません。ゲストスペースにも対応します。',
+      },
+    ],
+    libs: [
+      {
+        name: 'encoding-japanese',
+        version: '2.2.0',
+        license: 'MIT',
+        purpose: 'CSV の書き出しで Shift-JIS に変換するため（一括エクスポート）',
+      },
+    ],
+  },
 };
 
 /**
