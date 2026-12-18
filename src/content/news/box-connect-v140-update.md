@@ -1,13 +1,13 @@
 ---
-title: "「Box連携 for kintone」v1.4.0 公開：転送済みの添付を、レコードごとに確認して削除できるように"
-description: "Box連携 for kintone を v1.4.0 にアップデート。詳細画面のボタンで、Box にあると確かめられた添付だけを確認のうえ 1 レコード分削除できます。ボタンを使える人も選べます。"
+title: "「Box連携 for Kintone」v1.4.0 公開：転送済みの添付を、レコードごとに確認して削除できるように"
+description: "Box連携 for Kintone を v1.4.0 にアップデート。詳細画面のボタンで、Box にあると確かめられた添付だけを確認のうえ 1 レコード分削除できます。ボタンを使える人も選べます。"
 pubDate: 2026-11-10
 category: update
 supersededBy: "/plugins/box-connect/"
 ogImage: "/images/box-connect-banner.png"
 ---
 
-kintone プラグイン「**Box連携 for kintone**」を **v1.4.0** にアップデートしました。
+kintone プラグイン「**Box連携 for Kintone**」を **v1.4.0** にアップデートしました。
 
 ## 今回のアップデート内容
 
@@ -19,4 +19,4 @@ kintone プラグイン「**Box連携 for kintone**」を **v1.4.0** にアッ�
 
 削除ボタンは既定でオフで、これまでの設定と動きは変わりません。この機能は無料でも使えます。最新版（v1.4.0）をダウンロードして、kintone の**システム管理 → プラグイン**から上書きアップロードしてください。
 
-[Box連携 for kintone の製品ページを見る →](/plugins/box-connect/)
+[Box連携 for Kintone の製品ページを見る →](/plugins/box-connect/)

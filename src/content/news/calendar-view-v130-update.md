@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「カレンダービュー for kintone」を v1.3.0 にアップデートしました"
+title: "プラグイン「カレンダービュー for Kintone」を v1.3.0 にアップデートしました"
 description: "予定のバーに「タイトル / 対応区分」のように項目を並べて表示できるようになりました。予定を動かしても表示位置が変わらず、登録・編集画面の時刻はプルダウンで選べます。新しい予定の長さも設定できます。"
 pubDate: 2026-10-11T20:00:00+09:00
 category: update
 ogImage: "/images/calendar-view-banner.png"
 ---
 
-kintone プラグイン **[カレンダービュー for kintone](/plugins/calendar-view/)** を **v1.3.0** にアップデートしました。
+kintone プラグイン **[カレンダービュー for Kintone](/plugins/calendar-view/)** を **v1.3.0** にアップデートしました。
 
 ## 予定のバーに、表示する項目を選べます
 
@@ -31,4 +31,4 @@ kintone プラグイン **[カレンダービュー for kintone](/plugins/calend
 
 最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[カレンダービュー for kintone](/plugins/calendar-view/)
+- 製品ページ：[カレンダービュー for Kintone](/plugins/calendar-view/)

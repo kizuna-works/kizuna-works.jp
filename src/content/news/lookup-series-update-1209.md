@@ -8,9 +8,9 @@ ogImage: "/images/lookup-filter-banner.png"
 
 次の 3 つの kintone プラグインをアップデートしました。
 
-- [ルックアップ絞り込み for kintone](/plugins/lookup-filter/) v1.7.0
-- [ルックアップサジェスト for kintone](/plugins/lookup-suggest/) v3.8.0
-- [ルックアップ Pro for kintone](/plugins/lookup-pro/) v1.9.0
+- [ルックアップ絞り込み for Kintone](/plugins/lookup-filter/) v1.7.0
+- [ルックアップサジェスト for Kintone](/plugins/lookup-suggest/) v3.8.0
+- [ルックアップ Pro for Kintone](/plugins/lookup-pro/) v1.9.0
 
 ## 値を取得できなかったときの操作を改善しました
 

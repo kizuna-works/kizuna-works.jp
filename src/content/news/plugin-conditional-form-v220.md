@@ -14,4 +14,4 @@ ogImage: "/images/conditional-form-banner.png"
 
 既存の設定はそのまま引き継がれます。プラグインは自動更新されないため、お手数ですが最新版をダウンロードのうえ、kintone のシステム管理 → プラグインから上書きアップロードしてください。ルックアップを条件に使っている場合は、この版への更新をおすすめします。
 
-[条件分岐フォーム for kintone のページを見る →](/plugins/conditional-form/)
+[条件分岐フォーム for Kintone のページを見る →](/plugins/conditional-form/)

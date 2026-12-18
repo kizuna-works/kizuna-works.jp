@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/lookup-sync-banner.png"
 ---
 
-ルックアップ自動同期 for kintone を v2.4.1 にアップデートしました。
+ルックアップ自動同期 for Kintone を v2.4.1 にアップデートしました。
 
 ## 見せる相手を、複数のフィールドへ入れ直せます
 

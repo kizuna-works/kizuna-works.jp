@@ -6,7 +6,7 @@ category: release
 ogImage: "/images/sidebar-enhancer-banner.png"
 ---
 
-プレミアムプラグイン第8弾「**サイドバー拡張 for kintone**」を公開しました。レコード詳細画面の右サイドバー（コメント・変更履歴の隣）に、独自タブを最大5つ増設できます。
+プレミアムプラグイン第8弾「**サイドバー拡張 for Kintone**」を公開しました。レコード詳細画面の右サイドバー（コメント・変更履歴の隣）に、独自タブを最大5つ増設できます。
 
 <strong>フォームのレイアウトは一切変更しません。</strong>フィールドの配置に手を加えないため、すでに運用しているアプリへ後から入れても本体の見た目が崩れません。
 
@@ -22,4 +22,4 @@ ogImage: "/images/sidebar-enhancer-banner.png"
 
 無料プランでは5つのうち1つを、機能の中身を制限せずお試しいただけます（利用期限なし）。5機能を同時に使う場合はプレミアム年間サポーターにご加入ください。
 
-[サイドバー拡張 for kintone のページを見る →](/plugins/sidebar-enhancer/)
+[サイドバー拡張 for Kintone のページを見る →](/plugins/sidebar-enhancer/)

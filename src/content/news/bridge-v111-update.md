@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「KIZUNAブリッジ for kintone」を v1.1.1 にアップデートしました"
+title: "プラグイン「KIZUNAブリッジ for Kintone」を v1.1.1 にアップデートしました"
 description: "ステータスを進めたときに他のアプリへステータスを書き写すルールで、続けてステータスを進めると書き写されないことがある問題を修正しました。"
 pubDate: 2026-10-27T21:00:00+09:00
 category: update
 ogImage: "/images/bridge-banner.png"
 ---
 
-kintone プラグイン **[KIZUNAブリッジ for kintone](/plugins/bridge/)** を **v1.1.1** にアップデートしました。
+kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** を **v1.1.1** にアップデートしました。
 
 ## 修正した内容
 

@@ -1,5 +1,5 @@
 ---
-title: "Chrome 拡張機能「KW Plugin Updater for kintone」を公開しました"
+title: "Chrome 拡張機能「KW Plugin Updater for Kintone」を公開しました"
 description: "kintone に導入済みの KIZUNA Works プラグインの版を照合し、更新できるものをバッジ・通知・プラグイン管理画面の印で知らせる Chrome 拡張機能を公開しました。完全無料でご利用いただけます。"
 pubDate: 2026-08-15
 category: release
@@ -8,7 +8,7 @@ ogImage: "/images/extensions/kw-plugin-updater-banner.png"
 
 kintone のプラグインは自動更新されません。新しい版を公開しても、管理者が自分で上書きアップロードするまで古い版が使われ続けます。これまで更新のお知らせは各プラグインの設定画面サイドバーだけだったため、設定画面を開かない限り、不具合修正版が出ていても気づけませんでした。
 
-Chrome 拡張機能「KW Plugin Updater for kintone」は、kintone を開くだけで導入済みの KIZUNA Works プラグインの版を照合し、更新できるものをツールバーのバッジ・通知・プラグイン管理画面の印で知らせます。
+Chrome 拡張機能「KW Plugin Updater for Kintone」は、kintone を開くだけで導入済みの KIZUNA Works プラグインの版を照合し、更新できるものをツールバーのバッジ・通知・プラグイン管理画面の印で知らせます。
 
 - 更新できる件数をツールバーのバッジに表示。アイコンをクリックすると「現在の版 → 最新版」の形で一覧表示します
 - 一覧のボタンから最新版 ZIP を直接ダウンロードできます
@@ -20,4 +20,4 @@ Chrome 拡張機能「KW Plugin Updater for kintone」は、kintone を開くだ
 
 [Chrome ウェブストアで入手する →](https://chromewebstore.google.com/detail/kw-plugin-updater-for-kin/pcmjebbhcbnfkdlfoengcllinnjfcfcj)
 
-[KW Plugin Updater for kintone ページを見る →](/extensions/kw-plugin-updater-for-kintone/)
+[KW Plugin Updater for Kintone ページを見る →](/extensions/kw-plugin-updater-for-kintone/)

@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/table-assist-banner.png"
 ---
 
-**テーブルアシスト for kintone** を **v1.5.0** にアップデートしました。
+**テーブルアシスト for Kintone** を **v1.5.0** にアップデートしました。
 
 **行数の上限を超えたら、保存を止められるようになりました**
 
@@ -28,4 +28,4 @@ ogImage: "/images/table-assist-banner.png"
 
 最新版（v1.5.0）をダウンロードし、kintone のシステム管理 → プラグインから**上書きアップロード**してください。設定はそのまま引き継がれます。
 
-[テーブルアシスト for kintone の製品ページを見る →](/plugins/table-assist/)
+[テーブルアシスト for Kintone の製品ページを見る →](/plugins/table-assist/)

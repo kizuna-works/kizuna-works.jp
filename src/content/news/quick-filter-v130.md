@@ -1,12 +1,12 @@
 ---
-title: "クイックフィルター for kintone を v1.3.0 にアップデートしました"
-description: "クイックフィルター for kintone を v1.3.0 にアップデートしました。絞り込みの窓で、テーブル内の日付・日時の欄にも、今日・今週・今月などの期間ボタンが出るようになりました。"
+title: "クイックフィルター for Kintone を v1.3.0 にアップデートしました"
+description: "クイックフィルター for Kintone を v1.3.0 にアップデートしました。絞り込みの窓で、テーブル内の日付・日時の欄にも、今日・今週・今月などの期間ボタンが出るようになりました。"
 pubDate: 2026-11-04T10:00:00+09:00
 category: update
 ogImage: "/images/quick-filter-banner.png"
 ---
 
-[クイックフィルター for kintone](/plugins/quick-filter/) を **v1.3.0** にアップデートしました。
+[クイックフィルター for Kintone](/plugins/quick-filter/) を **v1.3.0** にアップデートしました。
 
 ## テーブルの中の日付も、期間ボタンで絞れます
 

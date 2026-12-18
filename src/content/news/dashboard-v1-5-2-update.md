@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「ダッシュボード for kintone」を v1.5.2 にアップデートしました"
+title: "プラグイン「ダッシュボード for Kintone」を v1.5.2 にアップデートしました"
 description: "日時フィールドで集計したグラフや表をクリックしたとき、集計の数字と同じ件数の一覧が開くように改善しました。担当者や部署で分類したグラフからも、該当するレコードの一覧を開けます。"
 pubDate: 2026-10-06
 category: update
 ogImage: "/images/dashboard-banner.png"
 ---
 
-kintone プラグイン **[ダッシュボード for kintone](/plugins/dashboard/)** を **v1.5.2** にアップデートしました。プレミアム年間サポーター向けのプラグインです。
+kintone プラグイン **[ダッシュボード for Kintone](/plugins/dashboard/)** を **v1.5.2** にアップデートしました。プレミアム年間サポーター向けのプラグインです。
 
 ## クリックで開く一覧が、集計の数字と一致するようになりました
 
@@ -35,5 +35,5 @@ kintone プラグイン **[ダッシュボード for kintone](/plugins/dashboard
 
 - 集計キャッシュをお使いの方は、上書きアップロードのあと「更新」で集計し直してください。
 
-- 製品ページ：[ダッシュボード for kintone](/plugins/dashboard/)
+- 製品ページ：[ダッシュボード for Kintone](/plugins/dashboard/)
 - 設定レシピ集：[ダッシュボードの設定レシピ](/plugins/dashboard/recipes/)

@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「添付ファイル出力 for kintone」を v1.3.0 にアップデートしました"
-description: "添付ファイル出力 for kintone を v1.3.0 にアップデート。レコード詳細画面の「ファイルを選んで出力」で、出力のたびにテンプレートを選べるようになりました。一覧の行ごとの「⤓」メニューもテンプレートごとに並びます。"
+title: "プラグイン「添付ファイル出力 for Kintone」を v1.3.0 にアップデートしました"
+description: "添付ファイル出力 for Kintone を v1.3.0 にアップデート。レコード詳細画面の「ファイルを選んで出力」で、出力のたびにテンプレートを選べるようになりました。一覧の行ごとの「⤓」メニューもテンプレートごとに並びます。"
 pubDate: 2026-12-17T14:52:00+09:00
 category: update
 ogImage: "/images/file-export-banner.png"
 ---
 
-kintone プラグイン **[添付ファイル出力 for kintone](/plugins/file-export/)** を **v1.3.0** にアップデートしました。
+kintone プラグイン **[添付ファイル出力 for Kintone](/plugins/file-export/)** を **v1.3.0** にアップデートしました。
 
 ## 出力のたびにテンプレートを選べるように改善しました
 
@@ -35,4 +35,4 @@ kintone プラグイン **[添付ファイル出力 for kintone](/plugins/file-e
 
 kintone の「システム管理 → プラグイン」から、新しい zip を上書きでアップロードしてください。保存済みの設定はそのまま引き継がれます。
 
-[添付ファイル出力 for kintone のページを見る →](/plugins/file-export/)
+[添付ファイル出力 for Kintone のページを見る →](/plugins/file-export/)

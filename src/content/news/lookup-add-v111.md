@@ -1,12 +1,12 @@
 ---
-title: "ルックアップ新規登録 for kintone を v1.1.1 にアップデートしました"
+title: "ルックアップ新規登録 for Kintone を v1.1.1 にアップデートしました"
 description: "ルックアップ新規登録を v1.1.1 にアップデートしました。似ているレコードを取得したときの表示を「取得しました」に改め、番号を振れなかったときは理由をそのまま表示します。"
 pubDate: 2026-10-27T11:00:00+09:00
 category: update
 ogImage: "/images/lookup-add-banner.png"
 ---
 
-[ルックアップ新規登録 for kintone](/plugins/lookup-add/) を **v1.1.1** にアップデートしました。
+[ルックアップ新規登録 for Kintone](/plugins/lookup-add/) を **v1.1.1** にアップデートしました。
 
 ## 表示を分かりやすくしました
 

@@ -1,12 +1,12 @@
 ---
-title: "サーチ Pro for kintone を v1.8.1 にアップデートしました"
-description: "サーチ Pro for kintone を v1.8.1 にアップデートしました。クイックサーチ v1.9.1 を取り込み、検索対象の項目が多くても検索できるように改善しました。「期間」の対象の日付フィールドを好きな順に並べ替える機能（v1.8.0）も使えます。"
+title: "サーチ Pro for Kintone を v1.8.1 にアップデートしました"
+description: "サーチ Pro for Kintone を v1.8.1 にアップデートしました。クイックサーチ v1.9.1 を取り込み、検索対象の項目が多くても検索できるように改善しました。「期間」の対象の日付フィールドを好きな順に並べ替える機能（v1.8.0）も使えます。"
 pubDate: 2026-11-11T15:10:00+09:00
 category: update
 ogImage: "/images/search-pro-banner.png"
 ---
 
-[サーチ Pro for kintone](/plugins/search-pro/) を **v1.8.1** にアップデートしました。クイックサーチ v1.9.1 を取り込んでいます。
+[サーチ Pro for Kintone](/plugins/search-pro/) を **v1.8.1** にアップデートしました。クイックサーチ v1.9.1 を取り込んでいます。
 
 ## 検索対象の項目が多くても、検索できるように改善しました
 

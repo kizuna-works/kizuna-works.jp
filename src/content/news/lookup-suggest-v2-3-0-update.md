@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/lookup-suggest-banner.png"
 ---
 
-kintone プラグイン「ルックアップサジェスト for kintone」を **v2.3.0** にアップデートしました。
+kintone プラグイン「ルックアップサジェスト for Kintone」を **v2.3.0** にアップデートしました。
 
 ## 品番・コードを途中まで入力した状態でも候補が絞り込めるようになりました
 
@@ -39,4 +39,4 @@ v2.3.0 では、**打ち終わった部分（この例では「ABC」）で候�
 
 なお、**記号を省いて入力した場合（「ABC12345」のようにハイフン無し）は、v2.3.0 でも候補が出ません。** kintone 側に「ABC12345」という単語が存在せず、検索の起点になる部分が作れないためです。品番はハイフンを省かずに入力してください。
 
-[ルックアップサジェスト for kintone の製品ページを見る →](/plugins/lookup-suggest/)
+[ルックアップサジェスト for Kintone の製品ページを見る →](/plugins/lookup-suggest/)

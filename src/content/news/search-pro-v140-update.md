@@ -1,12 +1,12 @@
 ---
-title: "サーチ Pro for kintone を v1.4.0 にアップデートしました"
-description: "サーチ Pro for kintone を v1.4.0 にアップデートしました。検索バーでユーザー・組織・グループの欄を名前やコードで検索でき、絞り込みの窓と集計カードの色の欄にカラーパレット（マイカラー）が付きました。"
+title: "サーチ Pro for Kintone を v1.4.0 にアップデートしました"
+description: "サーチ Pro for Kintone を v1.4.0 にアップデートしました。検索バーでユーザー・組織・グループの欄を名前やコードで検索でき、絞り込みの窓と集計カードの色の欄にカラーパレット（マイカラー）が付きました。"
 pubDate: 2026-10-31T14:30:00+09:00
 category: update
 ogImage: "/images/search-pro-banner.png"
 ---
 
-[サーチ Pro for kintone](/plugins/search-pro/) を **v1.4.0** にアップデートしました。
+[サーチ Pro for Kintone](/plugins/search-pro/) を **v1.4.0** にアップデートしました。
 
 ## ユーザー・組織・グループの欄も検索できるようになりました
 

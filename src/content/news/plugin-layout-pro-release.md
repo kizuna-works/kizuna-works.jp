@@ -6,7 +6,7 @@ category: release
 ogImage: "/images/layout-pro-banner.png"
 ---
 
-kintone プラグイン「**レイアウト Pro for kintone**」**v1.0.1** を公開しました。KIZUNA Pro プラグインです。
+kintone プラグイン「**レイアウト Pro for Kintone**」**v1.0.1** を公開しました。KIZUNA Pro プラグインです。
 
 ## レコード画面の区切り方を、1 か所で組み立てる
 
@@ -33,4 +33,4 @@ kintone プラグイン「**レイアウト Pro for kintone**」**v1.0.1** を�
 
 ご利用には、プレミアム年間サポーターと KIZUNA Pro 拡張パックのご契約が必要です。30日間無料で試せます。
 
-[レイアウト Pro for kintone のページを見る →](/plugins/layout-pro/)
+[レイアウト Pro for Kintone のページを見る →](/plugins/layout-pro/)

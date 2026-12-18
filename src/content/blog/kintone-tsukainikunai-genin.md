@@ -55,13 +55,13 @@ relatedPlugins: ["conditional-form", "lookup-suggest", "sheet-edit"]
 
 標準では、**入力した値によって欄を出し分ける**ことができません。フィールドのアクセス権は「人」で見せ方を変える機能で、値では切り替わらないためです。詳しくは[kintoneの条件分岐で項目を表示・非表示にする方法](/blog/kintone-jouken-bunki/)で解説しています。
 
-「区分が法人のときだけ会社名を出す」「確度100%なら受注予定日を必須にする」といった出し分けは、[条件分岐フォーム for kintone](/plugins/conditional-form/)（無料）で、条件と動作を選ぶだけで設定できます。
+「区分が法人のときだけ会社名を出す」「確度100%なら受注予定日を必須にする」といった出し分けは、[条件分岐フォーム for Kintone](/plugins/conditional-form/)（無料）で、条件と動作を選ぶだけで設定できます。
 
-項目は減らせないが見通しをよくしたい、という場合は[アコーディオンタブ for kintone](/plugins/accordion-tab/)（無料）が向いています。縦長のフォームを見出しごとに折りたたみ、必要な節だけ開いて入力できます。
+項目は減らせないが見通しをよくしたい、という場合は[アコーディオンタブ for Kintone](/plugins/accordion-tab/)（無料）が向いています。縦長のフォームを見出しごとに折りたたみ、必要な節だけ開いて入力できます。
 
 ![アコーディオンタブ — 案件情報・スケジュール情報・見積・請求情報・関連情報・管理情報の各セクションがすべて折りたたまれ、見出しだけが並んだレコード画面](/images/accordion-tab-closed.png)
 
-必須項目や要注意の値が埋もれている場合は、色で目立たせるのも手です。[フィールドスタイラー for kintone](/plugins/field-styler/)（無料）なら、背景色・文字色・条件付きのスタイルを、画面を作り直さずに設定できます。
+必須項目や要注意の値が埋もれている場合は、色で目立たせるのも手です。[フィールドスタイラー for Kintone](/plugins/field-styler/)（無料）なら、背景色・文字色・条件付きのスタイルを、画面を作り直さずに設定できます。
 
 ![フィールドスタイラー導入後の kintone 一覧画面 — 背景色・文字色・条件付きスタイルで重要項目が一目で判別できる](/images/field-styler-after.png)
 
@@ -84,7 +84,7 @@ relatedPlugins: ["conditional-form", "lookup-suggest", "sheet-edit"]
 
 ### プラグインでの直し方
 
-[ルックアップサジェスト for kintone](/plugins/lookup-suggest/)（無料）は、入力中に候補を欄の直下に表示します。候補をクリックすれば取得まで終わるので、ダイアログを開いて探す手順がなくなります。電話番号や住所も候補に並べられるため、同名顧客の取り違えも防げます。
+[ルックアップサジェスト for Kintone](/plugins/lookup-suggest/)（無料）は、入力中に候補を欄の直下に表示します。候補をクリックすれば取得まで終わるので、ダイアログを開いて探す手順がなくなります。電話番号や住所も候補に並べられるため、同名顧客の取り違えも防げます。
 
 ![ルックアップサジェストプラグインの動作画面。会社名の一部を入力すると、参照先の候補が電話番号つきでフィールド直下にリアルタイム表示されている](/images/lookup-suggest-action-02.png)
 
@@ -103,11 +103,11 @@ relatedPlugins: ["conditional-form", "lookup-suggest", "sheet-edit"]
 
 ### プラグインでの直し方
 
-絞り込んだレコードに同じ値を入れたいなら、[かんたん一括更新 for kintone](/plugins/bulk-update/)（無料）が手軽です。
+絞り込んだレコードに同じ値を入れたいなら、[かんたん一括更新 for Kintone](/plugins/bulk-update/)（無料）が手軽です。
 
-レコードごとに違う値を入れたい、Excelの感覚で直したい、という場合は[シート編集 for kintone](/plugins/sheet-edit/)（無料）が向いています。一覧（[カスタマイズビュー](/blog/kintone-custom-view/)）を表計算ソフトのようなグリッドに置き換え、範囲選択・コピー＆ペースト・連番のオートフィルで直接編集できます。
+レコードごとに違う値を入れたい、Excelの感覚で直したい、という場合は[シート編集 for Kintone](/plugins/sheet-edit/)（無料）が向いています。一覧（[カスタマイズビュー](/blog/kintone-custom-view/)）を表計算ソフトのようなグリッドに置き換え、範囲選択・コピー＆ペースト・連番のオートフィルで直接編集できます。
 
-![シート編集 for kintone。レコード一覧をカスタマイズビューで表計算風のグリッドに置き換え、表示中のフィールドをその場で編集して保存できる](/images/sheet-edit-after-01.png)
+![シート編集 for Kintone。レコード一覧をカスタマイズビューで表計算風のグリッドに置き換え、表示中のフィールドをその場で編集して保存できる](/images/sheet-edit-after-01.png)
 
 ## 4. 探しているレコードが見つからない
 
@@ -124,11 +124,11 @@ relatedPlugins: ["conditional-form", "lookup-suggest", "sheet-edit"]
 
 ### プラグインでの直し方
 
-一覧画面に検索窓を常設したい場合は、[クイックサーチ for kintone](/plugins/quick-search/)（無料）が使えます。ツールバーの横に検索バーを置き、複数のキーワードをAND/ORで切り替えて絞り込めます。
+一覧画面に検索窓を常設したい場合は、[クイックサーチ for Kintone](/plugins/quick-search/)（無料）が使えます。ツールバーの横に検索バーを置き、複数のキーワードをAND/ORで切り替えて絞り込めます。
 
 ![クイックサーチプラグインの動作画面 — kintone 一覧画面のツールバーに AND/OR トグル・キーワード入力欄・3 種類の検索ボタンを備えた検索バーがインライン配置されている](/images/quick-search-action-01.png)
 
-項目ごとに件数つきの候補から選んで絞り込みたい、日付を期間のボタンで絞りたいなら、[クイックフィルター for kintone](/plugins/quick-filter/)（有料）が候補になります。ほかの選択肢も含めた比較は[kintoneの検索・絞り込みを改善するプラグイン比較](/blog/kintone-kensaku-plugin-hikaku/)をご覧ください。
+項目ごとに件数つきの候補から選んで絞り込みたい、日付を期間のボタンで絞りたいなら、[クイックフィルター for Kintone](/plugins/quick-filter/)（有料）が候補になります。ほかの選択肢も含めた比較は[kintoneの検索・絞り込みを改善するプラグイン比較](/blog/kintone-kensaku-plugin-hikaku/)をご覧ください。
 
 ## 5. 一覧が多すぎて、どれを選べばいいか分からない
 
@@ -142,7 +142,7 @@ relatedPlugins: ["conditional-form", "lookup-suggest", "sheet-edit"]
 
 ### プラグインでの直し方
 
-[一覧コントロール for kintone](/plugins/view-control/)（無料）を使うと、一覧の表示・非表示をユーザー・組織・グループ単位で出し分け、対象者ごとに最初に開く一覧も指定できます。営業一課の人のメニューには、営業一課に関係する一覧だけが並ぶ状態にできます。
+[一覧コントロール for Kintone](/plugins/view-control/)（無料）を使うと、一覧の表示・非表示をユーザー・組織・グループ単位で出し分け、対象者ごとに最初に開く一覧も指定できます。営業一課の人のメニューには、営業一課に関係する一覧だけが並ぶ状態にできます。
 
 ![導入前の kintone 一覧切替ドロップダウン — 全案件・今週更新された案件・受注確定・失注案件・【個人】自分の案件・【営業一課】など10件の一覧がすべて並んでいる](/images/view-control-before-01.png)
 
@@ -172,7 +172,7 @@ kintoneの一覧には、件数は出ますが**金額などの合計は出ま�
 
 ### プラグインでの直し方
 
-一覧を見ながら合計を知りたいなら、[集計サマリーバー for kintone](/plugins/summary-bar/)（無料）が向いています。一覧の上部に件数・合計・平均などのカードを並べ、絞り込みに合わせて数値が変わります。
+一覧を見ながら合計を知りたいなら、[集計サマリーバー for Kintone](/plugins/summary-bar/)（無料）が向いています。一覧の上部に件数・合計・平均などのカードを並べ、絞り込みに合わせて数値が変わります。
 
 ![集計サマリーバープラグインの動作画面。一覧画面のヘッダーに件数・発注予定金額の合計・平均・発注金額の最大などの集計カードが並び、絞り込みに連動して数値が表示されている](/images/summary-bar-action-01.png)
 
@@ -186,7 +186,7 @@ kintoneの一覧には、件数は出ますが**金額などの合計は出ま�
 
 ### プラグインでの直し方
 
-kintoneを開かない人に届けたい場合は、普段使っているチャットへ流すのが確実です。[チャット通知 for kintone](/plugins/chat-notify/)（有料）は、Slack・Microsoft Teams・Google Chatなどへ、レコードの値を差し込んだ本文で通知を送れます。
+kintoneを開かない人に届けたい場合は、普段使っているチャットへ流すのが確実です。[チャット通知 for Kintone](/plugins/chat-notify/)（有料）は、Slack・Microsoft Teams・Google Chatなどへ、レコードの値を差し込んだ本文で通知を送れます。
 
 ## 仕組みより先に見直したい、運用の3つの癖
 
@@ -262,9 +262,9 @@ kintoneが得意なのは、日々の記録・案件や問い合わせの管理�
 
 ### 関連記事・サービス
 
-- [条件分岐フォーム for kintone](/plugins/conditional-form/) — 入力値に応じて項目の表示・非表示や必須を切り替え（無料）
-- [ルックアップサジェスト for kintone](/plugins/lookup-suggest/) — 入力中に候補を表示し、クリックで取得まで完了（無料）
-- [シート編集 for kintone](/plugins/sheet-edit/) — 一覧を表計算のようなグリッドにして直接編集（無料）
+- [条件分岐フォーム for Kintone](/plugins/conditional-form/) — 入力値に応じて項目の表示・非表示や必須を切り替え（無料）
+- [ルックアップサジェスト for Kintone](/plugins/lookup-suggest/) — 入力中に候補を表示し、クリックで取得まで完了（無料）
+- [シート編集 for Kintone](/plugins/sheet-edit/) — 一覧を表計算のようなグリッドにして直接編集（無料）
 - [kintoneの条件分岐で項目を表示・非表示にする方法](/blog/kintone-jouken-bunki/) — 標準でしのぐ工夫とJavaScriptのサンプル
 - [kintoneテーブル（サブテーブル）の使い方](/blog/kintone-table-tsukaikata/) — できないことと、選んだ行だけ集計する方法
 - [kintoneプラグイン一覧](/plugins/) — 無料で使えるプラグインをまとめて掲載

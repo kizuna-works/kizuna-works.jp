@@ -1,12 +1,12 @@
 ---
-title: "フィールドスタイラー for kintone を v2.12.0 にアップデートしました"
-description: "フィールドスタイラー for kintone を v2.12.0 にアップデートしました。リンクフィールドにプレースホルダーと入力文字種制限を設定できます。"
+title: "フィールドスタイラー for Kintone を v2.12.0 にアップデートしました"
+description: "フィールドスタイラー for Kintone を v2.12.0 にアップデートしました。リンクフィールドにプレースホルダーと入力文字種制限を設定できます。"
 pubDate: 2026-11-29T12:00:00+09:00
 category: update
 ogImage: "/images/field-styler-banner.png"
 ---
 
-[フィールドスタイラー for kintone](/plugins/field-styler/) を **v2.12.0** にアップデートしました。
+[フィールドスタイラー for Kintone](/plugins/field-styler/) を **v2.12.0** にアップデートしました。
 
 ## リンクフィールドの入力欄に案内を出せるよう改善しました
 

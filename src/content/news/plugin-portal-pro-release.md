@@ -6,7 +6,7 @@ category: release
 ogImage: "/images/portal-pro-banner.png"
 ---
 
-kintone プラグイン「**ポータル Pro for kintone**」**v1.0.0** を公開しました。KIZUNA Pro プラグインです。
+kintone プラグイン「**ポータル Pro for Kintone**」**v1.0.0** を公開しました。KIZUNA Pro プラグインです。
 
 ## 開いた人の今日が並ぶポータルを、ドラッグ＆ドロップで
 
@@ -28,4 +28,4 @@ kintone プラグイン「**ポータル Pro for kintone**」**v1.0.0** を公�
 
 ご利用には、プレミアム年間サポーターと KIZUNA Pro 拡張パックのご契約が必要です。30日間無料で試せます。
 
-[ポータル Pro for kintone のページを見る →](/plugins/portal-pro/)
+[ポータル Pro for Kintone のページを見る →](/plugins/portal-pro/)

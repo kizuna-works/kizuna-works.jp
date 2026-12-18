@@ -1,12 +1,12 @@
 ---
-title: "「帳票デザイナー for kintone」を v1.9.2 にアップデートしました：日時と数値をフィールドの設定どおりに改善しました"
-description: "帳票デザイナー for kintone を v1.9.2 にアップデート。作成日時・更新日時・計算（日時）を YYYY/MM/DD HH:mm の形で、kintone のユーザー設定のタイムゾーンで出し、小数点以下の桁数は kintone と同じ切り捨てにしました。"
+title: "「帳票デザイナー for Kintone」を v1.9.2 にアップデートしました：日時と数値をフィールドの設定どおりに改善しました"
+description: "帳票デザイナー for Kintone を v1.9.2 にアップデート。作成日時・更新日時・計算（日時）を YYYY/MM/DD HH:mm の形で、kintone のユーザー設定のタイムゾーンで出し、小数点以下の桁数は kintone と同じ切り捨てにしました。"
 pubDate: 2026-11-12T14:00:00+09:00
 category: update
 ogImage: "/images/report-designer-banner.png"
 ---
 
-kintone プラグイン「**帳票デザイナー for kintone**」を **v1.9.2** にアップデートしました。
+kintone プラグイン「**帳票デザイナー for Kintone**」を **v1.9.2** にアップデートしました。
 
 ## 日時と数値の表示を、フィールドの設定どおりに改善しました
 
@@ -18,4 +18,4 @@ kintone プラグイン「**帳票デザイナー for kintone**」を **v1.9.2**
 
 最新版は kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグイン ID は変わらないため、作成済みのテンプレートと設定はそのまま引き継がれます。
 
-[帳票デザイナー for kintone の製品ページを見る →](/plugins/report-designer/)
+[帳票デザイナー for Kintone の製品ページを見る →](/plugins/report-designer/)

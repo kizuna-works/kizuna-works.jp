@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/record-acl-assist-banner.png"
 ---
 
-kintone プラグイン「レコード権限アシスト for kintone」を **v1.3.0** にアップデートしました。
+kintone プラグイン「レコード権限アシスト for Kintone」を **v1.3.0** にアップデートしました。
 
 ## 確認メッセージを、画面の中に表示するようにしました
 

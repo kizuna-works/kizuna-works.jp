@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/address-assist-banner.png"
 ---
 
-kintone プラグイン「住所アシスト for kintone」を **v1.0.2** にアップデートしました。今回の対応で、**ゲストスペース内のアプリ**でもご利用いただけるようになりました。
+kintone プラグイン「住所アシスト for Kintone」を **v1.0.2** にアップデートしました。今回の対応で、**ゲストスペース内のアプリ**でもご利用いただけるようになりました。
 
 ## ゲストスペースに対応しました
 

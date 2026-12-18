@@ -1,12 +1,12 @@
 ---
-title: "添付ファイル Pro for kintone を v1.3.0 にアップデートしました"
-description: "添付ファイル Pro for kintone を v1.3.0 にアップデートしました。許可した人のほかは添付ファイルを PC に保存できなくするダウンロードの制限を追加し、プレビューを右に並べたときの表示を改善しました。"
+title: "添付ファイル Pro for Kintone を v1.3.0 にアップデートしました"
+description: "添付ファイル Pro for Kintone を v1.3.0 にアップデートしました。許可した人のほかは添付ファイルを PC に保存できなくするダウンロードの制限を追加し、プレビューを右に並べたときの表示を改善しました。"
 pubDate: 2026-10-28T10:30:00+09:00
 category: update
 ogImage: "/images/file-pro-banner.png"
 ---
 
-[添付ファイル Pro for kintone](/plugins/file-pro/) を **v1.3.0** にアップデートしました。
+[添付ファイル Pro for Kintone](/plugins/file-pro/) を **v1.3.0** にアップデートしました。
 
 ## ダウンロードの制限を追加しました
 

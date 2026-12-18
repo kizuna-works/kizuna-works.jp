@@ -1,13 +1,13 @@
 ---
-title: "「Box連携 for kintone」v1.1.1 公開：保存の直後に画面を移動しても、同じレコードのフォルダが増えにくくなりました"
-description: "Box連携 for kintone を v1.1.1 にアップデート。フォルダに「どのレコードのフォルダか」の印を付け、次に開いたときに使い直します。Box への書き込み中の表示も分かりやすくなりました。"
+title: "「Box連携 for Kintone」v1.1.1 公開：保存の直後に画面を移動しても、同じレコードのフォルダが増えにくくなりました"
+description: "Box連携 for Kintone を v1.1.1 にアップデート。フォルダに「どのレコードのフォルダか」の印を付け、次に開いたときに使い直します。Box への書き込み中の表示も分かりやすくなりました。"
 pubDate: 2026-10-26T22:00:00+09:00
 category: update
 supersededBy: "/plugins/box-connect/"
 ogImage: "/images/box-connect-banner.png"
 ---
 
-kintone プラグイン「**Box連携 for kintone**」を **v1.1.1** にアップデートしました。
+kintone プラグイン「**Box連携 for Kintone**」を **v1.1.1** にアップデートしました。
 
 ## 今回のアップデート内容
 
@@ -21,4 +21,4 @@ kintone プラグイン「**Box連携 for kintone**」を **v1.1.1** にアッ�
 
 これまでの設定はそのまま引き継がれます。最新版（v1.1.1）をダウンロードして、kintone の**システム管理 → プラグイン**から上書きアップロードしてください。
 
-[Box連携 for kintone の製品ページを見る →](/plugins/box-connect/)
+[Box連携 for Kintone の製品ページを見る →](/plugins/box-connect/)

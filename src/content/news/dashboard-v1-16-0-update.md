@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「ダッシュボード for kintone」を v1.16.0 にアップデートしました"
-description: "ダッシュボード for kintone を v1.16.0 にアップデート。クロス集計表の列合計を、表の下端だけでなく上端にも出せるようにしました。"
+title: "プラグイン「ダッシュボード for Kintone」を v1.16.0 にアップデートしました"
+description: "ダッシュボード for Kintone を v1.16.0 にアップデート。クロス集計表の列合計を、表の下端だけでなく上端にも出せるようにしました。"
 pubDate: 2026-12-17T03:30:00+09:00
 category: update
 ogImage: "/images/dashboard-banner.png"
 ---
 
-kintone プラグイン **[ダッシュボード for kintone](/plugins/dashboard/)** を **v1.16.0** にアップデートしました。
+kintone プラグイン **[ダッシュボード for Kintone](/plugins/dashboard/)** を **v1.16.0** にアップデートしました。
 
 ## クロス集計表の列合計を、表の上端にも出せるようにしました
 
@@ -21,4 +21,4 @@ kintone プラグイン **[ダッシュボード for kintone](/plugins/dashboard
 
 保存済みの設定は変わりません。そのままお使いいただけます。
 
-[ダッシュボード for kintone のページを見る →](/plugins/dashboard/)
+[ダッシュボード for Kintone のページを見る →](/plugins/dashboard/)

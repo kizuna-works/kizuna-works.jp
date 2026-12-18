@@ -1,5 +1,5 @@
 ---
-title: "文字列結合 for kintone v1.3.0 を公開しました（条件によるルールの使い分け・保存後の結合し直し）"
+title: "文字列結合 for Kintone v1.3.0 を公開しました（条件によるルールの使い分け・保存後の結合し直し）"
 description: "文字列結合を v1.3.0 にアップデートしました。ルールごとに「適用する条件」を選べ、同じ出力先に複数のルールを置いて、条件に合ったルールで結合できます。保存した後にも結合し直すので、計算フィールドや自動採番の値も最初の保存から結合結果に入ります。"
 pubDate: 2026-10-26T12:30:00+09:00
 category: update
@@ -7,7 +7,7 @@ supersededBy: "/plugins/text-join/"
 ogImage: "/images/text-join-banner.png"
 ---
 
-[文字列結合 for kintone](/plugins/text-join/) を **v1.3.0** にアップデートしました。
+[文字列結合 for Kintone](/plugins/text-join/) を **v1.3.0** にアップデートしました。
 
 ## 条件によって結合の形を使い分けられるようになりました
 

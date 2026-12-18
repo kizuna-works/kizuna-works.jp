@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「カレンダービュー for kintone」を v1.6.0 にアップデートしました"
+title: "プラグイン「カレンダービュー for Kintone」を v1.6.0 にアップデートしました"
 description: "予定の追加方法を、追加用のモーダル・簡易登録・kintone 標準の追加画面から選べるようになりました。追加モーダルの項目選択や並び替え、ルックアップの取得にも対応しています。"
 pubDate: 2026-10-26T21:00:00+09:00
 category: update
 ogImage: "/images/calendar-view-banner.png"
 ---
 
-kintone プラグイン **[カレンダービュー for kintone](/plugins/calendar-view/)** を **v1.6.0** にアップデートしました。
+kintone プラグイン **[カレンダービュー for Kintone](/plugins/calendar-view/)** を **v1.6.0** にアップデートしました。
 
 ## 予定の追加方法を選べます
 
@@ -31,4 +31,4 @@ kintone 標準の追加画面を選んだときは、クリックした日時を
 
 最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[カレンダービュー for kintone](/plugins/calendar-view/)
+- 製品ページ：[カレンダービュー for Kintone](/plugins/calendar-view/)

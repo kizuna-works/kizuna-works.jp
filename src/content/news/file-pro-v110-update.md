@@ -1,12 +1,12 @@
 ---
 title: "プラグイン「添付ファイル Pro」を v1.1.0 にアップデートしました"
-description: "添付ファイル Pro for kintone を v1.1.0 にアップデートしました。プレビューを画面の右に並べる・別ウインドウで開く機能を追加し、日本語・英語・中国語（簡体字）の表示に対応しました。"
+description: "添付ファイル Pro for Kintone を v1.1.0 にアップデートしました。プレビューを画面の右に並べる・別ウインドウで開く機能を追加し、日本語・英語・中国語（簡体字）の表示に対応しました。"
 pubDate: 2026-10-27T12:30:00+09:00
 category: update
 ogImage: "/images/file-pro-banner.png"
 ---
 
-kintone プラグイン「**添付ファイル Pro for kintone**」を **v1.1.0** にアップデートしました。
+kintone プラグイン「**添付ファイル Pro for Kintone**」を **v1.1.0** にアップデートしました。
 
 ## プレビューを画面の右に並べられるようになりました
 
@@ -20,4 +20,4 @@ kintone プラグイン「**添付ファイル Pro for kintone**」を **v1.1.0*
 
 既存の方は、新しい zip を kintone のシステム管理から上書きアップロードするだけで適用できます。設定はそのまま引き継がれます。
 
-[添付ファイル Pro for kintone のページを見る →](/plugins/file-pro/)
+[添付ファイル Pro for Kintone のページを見る →](/plugins/file-pro/)

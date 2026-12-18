@@ -1,7 +1,7 @@
 import type { PluginEnPage } from '../../plugins-en';
 
 const page: PluginEnPage = {
-  metaTitle: 'Quick Search for kintone - Free Search Bar Plugin | KIZUNA Works',
+  metaTitle: 'Quick Search for Kintone - Free Search Bar Plugin | KIZUNA Works',
   metaDescription: 'Free kintone plugin that adds a search bar to the record list. AND/OR keywords across fields, exact phrases, date ranges, users, related records and file names.',
   definition: 'Quick Search is a free kintone plugin that adds a search bar next to the filter and sort icons of the record list, so you can filter the list by keywords across many fields at once without leaving it.',
   highlights: [
@@ -66,7 +66,7 @@ const page: PluginEnPage = {
     },
     {
       title: 'Protection from too many conditions',
-      desc: 'Before a long AND search grows too large for kintone to show the list, the plugin asks you to reduce keywords. With many target fields, it leaves out fields that do not contain the keyword (same result, 2 API calls for that search only).',
+      desc: 'Before a long AND search grows too large for Kintone to show the list, the plugin asks you to reduce keywords. With many target fields, it leaves out fields that do not contain the keyword (same result, 2 API calls for that search only).',
     },
     {
       title: 'Views, size, colors and languages',

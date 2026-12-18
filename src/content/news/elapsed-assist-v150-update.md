@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/elapsed-assist-banner.png"
 ---
 
-kintone プラグイン「**経過計算アシスト for kintone**」を **v1.5.0** にアップデートしました。
+kintone プラグイン「**経過計算アシスト for Kintone**」を **v1.5.0** にアップデートしました。
 
 ## 期間「◯年◯ヶ月」を、利用者の言語で表示できるようになりました
 
@@ -29,4 +29,4 @@ kintone プラグイン「**経過計算アシスト for kintone**」を **v1.5.
 
 最新版（v1.5.0）をダウンロードして、kintone の**システム管理 → プラグイン**から上書きアップロードするだけで適用できます。設定はそのまま引き継がれ、「表記」は「自動」で動きます。日本語の利用者の表示は変わりません。
 
-[経過計算アシスト for kintone の製品ページを見る →](/plugins/elapsed-assist/)
+[経過計算アシスト for Kintone の製品ページを見る →](/plugins/elapsed-assist/)

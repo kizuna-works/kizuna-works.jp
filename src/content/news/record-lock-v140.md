@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「レコードロック for kintone」を v1.4.0 にアップデートしました"
+title: "プラグイン「レコードロック for Kintone」を v1.4.0 にアップデートしました"
 description: "除外ユーザー・グループ・組織の人にも、ロック中であることを表示できるようになりました。ロックの条件に当てはまる値にして保存できるようになり、条件の値の選び忘れも保存時に知らせます。"
 pubDate: 2026-10-28T11:00:00+09:00
 category: update
 ogImage: "/images/record-lock-banner.png"
 ---
 
-kintone プラグイン **[レコードロック for kintone](/plugins/record-lock/)** を **v1.4.0** にアップデートしました。無料でご利用いただけます。
+kintone プラグイン **[レコードロック for Kintone](/plugins/record-lock/)** を **v1.4.0** にアップデートしました。無料でご利用いただけます。
 
 ## 除外された人にも、ロック中であることを表示できるようになりました
 
@@ -30,4 +30,4 @@ kintone プラグイン **[レコードロック for kintone](/plugins/record-lo
 
 最新版をダウンロードして、kintone の「システム管理 → プラグイン」から**上書きアップロード**してください。既存の設定はそのまま使えます。
 
-[レコードロック for kintone のページを見る →](/plugins/record-lock/)
+[レコードロック for Kintone のページを見る →](/plugins/record-lock/)

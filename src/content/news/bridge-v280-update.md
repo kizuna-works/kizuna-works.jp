@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「KIZUNAブリッジ for kintone」を v2.8.0 にアップデートしました"
+title: "プラグイン「KIZUNAブリッジ for Kintone」を v2.8.0 にアップデートしました"
 description: "他のアプリのテーブルの列を、行を指定して書き換えられるようになりました。保管アプリと不在カレンダーのアプリを、このアプリと同じスペースにも作れます。"
 pubDate: 2026-12-18T12:00:00+09:00
 category: update
 ogImage: "/images/bridge-banner.png"
 ---
 
-kintone プラグイン **[KIZUNAブリッジ for kintone](/plugins/bridge/)** を **v2.8.0** にアップデートしました。
+kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** を **v2.8.0** にアップデートしました。
 
 ## 他のアプリのテーブルの列を、行を指定して変えられるように改善しました
 

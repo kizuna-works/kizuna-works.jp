@@ -1,12 +1,12 @@
 ---
-title: "ルックアップ新規登録 for kintone v1.0.2 を公開しました（［＋新規登録］の表示を安定させました）"
+title: "ルックアップ新規登録 for Kintone v1.0.2 を公開しました（［＋新規登録］の表示を安定させました）"
 description: "環境によっては、1つのルックアップの欄に［＋新規登録］が2つ表示されることがありました。表示するボタンが常に1つになるよう、置き方を見直しています。2026-09-14 に差し替えた配布ファイルの内容も含みます。"
 pubDate: 2026-09-14
 category: update
 ogImage: "/images/lookup-add-banner.png"
 ---
 
-[ルックアップ新規登録 for kintone](/plugins/lookup-add/) を **v1.0.2** に更新し、
+[ルックアップ新規登録 for Kintone](/plugins/lookup-add/) を **v1.0.2** に更新し、
 **［＋新規登録］の表示を安定させました**。
 
 ## これまでの動作

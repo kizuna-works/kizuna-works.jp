@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/conditional-numbering-banner.png"
 ---
 
-kintone プラグイン「条件分岐自動採番 for kintone」を **v2.0.0** にアップデートしました。今回の目玉は、**複数フィールド採番**への対応です。
+kintone プラグイン「条件分岐自動採番 for Kintone」を **v2.0.0** にアップデートしました。今回の目玉は、**複数フィールド採番**への対応です。
 
 ## 新機能：1アプリで複数フィールドに、フィールドごとの採番ルール
 

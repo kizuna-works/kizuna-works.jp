@@ -1,12 +1,12 @@
 ---
-title: "「入力アシスト for kintone」を v2.7.0 にアップデートしました"
-description: "入力アシスト for kintone を v2.7.0 にアップデート。レコードの追加画面で、初期値のあるラジオボタンなどを選ぶまで未入力として扱い、入力順ガイドが選択欄を飛ばさないようになりました。"
+title: "「入力アシスト for Kintone」を v2.7.0 にアップデートしました"
+description: "入力アシスト for Kintone を v2.7.0 にアップデート。レコードの追加画面で、初期値のあるラジオボタンなどを選ぶまで未入力として扱い、入力順ガイドが選択欄を飛ばさないようになりました。"
 pubDate: 2026-11-29T12:00:00+09:00
 category: update
 ogImage: "/images/input-assist-banner.png"
 ---
 
-kintone プラグイン「**入力アシスト for kintone**」を **v2.7.0** にアップデートしました。
+kintone プラグイン「**入力アシスト for Kintone**」を **v2.7.0** にアップデートしました。
 
 ## 追加画面で、初期値のある選択欄の入力順や未入力チェックを改善しました
 
@@ -26,4 +26,4 @@ kintone プラグイン「**入力アシスト for kintone**」を **v2.7.0** �
 
 最新バージョンは kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。設定は引き継がれます。
 
-[入力アシスト for kintone の製品ページを見る →](/plugins/input-assist/)
+[入力アシスト for Kintone の製品ページを見る →](/plugins/input-assist/)

@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/conditional-numbering-banner.png"
 ---
 
-kintone プラグイン「**条件分岐自動採番 for kintone**」を **v2.2.0** にアップデートしました。
+kintone プラグイン「**条件分岐自動採番 for Kintone**」を **v2.2.0** にアップデートしました。
 
 ## ルックアップ新規登録の中でも採番されます
 

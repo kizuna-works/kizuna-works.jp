@@ -1,12 +1,12 @@
 ---
-title: "「関連レコードポップアップ表示 for kintone」v1.0.6 公開：一覧の「詳細を表示」アイコンが押せない問題を修正"
+title: "「関連レコードポップアップ表示 for Kintone」v1.0.6 公開：一覧の「詳細を表示」アイコンが押せない問題を修正"
 description: "同じ行にコメント件数のバッジがあるとき、トリガーアイコンが kintone の「詳細を表示」アイコンに重なり、押してもレコードが開かなくなっていた問題を修正しました。設定はそのまま引き継がれます。"
 pubDate: 2026-09-05
 category: update
 ogImage: "/images/related-record-popup-banner.png"
 ---
 
-kintone プラグイン「関連レコードポップアップ表示 for kintone」を **v1.0.6** に更新しました。
+kintone プラグイン「関連レコードポップアップ表示 for Kintone」を **v1.0.6** に更新しました。
 
 ## 修正した不具合
 
@@ -39,4 +39,4 @@ kintone プラグインは自動更新されません。製品ページから最
 **kintone のシステム管理 → プラグインから上書きアップロード**してください。設定内容はそのまま
 引き継がれます。
 
-[関連レコードポップアップ表示 for kintone の製品ページを見る →](/plugins/related-record-popup/)
+[関連レコードポップアップ表示 for Kintone の製品ページを見る →](/plugins/related-record-popup/)

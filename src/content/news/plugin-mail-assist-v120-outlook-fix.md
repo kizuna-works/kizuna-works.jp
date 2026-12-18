@@ -1,12 +1,12 @@
 ---
-title: "「メールアシスト for kintone」v1.2.0 公開：Outlook（法人・Microsoft 365）が選べなくなっていた不具合を修正"
+title: "「メールアシスト for Kintone」v1.2.0 公開：Outlook（法人・Microsoft 365）が選べなくなっていた不具合を修正"
 description: "メーラー選択の「Outlook（法人・Web）」が v1.1.1 以降で選べなくなっていた不具合を修正しました。同じ原因で抜け落ちていた表示・送信条件の OR 演算子もあわせて復旧しています。設定はそのまま引き継がれます。"
 pubDate: 2026-09-05
 category: update
 ogImage: "/images/mail-assist-banner.png"
 ---
 
-kintone プラグイン「メールアシスト for kintone」を **v1.2.0** に更新しました。
+kintone プラグイン「メールアシスト for Kintone」を **v1.2.0** に更新しました。
 
 ## 修正した不具合
 
@@ -34,4 +34,4 @@ kintone プラグイン「メールアシスト for kintone」を **v1.2.0** に
 
 kintone プラグインは自動更新されません。製品ページから最新版をダウンロードし、**kintone のシステム管理 → プラグインから上書きアップロード**してください。設定内容はそのまま引き継がれます。
 
-[メールアシスト for kintone の製品ページを見る →](/plugins/mail-assist/)
+[メールアシスト for Kintone の製品ページを見る →](/plugins/mail-assist/)

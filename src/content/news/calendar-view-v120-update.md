@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「カレンダービュー for kintone」を v1.2.0 にアップデートしました"
+title: "プラグイン「カレンダービュー for Kintone」を v1.2.0 にアップデートしました"
 description: "タイムラインで、予定のない担当者・会議室も常に表示できるようになりました。選択肢で選ぶリソースは選択肢がすべて並び、ユーザーは設定画面の「常に表示するリソース」で選べます。空き状況を一目で確認できます。"
 pubDate: 2026-10-11T18:00:00+09:00
 category: update
 ogImage: "/images/calendar-view-banner.png"
 ---
 
-kintone プラグイン **[カレンダービュー for kintone](/plugins/calendar-view/)** を **v1.2.0** にアップデートしました。タイムラインで、予定のない担当者・会議室も常に表示できるようになりました。
+kintone プラグイン **[カレンダービュー for Kintone](/plugins/calendar-view/)** を **v1.2.0** にアップデートしました。タイムラインで、予定のない担当者・会議室も常に表示できるようになりました。
 
 ## 予定のないリソースも、空白の行で表示します
 
@@ -25,4 +25,4 @@ kintone プラグイン **[カレンダービュー for kintone](/plugins/calend
 
 最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[カレンダービュー for kintone](/plugins/calendar-view/)
+- 製品ページ：[カレンダービュー for Kintone](/plugins/calendar-view/)

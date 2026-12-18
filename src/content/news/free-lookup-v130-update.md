@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/free-lookup-banner.png"
 ---
 
-kintone プラグイン **[フリールックアップ for kintone](/plugins/free-lookup/)** を **v1.3.0** にアップデートしました。
+kintone プラグイン **[フリールックアップ for Kintone](/plugins/free-lookup/)** を **v1.3.0** にアップデートしました。
 
 ## キーが同じ候補を、1 件に決めて取得できます
 

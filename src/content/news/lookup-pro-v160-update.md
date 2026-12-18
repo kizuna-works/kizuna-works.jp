@@ -1,12 +1,12 @@
 ---
-title: "ルックアップ Pro for kintone を v1.6.0 にアップデートしました"
-description: "ルックアップ Pro for kintone を v1.6.0 にアップデートしました。入力中の候補を最大 500 件まで表示でき、候補の件数の表示は一覧の下端に固定されます。"
+title: "ルックアップ Pro for Kintone を v1.6.0 にアップデートしました"
+description: "ルックアップ Pro for Kintone を v1.6.0 にアップデートしました。入力中の候補を最大 500 件まで表示でき、候補の件数の表示は一覧の下端に固定されます。"
 pubDate: 2026-11-14T06:10:00+09:00
 category: update
 ogImage: "/images/lookup-pro-banner.png"
 ---
 
-[ルックアップ Pro for kintone](/plugins/lookup-pro/) を **v1.6.0** にアップデートしました。[ルックアップサジェスト](/plugins/lookup-suggest/) v3.6.0 を取り込んでいます。
+[ルックアップ Pro for Kintone](/plugins/lookup-pro/) を **v1.6.0** にアップデートしました。[ルックアップサジェスト](/plugins/lookup-suggest/) v3.6.0 を取り込んでいます。
 
 ## 入力中の候補の表示を改善しました
 

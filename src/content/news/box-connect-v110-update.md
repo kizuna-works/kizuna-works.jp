@@ -1,13 +1,13 @@
 ---
-title: "「Box連携 for kintone」v1.1.0 公開：添付ファイルが無くても、フォルダを先に作れるように"
-description: "Box連携 for kintone を v1.1.0 にアップデート。添付ファイルが無いレコードでも、詳細画面を開いたときに Box のフォルダを作れます。共有リンクが入る欄を選んでいても、フォルダの中身を表示できます。"
+title: "「Box連携 for Kintone」v1.1.0 公開：添付ファイルが無くても、フォルダを先に作れるように"
+description: "Box連携 for Kintone を v1.1.0 にアップデート。添付ファイルが無いレコードでも、詳細画面を開いたときに Box のフォルダを作れます。共有リンクが入る欄を選んでいても、フォルダの中身を表示できます。"
 pubDate: 2026-10-23T22:00:00+09:00
 category: update
 supersededBy: "/plugins/box-connect/"
 ogImage: "/images/box-connect-banner.png"
 ---
 
-kintone プラグイン「**Box連携 for kintone**」を **v1.1.0** にアップデートしました。
+kintone プラグイン「**Box連携 for Kintone**」を **v1.1.0** にアップデートしました。
 
 ## 今回のアップデート内容
 
@@ -20,4 +20,4 @@ kintone プラグイン「**Box連携 for kintone**」を **v1.1.0** にアッ�
 
 これまでの設定はそのまま引き継がれます。最新版（v1.1.0）をダウンロードして、kintone の**システム管理 → プラグイン**から上書きアップロードしてください。
 
-[Box連携 for kintone の製品ページを見る →](/plugins/box-connect/)
+[Box連携 for Kintone の製品ページを見る →](/plugins/box-connect/)

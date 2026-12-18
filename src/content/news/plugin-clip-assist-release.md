@@ -23,4 +23,4 @@ kintone の値を Excel やメールへ移す手段は、これまで「CSV書�
 
 完全無料・ゲストスペース対応です。
 
-[コピーアシスト for kintone ページを見る →](/plugins/clip-assist/)
+[コピーアシスト for Kintone ページを見る →](/plugins/clip-assist/)

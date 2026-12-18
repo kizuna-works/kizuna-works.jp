@@ -1,12 +1,12 @@
 ---
-title: "Chrome 拡張機能「KW App Exporter for kintone」を v1.3.0 にアップデートしました"
+title: "Chrome 拡張機能「KW App Exporter for Kintone」を v1.3.0 にアップデートしました"
 description: "アプリのカテゴリー設定（階層・並び順）をエクスポートできるようになりました。ポップアップの高さも調整し、「エクスポート実行」ボタンまでスクロールせずに押せます。"
 pubDate: 2026-11-09
 category: update
 ogImage: "/images/extensions/kw-app-exporter-banner.png"
 ---
 
-Chrome 拡張機能「KW App Exporter for kintone」を **v1.3.0** にアップデートしました。利用者の方からいただいたご要望に対応した版です。
+Chrome 拡張機能「KW App Exporter for Kintone」を **v1.3.0** にアップデートしました。利用者の方からいただいたご要望に対応した版です。
 
 ## v1.3.0 で新しくできるようになったこと
 
@@ -21,4 +21,4 @@ Chrome 拡張機能「KW App Exporter for kintone」を **v1.3.0** にアップ�
 
 これまでの 10 カテゴリはそのまま使えます。新しい「カテゴリー」は既定で有効になっていますので、不要な場合はポップアップのチェックを外してください。Chrome ウェブストア経由で自動的に v1.3.0 へ更新されます。
 
-[KW App Exporter for kintone ページを見る →](/extensions/kw-app-exporter-for-kintone/)
+[KW App Exporter for Kintone ページを見る →](/extensions/kw-app-exporter-for-kintone/)

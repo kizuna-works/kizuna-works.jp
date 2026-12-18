@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/related-enhancer-banner.png"
 ---
 
-kintone プラグイン「**関連レコード拡張 for kintone**」を **v1.0.2** に、「**画像圧縮 for kintone**」を **v1.0.1** にアップデートしました。2製品に共通する不具合の修正です。
+kintone プラグイン「**関連レコード拡張 for Kintone**」を **v1.0.2** に、「**画像圧縮 for Kintone**」を **v1.0.1** にアップデートしました。2製品に共通する不具合の修正です。
 
 ## 何が起きていたか
 
@@ -34,5 +34,5 @@ kintone プラグイン「**関連レコード拡張 for kintone**」を **v1.0.
 
 kintone のシステム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグイン ID は変わらないため、アプリに保存済みの設定はそのまま引き継がれます。
 
-- [関連レコード拡張 for kintone の製品ページを見る →](/plugins/related-enhancer/)
-- [画像圧縮 for kintone の製品ページを見る →](/plugins/image-compress/)
+- [関連レコード拡張 for Kintone の製品ページを見る →](/plugins/related-enhancer/)
+- [画像圧縮 for Kintone の製品ページを見る →](/plugins/image-compress/)

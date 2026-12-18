@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「カレンダービュー for kintone」を v1.7.0 にアップデートしました"
+title: "プラグイン「カレンダービュー for Kintone」を v1.7.0 にアップデートしました"
 description: "日本語・英語・中国語（簡体字）で表示できるようになりました。前の予定の終了と次の予定の開始が同じ時刻のときは重複にしない改善と、予定の追加・編集画面の閉じ方の改善も加えています。"
 pubDate: 2026-10-30T13:00:00+09:00
 category: update
 ogImage: "/images/calendar-view-banner.png"
 ---
 
-kintone プラグイン **[カレンダービュー for kintone](/plugins/calendar-view/)** を **v1.7.0** にアップデートしました。
+kintone プラグイン **[カレンダービュー for Kintone](/plugins/calendar-view/)** を **v1.7.0** にアップデートしました。
 
 ## 表示の言語を、kintone の個人設定に合わせられるようになりました
 
@@ -26,4 +26,4 @@ kintone プラグイン **[カレンダービュー for kintone](/plugins/calend
 
 最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[カレンダービュー for kintone](/plugins/calendar-view/)
+- 製品ページ：[カレンダービュー for Kintone](/plugins/calendar-view/)

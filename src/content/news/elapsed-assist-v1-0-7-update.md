@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/elapsed-assist-banner.png"
 ---
 
-経過計算アシスト for kintone を **v1.0.7** に更新しました。
+経過計算アシスト for Kintone を **v1.0.7** に更新しました。
 
 ## 変更内容
 

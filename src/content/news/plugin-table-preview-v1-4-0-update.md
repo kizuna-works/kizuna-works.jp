@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/table-preview-banner.png"
 ---
 
-kintone プラグイン **[テーブルプレビュー for kintone](/plugins/table-preview/)** を **v1.4.0** にアップデートしました。
+kintone プラグイン **[テーブルプレビュー for Kintone](/plugins/table-preview/)** を **v1.4.0** にアップデートしました。
 
 ## 数値を、フィールドの設定どおりに表示します
 

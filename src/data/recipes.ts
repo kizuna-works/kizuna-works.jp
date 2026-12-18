@@ -1,4 +1,4 @@
-// Dashboard for kintone — setting recipes (use-case driven configuration guides).
+// Dashboard for Kintone — setting recipes (use-case driven configuration guides).
 // Each recipe maps a widget type to a concrete use case with goal + steps + result image.
 // The optional `config` field embeds the widget definition so result screenshots can be
 // regenerated reproducibly against the demo app (not rendered on the page).

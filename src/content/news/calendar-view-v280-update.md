@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「カレンダービュー for kintone」を v2.8.0 にアップデートしました"
+title: "プラグイン「カレンダービュー for Kintone」を v2.8.0 にアップデートしました"
 description: "1つの設定を複数の一覧で使えるようになりました。設定の複製、予定の削除のしかたの選択、削除の通知にも対応しました。"
 pubDate: 2026-11-09T22:30:00+09:00
 category: update
 ogImage: "/images/calendar-view-banner.png"
 ---
 
-kintone プラグイン **[カレンダービュー for kintone](/plugins/calendar-view/)** を **v2.8.0** にアップデートしました。同じ日に公開した v2.7.0 の内容も、あわせてご紹介します。
+kintone プラグイン **[カレンダービュー for Kintone](/plugins/calendar-view/)** を **v2.8.0** にアップデートしました。同じ日に公開した v2.7.0 の内容も、あわせてご紹介します。
 
 ## 1つの設定を、複数の一覧で使えます（v2.8.0）
 
@@ -36,4 +36,4 @@ kintone プラグイン **[カレンダービュー for kintone](/plugins/calend
 
 最新バージョンを kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[カレンダービュー for kintone](/plugins/calendar-view/)
+- 製品ページ：[カレンダービュー for Kintone](/plugins/calendar-view/)

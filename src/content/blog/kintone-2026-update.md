@@ -92,7 +92,7 @@ kintoneは定期的に機能の改善が行われていますが、2026年3月8�
 
 業務プロセスそのものにAIを組み込みたい場合は、パートナー企業が提供する外部連携サービスが力を発揮します。
 
-<strong>代表例：Smart at AI for kintone Powered by GPT（M-SOLUTIONS株式会社）</strong>
+<strong>代表例：Smart at AI for Kintone Powered by GPT（M-SOLUTIONS株式会社）</strong>
 
 - kintone上の長文テキストを生成AIで自動要約
 - 過去の対応履歴から最適な回答案を生成

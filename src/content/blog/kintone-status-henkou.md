@@ -81,7 +81,7 @@ kintoneのステータスは、ドロップダウンのように好きな値を�
 
 ### プラグインで一覧からまとめて進める
 
-当社の[ステータス一括実行 for kintone](/plugins/status-bulk-action/)（基本無料）は、標準のレコード一覧のツールバーにボタンを足し、表示中のレコードのステータスをまとめて進めます。
+当社の[ステータス一括実行 for Kintone](/plugins/status-bulk-action/)（基本無料）は、標準のレコード一覧のツールバーにボタンを足し、表示中のレコードのステータスをまとめて進めます。
 
 ![kintoneの稟議申請アプリの一覧。ツールバーに「ステータス一括実行」ボタンが追加され、右端に滞留日数の列が黄色・オレンジで色分け表示されている](/images/status-bulk-action-list.png)
 
@@ -235,7 +235,7 @@ kintone.events.on('app.record.detail.show', async (event) => {
 
 注意したいのは、**ステータスの履歴を返すREST APIは公開されていない**ことです。開いているレコードの履歴は取れますが、全レコードの履歴をまとめて書き出すことはできません。滞留日数を一覧で比べたいなら、プラグインに任せるほうが早いでしょう。
 
-当社の[サイドバー拡張 for kintone](/plugins/sidebar-enhancer/)は、レコード詳細画面の右サイドバーにステータスの履歴と滞留日数のタブを追加します。一覧で滞留日数を色分けしたいなら、先に紹介した[ステータス一括実行](/plugins/status-bulk-action/)の滞留列が使えます。
+当社の[サイドバー拡張 for Kintone](/plugins/sidebar-enhancer/)は、レコード詳細画面の右サイドバーにステータスの履歴と滞留日数のタブを追加します。一覧で滞留日数を色分けしたいなら、先に紹介した[ステータス一括実行](/plugins/status-bulk-action/)の滞留列が使えます。
 
 ### カスタマイズでステータスを参照するときの書き方
 
@@ -251,7 +251,7 @@ JavaScriptやREST APIでステータスを扱うときの、よく使う書き�
 
 標準の「アプリアクション」でも他のアプリへ値をコピーできますが、これはボタンを押した人が画面で内容を確かめて保存する仕組みです。ステータスが変わったことをきっかけに、自動では動きません。
 
-KIZUNA Proプラグインの[KIZUNAブリッジ for kintone](/plugins/bridge/)では、きっかけに「アクションを実行した後」を選び、どのアクション（「完了にする」「承認する」など）で動かすかを指定します。あとは、他のアプリにレコードを作る、他のアプリの値を変える、といった動かす内容を選ぶだけです。設定の手順は、実際の画面つきで次の2つにまとめています。
+KIZUNA Proプラグインの[KIZUNAブリッジ for Kintone](/plugins/bridge/)では、きっかけに「アクションを実行した後」を選び、どのアクション（「完了にする」「承認する」など）で動かすかを指定します。あとは、他のアプリにレコードを作る、他のアプリの値を変える、といった動かす内容を選ぶだけです。設定の手順は、実際の画面つきで次の2つにまとめています。
 
 - [案件が「完了」になったら、請求のレコードを作る](/plugins/bridge/recipes/billing-create/)
 - [受注を承認したら、在庫の数を減らす](/plugins/bridge/recipes/stock-allocate/)
@@ -295,5 +295,5 @@ KIZUNA Worksでは、kintoneのプロセス管理の設計見直しや、滞留�
 - [kintoneの変更履歴の確認方法](/blog/kintone-henkou-rireki/)
 - [kintoneの組織変更・人事異動で管理者がやること](/blog/kintone-soshiki-henkou/)
 - [kintoneで他のアプリを自動で更新する方法](/blog/kintone-app-renkei/)
-- [ステータス一括実行 for kintone](/plugins/status-bulk-action/)
-- [サイドバー拡張 for kintone](/plugins/sidebar-enhancer/)
+- [ステータス一括実行 for Kintone](/plugins/status-bulk-action/)
+- [サイドバー拡張 for Kintone](/plugins/sidebar-enhancer/)

@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/quick-search-banner.png"
 ---
 
-kintone プラグイン **[クイックサーチ for kintone](/plugins/quick-search/)** を **v1.5.0** にアップデートしました。
+kintone プラグイン **[クイックサーチ for Kintone](/plugins/quick-search/)** を **v1.5.0** にアップデートしました。
 
 ## 設定画面の色の欄に、共通カラーパレットを付けました
 
@@ -20,4 +20,4 @@ kintone プラグイン **[クイックサーチ for kintone](/plugins/quick-sea
 
 最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[クイックサーチ for kintone](/plugins/quick-search/)
+- 製品ページ：[クイックサーチ for Kintone](/plugins/quick-search/)

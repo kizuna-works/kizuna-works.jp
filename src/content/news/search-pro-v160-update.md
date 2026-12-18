@@ -1,12 +1,12 @@
 ---
-title: "サーチ Pro for kintone を v1.6.0 にアップデートしました"
-description: "サーチ Pro for kintone を v1.6.0 にアップデートしました。絞り込みの窓ごとに初期値を設定でき、一覧を開いたときからその値で絞り込んだ状態で表示されます。"
+title: "サーチ Pro for Kintone を v1.6.0 にアップデートしました"
+description: "サーチ Pro for Kintone を v1.6.0 にアップデートしました。絞り込みの窓ごとに初期値を設定でき、一覧を開いたときからその値で絞り込んだ状態で表示されます。"
 pubDate: 2026-11-09T22:40:00+09:00
 category: update
 ogImage: "/images/search-pro-banner.png"
 ---
 
-[サーチ Pro for kintone](/plugins/search-pro/) を **v1.6.0** にアップデートしました。
+[サーチ Pro for Kintone](/plugins/search-pro/) を **v1.6.0** にアップデートしました。
 
 ## 一覧を開いたときの絞り込みを、窓ごとに設定できるようになりました
 

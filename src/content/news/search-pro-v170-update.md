@@ -1,12 +1,12 @@
 ---
-title: "サーチ Pro for kintone を v1.7.0 にアップデートしました"
-description: "サーチ Pro for kintone を v1.7.0 にアップデートしました。クイックサーチ v1.8.0 を取り込み、検索バーで添付ファイルのファイル名の一部から、元のレコードを探せます。"
+title: "サーチ Pro for Kintone を v1.7.0 にアップデートしました"
+description: "サーチ Pro for Kintone を v1.7.0 にアップデートしました。クイックサーチ v1.8.0 を取り込み、検索バーで添付ファイルのファイル名の一部から、元のレコードを探せます。"
 pubDate: 2026-11-10T14:10:00+09:00
 category: update
 ogImage: "/images/search-pro-banner.png"
 ---
 
-[サーチ Pro for kintone](/plugins/search-pro/) を **v1.7.0** にアップデートしました。クイックサーチ v1.8.0 を取り込んでいます。
+[サーチ Pro for Kintone](/plugins/search-pro/) を **v1.7.0** にアップデートしました。クイックサーチ v1.8.0 を取り込んでいます。
 
 ## 検索で、添付ファイルのファイル名を探せるようになりました
 

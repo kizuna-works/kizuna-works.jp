@@ -1,12 +1,12 @@
 ---
-title: "入力テンプレート for kintone を v1.7.0 にアップデートしました"
+title: "入力テンプレート for Kintone を v1.7.0 にアップデートしました"
 description: "入力テンプレートを v1.7.0 にアップデートしました。テンプレートを適用すると、ルックアップの取得まで自動で行い、コピー先の欄にも値が入ります。「取得」を押す必要はありません。"
 pubDate: 2026-12-16T11:30:00+09:00
 category: update
 ogImage: "/images/input-template-banner.png"
 ---
 
-kintone プラグイン **[入力テンプレート for kintone](/plugins/input-template/)** を **v1.7.0** にアップデートしました。
+kintone プラグイン **[入力テンプレート for Kintone](/plugins/input-template/)** を **v1.7.0** にアップデートしました。
 
 ## 適用するだけで、ルックアップの取得まで終わるよう改善しました
 

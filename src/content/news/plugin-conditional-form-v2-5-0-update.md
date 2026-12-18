@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「条件分岐フォーム for kintone」を v2.5.0 にアップデートしました（モバイル対応）"
-description: "条件分岐フォーム for kintone が kintone モバイルアプリ・スマートフォンのブラウザに対応しました。PC と同じ設定のまま、表示/非表示・必須化・自動入力・選択肢の絞り込みと、保存・承認・削除前の実行時チェックがスマホでも働きます。"
+title: "プラグイン「条件分岐フォーム for Kintone」を v2.5.0 にアップデートしました（モバイル対応）"
+description: "条件分岐フォーム for Kintone が kintone モバイルアプリ・スマートフォンのブラウザに対応しました。PC と同じ設定のまま、表示/非表示・必須化・自動入力・選択肢の絞り込みと、保存・承認・削除前の実行時チェックがスマホでも働きます。"
 pubDate: 2026-09-07
 category: update
 ogImage: "/images/conditional-form-banner.png"
 ---
 
-kintone プラグイン「条件分岐フォーム for kintone」を **v2.5.0** にアップデートしました。
+kintone プラグイン「条件分岐フォーム for Kintone」を **v2.5.0** にアップデートしました。
 
 ## モバイル（kintone アプリ）に対応しました
 
@@ -32,4 +32,4 @@ kintone プラグイン「条件分岐フォーム for kintone」を **v2.5.0** 
 
 設定はそのまま引き継がれます。プラグインは自動更新されませんので、お手数ですが最新版をダウンロードし、kintone のシステム管理 → プラグインから**上書きアップロード**してください。
 
-[条件分岐フォーム for kintone のページを見る →](/plugins/conditional-form/)
+[条件分岐フォーム for Kintone のページを見る →](/plugins/conditional-form/)

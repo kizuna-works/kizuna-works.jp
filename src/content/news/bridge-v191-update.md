@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「KIZUNAブリッジ for kintone」を v1.9.1 にアップデートしました"
+title: "プラグイン「KIZUNAブリッジ for Kintone」を v1.9.1 にアップデートしました"
 description: "テーブルの列を変えたときのルールを、Excel 一括貼り付けや行の複製と一緒に使っても、貼り付けた値が残り、重くならないよう改善しました。"
 pubDate: 2026-11-11T09:00:00+09:00
 category: update
 ogImage: "/images/bridge-banner.png"
 ---
 
-kintone プラグイン **[KIZUNAブリッジ for kintone](/plugins/bridge/)** を **v1.9.1** にアップデートしました。
+kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** を **v1.9.1** にアップデートしました。
 
 ## テーブルの列を変えたときのルールを、ほかのプラグインと一緒に使いやすく改善しました
 

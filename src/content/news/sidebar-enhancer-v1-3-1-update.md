@@ -1,12 +1,12 @@
 ---
-title: "「サイドバー拡張 for kintone」v1.3.1 公開：Box の共有リンクを、サイドバーに表示できます"
-description: "サイドバー拡張 for kintone を v1.3.1 にアップデート。Box の共有リンクを自動で埋め込み表示用の形にして表示します。公開範囲が「会社内」「招待したユーザーのみ」のリンクもサイドバーに表示できます。"
+title: "「サイドバー拡張 for Kintone」v1.3.1 公開：Box の共有リンクを、サイドバーに表示できます"
+description: "サイドバー拡張 for Kintone を v1.3.1 にアップデート。Box の共有リンクを自動で埋め込み表示用の形にして表示します。公開範囲が「会社内」「招待したユーザーのみ」のリンクもサイドバーに表示できます。"
 pubDate: 2026-11-30T10:00:00+09:00
 category: update
 ogImage: "/images/sidebar-enhancer-banner.png"
 ---
 
-kintone プラグイン「**サイドバー拡張 for kintone**」を **v1.3.1** にアップデートしました。
+kintone プラグイン「**サイドバー拡張 for Kintone**」を **v1.3.1** にアップデートしました。
 
 ## Box の共有リンクを、サイドバーに表示できるように改善しました
 
@@ -25,4 +25,4 @@ URL プレビューで、Box の共有リンク（box.com/s/…）を、自動�
 
 最新版をダウンロードし、kintone のシステム管理 → プラグインから**上書きアップロード**するだけで適用できます。これまでの設定はそのまま引き継がれます。
 
-[サイドバー拡張 for kintone のページを見る →](/plugins/sidebar-enhancer/)
+[サイドバー拡張 for Kintone のページを見る →](/plugins/sidebar-enhancer/)

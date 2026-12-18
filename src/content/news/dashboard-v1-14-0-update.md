@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「ダッシュボード for kintone」を v1.14.0 にアップデートしました"
-description: "ダッシュボード for kintone を v1.14.0 にアップデート。クロス集計表とグラフで、日付を「12月1週目」の形で週ごとに集計できるようにしました。"
+title: "プラグイン「ダッシュボード for Kintone」を v1.14.0 にアップデートしました"
+description: "ダッシュボード for Kintone を v1.14.0 にアップデート。クロス集計表とグラフで、日付を「12月1週目」の形で週ごとに集計できるようにしました。"
 pubDate: 2026-12-12T22:00:00+09:00
 category: update
 ogImage: "/images/dashboard-banner.png"
 ---
 
-kintone プラグイン **[ダッシュボード for kintone](/plugins/dashboard/)** を **v1.14.0** にアップデートしました。
+kintone プラグイン **[ダッシュボード for Kintone](/plugins/dashboard/)** を **v1.14.0** にアップデートしました。
 
 ## 日付を週ごとに集計できるようにしました
 

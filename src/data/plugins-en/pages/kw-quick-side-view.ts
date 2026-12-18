@@ -1,7 +1,7 @@
 import type { PluginEnPage } from '../../plugins-en';
 
 const page: PluginEnPage = {
-  metaTitle: 'Quick Side View for kintone - Free Side Panel | KIZUNA Works',
+  metaTitle: 'Quick Side View for Kintone - Free Side Panel | KIZUNA Works',
   metaDescription: 'Free kintone plugin: click a row in the record list to open the record in a side panel. View and edit up to 5 records side by side without leaving the list.',
   definition: 'Quick Side View is a free kintone plugin that opens a record in a side panel when you click its row in the record list, so you can view, compare and edit up to 5 records without leaving the list.',
   highlights: [

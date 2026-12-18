@@ -1,12 +1,12 @@
 ---
-title: "条件分岐自動採番 for kintone v2.8.0 にアップデートしました（番号の年を4桁で振れるように）"
+title: "条件分岐自動採番 for Kintone v2.8.0 にアップデートしました（番号の年を4桁で振れるように）"
 description: "条件分岐自動採番を v2.8.0 にアップデートしました。日付パーツの日付フォーマットに、4桁の年の YYYYMMDD・YYYYMM・YYYY を追加し、これまでの番号の続きから振れます。"
 pubDate: 2026-12-01
 category: update
 ogImage: "/images/conditional-numbering-banner.png"
 ---
 
-条件分岐自動採番 for kintone を v2.8.0 にアップデートしました。
+条件分岐自動採番 for Kintone を v2.8.0 にアップデートしました。
 
 ## 番号の年を4桁（YYYY）で振れるようになりました
 

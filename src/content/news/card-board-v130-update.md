@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「カードボード for kintone」を v1.3.0 にアップデートしました"
+title: "プラグイン「カードボード for Kintone」を v1.3.0 にアップデートしました"
 description: "カードが多くても、下の方のカードを別の状態へ動かしやすくなりました。連動モードで下段のレーンへ直接ドロップでき、ドラッグ中は画面が自動でスクロールします。状態カードを画面の上に固定する設定も加わりました。"
 pubDate: 2026-11-10
 category: update
 ogImage: "/images/card-board-banner.png"
 ---
 
-kintone プレミアムプラグイン **[カードボード for kintone](/plugins/card-board/)** を **v1.3.0** にアップデートしました。
+kintone プレミアムプラグイン **[カードボード for Kintone](/plugins/card-board/)** を **v1.3.0** にアップデートしました。
 
 カードが多いと、下の方のカードをつかんだときに上段の状態カードが画面の外にあり、ドラッグしたまま届きませんでした。次の 3 点を改善しました。
 
@@ -26,4 +26,4 @@ kintone プレミアムプラグイン **[カードボード for kintone](/plugi
 
 最新バージョンを kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[カードボード for kintone](/plugins/card-board/)
+- 製品ページ：[カードボード for Kintone](/plugins/card-board/)

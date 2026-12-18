@@ -1,12 +1,12 @@
 ---
-title: "サーチ Pro for kintone を v1.12.0 にアップデートしました"
-description: "サーチ Pro for kintone を v1.12.0 にアップデートしました。指定した人に、検索窓の入力と絞り込みの窓を大きな文字で表示する「入力を大きく表示」を追加しました。大きさは中・大・特大から選べます。"
+title: "サーチ Pro for Kintone を v1.12.0 にアップデートしました"
+description: "サーチ Pro for Kintone を v1.12.0 にアップデートしました。指定した人に、検索窓の入力と絞り込みの窓を大きな文字で表示する「入力を大きく表示」を追加しました。大きさは中・大・特大から選べます。"
 pubDate: 2026-12-04T09:00:00+09:00
 category: update
 ogImage: "/images/search-pro-banner.png"
 ---
 
-[サーチ Pro for kintone](/plugins/search-pro/) を **v1.12.0** にアップデートしました。
+[サーチ Pro for Kintone](/plugins/search-pro/) を **v1.12.0** にアップデートしました。
 
 ## 検索窓と絞り込みの窓を、大きな文字で表示できるようにしました
 

@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/clip-assist-banner.png"
 ---
 
-kintone プラグイン「コピーアシスト for kintone」を **v1.1.1** にアップデートしました。
+kintone プラグイン「コピーアシスト for Kintone」を **v1.1.1** にアップデートしました。
 
 ## 詳細画面のフィールドのコピーで、改行を残すようにしました
 

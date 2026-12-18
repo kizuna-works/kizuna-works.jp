@@ -1,12 +1,12 @@
 ---
-title: "「シート Pro for kintone」を v1.0.2 にアップデートしました：詳細画面のフィールドのコピーで改行を残します"
-description: "シート Pro for kintone を v1.0.2 にアップデート。コピーアシスト v1.1.1 を取り込み、詳細画面のフィールドのコピー（📋）で複数行テキスト・リッチエディターの改行を残すようにしました。"
+title: "「シート Pro for Kintone」を v1.0.2 にアップデートしました：詳細画面のフィールドのコピーで改行を残します"
+description: "シート Pro for Kintone を v1.0.2 にアップデート。コピーアシスト v1.1.1 を取り込み、詳細画面のフィールドのコピー（📋）で複数行テキスト・リッチエディターの改行を残すようにしました。"
 pubDate: 2026-12-08
 category: update
 ogImage: "/images/sheet-pro-banner.png"
 ---
 
-kintone プラグイン「**シート Pro for kintone**」を **v1.0.2** にアップデートしました。コピーアシスト v1.1.1 を取り込んでいます。
+kintone プラグイン「**シート Pro for Kintone**」を **v1.0.2** にアップデートしました。コピーアシスト v1.1.1 を取り込んでいます。
 
 ## 詳細画面のフィールドのコピーで、改行を残すようにしました
 
@@ -21,4 +21,4 @@ kintone プラグイン「**シート Pro for kintone**」を **v1.0.2** にア�
 
 最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、保存済みの設定はそのまま使えます。
 
-[シート Pro for kintone の製品ページを見る →](/plugins/sheet-pro/)
+[シート Pro for Kintone の製品ページを見る →](/plugins/sheet-pro/)

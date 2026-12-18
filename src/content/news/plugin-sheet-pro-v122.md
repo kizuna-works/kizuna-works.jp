@@ -1,12 +1,12 @@
 ---
-title: "「シート Pro for kintone」を v1.2.2 にアップデートしました：集計行・計算列などの設定欄が表示されない不具合を修正"
-description: "シート Pro for kintone を v1.2.2 にアップデート。設定画面の「Excel の操作」で、集計行・計算列・シートの見出し・セルのメモを一覧ごとに設定できるようになりました。"
+title: "「シート Pro for Kintone」を v1.2.2 にアップデートしました：集計行・計算列などの設定欄が表示されない不具合を修正"
+description: "シート Pro for Kintone を v1.2.2 にアップデート。設定画面の「Excel の操作」で、集計行・計算列・シートの見出し・セルのメモを一覧ごとに設定できるようになりました。"
 pubDate: 2026-12-17
 category: update
 ogImage: "/images/sheet-pro-banner.png"
 ---
 
-kintone プラグイン「**シート Pro for kintone**」を **v1.2.2** にアップデートしました。
+kintone プラグイン「**シート Pro for Kintone**」を **v1.2.2** にアップデートしました。
 
 ## 「Excel の操作」で、集計行・計算列などを設定できるように修正しました
 
@@ -27,4 +27,4 @@ kintone プラグイン「**シート Pro for kintone**」を **v1.2.2** にア�
 
 最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、保存済みの設定はそのまま使えます。
 
-[シート Pro for kintone の製品ページを見る →](/plugins/sheet-pro/)
+[シート Pro for Kintone の製品ページを見る →](/plugins/sheet-pro/)

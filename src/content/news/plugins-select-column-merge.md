@@ -23,10 +23,10 @@ kintone プラグイン「**添付ファイル出力**」「**抽選ルーレッ
 
 | プラグイン | バージョン |
 |---|---|
-| [添付ファイル出力 for kintone](/plugins/file-export/) | v1.0.2 |
-| [抽選ルーレット for kintone](/plugins/lottery-roulette/) | v1.0.2 |
-| [コピーアシスト for kintone](/plugins/clip-assist/) | v1.0.2 |
-| [ステータス一括実行 for kintone](/plugins/status-bulk-action/) | v1.0.5 |
+| [添付ファイル出力 for Kintone](/plugins/file-export/) | v1.0.2 |
+| [抽選ルーレット for Kintone](/plugins/lottery-roulette/) | v1.0.2 |
+| [コピーアシスト for Kintone](/plugins/clip-assist/) | v1.0.2 |
+| [ステータス一括実行 for Kintone](/plugins/status-bulk-action/) | v1.0.5 |
 
 1製品だけをお使いの場合、見た目や操作は今までと変わりません。
 

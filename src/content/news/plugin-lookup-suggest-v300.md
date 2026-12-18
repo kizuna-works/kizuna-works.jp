@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/lookup-suggest-banner.png"
 ---
 
-kintone プラグイン「**ルックアップサジェスト for kintone**」を **v3.0.0** にアップデートしました。同日公開の「[ルックアップ絞り込み](/plugins/lookup-filter/)」との連携に対応しています。
+kintone プラグイン「**ルックアップサジェスト for Kintone**」を **v3.0.0** にアップデートしました。同日公開の「[ルックアップ絞り込み](/plugins/lookup-filter/)」との連携に対応しています。
 
 ## 打っている間の候補にも、絞り込みが効きます
 

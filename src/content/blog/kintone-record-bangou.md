@@ -146,7 +146,7 @@ CSVの読み込みでも同じです。レコード番号はCSVの「更新キ�
 
 ### 採番プラグインで業務用の番号を振る
 
-区分ごと・年度ごとの連番や、日付と組み合わせた番号が必要なら、採番プラグインを使うのが近道です。KIZUNA Worksの[条件分岐自動採番 for kintone](/plugins/kw-conditional-numbering/)は無料で、次のような番号を設定画面だけで作れます。
+区分ごと・年度ごとの連番や、日付と組み合わせた番号が必要なら、採番プラグインを使うのが近道です。KIZUNA Worksの[条件分岐自動採番 for Kintone](/plugins/kw-conditional-numbering/)は無料で、次のような番号を設定画面だけで作れます。
 
 - 「A事業部なら AD-00001、B事業部なら BD-00001」のように、フィールドの値で番号の文字を切り替え、連番も分ける
 - 日付を入れた番号で、年・月・日が変わったら連番を1から始め直す
@@ -188,7 +188,7 @@ KIZUNA Worksでは、kintoneの採番ルールの設計や、既存アプリの�
 ### 関連記事・サービス
 
 - [kintoneで自動採番する方法｜標準の限界とプラグイン比較](/blog/kintone-jido-saiban/)
-- [条件分岐自動採番 for kintone](/plugins/kw-conditional-numbering/)
+- [条件分岐自動採番 for Kintone](/plugins/kw-conditional-numbering/)
 - [kintoneのCSV読み込み・書き出しの方法](/blog/kintone-csv-import-export/)
 - [kintoneの一括更新の方法とプラグイン比較](/blog/kintone-ikkatsu-koushin/)
 - [kintoneのバックアップ方法](/blog/kintone-backup/)

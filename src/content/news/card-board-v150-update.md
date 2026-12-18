@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「カードボード for kintone」を v1.5.0 にアップデートしました"
+title: "プラグイン「カードボード for Kintone」を v1.5.0 にアップデートしました"
 description: "詳細カードの文字色を、選択肢の値ごとに変えられるようになりました。カードを運んだあとも、画面のスクロール位置が一番上へ戻らないように改善しました。"
 pubDate: 2026-11-18
 category: update
 ogImage: "/images/card-board-banner.png"
 ---
 
-kintone プレミアムプラグイン **[カードボード for kintone](/plugins/card-board/)** を **v1.5.0** にアップデートしました。
+kintone プレミアムプラグイン **[カードボード for Kintone](/plugins/card-board/)** を **v1.5.0** にアップデートしました。
 
 カードの文字色を、選択肢の値ごとに変えられるように改善しました。
 
@@ -26,4 +26,4 @@ kintone プレミアムプラグイン **[カードボード for kintone](/plugi
 
 最新バージョンを kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[カードボード for kintone](/plugins/card-board/)
+- 製品ページ：[カードボード for Kintone](/plugins/card-board/)

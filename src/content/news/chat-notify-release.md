@@ -6,7 +6,7 @@ category: "release"
 ogImage: "/images/chat-notify-banner.png"
 ---
 
-kintone のレコード操作をきっかけに、**Slack / Microsoft Teams / Google Chat** へ自動でメッセージを送るプラグイン「チャット通知 for kintone」v1.0.0 を公開しました。プレミアムプラグイン第7弾です。
+kintone のレコード操作をきっかけに、**Slack / Microsoft Teams / Google Chat** へ自動でメッセージを送るプラグイン「チャット通知 for Kintone」v1.0.0 を公開しました。プレミアムプラグイン第7弾です。
 
 ## 中継サーバーは要りません
 
@@ -37,4 +37,4 @@ kintone のレコード操作をきっかけに、**Slack / Microsoft Teams / Go
 
 無料プランでも通知ルール1本まで、全機能をお試しいただけます（利用期限なし）。ルールを複数動かすには、プレミアム年間サポーター（税込 ¥16,500/年）にご加入ください。単品販売はありません。
 
-[チャット通知 for kintone のページを見る →](/plugins/chat-notify/)
+[チャット通知 for Kintone のページを見る →](/plugins/chat-notify/)

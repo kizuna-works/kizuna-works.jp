@@ -1,12 +1,12 @@
 ---
-title: "フィールドスタイラー for kintone を v2.11.0 にアップデートしました"
-description: "フィールドスタイラー for kintone を v2.11.0 にアップデートしました。設定を自動で分けて保存するようになり、従来の約 4 倍の量を保存できます。"
+title: "フィールドスタイラー for Kintone を v2.11.0 にアップデートしました"
+description: "フィールドスタイラー for Kintone を v2.11.0 にアップデートしました。設定を自動で分けて保存するようになり、従来の約 4 倍の量を保存できます。"
 pubDate: 2026-11-26T16:00:00+09:00
 category: update
 ogImage: "/images/field-styler-banner.png"
 ---
 
-[フィールドスタイラー for kintone](/plugins/field-styler/) を **v2.11.0** にアップデートしました。
+[フィールドスタイラー for Kintone](/plugins/field-styler/) を **v2.11.0** にアップデートしました。
 
 ## フィールドや条件付きスタイルを多く設定しても、保存できるよう改善しました
 

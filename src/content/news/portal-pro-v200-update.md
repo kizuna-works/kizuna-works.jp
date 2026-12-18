@@ -1,12 +1,12 @@
 ---
-title: "ポータル Pro for kintone を v2.0.0 にアップデートしました"
-description: "ポータル Pro for kintone を v2.0.0 にアップデートしました。管理者が許可した画面で、利用者が自分用にウィジェットの移動・大きさの変更・非表示・追加ができます。アプリの区画は左・右・上から選べます。"
+title: "ポータル Pro for Kintone を v2.0.0 にアップデートしました"
+description: "ポータル Pro for Kintone を v2.0.0 にアップデートしました。管理者が許可した画面で、利用者が自分用にウィジェットの移動・大きさの変更・非表示・追加ができます。アプリの区画は左・右・上から選べます。"
 pubDate: 2026-12-14T12:00:00+09:00
 category: update
 ogImage: "/images/portal-pro-banner.png"
 ---
 
-[ポータル Pro for kintone](/plugins/portal-pro/) を **v2.0.0** にアップデートしました。
+[ポータル Pro for Kintone](/plugins/portal-pro/) を **v2.0.0** にアップデートしました。
 
 ## 利用者が、自分用に画面を編集できるようにしました
 
@@ -33,4 +33,4 @@ ogImage: "/images/portal-pro-banner.png"
 
 保存済みの画面は、そのまま引き継がれます。利用者の編集は、画面ごとに許可するまで使えません。
 
-[ポータル Pro for kintone のページを見る →](/plugins/portal-pro/)
+[ポータル Pro for Kintone のページを見る →](/plugins/portal-pro/)

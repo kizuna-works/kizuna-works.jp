@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「ルックアップサジェスト for kintone」を v3.2.0 にアップデートしました"
+title: "プラグイン「ルックアップサジェスト for Kintone」を v3.2.0 にアップデートしました"
 description: "候補に表示する項目と並びを、kintone のルックアップの設定どおりにしました。選択肢・数値・日付・ユーザー・組織・グループなど、文字列以外の項目も探せます。設定画面では、検索の印・表示する順番・開閉を加えました。"
 pubDate: 2026-10-10T14:10:00+09:00
 category: update
 ogImage: "/images/lookup-suggest-banner.png"
 ---
 
-kintone プラグイン **[ルックアップサジェスト for kintone](/plugins/lookup-suggest/)** を **v3.2.0** にアップデートしました。
+kintone プラグイン **[ルックアップサジェスト for Kintone](/plugins/lookup-suggest/)** を **v3.2.0** にアップデートしました。
 
 ## 候補を、kintone のルックアップの設定どおりに
 
@@ -37,4 +37,4 @@ kintone のルックアップには、<strong>「コピー元のレコードの�
 
 [製品ページ](/plugins/lookup-suggest/)から最新版（v3.2.0）をダウンロードし、kintone のシステム管理 → プラグインから上書きアップロードしてください。設定はそのまま引き継がれます。以前の既定のまま使っていた設定は、自動で「kintone のルックアップの設定に従う」になります。項目を選んでいた設定は、そのまま残ります。
 
-[ルックアップサジェスト for kintone のページを見る →](/plugins/lookup-suggest/)
+[ルックアップサジェスト for Kintone のページを見る →](/plugins/lookup-suggest/)

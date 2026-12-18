@@ -7,7 +7,7 @@ supersededBy: "/plugins/lookup-filter/"
 ogImage: "/images/lookup-filter-banner.png"
 ---
 
-kintone プラグイン「**ルックアップ絞り込み for kintone**」**v1.0.0** を公開しました。プレミアムプラグイン第 14 弾です。
+kintone プラグイン「**ルックアップ絞り込み for Kintone**」**v1.0.0** を公開しました。プレミアムプラグイン第 14 弾です。
 
 ## 候補は、入力中のレコードが決める
 

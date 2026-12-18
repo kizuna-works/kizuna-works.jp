@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「日付入力アシスト for kintone」を v1.5.0 にアップデートしました"
+title: "プラグイン「日付入力アシスト for Kintone」を v1.5.0 にアップデートしました"
 description: "候補ボタンを欄の右に5個まで並べられるようになりました。候補や会社休日を多く設定しても保存できるようになりました。"
 pubDate: 2026-11-27
 category: update
 ogImage: "/images/date-assist-banner.png"
 ---
 
-プラグイン「**日付入力アシスト for kintone**」を v1.5.0 にアップデートしました。
+プラグイン「**日付入力アシスト for Kintone**」を v1.5.0 にアップデートしました。
 
 ## 候補ボタンを5個まで並べられるように改善しました
 
@@ -25,4 +25,4 @@ ogImage: "/images/date-assist-banner.png"
 
 これまでの設定はそのまま使えます。最新バージョンを kintone のシステム管理 → プラグインから上書きアップロードしてください。
 
-[日付入力アシスト for kintone のページを見る →](/plugins/date-assist/)
+[日付入力アシスト for Kintone のページを見る →](/plugins/date-assist/)

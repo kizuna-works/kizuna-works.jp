@@ -12,4 +12,4 @@ ogImage: "/images/barcode-assist-banner.png"
 
 最新版を kintone のシステム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため既存の設定は引き継がれます。この警告は、設定の「読む」で「未登録コードを知らせる」がオンのときに動きます（既定はオン）。
 
-[バーコードアシスト for kintone のページを見る →](/plugins/barcode-assist/)
+[バーコードアシスト for Kintone のページを見る →](/plugins/barcode-assist/)

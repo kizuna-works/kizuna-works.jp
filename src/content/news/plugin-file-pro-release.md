@@ -6,7 +6,7 @@ category: release
 ogImage: "/images/file-pro-banner.png"
 ---
 
-kintone プラグイン「**添付ファイル Pro for kintone**」**v1.0.0** を公開しました。KIZUNA Pro プラグインです。
+kintone プラグイン「**添付ファイル Pro for Kintone**」**v1.0.0** を公開しました。KIZUNA Pro プラグインです。
 
 ## 添付ファイルの操作を、1つのプラグインで
 
@@ -31,4 +31,4 @@ kintone プラグイン「**添付ファイル Pro for kintone**」**v1.0.0** �
 
 ご利用には、プレミアム年間サポーターと KIZUNA Pro 拡張パックのご契約が必要です。30日間無料で試せます。
 
-[添付ファイル Pro for kintone のページを見る →](/plugins/file-pro/)
+[添付ファイル Pro for Kintone のページを見る →](/plugins/file-pro/)

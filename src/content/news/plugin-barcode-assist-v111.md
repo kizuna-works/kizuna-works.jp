@@ -12,4 +12,4 @@ ogImage: "/images/barcode-assist-banner.png"
 
 最新版を kintone のシステム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、既存の設定は引き継がれます。
 
-[バーコードアシスト for kintone のページを見る →](/plugins/barcode-assist/)
+[バーコードアシスト for Kintone のページを見る →](/plugins/barcode-assist/)

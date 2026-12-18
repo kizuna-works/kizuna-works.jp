@@ -1,12 +1,12 @@
 ---
-title: "カードボード for kintone v1.1.1 を公開しました（設定できる一覧の案内を改善）"
-description: "カードボード for kintone を v1.1.1 に更新。設定できる一覧が無いときに「表形式」の一覧を案内し、一覧を削除したあとでも新しい一覧を設定できるようにしました。カード表示で上部のお知らせ帯も表示が続きます。"
+title: "カードボード for Kintone v1.1.1 を公開しました（設定できる一覧の案内を改善）"
+description: "カードボード for Kintone を v1.1.1 に更新。設定できる一覧が無いときに「表形式」の一覧を案内し、一覧を削除したあとでも新しい一覧を設定できるようにしました。カード表示で上部のお知らせ帯も表示が続きます。"
 pubDate: 2026-10-07
 category: update
 ogImage: "/images/card-board-banner.png"
 ---
 
-[カードボード for kintone](/plugins/card-board/) を **v1.1.1** に更新しました。ご利用中のお客様からいただいたお問い合わせをもとに、設定画面の案内を見直したものです。
+[カードボード for Kintone](/plugins/card-board/) を **v1.1.1** に更新しました。ご利用中のお客様からいただいたお問い合わせをもとに、設定画面の案内を見直したものです。
 
 ## 今回の変更内容
 
@@ -30,4 +30,4 @@ ogImage: "/images/card-board-banner.png"
 
 製品ページから配布ファイルをダウンロードし、kintone の［システム管理］→［プラグイン］→［読み込む］で上書きしてください。**アプリごとの設定は保持されます。**
 
-[カードボード for kintone の製品ページを見る →](/plugins/card-board/)
+[カードボード for Kintone の製品ページを見る →](/plugins/card-board/)

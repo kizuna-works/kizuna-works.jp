@@ -1,12 +1,12 @@
 ---
-title: "かんたんCSV出力 for kintone を v1.7.0 にアップデートしました（出力できる人を限定）"
-description: "かんたんCSV出力 for kintone を v1.7.0 にアップデートしました。テンプレートごとに出力できる人（ユーザー・組織・グループ）を限定でき、ボタンの色の欄に共通のカラーパレットが付きました。"
+title: "かんたんCSV出力 for Kintone を v1.7.0 にアップデートしました（出力できる人を限定）"
+description: "かんたんCSV出力 for Kintone を v1.7.0 にアップデートしました。テンプレートごとに出力できる人（ユーザー・組織・グループ）を限定でき、ボタンの色の欄に共通のカラーパレットが付きました。"
 pubDate: 2026-10-29T10:20:00+09:00
 category: update
 ogImage: "/images/csv-export-banner.png"
 ---
 
-[かんたんCSV出力 for kintone](/plugins/csv-export/) を **v1.7.0** にアップデートしました。
+[かんたんCSV出力 for Kintone](/plugins/csv-export/) を **v1.7.0** にアップデートしました。
 
 ## テンプレートごとに、出力できる人を限定できるようになりました
 

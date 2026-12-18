@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「ルックアップサジェスト for kintone」を v3.6.0 にアップデートしました"
+title: "プラグイン「ルックアップサジェスト for Kintone」を v3.6.0 にアップデートしました"
 description: "候補の最大表示件数を 1〜500 件まで設定できるようになりました。候補の件数の表示は一覧の下端に固定され、「フィールド名を表示しない」ルックアップでも候補が出ます。"
 pubDate: 2026-11-14T06:10:00+09:00
 category: update
 ogImage: "/images/lookup-suggest-banner.png"
 ---
 
-kintone プラグイン **[ルックアップサジェスト for kintone](/plugins/lookup-suggest/)** を **v3.6.0** にアップデートしました。
+kintone プラグイン **[ルックアップサジェスト for Kintone](/plugins/lookup-suggest/)** を **v3.6.0** にアップデートしました。
 
 ## 最大表示件数を 500 件まで設定できるように改善しました
 
@@ -25,4 +25,4 @@ kintone プラグイン **[ルックアップサジェスト for kintone](/plugi
 
 [製品ページ](/plugins/lookup-suggest/)から最新版（v3.6.0）をダウンロードし、kintone のシステム管理 → プラグインから上書きアップロードしてください。設定はそのまま引き継がれます。
 
-[ルックアップサジェスト for kintone のページを見る →](/plugins/lookup-suggest/)
+[ルックアップサジェスト for Kintone のページを見る →](/plugins/lookup-suggest/)

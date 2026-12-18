@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/quick-search-banner.png"
 ---
 
-kintone プラグイン **[クイックサーチ for kintone](/plugins/quick-search/)** を **v1.4.0** にアップデートしました。
+kintone プラグイン **[クイックサーチ for Kintone](/plugins/quick-search/)** を **v1.4.0** にアップデートしました。
 
 ## 語句をひとまとまりで、完全一致でも検索できます
 
@@ -34,4 +34,4 @@ AND で語を増やしすぎると、kintone の「レコードの絞り込み�
 
 最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。これまでの検索の動きは変わりません。
 
-- 製品ページ：[クイックサーチ for kintone](/plugins/quick-search/)
+- 製品ページ：[クイックサーチ for Kintone](/plugins/quick-search/)

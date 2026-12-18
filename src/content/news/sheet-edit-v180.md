@@ -1,12 +1,12 @@
 ---
-title: "「シート編集 for kintone」を v1.8.0 にアップデートしました"
-description: "シート編集 for kintone を v1.8.0 にアップデート。列の絞り込みが全件に効き、日付の期間・テーブルの列・ログインユーザーでも絞り込めます。左の列の固定にも対応しました。"
+title: "「シート編集 for Kintone」を v1.8.0 にアップデートしました"
+description: "シート編集 for Kintone を v1.8.0 にアップデート。列の絞り込みが全件に効き、日付の期間・テーブルの列・ログインユーザーでも絞り込めます。左の列の固定にも対応しました。"
 pubDate: 2026-11-10T03:35:00+09:00
 category: update
 ogImage: "/images/sheet-edit-banner.png"
 ---
 
-kintone プラグイン「**シート編集 for kintone**」を **v1.8.0** にアップデートしました。
+kintone プラグイン「**シート編集 for Kintone**」を **v1.8.0** にアップデートしました。
 
 ## 一覧の絞り込みを改善しました
 
@@ -23,4 +23,4 @@ kintone プラグイン「**シート編集 for kintone**」を **v1.8.0** に�
 
 最新版は kintone のシステム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグイン ID は変わらないため、保存済みの設定はそのまま引き継がれます。
 
-[シート編集 for kintone の製品ページを見る →](/plugins/sheet-edit/)
+[シート編集 for Kintone の製品ページを見る →](/plugins/sheet-edit/)

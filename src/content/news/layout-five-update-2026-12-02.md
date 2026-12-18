@@ -24,4 +24,4 @@ ogImage: "/images/quick-toc-banner.png"
 
 使っている製品の最新版を製品ページからダウンロードし、kintone のシステム管理 → プラグインから上書きアップロードしてください。既存の設定はそのまま引き継がれます。レイアウト Pro と一緒に使うときは、レイアウト Pro v1.1.0 以上にしてください。
 
-[クイック目次 for kintone の製品ページを見る →](/plugins/quick-toc/)
+[クイック目次 for Kintone の製品ページを見る →](/plugins/quick-toc/)

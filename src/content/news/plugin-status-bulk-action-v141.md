@@ -6,7 +6,7 @@ category: update
 ogImage: /images/status-bulk-action-banner.png
 ---
 
-kintone プラグイン「ステータス一括実行 for kintone」を **v1.4.1** にアップデートしました。
+kintone プラグイン「ステータス一括実行 for Kintone」を **v1.4.1** にアップデートしました。
 
 ## 一覧の「滞留」列がずれないよう改善しました
 
@@ -26,4 +26,4 @@ kintone プラグイン「ステータス一括実行 for kintone」を **v1.4.1
 から上書きアップロードしてください。プラグインIDは変わらないため、**既存の設定はそのまま
 引き継がれます**。
 
-[ステータス一括実行 for kintone のページを見る →](/plugins/status-bulk-action/)
+[ステータス一括実行 for Kintone のページを見る →](/plugins/status-bulk-action/)

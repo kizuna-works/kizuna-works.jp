@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「日付入力アシスト for kintone」を v1.6.0 にアップデートしました"
+title: "プラグイン「日付入力アシスト for Kintone」を v1.6.0 にアップデートしました"
 description: "選んだ日付・日時の欄を、詳細・一覧・印刷の画面で和暦（令和8年11月8日など）で表示できるようになりました。編集・新規の画面では入力欄の下に和暦を添えます。"
 pubDate: 2026-12-12
 category: update
 ogImage: "/images/date-assist-banner.png"
 ---
 
-プラグイン「**日付入力アシスト for kintone**」を v1.6.0 にアップデートしました。
+プラグイン「**日付入力アシスト for Kintone**」を v1.6.0 にアップデートしました。
 
 ## 日付を和暦で表示できるようになりました
 
@@ -19,4 +19,4 @@ ogImage: "/images/date-assist-banner.png"
 
 これまでの設定はそのまま使えます。最新バージョンを kintone のシステム管理 → プラグインから上書きアップロードしてください。
 
-[日付入力アシスト for kintone のページを見る →](/plugins/date-assist/)
+[日付入力アシスト for Kintone のページを見る →](/plugins/date-assist/)

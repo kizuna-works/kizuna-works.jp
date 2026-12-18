@@ -1,12 +1,12 @@
 ---
-title: "ポータル Pro for kintone を v1.1.0 にアップデートしました"
-description: "ポータル Pro for kintone を v1.1.0 にアップデートしました。kintone の一覧をそのまま置ける「一覧の表示」ウィジェットを追加し、スタイルは 20 種になりました。"
+title: "ポータル Pro for Kintone を v1.1.0 にアップデートしました"
+description: "ポータル Pro for Kintone を v1.1.0 にアップデートしました。kintone の一覧をそのまま置ける「一覧の表示」ウィジェットを追加し、スタイルは 20 種になりました。"
 pubDate: 2026-11-19T13:25:00+09:00
 category: update
 ogImage: "/images/portal-pro-banner.png"
 ---
 
-[ポータル Pro for kintone](/plugins/portal-pro/) を **v1.1.0** にアップデートしました。
+[ポータル Pro for Kintone](/plugins/portal-pro/) を **v1.1.0** にアップデートしました。
 
 ## 一覧の表示で、kintone の一覧をポータルにそのまま置けます
 
@@ -41,4 +41,4 @@ ogImage: "/images/portal-pro-banner.png"
 
 最新バージョン（v1.1.0）を製品ページからダウンロードし、kintone のシステム管理 → プラグインから上書きアップロードしてください。そのあと、設定画面でポータル用 JS をダウンロードし直し、kintone システム管理の［JavaScript / CSS でカスタマイズ］に登録し直してください。登録し直すまで、新しい機能はポータルに出ません。保存済みの画面の設定は、そのまま引き継がれます。
 
-[ポータル Pro for kintone のページを見る →](/plugins/portal-pro/)
+[ポータル Pro for Kintone のページを見る →](/plugins/portal-pro/)

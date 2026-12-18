@@ -1,7 +1,7 @@
 import type { PluginEnPage } from '../../plugins-en';
 
 const page: PluginEnPage = {
-  metaTitle: 'Quick Tab for kintone - Free Form Tabs Plugin | KIZUNA Works',
+  metaTitle: 'Quick Tab for Kintone - Free Form Tabs Plugin | KIZUNA Works',
   metaDescription: 'Free kintone plugin that splits long record forms into tabs using space fields as boundaries. All tab, sticky tab bar, conditional tabs and 20 tab styles.',
   definition: 'Quick Tab is a free kintone plugin that splits long record forms into tabs automatically, using space fields as boundaries, so users see one section at a time instead of scrolling through every field.',
   highlights: [

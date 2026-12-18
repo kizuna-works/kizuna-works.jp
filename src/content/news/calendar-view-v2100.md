@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「カレンダービュー for kintone」を v2.10.0 にアップデートしました"
+title: "プラグイン「カレンダービュー for Kintone」を v2.10.0 にアップデートしました"
 description: "表示中のタイムゾーンをツールバーに常に表示し、日本など 19 都市と UTC へその場で切り替えられるようにしました。予定のドラッグ中の自動スクロールなど、見やすさも改善しました。"
 pubDate: 2026-11-11T21:00:00+09:00
 category: update
 ogImage: "/images/calendar-view-banner.png"
 ---
 
-kintone プラグイン **[カレンダービュー for kintone](/plugins/calendar-view/)** を **v2.10.0** にアップデートしました。
+kintone プラグイン **[カレンダービュー for Kintone](/plugins/calendar-view/)** を **v2.10.0** にアップデートしました。
 
 ## 表示中のタイムゾーンを、ツールバーで確認・切り替えできるように改善しました
 
@@ -35,4 +35,4 @@ kintone プラグイン **[カレンダービュー for kintone](/plugins/calend
 
 最新バージョンを kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[カレンダービュー for kintone](/plugins/calendar-view/)
+- 製品ページ：[カレンダービュー for Kintone](/plugins/calendar-view/)

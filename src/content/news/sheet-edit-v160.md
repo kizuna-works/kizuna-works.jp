@@ -1,12 +1,12 @@
 ---
-title: "「シート編集 for kintone」を v1.6.0 にアップデートしました"
-description: "シート編集 for kintone を v1.6.0 にアップデート。フィールドの値が条件に当てはまる行に、色を付けたり、編集できなくしたりできる「条件ルール」を追加しました。"
+title: "「シート編集 for Kintone」を v1.6.0 にアップデートしました"
+description: "シート編集 for Kintone を v1.6.0 にアップデート。フィールドの値が条件に当てはまる行に、色を付けたり、編集できなくしたりできる「条件ルール」を追加しました。"
 pubDate: 2026-11-04T12:00:00+09:00
 category: update
 ogImage: "/images/sheet-edit-banner.png"
 ---
 
-kintone プラグイン「**シート編集 for kintone**」を **v1.6.0** にアップデートしました。
+kintone プラグイン「**シート編集 for Kintone**」を **v1.6.0** にアップデートしました。
 
 **条件に合う行に、色を付けたり編集できなくしたりできます**
 
@@ -24,4 +24,4 @@ kintone プラグイン「**シート編集 for kintone**」を **v1.6.0** に�
 
 最新版は kintone のシステム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグイン ID は変わらないため、保存済みの設定はそのまま引き継がれます。
 
-[シート編集 for kintone の製品ページを見る →](/plugins/sheet-edit/)
+[シート編集 for Kintone の製品ページを見る →](/plugins/sheet-edit/)

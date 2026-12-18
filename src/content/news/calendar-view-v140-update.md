@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「カレンダービュー for kintone」を v1.4.0 にアップデートしました"
+title: "プラグイン「カレンダービュー for Kintone」を v1.4.0 にアップデートしました"
 description: "予定のバーを、上段にタイトル、下段に選んだ項目の2段で表示できるようになりました。行き先と相手先のように、2つの情報をひと目で見分けられます。月・週・日・タイムライン・リスト・スマホ表示に対応しています。"
 pubDate: 2026-10-13T10:00:00+09:00
 category: update
 ogImage: "/images/calendar-view-banner.png"
 ---
 
-kintone プラグイン **[カレンダービュー for kintone](/plugins/calendar-view/)** を **v1.4.0** にアップデートしました。
+kintone プラグイン **[カレンダービュー for Kintone](/plugins/calendar-view/)** を **v1.4.0** にアップデートしました。
 
 ## 予定のバーを、2段で表示できます
 
@@ -29,4 +29,4 @@ kintone プラグイン **[カレンダービュー for kintone](/plugins/calend
 
 最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[カレンダービュー for kintone](/plugins/calendar-view/)
+- 製品ページ：[カレンダービュー for Kintone](/plugins/calendar-view/)

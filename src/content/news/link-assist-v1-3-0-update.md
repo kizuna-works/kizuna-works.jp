@@ -1,12 +1,12 @@
 ---
 title: "リンクアシスト v1.3.0 を公開しました"
-description: "リンクアシスト for kintone を v1.3.0 にアップデート。リンク先のアプリをアプリ名・アプリコード・アプリ ID の一部で検索して選べます。設定をファイルに書き出して別のアプリへ読み込むこともできます。"
+description: "リンクアシスト for Kintone を v1.3.0 にアップデート。リンク先のアプリをアプリ名・アプリコード・アプリ ID の一部で検索して選べます。設定をファイルに書き出して別のアプリへ読み込むこともできます。"
 pubDate: 2026-12-12
 category: update
 ogImage: "/images/link-assist-banner.png"
 ---
 
-kintone プラグイン「**リンクアシスト for kintone**」を **v1.3.0** にアップデートしました。
+kintone プラグイン「**リンクアシスト for Kintone**」を **v1.3.0** にアップデートしました。
 
 ## 今回のアップデート内容
 
@@ -17,4 +17,4 @@ kintone プラグイン「**リンクアシスト for kintone**」を **v1.3.0**
 
 保存済みの設定は、そのまま使えます。最新版（v1.3.0）をダウンロードして、kintone の**システム管理 → プラグイン**から上書きアップロードするだけで適用できます。
 
-[リンクアシスト for kintone の製品ページを見る →](/plugins/link-assist/)
+[リンクアシスト for Kintone の製品ページを見る →](/plugins/link-assist/)

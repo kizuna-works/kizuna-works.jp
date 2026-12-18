@@ -1,12 +1,12 @@
 ---
-title: "シート編集 for kintone を v1.5.0 にアップデート（連番・日付オートフィル＋Excel出力の明細対応）"
+title: "シート編集 for Kintone を v1.5.0 にアップデート（連番・日付オートフィル＋Excel出力の明細対応）"
 description: "同じ列で2セル以上を選んでドラッグすると、連番・日付・A-001形式の続きを自動で埋められるようになりました。Excel出力にサブテーブル明細が出ない問題と、数値の桁区切りが表示されない問題も修正しています。"
 pubDate: 2026-08-19
 category: "update"
 ogImage: "/images/sheet-edit-banner.png"
 ---
 
-kintone プラグイン「シート編集 for kintone」を **v1.5.0** にアップデートしました。
+kintone プラグイン「シート編集 for Kintone」を **v1.5.0** にアップデートしました。
 
 ## 連番・日付オートフィル
 
@@ -29,4 +29,4 @@ kintone プラグイン「シート編集 for kintone」を **v1.5.0** にアッ
 
 最新版をダウンロードして、kintone のシステム管理 → プラグインから上書きアップロードするだけで適用されます。保存済みの設定はそのまま引き継がれます。
 
-[シート編集 for kintone のページを見る →](/plugins/sheet-edit/)
+[シート編集 for Kintone のページを見る →](/plugins/sheet-edit/)

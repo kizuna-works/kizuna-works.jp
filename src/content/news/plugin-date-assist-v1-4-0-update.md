@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「日付入力アシスト for kintone」を v1.4.0 にアップデートしました"
+title: "プラグイン「日付入力アシスト for Kintone」を v1.4.0 にアップデートしました"
 description: "カレンダーの見出しで、年と月をそれぞれプルダウンから選べるようになりました。年をまたぐ日付へ、1回の操作で移れます。"
 pubDate: 2026-11-18
 category: update
 ogImage: "/images/date-assist-banner.png"
 ---
 
-プラグイン「**日付入力アシスト for kintone**」を v1.4.0 にアップデートしました。
+プラグイン「**日付入力アシスト for Kintone**」を v1.4.0 にアップデートしました。
 
 ## カレンダーの年と月を、プルダウンから選べるようになりました
 
@@ -22,4 +22,4 @@ ogImage: "/images/date-assist-banner.png"
 
 設定の追加はなく、これまでの設定はそのまま使えます。最新バージョンを kintone のシステム管理 → プラグインから上書きアップロードしてください。
 
-[日付入力アシスト for kintone のページを見る →](/plugins/date-assist/)
+[日付入力アシスト for Kintone のページを見る →](/plugins/date-assist/)

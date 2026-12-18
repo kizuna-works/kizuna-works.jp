@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/user-autofill-banner.png"
 ---
 
-kintone プラグイン「**ユーザーオートフィル for kintone**」を **v1.2.0** にアップデートしました。今回は決裁欄まわりの改善が2つあります。
+kintone プラグイン「**ユーザーオートフィル for Kintone**」を **v1.2.0** にアップデートしました。今回は決裁欄まわりの改善が2つあります。
 
 ## 承認印を押した稟議書を、そのまま印刷できます
 

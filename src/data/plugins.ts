@@ -1,4 +1,4 @@
-// Single source of truth for kintone plugins.
+// Single source of truth for Kintone plugins.
 // Add a new entry here and the plugins index grid, supporter form, and JSON-LD update automatically.
 
 import type { PluginCategory } from './pluginCategories';
@@ -135,7 +135,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-field-styler',
     pluginId: 'ipchbdojeajjialmgeebicbdnbfecljh',
-    name: 'フィールドスタイラー for kintone',
+    name: 'フィールドスタイラー for Kintone',
     formName: 'フィールドスタイラー for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'field-styler',
@@ -146,7 +146,7 @@ export const plugins: Plugin[] = [
     image: '/images/field-styler-banner.png',
     imageWebp: '/images/field-styler-banner.webp',
     imageAlt:
-      'フィールドスタイラー for kintone バナー — kintoneのフィールドを見やすく、わかりやすく',
+      'フィールドスタイラー for Kintone バナー — kintoneのフィールドを見やすく、わかりやすく',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -162,7 +162,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-conditional-numbering',
     pluginId: 'fjahacomgeimpbmoaophfgmhielmfblp',
-    name: '条件分岐自動採番 for kintone',
+    name: '条件分岐自動採番 for Kintone',
     formName: '条件分岐自動採番 for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'kw-conditional-numbering',
@@ -188,7 +188,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-form-deco',
     pluginId: 'mjilkibkkpekdmdoebgbnailkkphaaeo',
-    name: 'FormDeco for kintone',
+    name: 'FormDeco for Kintone',
     formName: 'FormDeco for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'form-deco',
@@ -213,7 +213,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-lookup-suggest',
     pluginId: 'lepnkidknipkkicliackimcjphfnicaj',
-    name: 'ルックアップサジェスト for kintone',
+    name: 'ルックアップサジェスト for Kintone',
     formName: 'ルックアップサジェスト for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'lookup-suggest',
@@ -239,7 +239,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-quick-search',
     pluginId: 'pijepbcgdjdeaidfoompdabcfnpcapnl',
-    name: 'クイックサーチ for kintone',
+    name: 'クイックサーチ for Kintone',
     formName: 'クイックサーチ for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'quick-search',
@@ -264,7 +264,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-file-icon-marker',
     pluginId: 'klagkokfidjdnmkigkflfimijfjnfhja',
-    name: '添付ファイルアイコン表示 for kintone',
+    name: '添付ファイルアイコン表示 for Kintone',
     formName: '添付ファイルアイコン表示 for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'file-icon-marker',
@@ -289,7 +289,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-quick-side-view',
     pluginId: 'bjbbhhmdogglkcijefmglmkdjmajlglb',
-    name: 'クイックサイドビュー for kintone',
+    name: 'クイックサイドビュー for Kintone',
     formName: 'クイックサイドビュー for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'quick-side-view',
@@ -314,7 +314,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-record-lock',
     pluginId: 'maeelgojcoehjhfflbghhfkfbgkaljmb',
-    name: 'レコードロック for kintone',
+    name: 'レコードロック for Kintone',
     formName: 'レコードロック for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'record-lock',
@@ -340,7 +340,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-field-comment',
     pluginId: 'oenlpfgidpcoicjkfpoehcamkdoijjkc',
-    name: 'フィールドコメント for kintone',
+    name: 'フィールドコメント for Kintone',
     formName: 'フィールドコメント for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'field-comment',
@@ -365,7 +365,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-theme-styler',
     pluginId: 'plgngjmfdelienlgcbmmhblipieglacn',
-    name: 'テーマスタイラー for kintone',
+    name: 'テーマスタイラー for Kintone',
     formName: 'テーマスタイラー for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'theme-styler',
@@ -390,7 +390,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-address-assist',
     pluginId: 'lipbgmdjanokobonljglfahpfgfodcop',
-    name: '住所アシスト for kintone',
+    name: '住所アシスト for Kintone',
     formName: '住所アシスト for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'address-assist',
@@ -400,7 +400,7 @@ export const plugins: Plugin[] = [
       '郵便番号から住所、住所から郵便番号を双方向で自動入力し、Googleマップのプレビューをレコード詳細に埋め込み、住所のワンクリックコピーまで行うプラグイン。請求先・配送先など複数の住所セットやサブテーブルの行ごとの入力にも対応し、入力済みの住所を残す設定もあります。住所から地方や独自のエリアを自動で分類し、一覧からまとめて更新することもできます。',
     image: '/images/address-assist-banner.png',
     imageAlt:
-      '住所アシスト for kintone プラグイン — 郵便番号入力で住所自動入力＋レコード詳細画面に Google マップを直接プレビュー表示',
+      '住所アシスト for Kintone プラグイン — 郵便番号入力で住所自動入力＋レコード詳細画面に Google マップを直接プレビュー表示',
     imageWidth: 1200,
     imageHeight: 675,
     status: 'available',
@@ -416,7 +416,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-quick-history-view',
     pluginId: 'dpafdongccmbjebcdndfhdeeejhhiodg',
-    name: 'クイック履歴ビュー for kintone',
+    name: 'クイック履歴ビュー for Kintone',
     formName: 'クイック履歴ビュー for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'quick-history-view',
@@ -425,7 +425,7 @@ export const plugins: Plugin[] = [
       'レコード保存のたびに、いつ・誰が・どのフィールドを何から何に変えたかを自動で記録し、詳細画面に時系列の表形式で表示するプラグイン。テーブルの行の変更・追加・削除も記録でき、「すべて」「新規登録を除く」「書き換えのみ」で表示を切り替えられます。記録対象のフィールド、1レコードあたりの保存件数の上限、表示の色・サイズも設定できます。',
     image: '/images/quick-history-view-banner.png',
     imageAlt:
-      'クイック履歴ビュー for kintone プラグイン — レコードの変更前後をフィールド単位で自動記録し、詳細画面に時系列テーブルで表示',
+      'クイック履歴ビュー for Kintone プラグイン — レコードの変更前後をフィールド単位で自動記録し、詳細画面に時系列テーブルで表示',
     imageWidth: 1200,
     imageHeight: 675,
     status: 'available',
@@ -441,7 +441,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-related-record-popup',
     pluginId: 'dailocfmjmnjmobgchjpefnjeaalkmdh',
-    name: '関連レコードポップアップ表示 for kintone',
+    name: '関連レコードポップアップ表示 for Kintone',
     formName: '関連レコードポップアップ表示 for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'related-record-popup',
@@ -450,7 +450,7 @@ export const plugins: Plugin[] = [
       '一覧画面の各行に置いたアイコンにホバーするだけで、関連レコード一覧をポップアップ表示するプラグイン。詳細画面へ遷移せず関連情報をその場で確認でき、複数の関連一覧はタブで切り替え、件数が多い場合は自動でページネーションされます。',
     image: '/images/related-record-popup-banner.png',
     imageAlt:
-      '関連レコードポップアップ表示 for kintone プラグイン — 一覧画面のアイコンにホバーすると関連レコード一覧をポップアップ表示',
+      '関連レコードポップアップ表示 for Kintone プラグイン — 一覧画面のアイコンにホバーすると関連レコード一覧をポップアップ表示',
     imageWidth: 1200,
     imageHeight: 675,
     status: 'available',
@@ -466,7 +466,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-summary-bar',
     pluginId: 'hinppcebblkimejognfkibmkgpgnfkdc',
-    name: '集計サマリーバー for kintone',
+    name: '集計サマリーバー for Kintone',
     formName: '集計サマリーバー for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'summary-bar',
@@ -476,7 +476,7 @@ export const plugins: Plugin[] = [
       '一覧画面のヘッダーに、合計・平均・最大・最小・件数の集計カードを並べて表示するプラグイン。絞り込みに連動して即時に再集計し、勤務時間などの時間も「〇時間〇分」で集計できます。カードごとの条件集計では、「本日以前」「本日より後」のように開いた日を基準に絞り込めるほか、「が空」「が空でない」も条件にできます。集計値の小数桁と丸め方（四捨五入・切り捨て・切り上げ）もカードごとに選べます。集計値による条件付きの色分けにも対応。カードごとの配色の上書きには、マイカラーが使えます。',
     image: '/images/summary-bar-banner.png',
     imageAlt:
-      '集計サマリーバー for kintone プラグイン — レコード一覧のヘッダーに合計・平均・件数などの集計カードを並べて表示',
+      '集計サマリーバー for Kintone プラグイン — レコード一覧のヘッダーに合計・平均・件数などの集計カードを並べて表示',
     imageWidth: 1200,
     imageHeight: 675,
     status: 'available',
@@ -492,7 +492,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-csv-export',
     pluginId: 'gpaobgkbgmcminhdgobmkbagigjaniac',
-    name: 'かんたんCSV出力 for kintone',
+    name: 'かんたんCSV出力 for Kintone',
     formName: 'かんたんCSV出力 for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'csv-export',
@@ -501,7 +501,7 @@ export const plugins: Plugin[] = [
       '絞り込み結果を用途別テンプレート（列・ヘッダー名・文字コード・条件）でワンクリックCSV出力。一覧で並べ替えた順や指定した項目順で出せ、関連レコード一覧の内容・明細の行展開・最大500列に対応。テンプレートごとに出力できる人を限定でき、日付・日時をExcelで桁を保って出すこともできます。Shift-JIS/UTF-8で文字化けも防止。',
     image: '/images/csv-export-banner.png',
     imageAlt:
-      'かんたんCSV出力 for kintone プラグイン — レコード一覧の絞り込み結果を用途別テンプレートでワンクリックCSV出力',
+      'かんたんCSV出力 for Kintone プラグイン — レコード一覧の絞り込み結果を用途別テンプレートでワンクリックCSV出力',
     imageWidth: 1200,
     imageHeight: 675,
     status: 'available',
@@ -518,7 +518,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-quick-tab',
     pluginId: 'igbhhoaagcgmedbjefcofckpgdgdjiac',
-    name: 'クイックタブ for kintone',
+    name: 'クイックタブ for Kintone',
     formName: 'クイックタブ for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'quick-tab',
@@ -527,7 +527,7 @@ export const plugins: Plugin[] = [
       '項目数の多いレコードの詳細・作成・編集画面を、フォーム上のスペース要素を境界にしてタブへ自動分割するプラグイン。フィールドの手動割当は不要で、全項目を見る「すべて」タブ、必須エラー時のタブ自動追従、タブバーの固定、どのタブでも常に表示するフッター、編集・保存のあとも開いていたタブを維持する設定、フィールドの値に応じてタブを隠す条件、タブごとの閲覧できるユーザーの指定、ユーザーごとの初期表示タブ、複数のタブを1つにまとめて表示するまとめたタブにも対応します。見出し用のスペースが無くても、最初のタブのすぐ上にタブを出せます。分割ビュー・アコーディオンタブ・クイック目次と同じ画面で併用できます。',
     image: '/images/quick-tab-banner.png',
     imageAlt:
-      'クイックタブ for kintone プラグイン — レコード画面のフィールドをスペース要素を境界にタブへ自動分割して整理',
+      'クイックタブ for Kintone プラグイン — レコード画面のフィールドをスペース要素を境界にタブへ自動分割して整理',
     imageWidth: 1200,
     imageHeight: 675,
     status: 'available',
@@ -543,7 +543,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-file-preview',
     pluginId: 'bdlbnngfgnimdkemgabmlnngplbcegoa',
-    name: '添付ファイルプレビュー for kintone',
+    name: '添付ファイルプレビュー for Kintone',
     formName: '添付ファイルプレビュー for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'file-preview',
@@ -553,7 +553,7 @@ export const plugins: Plugin[] = [
       '添付された画像・PDF・Excel・Word・PowerPoint・テキストを、ダウンロードや画面遷移なしで、その場のフルスクリーンモーダルでプレビューするプラグイン。サブテーブル内（一覧で「表示する」を押して展開したテーブルも含む）や関連レコード一覧に表示した参照先アプリの添付にも対応し、同じ欄の複数ファイルを連続で閲覧できます。PDF・画像はその場で印刷でき、拡大・縮小もできます。PDF はプレビューのまま中の語を検索でき、リンクを押したり、文字や段落（トリプルクリック）を選んでコピーしたりもできます。見ているファイル・ページ・検索語、PDF では選んだ文字の箇所を指す「この箇所のリンク」を、詳細画面・一覧画面のプレビューからコピーして共有でき、リンクを開くとその箇所でプレビューが開きます。PDF・画像・テキストは別タブでも開け、ファイル名をクリックしたときの開き方（プレビューかブラウザの別タブ）も選べます。パスワード付きのPDF・Excel・Wordもブラウザ内で復号して表示できます。',
     image: '/images/file-preview-banner.png',
     imageAlt:
-      '添付ファイルプレビュー for kintone プラグイン — 添付ファイル名のクリックで画像・PDF・Excel・Word・テキストを全画面モーダルでプレビュー',
+      '添付ファイルプレビュー for Kintone プラグイン — 添付ファイル名のクリックで画像・PDF・Excel・Word・テキストを全画面モーダルでプレビュー',
     imageWidth: 1200,
     imageHeight: 675,
     status: 'available',
@@ -568,7 +568,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-quick-toc',
     pluginId: 'geilcniligalcmgbobkjebffkdgjcjmh',
-    name: 'クイック目次 for kintone',
+    name: 'クイック目次 for Kintone',
     formName: 'クイック目次 for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'quick-toc',
@@ -577,7 +577,7 @@ export const plugins: Plugin[] = [
       'レコードの詳細・編集・新規作成画面の左側に、セクション単位の目次サイドメニューを常時表示するプラグイン。項目クリックで該当セクションへ移動でき、その目次のエリアだけを表示することもできます。ステータスや値の条件で目次を出し分け、スペースパーツの見出し、ステータスの色分けバッジ、ヘッダー追従にも対応します。クイックタブ・アコーディオンタブと併用すると、別のタブや閉じた区画の項目も、押すだけで開いて移動します。分割ビューの左右の枠の中でも使え、クイックタブ・アコーディオンタブとも同じ画面で併用できます。',
     image: '/images/quick-toc-banner.png',
     imageAlt:
-      'クイック目次 for kintone プラグイン — レコード画面の左側にセクション目次を常時表示し、項目クリックで該当セクションへジャンプ',
+      'クイック目次 for Kintone プラグイン — レコード画面の左側にセクション目次を常時表示し、項目クリックで該当セクションへジャンプ',
     imageWidth: 1200,
     imageHeight: 675,
     status: 'available',
@@ -593,7 +593,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-list-styler',
     pluginId: 'mlcnodejgponlkpfmmgpkfiagpkfhgij',
-    name: '一覧スタイラー for kintone',
+    name: '一覧スタイラー for Kintone',
     formName: '一覧スタイラー for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'list-styler',
@@ -602,7 +602,7 @@ export const plugins: Plugin[] = [
       'テーブル（サブテーブル）の明細を一覧の行としてまとめて表示できるプラグイン。左端のキー列（0〜3列）または選んだ列（最大3列）を固定でき、ゼブラ・行番号・行ホバーにも対応。日付・日時のTODAY・今月／先月／来月や選択肢・空欄の有無の条件で行を色分けでき、明細以外の列の縦結合にも対応。色はカラーコードでも指定できます。',
     image: '/images/list-styler-banner.png',
     imageAlt:
-      '一覧スタイラー for kintone プラグイン — 横長のレコード一覧で左端の列を固定し、ゼブラ・行番号・条件付き行色分けで見やすく整える',
+      '一覧スタイラー for Kintone プラグイン — 横長のレコード一覧で左端の列を固定し、ゼブラ・行番号・条件付き行色分けで見やすく整える',
     imageWidth: 1200,
     imageHeight: 675,
     status: 'available',
@@ -619,7 +619,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-input-assist',
     pluginId: 'gpchcdgbjjbonekcognaeieeabfndeon',
-    name: '入力アシスト for kintone',
+    name: '入力アシスト for Kintone',
     formName: '入力アシスト for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'input-assist',
@@ -629,7 +629,7 @@ export const plugins: Plugin[] = [
       '過去に入力した値やほかのアプリの値を候補表示して選ぶだけで入力できるプラグイン。貼り付けた値や手入力した値の表記ゆれは、フィールドごとの辞書で自動的にそろえます（先頭だけ・末尾だけなど置き換える位置や、辞書を使う条件も指定可）。狭い入力欄は大きなダイアログで開いて全文を見ながら書けます。いずれもサブテーブル内に対応。入力順を色で誘導するガイド、未入力チェック（項目ごとにステータスで絞り込み可・フィールドの値に応じて対象を切り替えるパターンも可・非表示にした項目は自動で対象外・追加画面ではラジオボタンなど初期値のある選択欄を選ぶまで未入力として扱う）も備えます。重複チェックは、入力中の確認に加え、請求日・取引先・金額のように複数のフィールドの値がすべて同じレコードを、保存時に確認できます（取引先ごとなど条件つき・保存させない設定も可）。',
     image: '/images/input-assist-banner.png',
     imageAlt:
-      '入力アシスト for kintone プラグイン — 過去の入力値やほかのアプリの値を候補表示して入力でき、入力順ガイド・未入力チェック・入力中の重複チェックで入力の手間とミスを防ぐ',
+      '入力アシスト for Kintone プラグイン — 過去の入力値やほかのアプリの値を候補表示して入力でき、入力順ガイド・未入力チェック・入力中の重複チェックで入力の手間とミスを防ぐ',
     imageWidth: 1200,
     imageHeight: 675,
     status: 'available',
@@ -644,7 +644,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-conditional-form',
     pluginId: 'njedbadpjojklmcimokndljdeilbpepg',
-    name: '条件分岐フォーム for kintone',
+    name: '条件分岐フォーム for Kintone',
     formName: '条件分岐フォーム for kintone',
     subtitle: 'kintone プラグイン',
     multilingual: true,
@@ -654,7 +654,7 @@ export const plugins: Plugin[] = [
       '区分・ステータス・入力値や対象ユーザーの条件で、フィールドの表示/非表示・必須化・読み取り専用・自動入力・選択肢の絞り込みを切り替え。説明のラベルや罫線も一緒に出し分けでき、隠した項目は印刷画面でも隠せます。値のコピーはコピー元の変更に追従可能。ルールごとの停止や、適用しない対象外ユーザーの指定もできます。計算フィールドを条件にしたルールも入力中に反応します。グループの開閉や入力形式のチェック（半角数字のみ・文字数・正規表現など）もでき、条件を作らず常に適用することも可能。表示／非表示・必須化・入力形式のチェックはテーブル内の項目も対象にでき、必須にする行も選べます。保存・承認・削除の前に止める・確認もでき、モバイル対応。',
     image: '/images/conditional-form-banner.png',
     imageAlt:
-      '条件分岐フォーム for kintone プラグイン — 区分・ステータス・入力値の条件でフィールドを表示/非表示・必須化・読み取り専用・自動入力・選択肢の絞り込みに切り替える動的フォーム制御',
+      '条件分岐フォーム for Kintone プラグイン — 区分・ステータス・入力値の条件でフィールドを表示/非表示・必須化・読み取り専用・自動入力・選択肢の絞り込みに切り替える動的フォーム制御',
     imageWidth: 1200,
     imageHeight: 675,
     status: 'available',
@@ -669,7 +669,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-sheet-edit',
     pluginId: 'knamdadkimkldneeklpabmlgeehmgpde',
-    name: 'シート編集 for kintone',
+    name: 'シート編集 for Kintone',
     formName: 'シート編集 for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'sheet-edit',
@@ -679,7 +679,7 @@ export const plugins: Plugin[] = [
       '一覧（カスタマイズビュー）を表計算風グリッドに置き換え、表示中フィールドをその場で直接編集・保存できます。サブテーブル（明細）の行展開・行ごとの編集にも対応。コピペ・範囲一括編集・連番オートフィル・競合検知、条件に合う行の色付け・編集不可（日付は今月／先月／来月も指定可）、列の絞り込みは全件が対象（日付の期間・テーブルの列・ログインユーザー・作業者）、左の列の固定、列ごとの幅と折り返し、2つ目のテーブルの表示、Excel出力まで一覧上で完結。',
     image: '/images/sheet-edit-banner.png',
     imageAlt:
-      'シート編集 for kintone プラグイン — レコード一覧（カスタマイズビュー）を表計算風グリッドに置き換え、表示中フィールドをその場で直接編集・保存できる',
+      'シート編集 for Kintone プラグイン — レコード一覧（カスタマイズビュー）を表計算風グリッドに置き換え、表示中フィールドをその場で直接編集・保存できる',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -695,7 +695,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-sticky-board',
     pluginId: 'cmbgkloakciopfbbgnbelnkcphhbibbb',
-    name: '付箋ボード for kintone',
+    name: '付箋ボード for Kintone',
     formName: '付箋ボード for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'sticky-board',
@@ -704,7 +704,7 @@ export const plugins: Plugin[] = [
       '付箋に宛先を指定すると、宛先の人の［確認しました］が貼った人に届き、付箋の中で返信し合えるプラグイン（コメントは残りません）。アクションなどで作ったレコードへ、元のレコードの付箋を返信ごと引き継げます（引き継いだあとの元の付箋は、残す・引き継ぎ済みにする・削除するから選べます）。宛先は組織・グループからまとめて追加でき、［並べて表示］でカテゴリごとの列に日付順・期限順で読めます。付箋には期限を付けて期限切れを赤で表示し、件数バーに「うち期限切れ」を出して期限順に並べられます。邪魔な付箋は最小化して、画面の下のトレイにカテゴリの色ごとにまとめられます。未対応のまま日数がたった付箋は、画面と件数から外せます。レコード詳細にカテゴリ付きの付箋メモを自由な位置で貼り、貼った場所にピンを残して線で結びます。一覧の上部でカテゴリ別の未対応件数、一覧の行に付箋マークと件数を表示。付箋から対象レコードへジャンプやその場で対応済みにでき、通知やコメントでは埋もれる申し送りを見える化します。KIZUNAブリッジと組み合わせると、付箋を貼った・確認しました・対応済みにしたことを、保管アプリのチャット通知で Slack・Teams・Google Chat・LINE WORKS・Chatwork へ送れます。',
     image: '/images/sticky-board-banner.png',
     imageAlt:
-      '付箋ボード for kintone プラグイン — レコード詳細にカテゴリ付き付箋を自由配置し、一覧上部でカテゴリ別の未対応件数を集計表示',
+      '付箋ボード for Kintone プラグイン — レコード詳細にカテゴリ付き付箋を自由配置し、一覧上部でカテゴリ別の未対応件数を集計表示',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -721,7 +721,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-mail-assist',
     pluginId: 'fkdedmcmckedbglcibhckofcmkfgjfnn',
-    name: 'メールアシスト for kintone',
+    name: 'メールアシスト for Kintone',
     formName: 'メールアシスト for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'mail-assist',
@@ -730,7 +730,7 @@ export const plugins: Plugin[] = [
       'レコード値を差し込んで件名・本文・宛先を組み立て、ワンクリックでメーラーを起動するプラグイン。宛先は複数のフィールドを指定可、テンプレートはほかのアプリから取り込めます。下書きファイル方式なら表つきの本文と添付も。差し込む数値・日時はフィールドの設定どおりに表示でき、サブテーブルの値も差し込めます。BCC一斉にも対応。',
     image: '/images/mail-assist-banner.png',
     imageAlt:
-      'メールアシスト for kintone プラグイン — レコードの値を差し込んで件名・本文・宛先を組み立て、ワンクリックでメーラーを起動。詳細から個別に、一覧から BCC 一斉に送信',
+      'メールアシスト for Kintone プラグイン — レコードの値を差し込んで件名・本文・宛先を組み立て、ワンクリックでメーラーを起動。詳細から個別に、一覧から BCC 一斉に送信',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -746,7 +746,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-comment-control',
     pluginId: 'lhgfciapegnoldcgglceadhllljckbmp',
-    name: 'コメントコントロール for kintone',
+    name: 'コメントコントロール for Kintone',
     formName: 'コメントコントロール for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'comment-control',
@@ -755,7 +755,7 @@ export const plugins: Plugin[] = [
       'レコード詳細・編集でコメント／変更履歴サイドバーを閉じた状態で開いて画面を広く使い、一覧では各レコードのコメント件数を色分けバッジで表示するプラグイン。バッジのホバーでコメントを全文プレビュー（ページ送り対応）でき、自分宛メンションの強調表示も任意で有効にできます。',
     image: '/images/comment-control-banner.png',
     imageAlt:
-      'コメントコントロール for kintone プラグイン — 詳細・編集でコメントサイドバーを閉じて開き、一覧ではコメント件数バッジを色分け。自分宛メンションを強調し、ホバーでコメントを全文プレビュー',
+      'コメントコントロール for Kintone プラグイン — 詳細・編集でコメントサイドバーを閉じて開き、一覧ではコメント件数バッジを色分け。自分宛メンションを強調し、ホバーでコメントを全文プレビュー',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -771,7 +771,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-user-autofill',
     pluginId: 'hbehnimgcahjolboiddemedifnkhmnla',
-    name: 'ユーザーオートフィル for kintone',
+    name: 'ユーザーオートフィル for Kintone',
     formName: 'ユーザーオートフィル for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'user-autofill',
@@ -781,7 +781,7 @@ export const plugins: Plugin[] = [
       'ユーザー選択で選んだ人の組織・役職・メール・社員番号などを対応フィールドへ自動転記（テーブルの行ごとの転記にも対応）。プロフィールカードや承認欄の捺印をスペースに表示し、印刷・PDFにも出力。担当者本人が押すまで印を出さない本人捺印にも対応。印刷でも色を保ち、カラーパレットと日本語・英語・中国語（簡体字）の表示に対応。',
     image: '/images/user-autofill-banner.png',
     imageAlt:
-      'ユーザーオートフィル for kintone プラグイン — ユーザー選択で選んだ人の組織・役職・社員番号などを自動転記し、プロフィールカードや承認欄の捺印として表示',
+      'ユーザーオートフィル for Kintone プラグイン — ユーザー選択で選んだ人の組織・役職・社員番号などを自動転記し、プロフィールカードや承認欄の捺印として表示',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -796,7 +796,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-bulk-update',
     pluginId: 'fbinihdnlbcjllmcpbbgapompicbjenc',
-    name: 'かんたん一括更新 for kintone',
+    name: 'かんたん一括更新 for Kintone',
     formName: 'かんたん一括更新 for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'bulk-update',
@@ -807,7 +807,7 @@ export const plugins: Plugin[] = [
       '標準のレコード一覧で絞り込んだ結果に、フィールドを1つ選んで値を一括更新・一括クリアできるプラグイン。数値は加算・減算にも対応し、クイックサーチ等の絞り込みに連動。実行直後のUndoに加え、変更前後を保管アプリに記録して設定画面の履歴からいつでも元に戻せます。更新するフィールドを設定画面で1つに絞り、選び間違いも防げます。',
     image: '/images/bulk-update-banner.png',
     imageAlt:
-      'かんたん一括更新 for kintone プラグイン — 標準のレコード一覧で絞り込んだ結果にフィールドを1つ選んで値を一括更新・一括クリア。数値は加算・減算、実行直後のUndoと履歴からの復元に対応',
+      'かんたん一括更新 for Kintone プラグイン — 標準のレコード一覧で絞り込んだ結果にフィールドを1つ選んで値を一括更新・一括クリア。数値は加算・減算、実行直後のUndoと履歴からの復元に対応',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -823,7 +823,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-excel-paste',
     pluginId: 'ceoonbcoilajpkghgpimcjhfdpljldbg',
-    name: 'エクセル一括貼り付け for kintone',
+    name: 'エクセル一括貼り付け for Kintone',
     formName: 'エクセル一括貼り付け for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'excel-paste',
@@ -834,7 +834,7 @@ export const plugins: Plugin[] = [
       'Excel等の表を貼り付けるだけで一括入力できるプラグイン。サブテーブルへ複数行、一覧から複数レコードを一括作成。¥1,234・1,234円・▲などの金額表示もそのまま数値に。プレビューで取り込む値を確認でき、見出し行は自動マッピング。取り込まない列にはフィールドの初期値が入ります。',
     image: '/images/excel-paste-banner.png',
     imageAlt:
-      'エクセル一括貼り付け for kintone プラグイン — Excelの表データを貼り付けてサブテーブルへ複数行、一覧から複数レコードを一括入力。プレビューで列とフィールドを対応、見出し行は自動マッピング',
+      'エクセル一括貼り付け for Kintone プラグイン — Excelの表データを貼り付けてサブテーブルへ複数行、一覧から複数レコードを一括入力。プレビューで列とフィールドを対応、見出し行は自動マッピング',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -849,7 +849,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-ambiguous-match',
     pluginId: 'cibfmffpmecmpcfhijdcbngejhgohgfn',
-    name: 'あいまい照合 for kintone',
+    name: 'あいまい照合 for Kintone',
     formName: 'あいまい照合 for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'ambiguous-match',
@@ -858,7 +858,7 @@ export const plugins: Plugin[] = [
       '会社名・顧客名の入力中に、表記ゆれ（株式会社⇔（株）⇔㈱・全角半角・旧字体など）を吸収して似た既存レコードをその場でフローティング表示するプラグイン。標準の「値の重複を禁止する」（完全一致）では気づけない二重登録を保存前に確認でき、参照項目の併記・候補クリックで別タブ表示にも対応。',
     image: '/images/ambiguous-match-banner.png',
     imageAlt:
-      'あいまい照合 for kintone プラグイン — 会社名の入力中に表記ゆれ（株式会社⇔（株）⇔㈱等）を吸収して類似する既存レコードをフィールド直下に表示し、二重登録を保存前に防ぐ',
+      'あいまい照合 for Kintone プラグイン — 会社名の入力中に表記ゆれ（株式会社⇔（株）⇔㈱等）を吸収して類似する既存レコードをフィールド直下に表示し、二重登録を保存前に防ぐ',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -874,7 +874,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-status-bulk-action',
     pluginId: 'blbeilamoocikkaogkjkmiodgbfejooh',
-    name: 'ステータス一括実行 for kintone',
+    name: 'ステータス一括実行 for Kintone',
     formName: 'ステータス一括実行 for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'status-bulk-action',
@@ -885,7 +885,7 @@ export const plugins: Plugin[] = [
       'プロセス管理のステータス・作業者を、標準のレコード一覧からまとめて一括実行できるプラグイン。対象を現在ステータスごとにグループ分けしてアクションを選ぶだけで、まとめて次に進められます。次の作業者は遷移先の設定（選択／全員／作成者／フィールド指定など）に応じて自動判定。独自条件（勤務時間 ≧ 8:30 のような時間の条件も可）を満たさないレコードは事前に除外し、現在ステータスの滞留日数も一覧に色で可視化（日付型の起算フィールドや、作業者だけが編集できるアプリでも記録）。モバイルでも実行できます。ボタンを出す一覧も選べます。表示は日本語・英語・中国語（簡体字）に対応します。',
     image: '/images/status-bulk-action-banner.png',
     imageAlt:
-      'ステータス一括実行 for kintone プラグイン — プロセス管理のステータス・作業者を標準のレコード一覧からまとめて一括実行。現在ステータスごとにグループ分けしてアクション選択、次の作業者は自動判定、滞留日数を色で可視化',
+      'ステータス一括実行 for Kintone プラグイン — プロセス管理のステータス・作業者を標準のレコード一覧からまとめて一括実行。現在ステータスごとにグループ分けしてアクション選択、次の作業者は自動判定、滞留日数を色で可視化',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -900,7 +900,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-accordion-tab',
     pluginId: 'edjjkigdcdchnodnfpepngiacodgpkea',
-    name: 'アコーディオンタブ for kintone',
+    name: 'アコーディオンタブ for Kintone',
     formName: 'アコーディオンタブ for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'accordion-tab',
@@ -909,7 +909,7 @@ export const plugins: Plugin[] = [
       'レコードの長いフォームを、スペース要素を見出しに自動でセクション分割してアコーディオン開閉。既定で折りたたみ必要な節だけ開いて入力。未入力・入力状況バッジ、スティッキー見出しに加え、セクションごとに開閉するフィールドを選ぶ設定、閲覧制限（ユーザー・組織・グループ）・パスワード表示制御にも対応。分割ビュー・クイックタブ・クイック目次と同じ画面で併用できます。',
     image: '/images/accordion-tab-banner.png',
     imageAlt:
-      'アコーディオンタブ for kintone プラグイン — 長いレコードフォームをスペース要素を見出しに自動セクション分割してアコーディオン開閉。既定で折りたたみ、必要な節だけ開いて入力。未入力・入力状況バッジ、スティッキー見出し、スライド開閉に対応',
+      'アコーディオンタブ for Kintone プラグイン — 長いレコードフォームをスペース要素を見出しに自動セクション分割してアコーディオン開閉。既定で折りたたみ、必要な節だけ開いて入力。未入力・入力状況バッジ、スティッキー見出し、スライド開閉に対応',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -926,7 +926,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-elapsed-assist',
     pluginId: 'bdgmcdbdcnapokflohnhnkonchflogam',
-    name: '経過計算アシスト for kintone',
+    name: '経過計算アシスト for Kintone',
     formName: '経過計算アシスト for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'elapsed-assist',
@@ -936,7 +936,7 @@ export const plugins: Plugin[] = [
       '開始（日付・日時・時刻）を入れると終了へ「開始＋N（分／時間／日）」や「N か月後の末日」を自動で入れる時間加算に対応（テーブルの行ごとにも対応）。基準日フィールドから経過日数・経過年数・年齢・残日数・在籍期間（◯年◯ヶ月・英語や中国語の表記にも対応）など9パターンも自動計算し、一覧・詳細を開くたびに「今日」時点の値を再計算して表示、保存時には実フィールドへ書き込むので並び替え・絞り込み・集計にも使えます。',
     image: '/images/elapsed-assist-banner.png',
     imageAlt:
-      '経過計算アシスト for kintone プラグイン — 基準日フィールドから経過日数・年齢・在籍期間などを自動計算し、一覧・詳細を開くたびに今日時点の値を表示、保存時に実フィールドへ書き込む',
+      '経過計算アシスト for Kintone プラグイン — 基準日フィールドから経過日数・年齢・在籍期間などを自動計算し、一覧・詳細を開くたびに今日時点の値を表示、保存時に実フィールドへ書き込む',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -952,7 +952,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-reuse-control',
     pluginId: 'kkceikbkapbhdldeeabdnjejenelmdig',
-    name: 'レコード再利用コントロール for kintone',
+    name: 'レコード再利用コントロール for Kintone',
     formName: 'レコード再利用コントロール for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'reuse-control',
@@ -962,7 +962,7 @@ export const plugins: Plugin[] = [
     image: '/images/reuse-control-banner.png',
     imageWebp: '/images/reuse-control-banner.webp',
     imageAlt:
-      'レコード再利用コントロール for kintone プラグイン — 再利用時に「残す」項目だけを引き継ぎ、それ以外を自動で空欄化。フィールド単位・サブテーブルの列単位で選べる',
+      'レコード再利用コントロール for Kintone プラグイン — 再利用時に「残す」項目だけを引き継ぎ、それ以外を自動で空欄化。フィールド単位・サブテーブルの列単位で選べる',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -978,7 +978,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-record-recovery',
     pluginId: 'lmlcjppmjnjmedhohmldoaffiknahokl',
-    name: '削除レコード復元 for kintone',
+    name: '削除レコード復元 for Kintone',
     formName: '削除レコード復元 for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'record-recovery',
@@ -988,7 +988,7 @@ export const plugins: Plugin[] = [
     image: '/images/record-recovery-banner.png',
     imageWebp: '/images/record-recovery-banner.webp',
     imageAlt:
-      '削除レコード復元 for kintone プラグイン — 削除の直前に内容と添付ファイルを保管アプリへ自動バックアップし、一覧画面や設定画面の履歴からワンクリックで復元できる',
+      '削除レコード復元 for Kintone プラグイン — 削除の直前に内容と添付ファイルを保管アプリへ自動バックアップし、一覧画面や設定画面の履歴からワンクリックで復元できる',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1005,7 +1005,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-read-check',
     pluginId: 'khnleckinnefnkeadfpdncnnahpdapkn',
-    name: '既読チェック for kintone',
+    name: '既読チェック for Kintone',
     formName: '既読チェック for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'read-check',
@@ -1016,7 +1016,7 @@ export const plugins: Plugin[] = [
     image: '/images/read-check-banner.png',
     imageWebp: '/images/read-check-banner.webp',
     imageAlt:
-      '既読チェック for kintone プラグイン — レコード詳細画面を開いた人を自動で既読記録し、右サイドバーの「既読」タブから誰が・いつ・何回読んだかを一覧表示できる',
+      '既読チェック for Kintone プラグイン — レコード詳細画面を開いた人を自動で既読記録し、右サイドバーの「既読」タブから誰が・いつ・何回読んだかを一覧表示できる',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1032,7 +1032,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-text-join',
     pluginId: 'kepofamplmoaicbelfanckelbdbobeck',
-    name: '文字列結合 for kintone',
+    name: '文字列結合 for Kintone',
     formName: '文字列結合 for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'text-join',
@@ -1043,7 +1043,7 @@ export const plugins: Plugin[] = [
       '計算フィールドでは扱えないドロップダウン・ユーザー選択・日付なども含めて、複数フィールドの値を書式を整えたうえで1つの文字列フィールドへ自動入力するプラグイン。テーブル明細を1行にまとめる集約結合、条件によるルールの使い分け、結合結果の重複チェック、既存レコードへの一括反映、出力先の値をコピーするボタンにも対応します。日付は年だけ・月だけの書式でも結合できます。',
     image: '/images/text-join-banner.png',
     imageAlt:
-      '文字列結合 for kintone プラグイン — ドロップダウン・ユーザー選択・日付なども含めた複数フィールドの値を書式を整えて1つの文字列フィールドへ自動入力し、テーブル明細の集約や重複チェックにも対応する',
+      '文字列結合 for Kintone プラグイン — ドロップダウン・ユーザー選択・日付なども含めた複数フィールドの値を書式を整えて1つの文字列フィールドへ自動入力し、テーブル明細の集約や重複チェックにも対応する',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1059,7 +1059,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-view-control',
     pluginId: 'jdmigbhjdejldnieeagmdeibjkamkjfe',
-    name: '一覧コントロール for kintone',
+    name: '一覧コントロール for Kintone',
     formName: '一覧コントロール for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'view-control',
@@ -1068,7 +1068,7 @@ export const plugins: Plugin[] = [
       'レコード一覧・グラフの表示／非表示を、ユーザー・組織・グループ単位で出し分けるプラグイン。増えすぎた一覧切替から関係のない一覧を隠し、対象者ごとに「最初に開く」一覧も指定できます。直リンクのガード、マトリクスプレビュー、モバイル対応。',
     image: '/images/view-control-banner.png',
     imageAlt:
-      '一覧コントロール for kintone プラグイン — レコード一覧とグラフの表示／非表示をユーザー・組織・グループ単位で出し分け、対象者ごとに最初に開く一覧も指定できる',
+      '一覧コントロール for Kintone プラグイン — レコード一覧とグラフの表示／非表示をユーザー・組織・グループ単位で出し分け、対象者ごとに最初に開く一覧も指定できる',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1085,7 +1085,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-table-assist',
     pluginId: 'mjjohecgmgfgnhbmflhilolnhfjnimbk',
-    name: 'テーブルアシスト for kintone',
+    name: 'テーブルアシスト for Kintone',
     formName: 'テーブルアシスト for kintone',
     slug: 'table-assist',
     multilingual: true,
@@ -1095,7 +1095,7 @@ export const plugins: Plugin[] = [
       'テーブルの行をドラッグ&ドロップと↑↓ボタンで並べ替え、値ごと複製、選んだ行をまとめて移動・削除できるプラグイン。さらにチェックを入れた行だけを合計・平均・件数・最大・最小で集計して数値フィールドへ自動入力します（作業時間などは〇時間〇分で集計）。行の「＋」で押した行の真上に追加（行の左にも「＋」を出せます）、一度に表示する行数を絞る折りたたみとページ送り、選択肢・年月のボタンで合う行だけを表示して表示中の行の合計も確かめる絞り込み表示、列見出しソート・ヘッダー固定・既存レコードへの一括反映にも対応。行番号は表示のほか、テーブル内のフィールドへ行の並びどおりに保存でき、テーブルを非表示にしたときは集計カードも隠せます。日本語・英語・中国語（簡体字）対応。',
     image: '/images/table-assist-banner.png',
     imageAlt:
-      'テーブルアシスト for kintone プラグイン — テーブルの行を並べ替え・複製・一括操作できるようにし、チェックを入れた行だけを集計して数値フィールドへ自動入力する',
+      'テーブルアシスト for Kintone プラグイン — テーブルの行を並べ替え・複製・一括操作できるようにし、チェックを入れた行だけを集計して数値フィールドへ自動入力する',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1110,7 +1110,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-file-export',
     pluginId: 'ldngaocacpegobfboelbbpijfplidolf',
-    name: '添付ファイル出力 for kintone',
+    name: '添付ファイル出力 for Kintone',
     formName: '添付ファイル出力 for kintone',
     slug: 'file-export',
     categories: ['出力・帳票'],
@@ -1118,7 +1118,7 @@ export const plugins: Plugin[] = [
       'レコード一覧の絞り込み結果や選択した行の添付ファイルを、フォルダ階層とファイル名を指定した ZIP でまとめてダウンロード。詳細画面では添付を縮小画像で並べ、原寸で確かめて必要な分だけ選べ、出力のたびにテンプレートも選べます。種別フィルタ・事前見積り・自動分割・中止・失敗一覧に対応。',
     image: '/images/file-export-banner.png',
     imageAlt:
-      '添付ファイル出力 for kintone プラグイン — レコード一覧の添付ファイルを、取引先別・月別などのフォルダに分けた ZIP でまとめてダウンロードする',
+      '添付ファイル出力 for Kintone プラグイン — レコード一覧の添付ファイルを、取引先別・月別などのフォルダに分けた ZIP でまとめてダウンロードする',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1134,7 +1134,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-after-save',
     pluginId: 'fklodgifdfbgampadilgcbaobdjhiben',
-    name: '保存後ナビ for kintone',
+    name: '保存後ナビ for Kintone',
     formName: '保存後ナビ for kintone',
     slug: 'after-save',
     categories: ['表示・編集制御'],
@@ -1143,7 +1143,7 @@ export const plugins: Plugin[] = [
     image: '/images/after-save-banner.png',
     imageWebp: '/images/after-save-banner.webp',
     imageAlt:
-      '保存後ナビ for kintone プラグイン — レコードを保存した直後に開く画面を、レコード追加画面・一覧・別アプリの追加画面などから指定して切り替える',
+      '保存後ナビ for Kintone プラグイン — レコードを保存した直後に開く画面を、レコード追加画面・一覧・別アプリの追加画面などから指定して切り替える',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1159,7 +1159,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-lottery-roulette',
     pluginId: 'fjobdfdhjnkpeibbeafammgpbanphhfl',
-    name: '抽選ルーレット for kintone',
+    name: '抽選ルーレット for Kintone',
     formName: '抽選ルーレット for kintone',
     slug: 'lottery-roulette',
     categories: ['自動入力', '一括処理'],
@@ -1168,7 +1168,7 @@ export const plugins: Plugin[] = [
     image: '/images/lottery-roulette-banner.png',
     imageWebp: '/images/lottery-roulette-banner.webp',
     imageAlt:
-      '抽選ルーレット for kintone プラグイン — 担当者・当番・区分の割り当てを4方式で公平に自動決定し、ルーレット演出つきで確定する',
+      '抽選ルーレット for Kintone プラグイン — 担当者・当番・区分の割り当てを4方式で公平に自動決定し、ルーレット演出つきで確定する',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1184,7 +1184,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-autosave-assist',
     pluginId: 'ommlnedeokgjkgicidendgplmcjfcbfm',
-    name: '自動保存アシスト for kintone',
+    name: '自動保存アシスト for Kintone',
     formName: '自動保存アシスト for kintone',
     slug: 'autosave-assist',
     categories: ['入力保護', '一覧表示'],
@@ -1193,7 +1193,7 @@ export const plugins: Plugin[] = [
     image: '/images/autosave-assist-banner.png',
     imageWebp: '/images/autosave-assist-banner.webp',
     imageAlt:
-      '自動保存アシスト for kintone バナー — レコードの入力途中、離席してももう内容は消えません。放置を検知して自動で保存、一覧でひと目にわかるバッジ表示、新規作成・編集どちらにも対応',
+      '自動保存アシスト for Kintone バナー — レコードの入力途中、離席してももう内容は消えません。放置を検知して自動で保存、一覧でひと目にわかるバッジ表示、新規作成・編集どちらにも対応',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1210,7 +1210,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-link-assist',
     pluginId: 'djaebfadlhobkdppfnbbhmanhjamghgk',
-    name: 'リンクアシスト for kintone',
+    name: 'リンクアシスト for Kintone',
     formName: 'リンクアシスト for kintone',
     slug: 'link-assist',
     multilingual: true,
@@ -1221,7 +1221,7 @@ export const plugins: Plugin[] = [
     image: '/images/link-assist-banner.png',
     imageWebp: '/images/link-assist-banner.webp',
     imageAlt:
-      'リンクアシスト for kintone バナー — 汚れたURLも、壊れたリンクも、まるごとキレイに。追跡パラメータ除去・URL正規化、日本語URLもちゃんとリンクに、800文字超の長いURLもリンクに',
+      'リンクアシスト for Kintone バナー — 汚れたURLも、壊れたリンクも、まるごとキレイに。追跡パラメータ除去・URL正規化、日本語URLもちゃんとリンクに、800文字超の長いURLもリンクに',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1236,7 +1236,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-clip-assist',
     pluginId: 'dogodhboieidbmobacjckikecccoanpn',
-    name: 'コピーアシスト for kintone',
+    name: 'コピーアシスト for Kintone',
     formName: 'コピーアシスト for kintone',
     slug: 'clip-assist',
     categories: ['出力・帳票'],
@@ -1245,7 +1245,7 @@ export const plugins: Plugin[] = [
     image: '/images/clip-assist-banner.png',
     imageWebp: '/images/clip-assist-banner.webp',
     imageAlt:
-      'コピーアシスト for kintone バナー — 貼った先に、ちょうどいい形で。一覧の複数レコードを表のままコピー、Excel に貼ればそのまま集計できる、フィールド／レコード／明細の3単位',
+      'コピーアシスト for Kintone バナー — 貼った先に、ちょうどいい形で。一覧の複数レコードを表のままコピー、Excel に貼ればそのまま集計できる、フィールド／レコード／明細の3単位',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1261,7 +1261,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-split-view',
     pluginId: 'blcklgnbapbhjlnlkbkdjifkjoplnldp',
-    name: '分割ビュー for kintone',
+    name: '分割ビュー for Kintone',
     formName: '分割ビュー for kintone',
     slug: 'split-view',
     categories: ['画面レイアウト', '検索・閲覧'],
@@ -1270,7 +1270,7 @@ export const plugins: Plugin[] = [
     image: '/images/split-view-banner.png',
     imageWebp: '/images/split-view-banner.webp',
     imageAlt:
-      '分割ビュー for kintone バナー — 上下に長いフォームを、左右に並べて。スペース要素2個を境界にレコード画面を左右2ペインへ分割し、それぞれ独立してスクロール',
+      '分割ビュー for Kintone バナー — 上下に長いフォームを、左右に並べて。スペース要素2個を境界にレコード画面を左右2ペインへ分割し、それぞれ独立してスクロール',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1286,7 +1286,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-table-preview',
     pluginId: 'jaofhhbminbaecfofcblhoknbicpcigd',
-    name: 'テーブルプレビュー for kintone',
+    name: 'テーブルプレビュー for Kintone',
     formName: 'テーブルプレビュー for kintone',
     slug: 'table-preview',
     categories: ['一覧表示', '集計・計算'],
@@ -1295,7 +1295,7 @@ export const plugins: Plugin[] = [
     image: '/images/table-preview-banner.png',
     imageWebp: '/images/table-preview-banner.webp',
     imageAlt:
-      'テーブルプレビュー for kintone バナー — 一覧のまま、明細が見える。直せる。サブテーブルの件数と合計をバッジで表示し、ポップアップで明細を開いてその場で編集',
+      'テーブルプレビュー for Kintone バナー — 一覧のまま、明細が見える。直せる。サブテーブルの件数と合計をバッジで表示し、ポップアップで明細を開いてその場で編集',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1311,7 +1311,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-image-compress',
     pluginId: 'afpkgjmmcmbnfdplopejhaaejbjignci',
-    name: '画像圧縮 for kintone',
+    name: '画像圧縮 for Kintone',
     formName: '画像圧縮 for kintone',
     slug: 'image-compress',
     multilingual: true,
@@ -1323,7 +1323,7 @@ export const plugins: Plugin[] = [
     image: '/images/image-compress-banner.png',
     imageWebp: '/images/image-compress-banner.webp',
     imageAlt:
-      '画像圧縮 for kintone バナー — 添付写真を自動で圧縮。サブテーブルも、溜まった分もまとめて',
+      '画像圧縮 for Kintone バナー — 添付写真を自動で圧縮。サブテーブルも、溜まった分もまとめて',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1338,7 +1338,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-footprint',
     pluginId: 'hflicpcacdoblelkcbkbiglcoabljfen',
-    name: '足あと for kintone',
+    name: '足あと for Kintone',
     formName: '足あと for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'footprint',
@@ -1349,7 +1349,7 @@ export const plugins: Plugin[] = [
     image: '/images/footprint-banner.png',
     imageWebp: '/images/footprint-banner.webp',
     imageAlt:
-      '足あと for kintone バナー — 誰が見て、誰が直したか。一覧でひと目でわかる。一覧の専用列に閲覧と編集の足あと、直したフィールドの横にもマーク、新しいほど濃い4段階で表示',
+      '足あと for Kintone バナー — 誰が見て、誰が直したか。一覧でひと目でわかる。一覧の専用列に閲覧と編集の足あと、直したフィールドの横にもマーク、新しいほど濃い4段階で表示',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1366,7 +1366,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-date-assist',
     pluginId: 'fmigofnchnfflpjlkblohkmmlljojdca',
-    name: '日付入力アシスト for kintone',
+    name: '日付入力アシスト for Kintone',
     formName: '日付入力アシスト for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'date-assist',
@@ -1377,7 +1377,7 @@ export const plugins: Plugin[] = [
       '日付・日時・時刻フィールドの入力を速くする kintone プラグイン。欄ごとに表示月を選べる（請求日なら先月から開く）カレンダー、「先月末」「翌月第3営業日」などをワンクリックで入れる候補ボタン（欄の右に5個まで）と▼メニュー、1108・R8.11.8・+3 のような略記入力に対応します。時刻は、現在時刻・9:00・現在時刻から30分後などの候補（開始・終了・刻みを決めた範囲でまとめて作ることも可）と、930・午後3時・+1h のような略記で入力できます。候補は基準・月（前後50年まで）・日・営業日・休日の調整を組み合わせて作り、別の日付フィールドを基準にもできます。契約開始日の N 年後の前日（満了日）も入れられます。日付の欄ごとに、マスタのアプリに登録した日だけを選べるように限定でき、カレンダーの［クリア］で日付を消せます。カレンダーの見出しの年・月はプルダウンで選べ、年をまたぐ日付へ1回で移れます。選んだ日付・日時の欄は、詳細・一覧・印刷で和暦（令和8年11月8日など）に表示でき、編集・新規では入力欄の下に和暦を添えます。設定は JSON に書き出して別のアプリに読み込め、フィールドは自動で対応づけます。会社の休日・出勤日・祝日、カレンダービューの非稼働日マスタを営業日の計算に反映。テーブル内の欄にも対応し、モバイルでは「よく使う日付」「よく使う時刻」メニューから入力できます。',
     image: '/images/date-assist-banner.png',
     imageAlt:
-      '日付入力アシスト for kintone プラグイン — 先月から開けるカレンダーと、先月末・翌月第3営業日などをワンクリックで入れる候補ボタン、1108 や R8.11.8 のような略記入力に対応する',
+      '日付入力アシスト for Kintone プラグイン — 先月から開けるカレンダーと、先月末・翌月第3営業日などをワンクリックで入れる候補ボタン、1108 や R8.11.8 のような略記入力に対応する',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1393,7 +1393,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-my-shortcut',
     pluginId: 'bgmjillbibnhfneaioinfikoaigidicj',
-    name: 'マイショートカット for kintone',
+    name: 'マイショートカット for Kintone',
     formName: 'マイショートカット for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'my-shortcut',
@@ -1403,7 +1403,7 @@ export const plugins: Plugin[] = [
       'よく使う値（あいさつ文・住所・定型文など）を自分のショートカットキーに登録し、フィールドでキーを押すだけで入力できる kintone プラグイン。登録は Ctrl+I、一覧は Ctrl+P（設定で変更可）。画面にボタンは置かず、フィールドにカーソルを入れたときだけ印が出ます（登録の無いフィールドにも出せます）。キーを決めずに登録し、一覧から選んで入力することもできます。本人だけが見える個人の登録と、設定で指定した管理者が作る全員共通の登録があり、1件の値は最大 5,000 字。文字列・複数行・リッチエディター（カーソル位置に差し込み）・数値などと、テーブル内のフィールドに対応。除外するフィールドも設定できます。印の位置・マーク・色・大きさは設定で変えられます。登録は保管アプリに保存（ゲストスペースではそのスペース内に作成）。多言語対応。',
     image: '/images/my-shortcut-banner.png',
     imageAlt:
-      'マイショートカット for kintone プラグイン — よく使う値を自分のショートカットキーに登録し、フィールドでキーを押すだけで入力できる',
+      'マイショートカット for Kintone プラグイン — よく使う値を自分のショートカットキーに登録し、フィールドでキーを押すだけで入力できる',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1419,7 +1419,7 @@ export const plugins: Plugin[] = [
   {
     id: 'kw-option-search',
     pluginId: 'kklaiopkggcpmljkbhpiapcjghiidndg',
-    name: '選択肢サーチ for kintone',
+    name: '選択肢サーチ for Kintone',
     formName: '選択肢サーチ for kintone',
     subtitle: 'kintone プラグイン',
     slug: 'option-search',
@@ -1429,7 +1429,7 @@ export const plugins: Plugin[] = [
       'ドロップダウン・複数選択・チェックボックスの選択肢を、文字を打って絞り込み、キーボードだけで選べる kintone プラグイン。全角・半角、大文字・小文字、ひらがな・カタカナの違いは区別せず、スペースで区切ると「関 支店」のようにすべての語を含む選択肢だけに絞れます。「東京都」に「とうきょう」「tokyo」「13」のような読み・コードなどの別名を登録すると、どれを打っても見つかります。複数選択・チェックボックスは選んだ値をチップで表示し、縦に長いチェックボックスも1行にまとまります。検索欄が空のときは最近使った選択肢を最大5件上に表示。表示方式は、標準の入力部分を検索欄に置き換える方式と、虫めがねボタンで検索パネルを開く方式から欄ごとに選べます。テーブル内の欄にも対応し、スマートフォンでは全画面の検索パネルで選べます。多言語対応。',
     image: '/images/option-search-banner.png',
     imageAlt:
-      '選択肢サーチ for kintone プラグイン — ドロップダウン・複数選択・チェックボックスの選択肢を、文字を打って絞り込み、読みやコードなどの別名でも探せる',
+      '選択肢サーチ for Kintone プラグイン — ドロップダウン・複数選択・チェックボックスの選択肢を、文字を打って絞り込み、読みやコードなどの別名でも探せる',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1453,7 +1453,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-bridge',
     pluginId: 'djieeeejenngldihbbjilfoiaigmgmji',
-    name: 'KIZUNAブリッジ for kintone',
+    name: 'KIZUNAブリッジ for Kintone',
     formName: 'KIZUNAブリッジ for kintone',
     subtitle: 'KIZUNA Pro プラグイン',
     slug: 'bridge',
@@ -1464,7 +1464,7 @@ export const premiumPlugins: Plugin[] = [
     image: '/images/bridge-banner.png',
     imageWebp: '/images/bridge-banner.webp',
     imageAlt:
-      'KIZUNAブリッジ for kintone バナー — 保存したら、他のアプリも、当社プラグインも。条件に合うときだけ、自動で動かす。KIZUNA Pro プラグイン',
+      'KIZUNAブリッジ for Kintone バナー — 保存したら、他のアプリも、当社プラグインも。条件に合うときだけ、自動で動かす。KIZUNA Pro プラグイン',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1480,7 +1480,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-search-pro',
     pluginId: 'fnibjdnjhlannncdmkkphekcdbnlhgoo',
-    name: 'サーチ Pro for kintone',
+    name: 'サーチ Pro for Kintone',
     formName: 'サーチ Pro for kintone',
     subtitle: 'KIZUNA Pro プラグイン',
     slug: 'search-pro',
@@ -1491,7 +1491,7 @@ export const premiumPlugins: Plugin[] = [
     image: '/images/search-pro-banner.png',
     imageWebp: '/images/search-pro-banner.webp',
     imageAlt:
-      'サーチ Pro for kintone バナー — 探す・絞る・集計する・書き出すを、1つに。KIZUNA Pro プラグイン',
+      'サーチ Pro for Kintone バナー — 探す・絞る・集計する・書き出すを、1つに。KIZUNA Pro プラグイン',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1514,7 +1514,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-lookup-pro',
     pluginId: 'niiiehblfbnfacbeimhecogljmalgkik',
-    name: 'ルックアップ Pro for kintone',
+    name: 'ルックアップ Pro for Kintone',
     formName: 'ルックアップ Pro for kintone',
     subtitle: 'KIZUNA Pro プラグイン',
     slug: 'lookup-pro',
@@ -1525,7 +1525,7 @@ export const premiumPlugins: Plugin[] = [
     image: '/images/lookup-pro-banner.png',
     imageWebp: '/images/lookup-pro-banner.webp',
     imageAlt:
-      'ルックアップ Pro for kintone バナー — ルックアップの入力・絞り込み・登録・自動反映を、1つのプラグインで。KIZUNA Pro プラグイン',
+      'ルックアップ Pro for Kintone バナー — ルックアップの入力・絞り込み・登録・自動反映を、1つのプラグインで。KIZUNA Pro プラグイン',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1549,7 +1549,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-file-pro',
     pluginId: 'lidjkapphnkccohbiiobeojdmpfdgijm',
-    name: '添付ファイル Pro for kintone',
+    name: '添付ファイル Pro for Kintone',
     formName: '添付ファイル Pro for kintone',
     subtitle: 'KIZUNA Pro プラグイン',
     slug: 'file-pro',
@@ -1560,7 +1560,7 @@ export const premiumPlugins: Plugin[] = [
     image: '/images/file-pro-banner.png',
     imageWebp: '/images/file-pro-banner.webp',
     imageAlt:
-      '添付ファイル Pro for kintone バナー — 見る・見分ける・まとめる・軽くする。添付ファイルの操作を、ひとつに。KIZUNA Pro プラグイン',
+      '添付ファイル Pro for Kintone バナー — 見る・見分ける・まとめる・軽くする。添付ファイルの操作を、ひとつに。KIZUNA Pro プラグイン',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1583,7 +1583,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-design-pro',
     pluginId: 'iljihgmgbhknfelbemhjdhlpngghchld',
-    name: 'デザイン Pro for kintone',
+    name: 'デザイン Pro for Kintone',
     formName: 'デザイン Pro for kintone',
     subtitle: 'KIZUNA Pro プラグイン',
     slug: 'design-pro',
@@ -1595,7 +1595,7 @@ export const premiumPlugins: Plugin[] = [
     image: '/images/design-pro-banner.png',
     imageWebp: '/images/design-pro-banner.webp',
     imageAlt:
-      'デザイン Pro for kintone バナー — 画面を整えて、そのまま好きなレイアウトで印刷。装飾・配色・承認印など6つのプラグインを1本に、表示パターンの切り替え、印刷プレビューでの仕上げ。KIZUNA Pro プラグイン',
+      'デザイン Pro for Kintone バナー — 画面を整えて、そのまま好きなレイアウトで印刷。装飾・配色・承認印など6つのプラグインを1本に、表示パターンの切り替え、印刷プレビューでの仕上げ。KIZUNA Pro プラグイン',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1620,7 +1620,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-portal-pro',
     pluginId: 'falcfcbpbjfohggkbkdkolloegikdoem',
-    name: 'ポータル Pro for kintone',
+    name: 'ポータル Pro for Kintone',
     formName: 'ポータル Pro for kintone',
     subtitle: 'KIZUNA Pro プラグイン',
     slug: 'portal-pro',
@@ -1631,7 +1631,7 @@ export const premiumPlugins: Plugin[] = [
     image: '/images/portal-pro-banner.png',
     imageWebp: '/images/portal-pro-banner.webp',
     imageAlt:
-      'ポータル Pro for kintone バナー — 開いた人の今日が並び、そのまま仕事が始められるポータル。KIZUNA Pro プラグイン',
+      'ポータル Pro for Kintone バナー — 開いた人の今日が並び、そのまま仕事が始められるポータル。KIZUNA Pro プラグイン',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1647,7 +1647,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-sheet-pro',
     pluginId: 'kobaoifephbapobeinhbcfjegdpfjegk',
-    name: 'シート Pro for kintone',
+    name: 'シート Pro for Kintone',
     formName: 'シート Pro for kintone',
     subtitle: 'KIZUNA Pro プラグイン',
     slug: 'sheet-pro',
@@ -1658,7 +1658,7 @@ export const premiumPlugins: Plugin[] = [
     image: '/images/sheet-pro-banner.png',
     imageWebp: '/images/sheet-pro-banner.webp',
     imageAlt:
-      'シート Pro for kintone バナー — Excel の操作で、kintone の一覧を編集・取り込み・書き出し・集計。KIZUNA Pro プラグイン',
+      'シート Pro for Kintone バナー — Excel の操作で、kintone の一覧を編集・取り込み・書き出し・集計。KIZUNA Pro プラグイン',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1681,7 +1681,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-layout-pro',
     pluginId: 'pdlmefmkmfcknfjnjoajbcdndicggehm',
-    name: 'レイアウト Pro for kintone',
+    name: 'レイアウト Pro for Kintone',
     formName: 'レイアウト Pro for kintone',
     subtitle: 'KIZUNA Pro プラグイン',
     slug: 'layout-pro',
@@ -1692,7 +1692,7 @@ export const premiumPlugins: Plugin[] = [
     image: '/images/layout-pro-banner.png',
     imageWebp: '/images/layout-pro-banner.webp',
     imageAlt:
-      'レイアウト Pro for kintone バナー — レコード画面の区切り方を、1 か所で組み立てる。KIZUNA Pro プラグイン',
+      'レイアウト Pro for Kintone バナー — レコード画面の区切り方を、1 か所で組み立てる。KIZUNA Pro プラグイン',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1715,7 +1715,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-report-designer',
     pluginId: 'cckpmebgmbdippgiicgldindkjlhhbci',
-    name: '帳票デザイナー for kintone',
+    name: '帳票デザイナー for Kintone',
     formName: '帳票デザイナー for kintone',
     subtitle: 'プレミアムプラグイン',
     slug: 'report-designer',
@@ -1724,7 +1724,7 @@ export const premiumPlugins: Plugin[] = [
       'お手持ちのPDFや白紙の用紙にレコード値・明細をドラッグ配置して帳票化。図形・チェック欄・表（マスの結合可）・罫線と塗りを直接描け、選択肢は☑☐や○囲みで出せます。長い文字は枠で切る・縮めて収められ、決裁欄の印影は1クリック配置。保管アプリを共用するときは、テンプレートを見られる人をユーザー・組織・グループで限定できます。印刷画面を開かず PDF の添付保存だけで終える設定も選べます。一覧帳票の縞模様は、テーブルを展開した明細でレコードごとに色を変えることもできます。関連レコード一覧（顧客に紐づく案件など）も、明細の表として出せます。',
     image: '/images/report-designer-banner.png',
     imageAlt:
-      '帳票デザイナー for kintone プラグイン — 手持ちの PDF を背景に kintone のデータをドラッグ配置して請求書・見積書などの帳票を印刷・PDF 保存',
+      '帳票デザイナー for Kintone プラグイン — 手持ちの PDF を背景に kintone のデータをドラッグ配置して請求書・見積書などの帳票を印刷・PDF 保存',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1740,7 +1740,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-dashboard',
     pluginId: 'fdodfjefljonnenalifbgepbldmogoll',
-    name: 'ダッシュボード for kintone',
+    name: 'ダッシュボード for Kintone',
     formName: 'ダッシュボード for kintone',
     subtitle: 'プレミアムプラグイン',
     slug: 'dashboard',
@@ -1749,7 +1749,7 @@ export const premiumPlugins: Plugin[] = [
       'グラフ・数値カード・クロス集計表を1枚に集約し、一覧のカスタマイズビューに常設の集計ダッシュボードを描画（勤務時間などは〇時間〇分で集計）。テーブル（サブテーブル）の明細も1行＝1件として集計でき、カードごとの条件で品目などに絞り込めます。期間セレクタで全ウィジェットを連動再集計し、アプリ横断集計・集計キャッシュに対応。クロス集計表は行合計・列合計を個別に表示でき、列合計は表の上端に固定して出すこともでき、ポータルには別々のボードのグラフを横並びに配置できます。条件には「空である」「空でない」のほか、日付の期間（本日・今月・本年など）と関連レコード一覧の項目も使えます。20日締め・9月決算でも、締め日で区切った月・四半期・半期・期で集計できます。ポータル Pro では、カードを1枚ずつ選んで置けます。グラフは、売上予定額と売上確定額のように複数の数値を月ごとに積み上げて表示でき、積み上げ棒には棒の上に合計も出せます。クロス集計表は、件数と成約件数のように複数の数値を各列の下に並べたり、行を2段にして小計を出したりできます。複数の数値の条件が必ず 0 になる設定は、設定画面が赤字で知らせます。日付の分類は、週（12月1週目のような月の何週目）でも集計できます。',
     image: '/images/dashboard-banner.png',
     imageAlt:
-      'ダッシュボード for kintone プラグイン — レコード一覧のカスタマイズビューにグラフ・数値カード・クロス集計表を1枚に集約した集計ダッシュボード',
+      'ダッシュボード for Kintone プラグイン — レコード一覧のカスタマイズビューにグラフ・数値カード・クロス集計表を1枚に集約した集計ダッシュボード',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1765,7 +1765,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-attribute-filter',
     pluginId: 'eecphkkockjmkkimmgogjgjnlgagahgl',
-    name: '属性制御フィルター for kintone',
+    name: '属性制御フィルター for Kintone',
     formName: '属性制御フィルター for kintone',
     subtitle: 'プレミアムプラグイン',
     slug: 'attribute-filter',
@@ -1774,7 +1774,7 @@ export const premiumPlugins: Plugin[] = [
       'ユーザー選択・組織選択・グループ選択フィールドの候補を、所属組織・役職・他フィールドの値・ステータスで自動的に絞り込むプラグイン。準備用のアプリは不要で、所属組織ごとの出し分けは1行＝1組織の対応表で設定。候補外の値は保存時にブロックでき、サブテーブルにも対応。',
     image: '/images/attribute-filter-banner.png',
     imageAlt:
-      '属性制御フィルター for kintone プラグイン — ユーザー選択・組織選択・グループ選択の候補を役職や所属・申請種別などの条件で自動的に絞り込み、誤選択を防ぐ',
+      '属性制御フィルター for Kintone プラグイン — ユーザー選択・組織選択・グループ選択の候補を役職や所属・申請種別などの条件で自動的に絞り込み、誤選択を防ぐ',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1791,7 +1791,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-lookup-sync',
     pluginId: 'ajmelgjgifcehodoklimhbalkjdndjdd',
-    name: 'ルックアップ自動同期 for kintone',
+    name: 'ルックアップ自動同期 for Kintone',
     formName: 'ルックアップ自動同期 for kintone',
     subtitle: 'プレミアムプラグイン',
     slug: 'lookup-sync',
@@ -1800,7 +1800,7 @@ export const premiumPlugins: Plugin[] = [
       'ルックアップ元（マスター）の更新を、コピー済みの参照先レコードへ自動で追従。配送先の住所など、登録時点の値を残したい項目は自動更新から外せます。会社名など重複しうるキーにも2つの同期方式で対応し、対象は自動スキャンで検出。サブテーブル・既存データの全件同期・クリア時の戻し確認にも対応します。',
     image: '/images/lookup-sync-banner.png',
     imageAlt:
-      'ルックアップ自動同期 for kintone プラグイン — マスターのレコードを更新すると、その値をルックアップでコピーした参照先アプリの既存レコードを自動で追従更新する',
+      'ルックアップ自動同期 for Kintone プラグイン — マスターのレコードを更新すると、その値をルックアップでコピーした参照先アプリの既存レコードを自動で追従更新する',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1816,7 +1816,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-related-enhancer',
     pluginId: 'omdiblonbpnnkdlolocbmildpnljcocc',
-    name: '関連レコード拡張 for kintone',
+    name: '関連レコード拡張 for Kintone',
     formName: '関連レコード拡張 for kintone',
     subtitle: 'プレミアムプラグイン',
     slug: 'related-enhancer',
@@ -1826,7 +1826,7 @@ export const premiumPlugins: Plugin[] = [
       '関連レコード一覧を集計・見た目・検索で強化し、一覧フィールドが無くてもサブテーブルの行を表にして集計できるプラグイン。別アプリ（このアプリ自身も可）のレコードを照合キーで集め、サブテーブルの中の項目が一致した行だけを表示・合計。申請者を照合キーに、自分の過去の申請履歴も並べられます。グループ別小計・期間・条件書式・集計値の保存に対応し、グループ別の集計は最大5つのサブテーブルへ書き込めます（手入力の列を残して更新も可・プレミアム）。集計カード・時間（〇時間〇分）の集計・ステータス絞り込みも備え、集計値はカードごとに別の数値フィールドへ保存（書き込み保存・一括保存）できます。複数のアプリの関連レコードを1か所にまとめる「まとめ一覧」にも対応（プレミアム）。',
     image: '/images/related-enhancer-banner.png',
     imageAlt:
-      '関連レコード拡張 for kintone プラグイン — レコード詳細の関連レコード一覧に合計・平均・件数などの集計カードを表示し、見た目・検索/ソートを強化する',
+      '関連レコード拡張 for Kintone プラグイン — レコード詳細の関連レコード一覧に合計・平均・件数などの集計カードを表示し、見た目・検索/ソートを強化する',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1842,7 +1842,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-card-board',
     pluginId: 'haefkbnglnmpoajgkipohcdjlfkkmooa',
-    name: 'カードボード for kintone',
+    name: 'カードボード for Kintone',
     formName: 'カードボード for kintone',
     subtitle: 'プレミアムプラグイン',
     slug: 'card-board',
@@ -1853,7 +1853,7 @@ export const premiumPlugins: Plugin[] = [
       'レコード一覧を「状態カード（上部）＋詳細カード（下部）」の2段カンバンに切替表示するプラグイン。詳細カードを状態カードや下段のレーンへドラッグ&ドロップしてステータス・選択肢・文字列の値を変更でき（ドラッグ中は画面が自動スクロール）、状態別の件数・集計値を全幅で俯瞰（勤務時間などの時間は〇時間〇分で集計）。連動（カンバン）/個別（ギャラリー）モード・添付サムネイル・ライブプレビュー付き設定に対応。カードに添付ファイル名を並べ、クリックで添付ファイルプレビューを開けます。選択式の欄は値ごとに文字色を変えられます。ユーザー・組織・グループごとのレーンに分けて、ドラッグで担当を付け替えられます。カードのドラッグで KIZUNAブリッジのルールを動かせ、日本語・英語・中国語（簡体字）で表示できます。',
     image: '/images/card-board-banner.png',
     imageAlt:
-      'カードボード for kintone プラグイン — レコード一覧を状態カード＋詳細カードの2段カンバンに切替え、ドラッグ&ドロップでステータスを変更し、状態別の件数・集計を俯瞰する',
+      'カードボード for Kintone プラグイン — レコード一覧を状態カード＋詳細カードの2段カンバンに切替え、ドラッグ&ドロップでステータスを変更し、状態別の件数・集計を俯瞰する',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1868,7 +1868,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-chat-notify',
     pluginId: 'cfammdmfpjcmjlfhpofpllgkbkcihjmf',
-    name: 'チャット通知 for kintone',
+    name: 'チャット通知 for Kintone',
     formName: 'チャット通知 for kintone',
     subtitle: 'プレミアムプラグイン',
     slug: 'chat-notify',
@@ -1878,7 +1878,7 @@ export const premiumPlugins: Plugin[] = [
       'レコードの追加・更新・削除・ステータス変更・手動送信・一括通知をきっかけに、Slack / Teams / Google Chat / LINE WORKS / Chatwork へ自動通知。最大5件の条件と変更検知で絞り込み、差し込みテンプレートで本文を組み立て、数値・日時はフィールドの設定どおりの書式で差し込めます。',
     image: '/images/chat-notify-banner.png',
     imageAlt:
-      'チャット通知 for kintone プラグイン — レコードの追加・更新・ステータス変更をきっかけに Slack・Microsoft Teams・Google Chat・LINE WORKS / Chatwork へ自動通知',
+      'チャット通知 for Kintone プラグイン — レコードの追加・更新・ステータス変更をきっかけに Slack・Microsoft Teams・Google Chat・LINE WORKS / Chatwork へ自動通知',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1894,7 +1894,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-sidebar-enhancer',
     pluginId: 'fohbimdpjdledfljmghngkbimikfgnkk',
-    name: 'サイドバー拡張 for kintone',
+    name: 'サイドバー拡張 for Kintone',
     formName: 'サイドバー拡張 for kintone',
     subtitle: 'プレミアムプラグイン',
     slug: 'sidebar-enhancer',
@@ -1904,7 +1904,7 @@ export const premiumPlugins: Plugin[] = [
     image: '/images/sidebar-enhancer-banner.png',
     imageWebp: '/images/sidebar-enhancer-banner.webp',
     imageAlt:
-      'サイドバー拡張 for kintone プラグイン — レコード詳細画面の右サイドバーにレコード追加・リンク・進捗（プロセス管理）・確認・ガイドの5タブを増設し、フォームのレイアウトは変えずに機能を追加できる',
+      'サイドバー拡張 for Kintone プラグイン — レコード詳細画面の右サイドバーにレコード追加・リンク・進捗（プロセス管理）・確認・ガイドの5タブを増設し、フォームのレイアウトは変えずに機能を追加できる',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1920,7 +1920,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-input-template',
     pluginId: 'npnalkmflfpgbbhdlhhlcdigoojpocjg',
-    name: '入力テンプレート for kintone',
+    name: '入力テンプレート for Kintone',
     formName: '入力テンプレート for kintone',
     subtitle: 'プレミアムプラグイン',
     slug: 'input-template',
@@ -1929,7 +1929,7 @@ export const premiumPlugins: Plugin[] = [
       'あらかじめ登録した「値のセット」を選ぶだけで、複数フィールドとテーブル明細をまとめて入力できるプラグイン。日付は「本日」、担当者は「ログインユーザー」で持てます。管理者が作る共通と、各ユーザーが詳細画面から作る個人テンプレートの2階層。ルックアップは適用するだけで参照先の値まで自動で取得します。値をまとめてコピーするコピーボタンも使えます。レコードごとに違う値を入れる欄は、テンプレートに記録しないよう除外できます。KIZUNAブリッジ v1.10.0 以降と組み合わせると、適用した値でもブリッジのルールが動きます。',
     image: '/images/input-template-banner.png',
     imageAlt:
-      '入力テンプレート for kintone プラグイン — 登録した値のセットを選ぶだけで複数フィールドとテーブル明細をまとめて入力し、共通テンプレートと個人テンプレートの2階層で管理する',
+      '入力テンプレート for Kintone プラグイン — 登録した値のセットを選ぶだけで複数フィールドとテーブル明細をまとめて入力し、共通テンプレートと個人テンプレートの2階層で管理する',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1945,7 +1945,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-barcode-assist',
     pluginId: 'bahfobplbiddbjfgdifnpglofgelkgep',
-    name: 'バーコードアシスト for kintone',
+    name: 'バーコードアシスト for Kintone',
     formName: 'バーコードアシスト for kintone',
     subtitle: 'プレミアムプラグイン',
     slug: 'barcode-assist',
@@ -1955,7 +1955,7 @@ export const premiumPlugins: Plugin[] = [
     image: '/images/barcode-assist-banner.png',
     imageWebp: '/images/barcode-assist-banner.webp',
     imageAlt:
-      'バーコードアシスト for kintone バナー — かざすだけで、台帳がそろう。スマホのカメラで読む・探す、予定と実績を照合、コード生成からA4ラベル印刷まで',
+      'バーコードアシスト for Kintone バナー — かざすだけで、台帳がそろう。スマホのカメラで読む・探す、予定と実績を照合、コード生成からA4ラベル印刷まで',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1971,7 +1971,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-pdf-edit',
     pluginId: 'bipolgklpkbelnpikabehboagbopofff',
-    name: 'PDF編集アシスト for kintone',
+    name: 'PDF編集アシスト for Kintone',
     formName: 'PDF編集アシスト for kintone',
     subtitle: 'プレミアムプラグイン',
     slug: 'pdf-edit',
@@ -1982,7 +1982,7 @@ export const premiumPlugins: Plugin[] = [
     image: '/images/pdf-edit-banner.png',
     imageWebp: '/images/pdf-edit-banner.webp',
     imageAlt:
-      'PDF編集アシスト for kintone バナー — 印刷せず、その場で書き込む。そして、本当に消せる。添付PDFへの押印・手書き・テキスト・図形と、ページを焼き直す墨消し',
+      'PDF編集アシスト for Kintone バナー — 印刷せず、その場で書き込む。そして、本当に消せる。添付PDFへの押印・手書き・テキスト・図形と、ページを焼き直す墨消し',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1998,7 +1998,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-calendar-view',
     pluginId: 'oagclocaohgifopdddhfpamnbpdnlgim',
-    name: 'カレンダービュー for kintone',
+    name: 'カレンダービュー for Kintone',
     formName: 'カレンダービュー for kintone',
     subtitle: 'プレミアムプラグイン',
     slug: 'calendar-view',
@@ -2010,7 +2010,7 @@ export const premiumPlugins: Plugin[] = [
     image: '/images/calendar-view-banner.png',
     imageWebp: '/images/calendar-view-banner.webp',
     imageAlt:
-      'カレンダービュー for kintone バナー — 誰がいつ空いているか、探せるカレンダー。ダブルブッキングは、その場で止める。年・月・週・日・リストとタイムライン',
+      'カレンダービュー for Kintone バナー — 誰がいつ空いているか、探せるカレンダー。ダブルブッキングは、その場で止める。年・月・週・日・リストとタイムライン',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -2026,7 +2026,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-drive-connect',
     pluginId: 'pehinebgobbkbkbgmlmcnadncgcnfgff',
-    name: 'ドライブ連携 for kintone',
+    name: 'ドライブ連携 for Kintone',
     formName: 'ドライブ連携 for kintone',
     subtitle: 'プレミアムプラグイン',
     slug: 'drive-connect',
@@ -2036,7 +2036,7 @@ export const premiumPlugins: Plugin[] = [
     image: '/images/drive-connect-banner.png',
     imageWebp: '/images/drive-connect-banner.webp',
     imageAlt:
-      'ドライブ連携 for kintone バナー — 添付は、ドライブへ。kintone にはリンクだけ。レコード単位のフォルダ自動生成と差分検知つき',
+      'ドライブ連携 for Kintone バナー — 添付は、ドライブへ。kintone にはリンクだけ。レコード単位のフォルダ自動生成と差分検知つき',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -2053,7 +2053,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-lookup-filter',
     pluginId: 'fiiogbdfdclefnpehfckcohfkgnlbogj',
-    name: 'ルックアップ絞り込み for kintone',
+    name: 'ルックアップ絞り込み for Kintone',
     formName: 'ルックアップ絞り込み for kintone',
     subtitle: 'プレミアムプラグイン',
     slug: 'lookup-filter',
@@ -2064,7 +2064,7 @@ export const premiumPlugins: Plugin[] = [
     image: '/images/lookup-filter-banner.png',
     imageWebp: '/images/lookup-filter-banner.webp',
     imageAlt:
-      'ルックアップ絞り込み for kintone バナー — 入力中のレコードの値で候補を絞り込み、条件に合わない値は保存時に止める',
+      'ルックアップ絞り込み for Kintone バナー — 入力中のレコードの値で候補を絞り込み、条件に合わない値は保存時に止める',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -2080,7 +2080,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-form-connect',
     pluginId: 'gnhmdmgjogeamgcmjnlachccmcdjojce',
-    name: 'フォーム連携 for kintone',
+    name: 'フォーム連携 for Kintone',
     formName: 'フォーム連携 for kintone',
     subtitle: 'プレミアムプラグイン',
     slug: 'form-connect',
@@ -2090,7 +2090,7 @@ export const premiumPlugins: Plugin[] = [
     image: '/images/form-connect-banner.png',
     imageWebp: '/images/form-connect-banner.webp',
     imageAlt:
-      'フォーム連携 for kintone バナー — 無料の Google フォームが、そのまま入力窓口になる。回答を自動でレコード化、GAS 不要・コード不要、複数フォームを1アプリに集約',
+      'フォーム連携 for Kintone バナー — 無料の Google フォームが、そのまま入力窓口になる。回答を自動でレコード化、GAS 不要・コード不要、複数フォームを1アプリに集約',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -2107,7 +2107,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-lookup-add',
     pluginId: 'eceebgmaoamfpbobbjkjcmlncibfmpnp',
-    name: 'ルックアップ新規登録 for kintone',
+    name: 'ルックアップ新規登録 for Kintone',
     formName: 'ルックアップ新規登録 for kintone',
     subtitle: 'プレミアムプラグイン',
     slug: 'lookup-add',
@@ -2119,7 +2119,7 @@ export const premiumPlugins: Plugin[] = [
     image: '/images/lookup-add-banner.png',
     imageWebp: '/images/lookup-add-banner.webp',
     imageAlt:
-      'ルックアップ新規登録 for kintone バナー — ルックアップで「探しても無い」を、その場の登録で終わらせる。［取得］の隣に「＋新規登録」／フォーム編集は不要、似たレコードを先に表示して二重登録を防ぐ、登録から取得まで自動／サブテーブル内も対応',
+      'ルックアップ新規登録 for Kintone バナー — ルックアップで「探しても無い」を、その場の登録で終わらせる。［取得］の隣に「＋新規登録」／フォーム編集は不要、似たレコードを先に表示して二重登録を防ぐ、登録から取得まで自動／サブテーブル内も対応',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -2135,7 +2135,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-annotation',
     pluginId: 'jlhoinomneggmfbinlghbkfdpgfkdoad',
-    name: '注釈アシスト for kintone',
+    name: '注釈アシスト for Kintone',
     formName: '注釈アシスト for kintone',
     subtitle: 'プレミアムプラグイン',
     slug: 'annotation',
@@ -2147,7 +2147,7 @@ export const premiumPlugins: Plugin[] = [
     image: '/images/annotation-banner.png',
     imageWebp: '/images/annotation-banner.webp',
     imageAlt:
-      '注釈アシスト for kintone バナー — ラベルを置けない場所に、説明を貼る。ボタンの隣・画面の上部へ自由に配置、見せ方は常時・ホバー・クリック、注釈ごとに言語を出し分け',
+      '注釈アシスト for Kintone バナー — ラベルを置けない場所に、説明を貼る。ボタンの隣・画面の上部へ自由に配置、見せ方は常時・ホバー・クリック、注釈ごとに言語を出し分け',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -2163,7 +2163,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-sheets-sync',
     pluginId: 'ohmmppnaihnpjjkkhamjgafdfdbjaeji',
-    name: 'スプレッドシート連携 for kintone',
+    name: 'スプレッドシート連携 for Kintone',
     formName: 'スプレッドシート連携 for kintone',
     subtitle: 'プレミアムプラグイン',
     slug: 'sheets-sync',
@@ -2173,7 +2173,7 @@ export const premiumPlugins: Plugin[] = [
     image: '/images/sheets-sync-banner.png',
     imageWebp: '/images/sheets-sync-banner.webp',
     imageAlt:
-      'スプレッドシート連携 for kintone バナー — スプレッドシートと kintone を、双方向に。社外の方は Google スプレッドシートで入力、入力された行を kintone のレコードへ自動取り込み、kintone での変更をシートへ書き戻し',
+      'スプレッドシート連携 for Kintone バナー — スプレッドシートと kintone を、双方向に。社外の方は Google スプレッドシートで入力、入力された行を kintone のレコードへ自動取り込み、kintone での変更をシートへ書き戻し',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -2190,7 +2190,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-quick-filter',
     pluginId: 'dfcpgpncgpboabgcbijadbmldmeoopgp',
-    name: 'クイックフィルター for kintone',
+    name: 'クイックフィルター for Kintone',
     formName: 'クイックフィルター for kintone',
     subtitle: 'プレミアムプラグイン',
     slug: 'quick-filter',
@@ -2201,7 +2201,7 @@ export const premiumPlugins: Plugin[] = [
     image: '/images/quick-filter-banner.png',
     imageWebp: '/images/quick-filter-banner.webp',
     imageAlt:
-      'クイックフィルター for kintone バナー — 値を選ぶだけで、一覧が絞れる。フィールドごとの窓から件数つきの候補を選択、複数の窓が同時に効く、テーブル・ルックアップ先・関連レコード先の値でも絞り込み',
+      'クイックフィルター for Kintone バナー — 値を選ぶだけで、一覧が絞れる。フィールドごとの窓から件数つきの候補を選択、複数の窓が同時に効く、テーブル・ルックアップ先・関連レコード先の値でも絞り込み',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -2217,7 +2217,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-horizontal-sheet',
     pluginId: 'iifejidiignphlclhmjdaknfgjlmkhjf',
-    name: '横並びシート for kintone',
+    name: '横並びシート for Kintone',
     formName: '横並びシート for kintone',
     subtitle: 'プレミアムプラグイン',
     slug: 'horizontal-sheet',
@@ -2227,7 +2227,7 @@ export const premiumPlugins: Plugin[] = [
     image: '/images/horizontal-sheet-banner.png',
     imageWebp: '/images/horizontal-sheet-banner.webp',
     imageAlt:
-      '横並びシート for kintone バナー — レコードを横に並べて、比べる・入れる。1レコード＝1列で並べ、大・中・小の3段の分類見出し、分類ごとの集計列、表の上でそのまま編集',
+      '横並びシート for Kintone バナー — レコードを横に並べて、比べる・入れる。1レコード＝1列で並べ、大・中・小の3段の分類見出し、分類ごとの集計列、表の上でそのまま編集',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -2244,7 +2244,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-free-lookup',
     pluginId: 'pgpecibgmogebgjfnbciihfikmiophjl',
-    name: 'フリールックアップ for kintone',
+    name: 'フリールックアップ for Kintone',
     formName: 'フリールックアップ for kintone',
     subtitle: 'プレミアムプラグイン',
     slug: 'free-lookup',
@@ -2257,7 +2257,7 @@ export const premiumPlugins: Plugin[] = [
     image: '/images/free-lookup-banner.png',
     imageWebp: '/images/free-lookup-banner.webp',
     imageAlt:
-      'フリールックアップ for kintone バナー — 標準のルックアップでは届かない参照を、［取得］で。自分のアプリも参照先にでき、区分で参照先アプリを切り替え、テーブルの行ごとに取得、重複したキーも候補から選択',
+      'フリールックアップ for Kintone バナー — 標準のルックアップでは届かない参照を、［取得］で。自分のアプリも参照先にでき、区分で参照先アプリを切り替え、テーブルの行ごとに取得、重複したキーも候補から選択',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -2273,7 +2273,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-box-connect',
     pluginId: 'kjgflindgcfcddnjlnaifecpaaedjhkn',
-    name: 'Box連携 for kintone',
+    name: 'Box連携 for Kintone',
     formName: 'Box連携 for kintone',
     subtitle: 'プレミアムプラグイン',
     slug: 'box-connect',
@@ -2283,7 +2283,7 @@ export const premiumPlugins: Plugin[] = [
     image: '/images/box-connect-banner.png',
     imageWebp: '/images/box-connect-banner.webp',
     imageAlt:
-      'Box連携 for kintone バナー — 添付は、Box へ。kintone にはリンクだけ。レコードごとのフォルダを自動作成・差分検知で二重転送なし・転送後の削除で容量を節約',
+      'Box連携 for Kintone バナー — 添付は、Box へ。kintone にはリンクだけ。レコードごとのフォルダを自動作成・差分検知で二重転送なし・転送後の削除で容量を節約',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -2302,7 +2302,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-record-acl-assist',
     pluginId: 'jadehbhgagbpfhkffajflenobnnkcpla',
-    name: 'レコード権限アシスト for kintone',
+    name: 'レコード権限アシスト for Kintone',
     formName: 'レコード権限アシスト for kintone',
     subtitle: 'プレミアムプラグイン',
     slug: 'record-acl-assist',
@@ -2313,7 +2313,7 @@ export const premiumPlugins: Plugin[] = [
     image: '/images/record-acl-assist-banner.png',
     imageWebp: '/images/record-acl-assist-banner.webp',
     imageAlt:
-      'レコード権限アシスト for kintone バナー — レコードの内容に合わせて、見られる組織・人を自動で設定。関わる組織が複数でも全員が見られる・上の組織にも自動で見せる・内容が変われば見られる人も自動で変わる',
+      'レコード権限アシスト for Kintone バナー — レコードの内容に合わせて、見られる組織・人を自動で設定。関わる組織が複数でも全員が見られる・上の組織にも自動で見せる・内容が変われば見られる人も自動で変わる',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -2330,7 +2330,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-due-alert',
     pluginId: 'oclhhilfiddladmcnalbndboohlfnkkb',
-    name: '期限アラート for kintone',
+    name: '期限アラート for Kintone',
     formName: '期限アラート for kintone',
     subtitle: 'プレミアムプラグイン',
     slug: 'due-alert',
@@ -2340,7 +2340,7 @@ export const premiumPlugins: Plugin[] = [
       '期限が近いレコード・過ぎたレコードを、一覧の色と目印（「あと2日」「2日超過」）、件数の帯、詳細画面のお知らせ、右サイドバーの「期限」タブで知らせるプラグインです。通知を増やさず、開いた画面で気づけます。帯の件数を押すと、その段階のレコードだけの一覧になります。期限の欄がないアプリでも、「受付日＋7日」「承認待ちになってから＋8時間」のように期限を算出でき、日付の月の末日を期限にすることもできます。テーブルの行ごとに期限を判定し、同じ行の担当者に知らせることもできます。自分の担当のレコードだけを対象にすることや、見せる相手の指定もできます（プレミアム）。無料でも、期限のルール1つで色・目印・件数の帯を使えます。サイドバー拡張・一覧スタイラー・KIZUNAブリッジ・ポータル Pro とも連携し、日本語・英語・中国語（簡体字）に対応します。',
     image: '/images/due-alert-banner.png',
     imageAlt:
-      '期限アラート for kintone バナー — 通知を増やさず、開いた画面で期限に気づける。一覧の色と目印・件数の帯・詳細画面のお知らせ。プレミアムプラグイン',
+      '期限アラート for Kintone バナー — 通知を増やさず、開いた画面で期限に気づける。一覧の色と目印・件数の帯・詳細画面のお知らせ。プレミアムプラグイン',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -2357,7 +2357,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-acl-checker',
     pluginId: 'hnpinjdceiigpadhfplfpagcfmjjkkhg',
-    name: 'アクセス権チェッカー for kintone',
+    name: 'アクセス権チェッカー for Kintone',
     formName: 'アクセス権チェッカー for kintone',
     subtitle: 'プレミアムプラグイン',
     slug: 'acl-checker',
@@ -2368,7 +2368,7 @@ export const premiumPlugins: Plugin[] = [
       '指定したユーザー・組織・グループから見たレコード画面を、管理者が自分の画面のまま確認できるプラグインです。ダミーアカウントでログインし直す必要がありません。見えない理由は「アプリのアクセス権 2 行目」のように設定の行まで表示し、一度も効かない行や並び順の誤りを自動で見つけて直し方を案内します。組織・グループのメンバーを順に確認、組織やグループを組み合わせた仮想ユーザー、全員の権限の一覧、複数人の比較、他のプラグイン・JavaScript の再現はプレミアム年間サポーターで使えます。確認中は保存を止めます。',
     image: '/images/acl-checker-banner.png',
     imageAlt:
-      'アクセス権チェッカー for kintone バナー — その人の画面で、アクセス権を確かめる。ダミーアカウント不要で見え方を再現・効いた設定を行番号まで表示・並び順のミスを自動で検出',
+      'アクセス権チェッカー for Kintone バナー — その人の画面で、アクセス権を確かめる。ダミーアカウント不要で見え方を再現・効いた設定を行番号まで表示・並び順のミスを自動で検出',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -2384,7 +2384,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-admin-assist',
     pluginId: 'kgehcpeimmghnpnagemcpnfcccdcapmj',
-    name: '管理者アシスト for kintone',
+    name: '管理者アシスト for Kintone',
     formName: '管理者アシスト for kintone',
     subtitle: 'プレミアムプラグイン',
     slug: 'admin-assist',
@@ -2394,7 +2394,7 @@ export const premiumPlugins: Plugin[] = [
       '組織変更や異動のあと、各アプリのプロセス管理で作業者が外れていないか、いない人が残っていないかを、記録した過去と今を比べて見つける管理者向けのプラグインです。kintone は組織の削除やユーザーの停止で、プロセス管理の作業者から黙って外します。組織図（向き・拡大縮小・ミニマップで見渡せ、配下を含めた人数も分かる）、プロセスのフロー図（矢印・向き・手動配置・ステータスを避ける線）、アプリ一覧（列ごとに絞り込める）、アプリどうしのつながり図（アイコン・スペースの色・矢印・重ならない配置・ノードの移動・スペースごとの表示切り替え）を1つの画面で見られ、画面を開くと組織とプロセス管理、各アプリのプラグインとカスタマイズの状態を1日1回まで自動で記録します。ユーザーや組織を選んで、作業者に設定されているアプリを探すこともできます。記録する人は、ユーザーのほか組織・グループでも指定できます。アプリに入れたプラグインと JavaScript・CSS のカスタマイズを一覧にし、未使用・無効のまま・更新ありなど見直しが必要なものを見つけて、Excel・CSV・HTML などで書き出す機能と、1つのアプリの設定書を書き出す機能も付いています。記録日の比較、作業者の設定チェックの一覧と CSV 出力、アプリ点検（長期間更新されていない・レコードが 0 件のまま・アプリ名に指定の文字列が残っているアプリなど）はプレミアムです。無料でも、組織図・プロセスのフロー図（5アプリまで）・自動記録・アプリ一覧・プラグインの見直しと書き出し・設定書の書き出しを使えます。名前は見る人の言語で表示し、選択欄はクリックで全候補が開いて入力で絞り込めます。日本語・英語・中国語（簡体字）に対応します。',
     image: '/images/admin-assist-banner.png',
     imageAlt:
-      '管理者アシスト for kintone バナー — 組織変更のあとの、作業者の外れを見つける。組織図とプロセスのフロー図を1画面で、作業者の設定チェックで外れを洗い出し、記録した過去と今を比べる。プレミアムプラグイン',
+      '管理者アシスト for Kintone バナー — 組織変更のあとの、作業者の外れを見つける。組織図とプロセスのフロー図を1画面で、作業者の設定チェックで外れを洗い出し、記録した過去と今を比べる。プレミアムプラグイン',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -2435,7 +2435,7 @@ export function proEditionOf(pluginId: string): Plugin | undefined {
   return proPlugins.find((pro) => pro.bundles?.some((b) => b.id === pluginId));
 }
 
-/** Tooltip for the 「KIZUNA Pro 版あり」 badge, e.g. 「デザイン Pro for kintone にこの機能が入っています（ほかの5つの機能とあわせて1本で使えます）」. */
+/** Tooltip for the 「KIZUNA Pro 版あり」 badge, e.g. 「デザイン Pro for Kintone にこの機能が入っています（ほかの5つの機能とあわせて1本で使えます）」. */
 export function proEditionTitle(pro: Plugin): string {
   const others = (pro.bundles?.length ?? 1) - 1;
   const tail = others > 0 ? `（ほかの${others}つの機能とあわせて1本で使えます）` : '';

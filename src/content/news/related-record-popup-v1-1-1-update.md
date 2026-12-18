@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/related-record-popup-banner.png"
 ---
 
-関連レコードポップアップ表示 for kintone を v1.1.1 にアップデートしました。
+関連レコードポップアップ表示 for Kintone を v1.1.1 にアップデートしました。
 
 ## ポップアップの値を、フィールドの設定どおりに表示するよう改善しました
 

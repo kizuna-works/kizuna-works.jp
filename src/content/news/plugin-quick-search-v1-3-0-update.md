@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/quick-search-banner.png"
 ---
 
-kintone プラグイン **[クイックサーチ for kintone](/plugins/quick-search/)** を **v1.3.0** にアップデートしました。お客様からいただいたご要望をもとにした改善です。
+kintone プラグイン **[クイックサーチ for Kintone](/plugins/quick-search/)** を **v1.3.0** にアップデートしました。お客様からいただいたご要望をもとにした改善です。
 
 ## 関連レコード一覧の中身でも検索できます
 
@@ -29,4 +29,4 @@ kintone プラグイン **[クイックサーチ for kintone](/plugins/quick-sea
 
 最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。これまでの検索の動きは変わりません。関連レコード一覧の項目を検索したいときは、プラグインの設定画面で項目を選んで保存し、アプリを更新してください。
 
-- 製品ページ：[クイックサーチ for kintone](/plugins/quick-search/)
+- 製品ページ：[クイックサーチ for Kintone](/plugins/quick-search/)

@@ -1,12 +1,12 @@
 ---
-title: "関連レコード拡張 for kintone を v2.6.0 にアップデートしました（このアプリ自身を参照できるように）"
-description: "関連レコード拡張 for kintone を v2.6.0 にアップデート。関連サブテーブル一覧の参照先にこのアプリ自身を選べるようになり、休暇申請の画面に自分の過去の申請履歴を並べられます。"
+title: "関連レコード拡張 for Kintone を v2.6.0 にアップデートしました（このアプリ自身を参照できるように）"
+description: "関連レコード拡張 for Kintone を v2.6.0 にアップデート。関連サブテーブル一覧の参照先にこのアプリ自身を選べるようになり、休暇申請の画面に自分の過去の申請履歴を並べられます。"
 pubDate: 2026-12-04T11:00:00+09:00
 category: update
 ogImage: "/images/related-enhancer-banner.png"
 ---
 
-[関連レコード拡張 for kintone](/plugins/related-enhancer/) を **v2.6.0** にアップデートしました。
+[関連レコード拡張 for Kintone](/plugins/related-enhancer/) を **v2.6.0** にアップデートしました。
 
 ## 関連サブテーブル一覧で、このアプリ自身を参照できるようにしました
 
@@ -22,4 +22,4 @@ ogImage: "/images/related-enhancer-banner.png"
 
 製品ページから配布ファイルをダウンロードし、kintone の［システム管理］→［プラグイン］→［読み込む］で上書きしてください。**アプリごとの設定は保持されます。**
 
-[関連レコード拡張 for kintone のページを見る →](/plugins/related-enhancer/)
+[関連レコード拡張 for Kintone のページを見る →](/plugins/related-enhancer/)

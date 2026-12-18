@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「KIZUNAブリッジ for kintone」を v2.2.0 にアップデートしました"
+title: "プラグイン「KIZUNAブリッジ for Kintone」を v2.2.0 にアップデートしました"
 description: "「前の行から日数が足りないため、〇〇に直しました」のお知らせを、手で日付を直したときだけ出すよう改善しました。ボタンなどの処理が失敗したときは、原因が分かる表示になりました。"
 pubDate: 2026-11-19T12:00:00+09:00
 category: update
 ogImage: "/images/bridge-banner.png"
 ---
 
-kintone プラグイン **[KIZUNAブリッジ for kintone](/plugins/bridge/)** を **v2.2.0** にアップデートしました。
+kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** を **v2.2.0** にアップデートしました。
 
 ## 「日数が足りないため直しました」のお知らせを改善しました
 

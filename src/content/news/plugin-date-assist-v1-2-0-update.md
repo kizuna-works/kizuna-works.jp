@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「日付入力アシスト for kintone」を v1.2.0 にアップデートしました"
+title: "プラグイン「日付入力アシスト for Kintone」を v1.2.0 にアップデートしました"
 description: "日付入力アシストを v1.2.0 にアップデートしました。日付の欄ごとに、別のアプリ（マスタ）に登録した日だけを選べるようにできます。カレンダーに［クリア］を追加し、カレンダーの表示位置も改善しました。"
 pubDate: 2026-11-10
 category: update
 ogImage: "/images/date-assist-banner.png"
 ---
 
-プラグイン「**日付入力アシスト for kintone**」を v1.2.0 にアップデートしました。
+プラグイン「**日付入力アシスト for Kintone**」を v1.2.0 にアップデートしました。
 
 ## マスタに登録した日だけを選べるようにできます
 
@@ -31,4 +31,4 @@ ogImage: "/images/date-assist-banner.png"
 
 これまでの設定はそのまま使えます。最新バージョンを kintone のシステム管理 → プラグインから上書きアップロードしてください。
 
-[日付入力アシスト for kintone のページを見る →](/plugins/date-assist/)
+[日付入力アシスト for Kintone のページを見る →](/plugins/date-assist/)

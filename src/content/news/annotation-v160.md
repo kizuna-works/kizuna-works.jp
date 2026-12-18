@@ -1,12 +1,12 @@
 ---
-title: "「注釈アシスト for kintone」v1.6.0 公開：配置モードで、アイコンの位置をそろえやすくなりました"
-description: "注釈アシスト for kintone を v1.6.0 にアップデート。配置モードにグリッド線とガイド線が加わり、矢印キーでアイコンを 1px ずつ動かせます。"
+title: "「注釈アシスト for Kintone」v1.6.0 公開：配置モードで、アイコンの位置をそろえやすくなりました"
+description: "注釈アシスト for Kintone を v1.6.0 にアップデート。配置モードにグリッド線とガイド線が加わり、矢印キーでアイコンを 1px ずつ動かせます。"
 pubDate: 2026-11-05T10:00:00+09:00
 category: update
 ogImage: "/images/annotation-banner.png"
 ---
 
-kintone プラグイン「**注釈アシスト for kintone**」を **v1.6.0** にアップデートしました。
+kintone プラグイン「**注釈アシスト for Kintone**」を **v1.6.0** にアップデートしました。
 
 ## 今回のアップデート内容
 
@@ -17,4 +17,4 @@ kintone プラグイン「**注釈アシスト for kintone**」を **v1.6.0** �
 
 設定画面の項目は変わりません。保存済みの設定と注釈の位置は、そのまま使えます。最新版（v1.6.0）をダウンロードして、kintone の**システム管理 → プラグイン**から上書きアップロードするだけで適用できます。
 
-[注釈アシスト for kintone の製品ページを見る →](/plugins/annotation/)
+[注釈アシスト for Kintone の製品ページを見る →](/plugins/annotation/)

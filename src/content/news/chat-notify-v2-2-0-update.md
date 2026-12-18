@@ -1,12 +1,12 @@
 ---
 title: "プラグイン「チャット通知」を v2.2.0 にアップデートしました（Chatwork 対応）"
-description: "チャット通知 for kintone が Chatwork に対応しました。ルームと API トークンを登録するだけで、レコードの追加・更新・ステータス変更などをグループチャットへ通知できます。全員メンションと見出し付きの枠表示にも対応しています。"
+description: "チャット通知 for Kintone が Chatwork に対応しました。ルームと API トークンを登録するだけで、レコードの追加・更新・ステータス変更などをグループチャットへ通知できます。全員メンションと見出し付きの枠表示にも対応しています。"
 pubDate: 2026-11-08T19:00:00+09:00
 category: update
 ogImage: "/images/chat-notify-banner.png"
 ---
 
-kintone プラグイン **[チャット通知 for kintone](/plugins/chat-notify/)** を **v2.2.0** にアップデートしました。
+kintone プラグイン **[チャット通知 for Kintone](/plugins/chat-notify/)** を **v2.2.0** にアップデートしました。
 
 ## Chatwork に対応しました
 
@@ -28,4 +28,4 @@ kintone プラグイン **[チャット通知 for kintone](/plugins/chat-notify/
 
 最新バージョン（v2.2.0）を製品ページからダウンロードし、kintone のシステム管理 → プラグインから上書きアップロードしてください。保存済みの設定はそのまま引き継がれます。
 
-[チャット通知 for kintone の製品ページを見る →](/plugins/chat-notify/)
+[チャット通知 for Kintone の製品ページを見る →](/plugins/chat-notify/)

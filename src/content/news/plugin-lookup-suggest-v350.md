@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「ルックアップサジェスト for kintone」を v3.5.0 にアップデートしました"
+title: "プラグイン「ルックアップサジェスト for Kintone」を v3.5.0 にアップデートしました"
 description: "候補に出る数値と日時を、参照先アプリのフィールドの設定どおりに表示します。桁区切り・小数点以下の桁数・単位記号に対応。入力中の候補は、キーボードの ↓↑ と Enter だけでも選べます。"
 pubDate: 2026-11-11T22:30:00+09:00
 category: update
 ogImage: "/images/lookup-suggest-banner.png"
 ---
 
-kintone プラグイン **[ルックアップサジェスト for kintone](/plugins/lookup-suggest/)** を **v3.5.0** にアップデートしました。
+kintone プラグイン **[ルックアップサジェスト for Kintone](/plugins/lookup-suggest/)** を **v3.5.0** にアップデートしました。
 
 ## 候補に出る数値と日時を、参照先アプリの設定どおりに表示します
 
@@ -24,4 +24,4 @@ kintone プラグイン **[ルックアップサジェスト for kintone](/plugi
 
 [製品ページ](/plugins/lookup-suggest/)から最新版（v3.5.0）をダウンロードし、kintone のシステム管理 → プラグインから上書きアップロードしてください。設定はそのまま引き継がれます。
 
-[ルックアップサジェスト for kintone のページを見る →](/plugins/lookup-suggest/)
+[ルックアップサジェスト for Kintone のページを見る →](/plugins/lookup-suggest/)

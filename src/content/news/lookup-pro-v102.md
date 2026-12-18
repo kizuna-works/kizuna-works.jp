@@ -1,12 +1,12 @@
 ---
-title: "ルックアップ Pro for kintone を v1.0.2 にアップデートしました"
+title: "ルックアップ Pro for Kintone を v1.0.2 にアップデートしました"
 description: "ルックアップ Pro を v1.0.2 にアップデートしました。新規登録機能で、似ているレコードを取得したときの表示を「取得しました」に改め、番号を振れなかったときは理由をそのまま表示します。"
 pubDate: 2026-10-27T11:10:00+09:00
 category: update
 ogImage: "/images/lookup-pro-banner.png"
 ---
 
-[ルックアップ Pro for kintone](/plugins/lookup-pro/) を **v1.0.2** にアップデートしました。
+[ルックアップ Pro for Kintone](/plugins/lookup-pro/) を **v1.0.2** にアップデートしました。
 
 ## 新規登録の表示を分かりやすくしました
 

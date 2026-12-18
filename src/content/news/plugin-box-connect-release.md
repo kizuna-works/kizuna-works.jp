@@ -7,7 +7,7 @@ supersededBy: "/plugins/box-connect/"
 ogImage: "/images/box-connect-banner.png"
 ---
 
-kintone プラグイン「**Box連携 for kintone**」**v1.0.0** を公開しました。プレミアムプラグインの第22弾です。
+kintone プラグイン「**Box連携 for Kintone**」**v1.0.0** を公開しました。プレミアムプラグインの第22弾です。
 
 ## 添付は、Box へ。kintone にはリンクだけ。
 
@@ -41,4 +41,4 @@ kintone のディスク容量は 1 ユーザーあたり 5GB です。図面・�
 
 [Box 側の準備手順を見る →](/plugins/box-connect/setup/)
 
-[Box連携 for kintone の製品ページを見る →](/plugins/box-connect/)
+[Box連携 for Kintone の製品ページを見る →](/plugins/box-connect/)

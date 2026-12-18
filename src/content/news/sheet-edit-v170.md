@@ -1,12 +1,12 @@
 ---
-title: "「シート編集 for kintone」を v1.7.0 にアップデートしました"
-description: "シート編集 for kintone を v1.7.0 にアップデート。日付の条件に「今月」「先月」「来月」を指定できるようになりました。絞り込みと条件ルールの両方で使えます。"
+title: "「シート編集 for Kintone」を v1.7.0 にアップデートしました"
+description: "シート編集 for Kintone を v1.7.0 にアップデート。日付の条件に「今月」「先月」「来月」を指定できるようになりました。絞り込みと条件ルールの両方で使えます。"
 pubDate: 2026-11-05T19:00:00+09:00
 category: update
 ogImage: "/images/sheet-edit-banner.png"
 ---
 
-kintone プラグイン「**シート編集 for kintone**」を **v1.7.0** にアップデートしました。
+kintone プラグイン「**シート編集 for Kintone**」を **v1.7.0** にアップデートしました。
 
 ## 日付の条件に「今月」「先月」「来月」を指定できます
 
@@ -24,4 +24,4 @@ kintone プラグイン「**シート編集 for kintone**」を **v1.7.0** に�
 
 最新版は kintone のシステム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグイン ID は変わらないため、保存済みの設定はそのまま引き継がれます。
 
-[シート編集 for kintone の製品ページを見る →](/plugins/sheet-edit/)
+[シート編集 for Kintone の製品ページを見る →](/plugins/sheet-edit/)

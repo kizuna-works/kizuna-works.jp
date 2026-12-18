@@ -1,12 +1,12 @@
 ---
-title: "足あと for kintone v1.5.0 を公開しました（誰かが編集中のレコードに、編集を始める前に気づける）"
-description: "足あと for kintone を v1.5.0 に更新。誰かが編集画面を開いているレコードを開くと、「○○さんが編集中です（14:05から）」と帯でお知らせします。PC・モバイル・一覧のその場編集に対応。設定画面でオンにします。"
+title: "足あと for Kintone v1.5.0 を公開しました（誰かが編集中のレコードに、編集を始める前に気づける）"
+description: "足あと for Kintone を v1.5.0 に更新。誰かが編集画面を開いているレコードを開くと、「○○さんが編集中です（14:05から）」と帯でお知らせします。PC・モバイル・一覧のその場編集に対応。設定画面でオンにします。"
 pubDate: 2026-12-18
 category: update
 ogImage: "/images/footprint-banner.png"
 ---
 
-[足あと for kintone](/plugins/footprint/) を **v1.5.0** にアップデートしました。誰かが編集中のレコードに、編集を始める前に気づけるようになりました。
+[足あと for Kintone](/plugins/footprint/) を **v1.5.0** にアップデートしました。誰かが編集中のレコードに、編集を始める前に気づけるようになりました。
 
 ## 今回の変更内容
 
@@ -26,4 +26,4 @@ ogImage: "/images/footprint-banner.png"
 
 製品ページから `kw-footprint-v1.5.0.zip` をダウンロードし、kintone システム管理の「プラグイン」から上書きで読み込みます（アプリごとの設定は保持されます）。設定画面の「⑨ 編集中のお知らせ」でオンにして保存し、アプリを更新してください。
 
-[足あと for kintone のページを見る →](/plugins/footprint/)
+[足あと for Kintone のページを見る →](/plugins/footprint/)

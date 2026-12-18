@@ -1,13 +1,13 @@
 ---
-title: "「Box連携 for kintone」v1.2.0 公開：フォルダ名を、フィールドの値に合わせて変えられるように"
-description: "Box連携 for kintone を v1.2.0 にアップデート。フォルダ名に使うフィールドの値があとから入力・変更されたとき、転送のタイミングで Box のフォルダ名を最新の値に合わせられます。"
+title: "「Box連携 for Kintone」v1.2.0 公開：フォルダ名を、フィールドの値に合わせて変えられるように"
+description: "Box連携 for Kintone を v1.2.0 にアップデート。フォルダ名に使うフィールドの値があとから入力・変更されたとき、転送のタイミングで Box のフォルダ名を最新の値に合わせられます。"
 pubDate: 2026-10-26T23:00:00+09:00
 category: update
 supersededBy: "/plugins/box-connect/"
 ogImage: "/images/box-connect-banner.png"
 ---
 
-kintone プラグイン「**Box連携 for kintone**」を **v1.2.0** にアップデートしました。
+kintone プラグイン「**Box連携 for Kintone**」を **v1.2.0** にアップデートしました。
 
 ## 今回のアップデート内容
 
@@ -19,4 +19,4 @@ kintone プラグイン「**Box連携 for kintone**」を **v1.2.0** にアッ�
 
 既定は「フォルダ名は変えない」で、これまでの設定と動きは変わりません。最新版（v1.2.0）をダウンロードして、kintone の**システム管理 → プラグイン**から上書きアップロードしてください。
 
-[Box連携 for kintone の製品ページを見る →](/plugins/box-connect/)
+[Box連携 for Kintone の製品ページを見る →](/plugins/box-connect/)

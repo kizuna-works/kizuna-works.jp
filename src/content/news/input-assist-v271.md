@@ -1,12 +1,12 @@
 ---
-title: "「入力アシスト for kintone」を v2.7.1 にアップデートしました"
-description: "入力アシスト for kintone を v2.7.1 にアップデート。追加画面で選ぶまで未入力にしている選択欄を Tab で次へ進んだときも入力済みにし、他のプラグインで隠した欄を入力順ガイドが飛ばすようにしました。"
+title: "「入力アシスト for Kintone」を v2.7.1 にアップデートしました"
+description: "入力アシスト for Kintone を v2.7.1 にアップデート。追加画面で選ぶまで未入力にしている選択欄を Tab で次へ進んだときも入力済みにし、他のプラグインで隠した欄を入力順ガイドが飛ばすようにしました。"
 pubDate: 2026-12-01T12:00:00+09:00
 category: update
 ogImage: "/images/input-assist-banner.png"
 ---
 
-kintone プラグイン「**入力アシスト for kintone**」を **v2.7.1** にアップデートしました。
+kintone プラグイン「**入力アシスト for Kintone**」を **v2.7.1** にアップデートしました。
 
 ## Tab での入力や、他のプラグインで隠した欄の入力順ガイドを改善しました
 
@@ -16,4 +16,4 @@ kintone プラグイン「**入力アシスト for kintone**」を **v2.7.1** �
 設定の変更は要りません。
 最新バージョンは kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。設定は引き継がれます。
 
-[入力アシスト for kintone の製品ページを見る →](/plugins/input-assist/)
+[入力アシスト for Kintone の製品ページを見る →](/plugins/input-assist/)

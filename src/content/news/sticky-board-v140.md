@@ -26,4 +26,4 @@ kintone プラグイン **[付箋ボード](/plugins/sticky-board/)** を **v1.4
 
 返信を使うには、プラグインの設定画面で［保管アプリを最新にする］を一度押してください（アプリ管理者の操作です）。
 
-[付箋ボード for kintone のページを見る →](/plugins/sticky-board/)
+[付箋ボード for Kintone のページを見る →](/plugins/sticky-board/)

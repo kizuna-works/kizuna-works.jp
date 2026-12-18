@@ -1,12 +1,12 @@
 ---
-title: "ルックアップ Pro for kintone を v1.3.0 にアップデートしました"
-description: "ルックアップ Pro for kintone を v1.3.0 にアップデートしました。候補の絞り込みで開く［取得］の画面で、数値・計算の列を単位や桁区切りどおりに表示し、添付ファイルの画像をサムネイルで表示します。"
+title: "ルックアップ Pro for Kintone を v1.3.0 にアップデートしました"
+description: "ルックアップ Pro for Kintone を v1.3.0 にアップデートしました。候補の絞り込みで開く［取得］の画面で、数値・計算の列を単位や桁区切りどおりに表示し、添付ファイルの画像をサムネイルで表示します。"
 pubDate: 2026-10-30T16:10:00+09:00
 category: update
 ogImage: "/images/lookup-pro-banner.png"
 ---
 
-[ルックアップ Pro for kintone](/plugins/lookup-pro/) を **v1.3.0** にアップデートしました。
+[ルックアップ Pro for Kintone](/plugins/lookup-pro/) を **v1.3.0** にアップデートしました。
 
 ## ［取得］の画面の表示を改善しました
 

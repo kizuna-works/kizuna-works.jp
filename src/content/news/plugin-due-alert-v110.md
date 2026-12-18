@@ -1,13 +1,13 @@
 ---
 title: "期限アラートを v1.1.0 にアップデートしました（テーブルの行ごとに期限を判定）"
-description: "期限アラート for kintone v1.1.0。テーブルの行ごとに期限を判定し、同じ行の担当者に知らせられます。期限を日付の月の末日にすることもできます。"
+description: "期限アラート for Kintone v1.1.0。テーブルの行ごとに期限を判定し、同じ行の担当者に知らせられます。期限を日付の月の末日にすることもできます。"
 pubDate: 2026-12-04T12:00:00+09:00
 category: update
 supersededBy: "/plugins/due-alert/"
 ogImage: "/images/due-alert-banner.png"
 ---
 
-期限アラート for kintone を v1.1.0 にアップデートしました。
+期限アラート for Kintone を v1.1.0 にアップデートしました。
 
 ## テーブルの行ごとに期限を判定できます（プレミアム）
 

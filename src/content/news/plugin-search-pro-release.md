@@ -6,7 +6,7 @@ category: release
 ogImage: "/images/search-pro-banner.png"
 ---
 
-kintone プラグイン「**サーチ Pro for kintone**」**v1.0.0** を公開しました。KIZUNA Pro プラグインです。
+kintone プラグイン「**サーチ Pro for Kintone**」**v1.0.0** を公開しました。KIZUNA Pro プラグインです。
 
 ## 探す・絞る・集計する・書き出すを、ひとつの条件で
 
@@ -34,4 +34,4 @@ kintone プラグイン「**サーチ Pro for kintone**」**v1.0.0** を公開�
 
 ご利用には、プレミアム年間サポーターと KIZUNA Pro 拡張パックのご契約が必要です。30日間無料で試せます。
 
-[サーチ Pro for kintone のページを見る →](/plugins/search-pro/)
+[サーチ Pro for Kintone のページを見る →](/plugins/search-pro/)

@@ -1,12 +1,12 @@
 ---
-title: "ルックアップ新規登録 for kintone を v1.2.0 にアップデートしました"
+title: "ルックアップ新規登録 for Kintone を v1.2.0 にアップデートしました"
 description: "ルックアップ新規登録を v1.2.0 にアップデートしました。新規登録のパネルで氏名を漢字で入力すると、読みの欄にひらがな／カタカナが自動で入る「読みの自動入力」を追加しました。"
 pubDate: 2026-11-15T22:50:00+09:00
 category: update
 ogImage: "/images/lookup-add-banner.png"
 ---
 
-[ルックアップ新規登録 for kintone](/plugins/lookup-add/) を **v1.2.0** にアップデートしました。
+[ルックアップ新規登録 for Kintone](/plugins/lookup-add/) を **v1.2.0** にアップデートしました。
 
 ## 氏名を漢字で入力すると、読みの欄に自動で入るようになりました
 
@@ -22,4 +22,4 @@ ogImage: "/images/lookup-add-banner.png"
 
 最新版（v1.2.0）をダウンロードし、kintone のシステム管理 → プラグインから**上書きアップロード**してください。設定はそのまま引き継がれ、読みの自動入力は設定するまで動きません。
 
-[ルックアップ新規登録 for kintone の製品ページを見る →](/plugins/lookup-add/)
+[ルックアップ新規登録 for Kintone の製品ページを見る →](/plugins/lookup-add/)

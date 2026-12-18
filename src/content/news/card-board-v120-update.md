@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「カードボード for kintone」を v1.2.0 にアップデートしました"
+title: "プラグイン「カードボード for Kintone」を v1.2.0 にアップデートしました"
 description: "カードのドラッグで KIZUNAブリッジのルールを動かせます。日本語・英語・中国語（簡体字）に対応し、標準の集計表グラフや一覧の表示も改善しました。KIZUNAブリッジは v1.5.1 です。"
 pubDate: 2026-11-06T17:00:00+09:00
 category: update
 ogImage: "/images/card-board-banner.png"
 ---
 
-kintone プレミアムプラグイン **[カードボード for kintone](/plugins/card-board/)** を **v1.2.0** にアップデートしました。
+kintone プレミアムプラグイン **[カードボード for Kintone](/plugins/card-board/)** を **v1.2.0** にアップデートしました。
 
 ## カードのドラッグで、KIZUNAブリッジのルールを動かせます
 
@@ -16,7 +16,7 @@ kintone プレミアムプラグイン **[カードボード for kintone](/plugi
 
 ![KIZUNAブリッジの設定画面。きっかけに「KIZUNA Works のプラグインでレコードを変えたとき」、どのプラグインに「カードボード」を選び、動かす内容にお知らせを設定している](/images/card-board-v120-bridge-01.png)
 
-ブリッジ側は、**[KIZUNAブリッジ for kintone](/plugins/bridge/)** を **v1.5.1** にアップデートし、［どのプラグイン］の選択肢に「カードボード」を加えました。連携には、ブリッジ v1.5.1 以降とカードボード v1.2.0 以降が必要です。
+ブリッジ側は、**[KIZUNAブリッジ for Kintone](/plugins/bridge/)** を **v1.5.1** にアップデートし、［どのプラグイン］の選択肢に「カードボード」を加えました。連携には、ブリッジ v1.5.1 以降とカードボード v1.2.0 以降が必要です。
 
 ## 日本語・英語・中国語（簡体字）で表示できます
 
@@ -34,4 +34,4 @@ kintone プレミアムプラグイン **[カードボード for kintone](/plugi
 
 最新バージョンを kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[カードボード for kintone](/plugins/card-board/)
+- 製品ページ：[カードボード for Kintone](/plugins/card-board/)

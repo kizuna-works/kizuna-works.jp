@@ -59,7 +59,7 @@ async function fetchRanking() {
       if (!list.every(isValidEntry)) throw new Error('pluginId / name が欠けた要素がある');
       return list.map((e) => ({
         pluginId: e.pluginId.trim(),
-        name: e.name.trim(),
+        name: e.name.trim().replace(/ for kintone$/, ' for Kintone'), // display notation (Cybozu unified to "Kintone" 2026-12-17)
         pageUrl: typeof e.pageUrl === 'string' ? e.pageUrl : '',
       }));
     } catch (e) {

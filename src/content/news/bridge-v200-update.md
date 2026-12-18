@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「KIZUNAブリッジ for kintone」を v2.0.0 にアップデートしました"
+title: "プラグイン「KIZUNAブリッジ for Kintone」を v2.0.0 にアップデートしました"
 description: "テーブルに、前の行の金額や文字列を写した行を、必要な行数だけ足せるようになりました。行を足す数と、足す行の中身を選べます。"
 pubDate: 2026-11-15T12:00:00+09:00
 category: update
 ogImage: "/images/bridge-banner.png"
 ---
 
-kintone プラグイン **[KIZUNAブリッジ for kintone](/plugins/bridge/)** を **v2.0.0** にアップデートしました。
+kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** を **v2.0.0** にアップデートしました。
 
 ## 前の行の値を、次の行へ入れられるようになりました
 

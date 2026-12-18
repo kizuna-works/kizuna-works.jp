@@ -6,7 +6,7 @@ category: release
 ogImage: "/images/calendar-view-banner.png"
 ---
 
-kintone プラグイン「**カレンダービュー for kintone**」を公開しました。プレミアムプラグイン第12弾です。
+kintone プラグイン「**カレンダービュー for Kintone**」を公開しました。プレミアムプラグイン第12弾です。
 
 ## レコードが、そのままカレンダーになる
 
@@ -51,4 +51,4 @@ kintone プラグイン「**カレンダービュー for kintone**」を公開�
 
 **タイムライン表示**と**空き枠を探す**、設定できるビュー数・重ねられるレイヤー数の上限解除が、プレミアム年間サポーター（税込 ¥16,500/年）の対象です。本プラグインの単品販売はありません。
 
-[カレンダービュー for kintone の製品ページを見る →](/plugins/calendar-view/)
+[カレンダービュー for Kintone の製品ページを見る →](/plugins/calendar-view/)

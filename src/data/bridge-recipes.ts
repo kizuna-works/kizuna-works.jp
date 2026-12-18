@@ -1,4 +1,4 @@
-// KIZUNAブリッジ for kintone の「使い方の例」。
+// KIZUNAブリッジ for Kintone の「使い方の例」。
 // 製品ページ（/plugins/bridge/）の代表例と、例の一覧ページ（/plugins/bridge/recipes/）の両方がここを読む。
 //
 // 載せてよいのは、実在の機能だけで組めるルールに限る（docs/kw-bridge_USAGE.md 5章・9章で確かめる）。

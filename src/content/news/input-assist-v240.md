@@ -1,12 +1,12 @@
 ---
-title: "「入力アシスト for kintone」を v2.4.0 にアップデートしました"
-description: "入力アシスト for kintone を v2.4.0 にアップデート。入力順ガイドと未入力チェックを、項目ごとにプロセス管理のステータスで絞れるようになりました。新規作成だけ、特定のステータスだけも選べます。"
+title: "「入力アシスト for Kintone」を v2.4.0 にアップデートしました"
+description: "入力アシスト for Kintone を v2.4.0 にアップデート。入力順ガイドと未入力チェックを、項目ごとにプロセス管理のステータスで絞れるようになりました。新規作成だけ、特定のステータスだけも選べます。"
 pubDate: 2026-11-12T14:30:00+09:00
 category: update
 ogImage: "/images/input-assist-banner.png"
 ---
 
-kintone プラグイン「**入力アシスト for kintone**」を **v2.4.0** にアップデートしました。
+kintone プラグイン「**入力アシスト for Kintone**」を **v2.4.0** にアップデートしました。
 
 ## 入力順ガイドと未入力チェックを、ステータスごとに絞れるようになりました
 
@@ -23,4 +23,4 @@ kintone プラグイン「**入力アシスト for kintone**」を **v2.4.0** �
 
 最新バージョンは kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。設定は引き継がれます。
 
-[入力アシスト for kintone の製品ページを見る →](/plugins/input-assist/)
+[入力アシスト for Kintone の製品ページを見る →](/plugins/input-assist/)

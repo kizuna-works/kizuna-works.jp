@@ -1,5 +1,5 @@
 ---
-title: "文字列結合 for kintone を v1.5.0 にアップデートしました（日付の年だけ・月だけの書式）"
+title: "文字列結合 for Kintone を v1.5.0 にアップデートしました（日付の年だけ・月だけの書式）"
 description: "文字列結合を v1.5.0 にアップデートしました。日付・日時・作成日時・更新日時の書式に、年だけ・月だけの形を追加しました。"
 pubDate: 2026-11-04T15:00:00+09:00
 category: update
@@ -7,7 +7,7 @@ supersededBy: "/plugins/text-join/"
 ogImage: "/images/text-join-banner.png"
 ---
 
-kintone プラグイン **[文字列結合 for kintone](/plugins/text-join/)** を **v1.5.0** にアップデートしました。
+kintone プラグイン **[文字列結合 for Kintone](/plugins/text-join/)** を **v1.5.0** にアップデートしました。
 
 ## 日付を「年だけ」「月だけ」で結合できます
 

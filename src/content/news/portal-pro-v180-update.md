@@ -1,12 +1,12 @@
 ---
-title: "ポータル Pro for kintone を v1.8.0 にアップデートしました"
-description: "ポータル Pro for kintone を v1.8.0 にアップデートしました。表示する場所や左メニュー、アプリの選び方など設定を分かりやすくし、管理者が作成したポータルが隠れる場合があった点と、隠れたウィジェットの場所が空白になる場合があった点も修正しました。"
+title: "ポータル Pro for Kintone を v1.8.0 にアップデートしました"
+description: "ポータル Pro for Kintone を v1.8.0 にアップデートしました。表示する場所や左メニュー、アプリの選び方など設定を分かりやすくし、管理者が作成したポータルが隠れる場合があった点と、隠れたウィジェットの場所が空白になる場合があった点も修正しました。"
 pubDate: 2026-12-09T12:00:00+09:00
 category: update
 ogImage: "/images/portal-pro-banner.png"
 ---
 
-[ポータル Pro for kintone](/plugins/portal-pro/) を **v1.8.0** にアップデートしました。
+[ポータル Pro for Kintone](/plugins/portal-pro/) を **v1.8.0** にアップデートしました。
 
 ## 設定のしかたを改善しました
 
@@ -31,4 +31,4 @@ ogImage: "/images/portal-pro-banner.png"
 
 最新バージョン（v1.8.0）を製品ページからダウンロードし、kintone のシステム管理 → プラグインから上書きアップロードしてください。そのあと、設定画面の［ポータル用JS］から PC 用・スマホ用の JS をダウンロードし直し、kintone システム管理の［JavaScript / CSS でカスタマイズ］に登録し直してください。ポータルの表示はポータル用 JS に入っているため、登録し直すまでは変わりません。保存済みの画面の設定は、そのまま引き継がれます。新しく置く埋め込みの高さは枠いっぱいになります。保存済みの埋め込みの高さは変わりません。
 
-[ポータル Pro for kintone のページを見る →](/plugins/portal-pro/)
+[ポータル Pro for Kintone のページを見る →](/plugins/portal-pro/)

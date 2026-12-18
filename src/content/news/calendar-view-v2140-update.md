@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「カレンダービュー for kintone」を v2.14.0 にアップデートしました"
-description: "カレンダービュー for kintone を v2.14.0 にアップデート。別のアプリのレコードを複数選んで、文字列フィールドに入力できるようになりました。「詳細画面を開く」の開き先を、編集画面にもできます。"
+title: "プラグイン「カレンダービュー for Kintone」を v2.14.0 にアップデートしました"
+description: "カレンダービュー for Kintone を v2.14.0 にアップデート。別のアプリのレコードを複数選んで、文字列フィールドに入力できるようになりました。「詳細画面を開く」の開き先を、編集画面にもできます。"
 pubDate: 2026-12-16T12:00:00+09:00
 category: update
 ogImage: "/images/calendar-view-banner.png"
 ---
 
-kintone プラグイン **[カレンダービュー for kintone](/plugins/calendar-view/)** を **v2.14.0** にアップデートしました。
+kintone プラグイン **[カレンダービュー for Kintone](/plugins/calendar-view/)** を **v2.14.0** にアップデートしました。
 
 ## 別のアプリのレコードを複数選んで、文字列フィールドに入力できるようになりました
 
@@ -21,4 +21,4 @@ kintone プラグイン **[カレンダービュー for kintone](/plugins/calend
 
 最新バージョンを kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[カレンダービュー for kintone](/plugins/calendar-view/)
+- 製品ページ：[カレンダービュー for Kintone](/plugins/calendar-view/)

@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/summary-bar-banner.png"
 ---
 
-kintone プラグイン「集計サマリーバー for kintone」を **v2.0.0** にアップデートしました。カードごとに集計対象を絞り込める機能を追加しています。
+kintone プラグイン「集計サマリーバー for Kintone」を **v2.0.0** にアップデートしました。カードごとに集計対象を絞り込める機能を追加しています。
 
 ## v2.0.0 の新機能
 

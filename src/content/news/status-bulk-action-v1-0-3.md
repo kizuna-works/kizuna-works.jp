@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/status-bulk-action-banner.png"
 ---
 
-kintone プラグイン「**ステータス一括実行 for kintone**」を **v1.0.3** に更新しました。不具合の修正のみで、機能の追加・変更はありません。
+kintone プラグイン「**ステータス一括実行 for Kintone**」を **v1.0.3** に更新しました。不具合の修正のみで、機能の追加・変更はありません。
 
 ## 修正した不具合
 
@@ -27,4 +27,4 @@ kintone プラグインは自動更新されません。お手数ですが、下
 2. kintone の「kintone システム管理」→「プラグイン」から、同じプラグインを**上書きアップロード**
 3. プラグインを利用しているアプリで「アプリの更新」を実行
 
-[ステータス一括実行 for kintone の製品ページを見る →](/plugins/status-bulk-action/)
+[ステータス一括実行 for Kintone の製品ページを見る →](/plugins/status-bulk-action/)

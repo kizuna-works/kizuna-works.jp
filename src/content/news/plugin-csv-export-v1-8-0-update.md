@@ -1,12 +1,12 @@
 ---
-title: "かんたんCSV出力 for kintone を v1.8.0 にアップデートしました（日付・日時の出力方法・多言語対応）"
-description: "かんたんCSV出力 for kintone を v1.8.0 にアップデートしました。日付・日時を Excel で桁を保って出力する設定を追加し、日本語・英語・中国語（簡体字）に対応しました。"
+title: "かんたんCSV出力 for Kintone を v1.8.0 にアップデートしました（日付・日時の出力方法・多言語対応）"
+description: "かんたんCSV出力 for Kintone を v1.8.0 にアップデートしました。日付・日時を Excel で桁を保って出力する設定を追加し、日本語・英語・中国語（簡体字）に対応しました。"
 pubDate: 2026-11-02T19:30:00+09:00
 category: update
 ogImage: "/images/csv-export-banner.png"
 ---
 
-[かんたんCSV出力 for kintone](/plugins/csv-export/) を **v1.8.0** にアップデートしました。
+[かんたんCSV出力 for Kintone](/plugins/csv-export/) を **v1.8.0** にアップデートしました。
 
 ## 日付・日時を、Excel で桁を保って出力できるようになりました
 

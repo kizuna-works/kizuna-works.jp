@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/lookup-suggest-banner.png"
 ---
 
-kintone プラグイン「ルックアップサジェスト for kintone」を **v2.2.1** にアップデートしました。
+kintone プラグイン「ルックアップサジェスト for Kintone」を **v2.2.1** にアップデートしました。
 
 ## 候補リストの表示方法を選べるようになりました
 

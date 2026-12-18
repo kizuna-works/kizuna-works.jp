@@ -1,12 +1,12 @@
 ---
-title: "ルックアップ Pro for kintone を v1.8.0 にアップデートしました"
-description: "ルックアップ Pro for kintone を v1.8.0 にアップデートしました。ルックアップで値を取得できなかったとき、入力欄の下に案内を表示します。"
+title: "ルックアップ Pro for Kintone を v1.8.0 にアップデートしました"
+description: "ルックアップ Pro for Kintone を v1.8.0 にアップデートしました。ルックアップで値を取得できなかったとき、入力欄の下に案内を表示します。"
 pubDate: 2026-11-18T22:30:00+09:00
 category: update
 ogImage: "/images/lookup-pro-banner.png"
 ---
 
-[ルックアップ Pro for kintone](/plugins/lookup-pro/) を **v1.8.0** にアップデートしました。[ルックアップサジェスト](/plugins/lookup-suggest/) v3.7.0 と [ルックアップ絞り込み](/plugins/lookup-filter/) v1.6.0 を取り込んでいます。
+[ルックアップ Pro for Kintone](/plugins/lookup-pro/) を **v1.8.0** にアップデートしました。[ルックアップサジェスト](/plugins/lookup-suggest/) v3.7.0 と [ルックアップ絞り込み](/plugins/lookup-filter/) v1.6.0 を取り込んでいます。
 
 ## 値を取得できなかったときの案内を改善しました
 

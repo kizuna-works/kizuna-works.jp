@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「ダッシュボード for kintone」を v1.13.0 にアップデートしました"
-description: "ダッシュボード for kintone を v1.13.0 にアップデート。日付の条件に「期間（本日・今月・本年など）」を追加し、関連レコード一覧の項目も条件に選べるようにしました。"
+title: "プラグイン「ダッシュボード for Kintone」を v1.13.0 にアップデートしました"
+description: "ダッシュボード for Kintone を v1.13.0 にアップデート。日付の条件に「期間（本日・今月・本年など）」を追加し、関連レコード一覧の項目も条件に選べるようにしました。"
 pubDate: 2026-12-09T12:00:00+09:00
 category: update
 ogImage: "/images/dashboard-banner.png"
 ---
 
-kintone プラグイン **[ダッシュボード for kintone](/plugins/dashboard/)** を **v1.13.0** にアップデートしました。
+kintone プラグイン **[ダッシュボード for Kintone](/plugins/dashboard/)** を **v1.13.0** にアップデートしました。
 
 ## 日付の条件に「期間（本日・今月など）」を選べるようにしました
 
@@ -33,4 +33,4 @@ kintone プラグイン **[ダッシュボード for kintone](/plugins/dashboard
 
 最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[ダッシュボード for kintone](/plugins/dashboard/)
+- 製品ページ：[ダッシュボード for Kintone](/plugins/dashboard/)

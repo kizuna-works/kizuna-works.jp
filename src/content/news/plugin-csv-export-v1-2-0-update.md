@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/csv-export-banner.png"
 ---
 
-kintone プラグイン「かんたんCSV出力 for kintone」を **v1.2.0** にアップデートしました。今回の目玉は、**サブテーブル（明細）の行展開**に対応したことです。
+kintone プラグイン「かんたんCSV出力 for Kintone」を **v1.2.0** にアップデートしました。今回の目玉は、**サブテーブル（明細）の行展開**に対応したことです。
 
 ## 新機能：サブテーブル（明細）の行展開
 

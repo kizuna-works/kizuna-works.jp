@@ -6,7 +6,7 @@ category: release
 ogImage: "/images/sheet-pro-banner.png"
 ---
 
-kintone プラグイン「**シート Pro for kintone**」**v1.0.0** を公開しました。KIZUNA Pro プラグインです。
+kintone プラグイン「**シート Pro for Kintone**」**v1.0.0** を公開しました。KIZUNA Pro プラグインです。
 
 ## Excel で行っていた表の作業を、kintone の一覧で
 
@@ -27,4 +27,4 @@ kintone の一覧を、Excel と同じ操作で使える表にします。範囲
 
 ご利用には、プレミアム年間サポーターと KIZUNA Pro 拡張パックのご契約が必要です。30日間無料で試せます。
 
-[シート Pro for kintone のページを見る →](/plugins/sheet-pro/)
+[シート Pro for Kintone のページを見る →](/plugins/sheet-pro/)

@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「ダッシュボード for kintone」を v1.6.0 にアップデートしました"
+title: "プラグイン「ダッシュボード for Kintone」を v1.6.0 にアップデートしました"
 description: "設定画面を、左の目次から項目を選んで編集するレイアウトに改善しました。フィールドの選択欄の検索、条件の「空である」「空でない」にも対応しています。"
 pubDate: 2026-11-06
 category: update
 ogImage: "/images/dashboard-banner.png"
 ---
 
-kintone プラグイン **[ダッシュボード for kintone](/plugins/dashboard/)** を **v1.6.0** にアップデートしました。プレミアム年間サポーター向けのプラグインです。
+kintone プラグイン **[ダッシュボード for Kintone](/plugins/dashboard/)** を **v1.6.0** にアップデートしました。プレミアム年間サポーター向けのプラグインです。
 
 ## 設定画面を、カードが多くても迷わないレイアウトに改善しました
 
@@ -39,5 +39,5 @@ kintone プラグイン **[ダッシュボード for kintone](/plugins/dashboard
 
 最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[ダッシュボード for kintone](/plugins/dashboard/)
+- 製品ページ：[ダッシュボード for Kintone](/plugins/dashboard/)
 - 設定レシピ集：[ダッシュボードの設定レシピ](/plugins/dashboard/recipes/)

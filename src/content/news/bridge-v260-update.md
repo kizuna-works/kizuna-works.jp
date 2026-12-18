@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「KIZUNAブリッジ for kintone」を v2.6.0 にアップデートしました"
+title: "プラグイン「KIZUNAブリッジ for Kintone」を v2.6.0 にアップデートしました"
 description: "条件の「操作している人」で、［のどれでもない］を選べるようになりました。管理者以外のときだけレコードの削除を止める、といったルールを、管理者のログイン名だけで作れます。"
 pubDate: 2026-12-08T12:00:00+09:00
 category: update
 ogImage: "/images/bridge-banner.png"
 ---
 
-kintone プラグイン **[KIZUNAブリッジ for kintone](/plugins/bridge/)** を **v2.6.0** にアップデートしました。
+kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** を **v2.6.0** にアップデートしました。
 
 ## 「操作している人」の条件で、［のどれでもない］を選べます
 

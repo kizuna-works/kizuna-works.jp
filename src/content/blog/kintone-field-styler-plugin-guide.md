@@ -180,4 +180,4 @@ kintone の画面表示・業務効率化に関連する KIZUNA Works のプラ�
 - 関連プラグイン: [添付ファイルアイコン表示 — 一覧で添付ファイル有無を視覚化](/plugins/file-icon-marker/)
 - 関連プラグイン: [条件分岐自動採番 — 採番ルールを条件で切り替え](/plugins/kw-conditional-numbering/)
 - 関連記事: [kintoneが定着しない本当の理由｜管理者が見落としがちな7つの原因](/blog/kintone-teichaku-shinai-riyu/)
-- Chrome 拡張機能: [KW Field Viewer for kintone — フィールドコードを画面上に表示](/extensions/kw-field-viewer-for-kintone/)
+- Chrome 拡張機能: [KW Field Viewer for Kintone — フィールドコードを画面上に表示](/extensions/kw-field-viewer-for-kintone/)

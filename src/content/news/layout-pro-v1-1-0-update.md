@@ -1,12 +1,12 @@
 ---
-title: "「レイアウト Pro for kintone」v1.1.0 公開：単品が残っていても、レイアウト Pro の設定で動くようにしました"
-description: "レイアウト Pro for kintone を v1.1.0 にアップデート。クイック目次などの単品が同じアプリに残っていても、レイアウト Pro で使う機能はレイアウト Pro の設定で動きます。タブの見出し用のスペースが無くてもタブが出ます。"
+title: "「レイアウト Pro for Kintone」v1.1.0 公開：単品が残っていても、レイアウト Pro の設定で動くようにしました"
+description: "レイアウト Pro for Kintone を v1.1.0 にアップデート。クイック目次などの単品が同じアプリに残っていても、レイアウト Pro で使う機能はレイアウト Pro の設定で動きます。タブの見出し用のスペースが無くてもタブが出ます。"
 pubDate: 2026-12-02T10:00:00+09:00
 category: update
 ogImage: "/images/layout-pro-banner.png"
 ---
 
-KIZUNA Pro プラグイン「**レイアウト Pro for kintone**」を **v1.1.0** にアップデートしました。
+KIZUNA Pro プラグイン「**レイアウト Pro for Kintone**」を **v1.1.0** にアップデートしました。
 
 ## 単品が残っていても、レイアウト Pro の設定で動くように改善しました
 
@@ -28,4 +28,4 @@ KIZUNA Pro プラグイン「**レイアウト Pro for kintone**」を **v1.1.0*
 
 最新版を製品ページからダウンロードし、kintone のシステム管理 → プラグインから上書きアップロードしてください。既存の設定はそのまま引き継がれます。単品も同時に新しい版へ更新すると、上の動きになります。
 
-[レイアウト Pro for kintone の製品ページを見る →](/plugins/layout-pro/)
+[レイアウト Pro for Kintone の製品ページを見る →](/plugins/layout-pro/)

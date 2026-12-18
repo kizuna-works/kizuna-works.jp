@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「カレンダービュー for kintone」を v2.10.1 にアップデートしました"
+title: "プラグイン「カレンダービュー for Kintone」を v2.10.1 にアップデートしました"
 description: "予定のバーの副項目・ポップアップ・リスト・タイムライン・モバイルで、数値・計算の桁区切り・小数点以下の桁数・単位記号と、作成日時・更新日時の書式を、フィールドの設定どおりに表示するようにしました。"
 pubDate: 2026-11-12T05:18:00+09:00
 category: update
 ogImage: "/images/calendar-view-banner.png"
 ---
 
-kintone プラグイン **[カレンダービュー for kintone](/plugins/calendar-view/)** を **v2.10.1** にアップデートしました。
+kintone プラグイン **[カレンダービュー for Kintone](/plugins/calendar-view/)** を **v2.10.1** にアップデートしました。
 
 ## 数値・計算の表示を改善しました
 
@@ -22,4 +22,4 @@ kintone プラグイン **[カレンダービュー for kintone](/plugins/calend
 
 最新バージョンを kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[カレンダービュー for kintone](/plugins/calendar-view/)
+- 製品ページ：[カレンダービュー for Kintone](/plugins/calendar-view/)

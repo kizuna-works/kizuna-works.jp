@@ -1,12 +1,12 @@
 ---
-title: "「ドライブ連携 for kintone」v1.2.0 公開：フォルダ名を、フィールドの値に合わせて変えられるように"
-description: "ドライブ連携 for kintone を v1.2.0 にアップデート。フォルダ名に使うフィールドの値があとから入力・変更されたとき、転送のタイミングで Google ドライブのフォルダ名を最新の値に合わせられます。"
+title: "「ドライブ連携 for Kintone」v1.2.0 公開：フォルダ名を、フィールドの値に合わせて変えられるように"
+description: "ドライブ連携 for Kintone を v1.2.0 にアップデート。フォルダ名に使うフィールドの値があとから入力・変更されたとき、転送のタイミングで Google ドライブのフォルダ名を最新の値に合わせられます。"
 pubDate: 2026-10-26T23:00:00+09:00
 category: update
 ogImage: "/images/drive-connect-banner.png"
 ---
 
-kintone プラグイン「**ドライブ連携 for kintone**」を **v1.2.0** にアップデートしました。
+kintone プラグイン「**ドライブ連携 for Kintone**」を **v1.2.0** にアップデートしました。
 
 ## 今回のアップデート内容
 
@@ -18,4 +18,4 @@ kintone プラグイン「**ドライブ連携 for kintone**」を **v1.2.0** �
 
 既定は「フォルダ名は変えない」で、これまでの設定と動きは変わりません。最新版（v1.2.0）をダウンロードして、kintone の**システム管理 → プラグイン**から上書きアップロードしてください。
 
-[ドライブ連携 for kintone の製品ページを見る →](/plugins/drive-connect/)
+[ドライブ連携 for Kintone の製品ページを見る →](/plugins/drive-connect/)

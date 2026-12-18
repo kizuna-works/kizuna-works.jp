@@ -1,12 +1,12 @@
 ---
-title: "添付ファイル Pro for kintone を v2.0.0 にアップデートしました"
-description: "添付ファイル Pro for kintone を v2.0.0 にアップデートしました。スマートフォン・タブレットの kintone モバイルでも、レコード詳細画面で添付ファイルをタップしてプレビューを開けるように改善しました。"
+title: "添付ファイル Pro for Kintone を v2.0.0 にアップデートしました"
+description: "添付ファイル Pro for Kintone を v2.0.0 にアップデートしました。スマートフォン・タブレットの kintone モバイルでも、レコード詳細画面で添付ファイルをタップしてプレビューを開けるように改善しました。"
 pubDate: 2026-12-02T10:00:00+09:00
 category: update
 ogImage: "/images/file-pro-banner.png"
 ---
 
-[添付ファイル Pro for kintone](/plugins/file-pro/) を **v2.0.0** にアップデートしました。
+[添付ファイル Pro for Kintone](/plugins/file-pro/) を **v2.0.0** にアップデートしました。
 
 ## スマートフォン・タブレットでも、添付ファイルをプレビューで見られるように改善しました
 

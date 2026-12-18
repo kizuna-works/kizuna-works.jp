@@ -6,7 +6,7 @@ category: release
 ogImage: "/images/lookup-pro-banner.png"
 ---
 
-kintone プラグイン「**ルックアップ Pro for kintone**」**v1.0.0** を公開しました。KIZUNA Pro プラグインです。
+kintone プラグイン「**ルックアップ Pro for Kintone**」**v1.0.0** を公開しました。KIZUNA Pro プラグインです。
 
 ## ルックアップの入力・絞り込み・登録・自動反映を、1つのプラグインで
 
@@ -27,4 +27,4 @@ kintone プラグイン「**ルックアップ Pro for kintone**」**v1.0.0** �
 
 ご利用には、プレミアム年間サポーターと KIZUNA Pro 拡張パックのご契約が必要です。30日間無料で試せます。
 
-[ルックアップ Pro for kintone のページを見る →](/plugins/lookup-pro/)
+[ルックアップ Pro for Kintone のページを見る →](/plugins/lookup-pro/)

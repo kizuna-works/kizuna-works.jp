@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「カレンダービュー for kintone」を v1.5.0 にアップデートしました"
+title: "プラグイン「カレンダービュー for Kintone」を v1.5.0 にアップデートしました"
 description: "タイムラインの「未設定」の行に好きな名前を付けられるようになりました。リソースを2つ以上登録しているときは、どのリソースも空の予定だけをその行に集める設定も選べます。"
 pubDate: 2026-10-17T10:00:00+09:00
 category: update
 ogImage: "/images/calendar-view-banner.png"
 ---
 
-kintone プラグイン **[カレンダービュー for kintone](/plugins/calendar-view/)** を **v1.5.0** にアップデートしました。
+kintone プラグイン **[カレンダービュー for Kintone](/plugins/calendar-view/)** を **v1.5.0** にアップデートしました。
 
 ## 未設定の行に、名前を付けられます
 
@@ -31,4 +31,4 @@ kintone プラグイン **[カレンダービュー for kintone](/plugins/calend
 
 最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[カレンダービュー for kintone](/plugins/calendar-view/)
+- 製品ページ：[カレンダービュー for Kintone](/plugins/calendar-view/)

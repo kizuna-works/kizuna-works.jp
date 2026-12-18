@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/view-control-banner.png"
 ---
 
-kintone プラグイン「**一覧コントロール for kintone**」を **v1.0.2** に更新しました。表示に関する改善のみで、機能・設定項目の追加や変更はありません。
+kintone プラグイン「**一覧コントロール for Kintone**」を **v1.0.2** に更新しました。表示に関する改善のみで、機能・設定項目の追加や変更はありません。
 
 ## 改善した内容
 
@@ -20,4 +20,4 @@ kintone プラグインは自動更新されません。お手数ですが、下
 2. kintone の「kintone システム管理」→「プラグイン」から、同じプラグインを**上書きアップロード**
 3. プラグインを利用しているアプリで「アプリの更新」を実行
 
-[一覧コントロール for kintone の製品ページを見る →](/plugins/view-control/)
+[一覧コントロール for Kintone の製品ページを見る →](/plugins/view-control/)

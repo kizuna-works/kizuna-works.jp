@@ -1,12 +1,12 @@
 ---
-title: "「レコード再利用コントロール for kintone」v1.2.0 公開：人によって「残す」項目を変えられるようになりました"
-description: "レコード再利用コントロール for kintone を v1.2.0 にアップデート。「残す」項目の組み合わせを「パターン」として複数作り、ユーザー・組織・グループごとに使い分けられます。"
+title: "「レコード再利用コントロール for Kintone」v1.2.0 公開：人によって「残す」項目を変えられるようになりました"
+description: "レコード再利用コントロール for Kintone を v1.2.0 にアップデート。「残す」項目の組み合わせを「パターン」として複数作り、ユーザー・組織・グループごとに使い分けられます。"
 pubDate: 2026-11-11T16:00:00+09:00
 category: update
 ogImage: "/images/reuse-control-banner.png"
 ---
 
-kintone プラグイン「**レコード再利用コントロール for kintone**」を **v1.2.0** にアップデートしました。
+kintone プラグイン「**レコード再利用コントロール for Kintone**」を **v1.2.0** にアップデートしました。
 
 ## 今回のアップデート内容
 
@@ -20,4 +20,4 @@ kintone プラグイン「**レコード再利用コントロール for kintone*
 
 最新版（v1.2.0）をダウンロードして、kintone の**システム管理 → プラグイン**から上書きアップロードしてください。
 
-[レコード再利用コントロール for kintone の製品ページを見る →](/plugins/reuse-control/)
+[レコード再利用コントロール for Kintone の製品ページを見る →](/plugins/reuse-control/)

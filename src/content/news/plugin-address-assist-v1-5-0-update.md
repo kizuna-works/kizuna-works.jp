@@ -1,12 +1,12 @@
 ---
-title: "「住所アシスト for kintone」v1.5.0 公開：住所から地域を自動で分類できるようになりました"
-description: "住所アシスト for kintone を v1.5.0 にアップデート。住所から「関東地方」などの地域を調べて指定のフィールドに入れます。8地方のひな形、独自のグループの表、条件の使い分け、一覧からの一括更新に対応しています。"
+title: "「住所アシスト for Kintone」v1.5.0 公開：住所から地域を自動で分類できるようになりました"
+description: "住所アシスト for Kintone を v1.5.0 にアップデート。住所から「関東地方」などの地域を調べて指定のフィールドに入れます。8地方のひな形、独自のグループの表、条件の使い分け、一覧からの一括更新に対応しています。"
 pubDate: 2026-12-16T10:00:00+09:00
 category: update
 ogImage: "/images/address-assist-banner.png"
 ---
 
-kintone プラグイン「**[住所アシスト for kintone](/plugins/address-assist/)**」を **v1.5.0** にアップデートしました。
+kintone プラグイン「**[住所アシスト for Kintone](/plugins/address-assist/)**」を **v1.5.0** にアップデートしました。
 
 ## 住所から地域を自動で分類できるようになりました
 
@@ -33,4 +33,4 @@ kintone プラグイン「**[住所アシスト for kintone](/plugins/address-as
 
 最新版（v1.5.0）をダウンロードして、kintone の**システム管理 → プラグイン**から上書きアップロードするだけで適用できます。これまでの設定はそのまま引き継がれ、地域の分類を設定するまで、動きは変わりません。
 
-[住所アシスト for kintone の製品ページを見る →](/plugins/address-assist/)
+[住所アシスト for Kintone の製品ページを見る →](/plugins/address-assist/)

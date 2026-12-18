@@ -1,12 +1,12 @@
 ---
-title: "「シート Pro for kintone」を v1.2.1 にアップデートしました：日付・時刻のセルでカレンダーから選んだ値が入らない不具合を修正"
-description: "シート Pro for kintone を v1.2.1 にアップデート。日付・時刻のセルで、カレンダーのボタンから選んだ値がセルに入るようになりました。"
+title: "「シート Pro for Kintone」を v1.2.1 にアップデートしました：日付・時刻のセルでカレンダーから選んだ値が入らない不具合を修正"
+description: "シート Pro for Kintone を v1.2.1 にアップデート。日付・時刻のセルで、カレンダーのボタンから選んだ値がセルに入るようになりました。"
 pubDate: 2026-12-16
 category: update
 ogImage: "/images/sheet-pro-banner.png"
 ---
 
-kintone プラグイン「**シート Pro for kintone**」を **v1.2.1** にアップデートしました。
+kintone プラグイン「**シート Pro for Kintone**」を **v1.2.1** にアップデートしました。
 
 ## 日付・時刻のセルで、カレンダーのボタンから選んだ値が入るように修正しました
 
@@ -15,4 +15,4 @@ kintone プラグイン「**シート Pro for kintone**」を **v1.2.1** にア�
 
 最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、保存済みの設定はそのまま使えます。
 
-[シート Pro for kintone の製品ページを見る →](/plugins/sheet-pro/)
+[シート Pro for Kintone の製品ページを見る →](/plugins/sheet-pro/)

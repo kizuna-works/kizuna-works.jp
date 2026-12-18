@@ -1,12 +1,12 @@
 ---
-title: "添付ファイルプレビュー for kintone を v2.11.0 にアップデートしました"
+title: "添付ファイルプレビュー for Kintone を v2.11.0 にアップデートしました"
 description: "見ている箇所へのリンクをコピーして共有できるようにしました。リンクを開くと、そのファイル・PDF のページ・検索語の位置でプレビューが開きます。PDF の中の検索・リンク・文字のコピーにも対応しています。"
 pubDate: 2026-12-10T18:54:00+09:00
 category: update
 ogImage: "/images/file-preview-banner.png"
 ---
 
-[添付ファイルプレビュー for kintone](/plugins/file-preview/) を **v2.11.0** にアップデートしました。
+[添付ファイルプレビュー for Kintone](/plugins/file-preview/) を **v2.11.0** にアップデートしました。
 
 ## 見ている箇所へのリンクを、コピーして共有できるようにしました（v2.11.0）
 
@@ -28,4 +28,4 @@ ogImage: "/images/file-preview-banner.png"
 
 最新バージョン（v2.11.0）を製品ページからダウンロードし、kintone のシステム管理 → プラグインから上書きアップロードしてください。保存済みの設定はそのまま引き継がれます。
 
-[添付ファイルプレビュー for kintone の製品ページを見る →](/plugins/file-preview/)
+[添付ファイルプレビュー for Kintone の製品ページを見る →](/plugins/file-preview/)

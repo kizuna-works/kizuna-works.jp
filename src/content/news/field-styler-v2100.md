@@ -1,12 +1,12 @@
 ---
-title: "フィールドスタイラー for kintone を v2.10.0 にアップデートしました"
-description: "フィールドスタイラー for kintone を v2.10.0 にアップデートしました。プレースホルダーの入力欄が広がり、文字列（複数行）は改行も入れられます。設定画面で見え方のプレビューも確認できます。"
+title: "フィールドスタイラー for Kintone を v2.10.0 にアップデートしました"
+description: "フィールドスタイラー for Kintone を v2.10.0 にアップデートしました。プレースホルダーの入力欄が広がり、文字列（複数行）は改行も入れられます。設定画面で見え方のプレビューも確認できます。"
 pubDate: 2026-11-12T16:00:00+09:00
 category: update
 ogImage: "/images/field-styler-banner.png"
 ---
 
-[フィールドスタイラー for kintone](/plugins/field-styler/) を **v2.10.0** にアップデートしました。
+[フィールドスタイラー for Kintone](/plugins/field-styler/) を **v2.10.0** にアップデートしました。
 
 ## プレースホルダーを入力しやすく改善しました
 

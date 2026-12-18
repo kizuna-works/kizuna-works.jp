@@ -1,12 +1,12 @@
 ---
-title: "添付ファイル Pro for kintone を v2.2.0 にアップデートしました"
+title: "添付ファイル Pro for Kintone を v2.2.0 にアップデートしました"
 description: "見ている箇所へのリンクをコピーして共有できるようにしました。リンクを開くと、その箇所でプレビューが開きます。PDF の中の検索・リンク・文字のコピーにも対応しています。"
 pubDate: 2026-12-10T18:55:00+09:00
 category: update
 ogImage: "/images/file-pro-banner.png"
 ---
 
-[添付ファイル Pro for kintone](/plugins/file-pro/) を **v2.2.0** にアップデートしました。
+[添付ファイル Pro for Kintone](/plugins/file-pro/) を **v2.2.0** にアップデートしました。
 
 ## 見ている箇所へのリンクを、コピーして共有できるようにしました（v2.2.0）
 

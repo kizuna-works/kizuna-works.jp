@@ -1,12 +1,12 @@
 ---
-title: "ポータル Pro for kintone を v1.3.0 にアップデートしました"
-description: "ポータル Pro for kintone を v1.3.0 にアップデートしました。アプリ一覧にスペースのアプリだけの表示を追加し、編集画面でタイルをドラッグして並べ替えられます。ポータル用JSの登録の案内も分かりやすくしました。"
+title: "ポータル Pro for Kintone を v1.3.0 にアップデートしました"
+description: "ポータル Pro for Kintone を v1.3.0 にアップデートしました。アプリ一覧にスペースのアプリだけの表示を追加し、編集画面でタイルをドラッグして並べ替えられます。ポータル用JSの登録の案内も分かりやすくしました。"
 pubDate: 2026-11-26T09:00:00+09:00
 category: update
 ogImage: "/images/portal-pro-banner.png"
 ---
 
-[ポータル Pro for kintone](/plugins/portal-pro/) を **v1.3.0** にアップデートしました。
+[ポータル Pro for Kintone](/plugins/portal-pro/) を **v1.3.0** にアップデートしました。
 
 ## アプリ一覧を改善しました
 
@@ -29,4 +29,4 @@ ogImage: "/images/portal-pro-banner.png"
 
 最新バージョン（v1.3.0）を製品ページからダウンロードし、kintone のシステム管理 → プラグインから上書きアップロードしてください。そのあと、設定画面の［ポータル用JS］から PC 用・スマホ用の JS をダウンロードし直し、kintone システム管理の［JavaScript / CSS でカスタマイズ］に登録し直してください。アプリ一覧とアイコンの改善はポータル用 JS に入っているため、登録し直すまでは変わりません。
 
-[ポータル Pro for kintone のページを見る →](/plugins/portal-pro/)
+[ポータル Pro for Kintone のページを見る →](/plugins/portal-pro/)

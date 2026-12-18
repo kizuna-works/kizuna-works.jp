@@ -1,12 +1,12 @@
 ---
-title: "足あと for kintone v1.3.1 を公開しました（ゲストスペースでゲストユーザーを選べるように）"
-description: "足あと for kintone を v1.3.1 に更新。ゲストスペースのアプリの設定画面で、人を選ぶ欄にゲストユーザーをログイン名（メールアドレス）で追加できるようにしました。"
+title: "足あと for Kintone v1.3.1 を公開しました（ゲストスペースでゲストユーザーを選べるように）"
+description: "足あと for Kintone を v1.3.1 に更新。ゲストスペースのアプリの設定画面で、人を選ぶ欄にゲストユーザーをログイン名（メールアドレス）で追加できるようにしました。"
 pubDate: 2026-11-09
 category: update
 ogImage: "/images/footprint-banner.png"
 ---
 
-[足あと for kintone](/plugins/footprint/) を **v1.3.1** にアップデートしました。
+[足あと for Kintone](/plugins/footprint/) を **v1.3.1** にアップデートしました。
 
 ## 今回の変更内容
 
@@ -24,4 +24,4 @@ v1.3.1 からは、人を選ぶ欄の「ユーザー」のタブに「ゲスト�
 
 製品ページから `kw-footprint-v1.3.1.zip` をダウンロードし、kintone システム管理の「プラグイン」から上書きで読み込みます（アプリごとの設定は保持されます）。
 
-[足あと for kintone のページを見る →](/plugins/footprint/)
+[足あと for Kintone のページを見る →](/plugins/footprint/)

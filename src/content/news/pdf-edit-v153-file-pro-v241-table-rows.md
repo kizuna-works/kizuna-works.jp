@@ -1,12 +1,12 @@
 ---
 title: "PDF編集アシスト v1.5.3・添付ファイル Pro v2.4.1 にアップデートしました"
-description: "PDF編集アシスト for kintone を v1.5.3、添付ファイル Pro for kintone を v2.4.1 にアップデートしました。行の多いテーブルの PDF にも、すべての行で編集アイコンが付くように改善しました。"
+description: "PDF編集アシスト for Kintone を v1.5.3、添付ファイル Pro for Kintone を v2.4.1 にアップデートしました。行の多いテーブルの PDF にも、すべての行で編集アイコンが付くように改善しました。"
 pubDate: 2026-12-14T10:30:00+09:00
 category: update
 ogImage: "/images/pdf-edit-banner.png"
 ---
 
-[PDF編集アシスト for kintone](/plugins/pdf-edit/) を **v1.5.3**、[添付ファイル Pro for kintone](/plugins/file-pro/) を **v2.4.1** にアップデートしました。
+[PDF編集アシスト for Kintone](/plugins/pdf-edit/) を **v1.5.3**、[添付ファイル Pro for Kintone](/plugins/file-pro/) を **v2.4.1** にアップデートしました。
 
 ## テーブル内の PDF の編集アイコンを、すべての行に付けるよう改善しました
 

@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/lookup-suggest-mobile-01.png"
 ---
 
-kintone プラグイン「ルックアップサジェスト for kintone」を **v2.1.0** にアップデートしました。今回は **スマートフォン（モバイル版 kintone）対応** です。
+kintone プラグイン「ルックアップサジェスト for Kintone」を **v2.1.0** にアップデートしました。今回は **スマートフォン（モバイル版 kintone）対応** です。
 
 ## スマホでも、入力しながら候補から選べます
 

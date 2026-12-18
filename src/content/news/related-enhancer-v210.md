@@ -1,12 +1,12 @@
 ---
-title: "関連レコード拡張 for kintone を v2.1.0 にアップデートしました（書き込み保存の保存先を集計カードごとに選べるように）"
-description: "関連レコード拡張 for kintone を v2.1.0 にアップデート。集計結果を数値フィールドへ保存する書き込み保存で、保存先を集計カードごとに選べるようになりました（プレミアム）。"
+title: "関連レコード拡張 for Kintone を v2.1.0 にアップデートしました（書き込み保存の保存先を集計カードごとに選べるように）"
+description: "関連レコード拡張 for Kintone を v2.1.0 にアップデート。集計結果を数値フィールドへ保存する書き込み保存で、保存先を集計カードごとに選べるようになりました（プレミアム）。"
 pubDate: 2026-10-16T14:00:00+09:00
 category: update
 ogImage: "/images/related-enhancer-banner.png"
 ---
 
-[関連レコード拡張 for kintone](/plugins/related-enhancer/) を **v2.1.0** にアップデートしました。
+[関連レコード拡張 for Kintone](/plugins/related-enhancer/) を **v2.1.0** にアップデートしました。
 
 ## 保存先を集計カードごとに選べるようになりました（プレミアム）
 

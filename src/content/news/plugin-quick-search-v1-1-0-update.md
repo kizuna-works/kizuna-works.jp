@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/quick-search-banner.png"
 ---
 
-kintone プラグイン「クイックサーチ for kintone」を **v1.1.0** にアップデートしました。検索窓に前回のキーワードが残ってしまう不具合を修正しています。
+kintone プラグイン「クイックサーチ for Kintone」を **v1.1.0** にアップデートしました。検索窓に前回のキーワードが残ってしまう不具合を修正しています。
 
 ## v1.1.0 の修正内容
 

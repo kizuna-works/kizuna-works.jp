@@ -1,12 +1,12 @@
 ---
-title: "関連レコード拡張 for kintone v1.1.0 を公開しました（横に並べた一覧の表示位置をそろえられます）"
+title: "関連レコード拡張 for Kintone v1.1.0 を公開しました（横に並べた一覧の表示位置をそろえられます）"
 description: "関連レコード一覧を横に並べて配置していると、集計カードを出した一覧だけが下がり、隣の一覧と表の位置がずれていました。同じ行に並ぶ一覧の表示位置をそろえる設定と、集計カードを一覧の上／下から選ぶ設定を追加しました。"
 pubDate: 2026-09-14
 category: update
 ogImage: "/images/related-enhancer-banner.png"
 ---
 
-[関連レコード拡張 for kintone](/plugins/related-enhancer/) を **v1.1.0** に更新し、
+[関連レコード拡張 for Kintone](/plugins/related-enhancer/) を **v1.1.0** に更新し、
 **横に並べて配置した関連レコード一覧の表示位置をそろえられる**ようにしました。
 ご利用中のお客様からのご要望にお応えしたものです。
 

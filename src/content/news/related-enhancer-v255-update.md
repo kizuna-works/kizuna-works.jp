@@ -1,12 +1,12 @@
 ---
-title: "関連レコード拡張 for kintone を v2.5.5 にアップデートしました（表示する列を消したときのグループ設定を改善）"
-description: "関連レコード拡張 for kintone を v2.5.5 にアップデート。関連サブテーブル一覧で表示する列を削除・差し替えたとき、その列がグループ別の小計の設定からも外れるようになりました。"
+title: "関連レコード拡張 for Kintone を v2.5.5 にアップデートしました（表示する列を消したときのグループ設定を改善）"
+description: "関連レコード拡張 for Kintone を v2.5.5 にアップデート。関連サブテーブル一覧で表示する列を削除・差し替えたとき、その列がグループ別の小計の設定からも外れるようになりました。"
 pubDate: 2026-12-01T17:30:00+09:00
 category: update
 ogImage: "/images/related-enhancer-banner.png"
 ---
 
-[関連レコード拡張 for kintone](/plugins/related-enhancer/) を **v2.5.5** にアップデートしました。
+[関連レコード拡張 for Kintone](/plugins/related-enhancer/) を **v2.5.5** にアップデートしました。
 
 ## 表示する列を消したとき、グループ別の小計の設定からも外れるようにしました
 
@@ -25,4 +25,4 @@ ogImage: "/images/related-enhancer-banner.png"
 
 製品ページから配布ファイルをダウンロードし、kintone の［システム管理］→［プラグイン］→［読み込む］で上書きしてください。**アプリごとの設定は保持されます。**
 
-[関連レコード拡張 for kintone のページを見る →](/plugins/related-enhancer/)
+[関連レコード拡張 for Kintone のページを見る →](/plugins/related-enhancer/)

@@ -1,12 +1,12 @@
 ---
-title: "クイックフィルター for kintone を v1.4.0 にアップデートしました"
-description: "クイックフィルター for kintone を v1.4.0 にアップデートしました。絞り込みの窓ごとに初期値を設定でき、一覧を開いたときからその値で絞り込んだ状態で表示されます。"
+title: "クイックフィルター for Kintone を v1.4.0 にアップデートしました"
+description: "クイックフィルター for Kintone を v1.4.0 にアップデートしました。絞り込みの窓ごとに初期値を設定でき、一覧を開いたときからその値で絞り込んだ状態で表示されます。"
 pubDate: 2026-11-09T22:30:00+09:00
 category: update
 ogImage: "/images/quick-filter-banner.png"
 ---
 
-[クイックフィルター for kintone](/plugins/quick-filter/) を **v1.4.0** にアップデートしました。
+[クイックフィルター for Kintone](/plugins/quick-filter/) を **v1.4.0** にアップデートしました。
 
 ## 一覧を開いたときの絞り込みを、窓ごとに設定できるようになりました
 

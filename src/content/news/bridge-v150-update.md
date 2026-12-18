@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「KIZUNAブリッジ for kintone」を v1.5.0 にアップデートしました"
+title: "プラグイン「KIZUNAブリッジ for Kintone」を v1.5.0 にアップデートしました"
 description: "テーブルの列へ行ごとに値を入れられ、新しく足した行だけを対象にできます。宛先を付けて kintone の通知を届けるコメントを書く動作も追加しました。日付を選ぶだけで指定する機能も加わっています。"
 pubDate: 2026-11-06T18:00:00+09:00
 category: update
 ogImage: "/images/bridge-banner.png"
 ---
 
-kintone プラグイン **[KIZUNAブリッジ for kintone](/plugins/bridge/)** を **v1.5.0** にアップデートしました。
+kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** を **v1.5.0** にアップデートしました。
 
 ## テーブルの行ごとの入力と、新しく足した行だけの処理を追加しました
 

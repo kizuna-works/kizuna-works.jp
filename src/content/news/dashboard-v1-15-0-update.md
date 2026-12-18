@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「ダッシュボード for kintone」を v1.15.0 にアップデートしました"
-description: "ダッシュボード for kintone を v1.15.0 にアップデート。設定画面のカード見出しに「複製」ボタンを追加し、同じ設定のカードをもう1枚作れるようにしました。"
+title: "プラグイン「ダッシュボード for Kintone」を v1.15.0 にアップデートしました"
+description: "ダッシュボード for Kintone を v1.15.0 にアップデート。設定画面のカード見出しに「複製」ボタンを追加し、同じ設定のカードをもう1枚作れるようにしました。"
 pubDate: 2026-12-13T15:30:00+09:00
 category: update
 ogImage: "/images/dashboard-banner.png"
 ---
 
-kintone プラグイン **[ダッシュボード for kintone](/plugins/dashboard/)** を **v1.15.0** にアップデートしました。
+kintone プラグイン **[ダッシュボード for Kintone](/plugins/dashboard/)** を **v1.15.0** にアップデートしました。
 
 ## カードを複製できるようにしました
 
@@ -18,4 +18,4 @@ kintone プラグイン **[ダッシュボード for kintone](/plugins/dashboard
 
 保存済みの設定は変わりません。そのままお使いいただけます。
 
-[ダッシュボード for kintone のページを見る →](/plugins/dashboard/)
+[ダッシュボード for Kintone のページを見る →](/plugins/dashboard/)

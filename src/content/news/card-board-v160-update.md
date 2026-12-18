@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「カードボード for kintone」を v1.6.0 にアップデートしました"
+title: "プラグイン「カードボード for Kintone」を v1.6.0 にアップデートしました"
 description: "ユーザー選択・組織選択・グループ選択の欄で、人ごとのレーンに分けて表示できるようになりました。カードをドラッグすると、担当を付け替えられます。"
 pubDate: 2026-12-02
 category: update
 ogImage: "/images/card-board-banner.png"
 ---
 
-kintone プレミアムプラグイン **[カードボード for kintone](/plugins/card-board/)** を **v1.6.0** にアップデートしました。
+kintone プレミアムプラグイン **[カードボード for Kintone](/plugins/card-board/)** を **v1.6.0** にアップデートしました。
 
 ユーザー・組織・グループごとにカードを分けて、ドラッグで担当を付け替えられるように改善しました。
 
@@ -34,4 +34,4 @@ kintone プレミアムプラグイン **[カードボード for kintone](/plugi
 
 最新バージョンを kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[カードボード for kintone](/plugins/card-board/)
+- 製品ページ：[カードボード for Kintone](/plugins/card-board/)

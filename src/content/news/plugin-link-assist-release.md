@@ -20,4 +20,4 @@ URLは「コピーして貼るだけ」の値に見えて、kintone がいちば
 
 完全無料・ゲストスペース対応です。
 
-[リンクアシスト for kintone ページを見る →](/plugins/link-assist/)
+[リンクアシスト for Kintone ページを見る →](/plugins/link-assist/)

@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「KIZUNAブリッジ for kintone」を v1.6.0 にアップデートしました"
+title: "プラグイン「KIZUNAブリッジ for Kintone」を v1.6.0 にアップデートしました"
 description: "きっかけ［フィールドの値を変えたとき］でテーブルの列を選べるようになりました。行ごとの動作の対象に［変えた行だけ］を加え、列を変えた行だけを計算できます。"
 pubDate: 2026-11-07T12:00:00+09:00
 category: update
 ogImage: "/images/bridge-banner.png"
 ---
 
-kintone プラグイン **[KIZUNAブリッジ for kintone](/plugins/bridge/)** を **v1.6.0** にアップデートしました。
+kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** を **v1.6.0** にアップデートしました。
 
 ## テーブルの列を変えたとき、その行だけを計算できるようにしました
 

@@ -1,12 +1,12 @@
 ---
-title: "ルックアップ Pro for kintone を v1.7.0 にアップデートしました"
-description: "ルックアップ Pro for kintone を v1.7.0 にアップデートしました。新規登録のパネルで読みが自動で入り、絞り込みの条件に作業者（プロセス管理）を指定できます。"
+title: "ルックアップ Pro for Kintone を v1.7.0 にアップデートしました"
+description: "ルックアップ Pro for Kintone を v1.7.0 にアップデートしました。新規登録のパネルで読みが自動で入り、絞り込みの条件に作業者（プロセス管理）を指定できます。"
 pubDate: 2026-11-16T08:00:00+09:00
 category: update
 ogImage: "/images/lookup-pro-banner.png"
 ---
 
-[ルックアップ Pro for kintone](/plugins/lookup-pro/) を **v1.7.0** にアップデートしました。[ルックアップ新規登録](/plugins/lookup-add/) v1.2.1 と [ルックアップ絞り込み](/plugins/lookup-filter/) v1.5.1 を取り込んでいます。
+[ルックアップ Pro for Kintone](/plugins/lookup-pro/) を **v1.7.0** にアップデートしました。[ルックアップ新規登録](/plugins/lookup-add/) v1.2.1 と [ルックアップ絞り込み](/plugins/lookup-filter/) v1.5.1 を取り込んでいます。
 
 ## ルックアップの新規登録と絞り込みを改善しました
 

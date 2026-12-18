@@ -1,12 +1,12 @@
 ---
-title: "「メールアシスト for kintone」v1.3.0 公開：宛先の区切り記号をカンマ／セミコロンから選べるようにしました"
+title: "「メールアシスト for Kintone」v1.3.0 公開：宛先の区切り記号をカンマ／セミコロンから選べるようにしました"
 description: "Outlook クラシックはビルドや更新チャネルによって mailto のカンマを区切りとして扱わないことがあり、複数の宛先が1件にまとまってしまいます。設定で区切り記号をセミコロンに切り替えられるようにしました。既定は従来どおりカンマです。"
 pubDate: 2026-09-07
 category: update
 ogImage: "/images/mail-assist-banner.png"
 ---
 
-kintone プラグイン「メールアシスト for kintone」を **v1.3.0** に更新しました。
+kintone プラグイン「メールアシスト for Kintone」を **v1.3.0** に更新しました。
 
 ## 追加した設定
 
@@ -32,4 +32,4 @@ kintone プラグイン「メールアシスト for kintone」を **v1.3.0** に
 
 kintone プラグインは自動更新されません。製品ページから最新版をダウンロードし、**kintone のシステム管理 → プラグインから上書きアップロード**してください。設定内容はそのまま引き継がれ、区切り記号は「カンマ（標準）」が選ばれた状態になります。
 
-[メールアシスト for kintone の製品ページを見る →](/plugins/mail-assist/)
+[メールアシスト for Kintone の製品ページを見る →](/plugins/mail-assist/)

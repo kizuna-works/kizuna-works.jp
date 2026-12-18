@@ -1,12 +1,12 @@
 ---
-title: "「注釈アシスト for kintone」を v1.6.1 にアップデートしました"
-description: "注釈アシスト for kintone を v1.6.1 にアップデート。プラグイン追加直後の配置画面の表示と、ゲストスペースでの所属組織・グループの条件を改善しました。"
+title: "「注釈アシスト for Kintone」を v1.6.1 にアップデートしました"
+description: "注釈アシスト for Kintone を v1.6.1 にアップデート。プラグイン追加直後の配置画面の表示と、ゲストスペースでの所属組織・グループの条件を改善しました。"
 pubDate: 2026-11-06T10:00:00+09:00
 category: update
 ogImage: "/images/annotation-banner.png"
 ---
 
-kintone プラグイン「**注釈アシスト for kintone**」を **v1.6.1** にアップデートしました。
+kintone プラグイン「**注釈アシスト for Kintone**」を **v1.6.1** にアップデートしました。
 
 ## 今回のアップデート内容
 
@@ -18,4 +18,4 @@ kintone プラグイン「**注釈アシスト for kintone**」を **v1.6.1** �
 
 設定画面の項目は変わりません。保存済みの設定と注釈の位置は、そのまま使えます。最新版（v1.6.1）をダウンロードして、kintone の**システム管理 → プラグイン**から上書きアップロードするだけで適用できます。
 
-[注釈アシスト for kintone の製品ページを見る →](/plugins/annotation/)
+[注釈アシスト for Kintone の製品ページを見る →](/plugins/annotation/)

@@ -1,12 +1,12 @@
 ---
 title: "プラグイン「チャット通知」を v2.0.0 にアップデートしました（LINE WORKS 対応）"
-description: "チャット通知 for kintone が LINE WORKS に対応しました。Incoming Webhook アプリで発行した URL を貼るだけで、レコードの追加・更新をトークルームへ通知できます。@All メンションと「レコードを開く」ボタン付きのカード表示にも対応しました。"
+description: "チャット通知 for Kintone が LINE WORKS に対応しました。Incoming Webhook アプリで発行した URL を貼るだけで、レコードの追加・更新をトークルームへ通知できます。@All メンションと「レコードを開く」ボタン付きのカード表示にも対応しました。"
 pubDate: 2026-08-25
 category: update
 ogImage: "/images/chat-notify-banner.png"
 ---
 
-kintone プラグイン「**チャット通知 for kintone**」を **v2.0.0** にアップデートしました。
+kintone プラグイン「**チャット通知 for Kintone**」を **v2.0.0** にアップデートしました。
 
 ## LINE WORKS に対応しました
 
@@ -31,4 +31,4 @@ LINE WORKS では通知が「見出し＋本文」のカード形式で表示さ
 
 kintone の **システム管理 → プラグイン** から、v2.0.0 の zip を**上書きアップロード**してください。既存の設定はそのまま引き継がれます。
 
-[チャット通知 for kintone の製品ページを見る →](/plugins/chat-notify/)
+[チャット通知 for Kintone の製品ページを見る →](/plugins/chat-notify/)

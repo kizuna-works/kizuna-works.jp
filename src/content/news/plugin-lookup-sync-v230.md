@@ -18,4 +18,4 @@ ogImage: "/images/lookup-sync-banner.png"
 
 最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、既存の設定は引き継がれます。方式1・方式2をお使いの場合は、設定画面に表示される「スクリプトを最新に再登録」を押して［保存］してください（動作は変わりません）。
 
-[ルックアップ自動同期 for kintone のページを見る →](/plugins/lookup-sync/)
+[ルックアップ自動同期 for Kintone のページを見る →](/plugins/lookup-sync/)

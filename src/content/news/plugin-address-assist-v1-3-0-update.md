@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/address-assist-banner.png"
 ---
 
-kintone プラグイン **[住所アシスト for kintone](/plugins/address-assist/)** を **v1.3.0** にアップデートしました。
+kintone プラグイン **[住所アシスト for Kintone](/plugins/address-assist/)** を **v1.3.0** にアップデートしました。
 
 ## 入力済みの住所を残せるようになりました
 

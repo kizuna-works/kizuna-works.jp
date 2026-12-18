@@ -1,7 +1,7 @@
 import type { PluginEnPage } from '../../plugins-en';
 
 const page: PluginEnPage = {
-  metaTitle: 'Sheet Edit for kintone - Free Spreadsheet Plugin | KIZUNA Works',
+  metaTitle: 'Sheet Edit for Kintone - Free Spreadsheet Plugin | KIZUNA Works',
   metaDescription: 'Free kintone plugin that turns a custom view into a spreadsheet grid. Edit cells in place, copy and paste, autofill, filter all records and export to Excel.',
   definition: 'Sheet Edit is a free kintone plugin that turns a record list custom view into a spreadsheet-like grid, so you can edit many records in place with copy and paste, range editing and autofill, then save them together.',
   highlights: [
@@ -107,7 +107,7 @@ const page: PluginEnPage = {
   faqs: [
     {
       q: 'Can I edit the kintone record list directly, like in Excel?',
-      a: 'Yes. Sheet Edit for kintone replaces a record list custom view with an Excel-like grid where you can edit and save the shown fields in place. Without opening each record, you can update many records with copy and paste, range editing and autofill, and export the result to Excel (xlsx).',
+      a: 'Yes. Sheet Edit for Kintone replaces a record list custom view with an Excel-like grid where you can edit and save the shown fields in place. Without opening each record, you can update many records with copy and paste, range editing and autofill, and export the result to Excel (xlsx).',
     },
     {
       q: 'Which screens does it work on? Does it work on a normal list?',

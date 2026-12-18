@@ -1,12 +1,12 @@
 ---
-title: "kintone プラグイン「フォーム連携 for kintone」v1.0.0 を公開しました"
+title: "kintone プラグイン「フォーム連携 for Kintone」v1.0.0 を公開しました"
 description: "Google フォームの回答を、回答スプレッドシート経由で kintone アプリへ取り込むプラグインを公開しました。中継サーバー・GAS・API トークンのいずれも不要で、列とフィールドの対応づけは設定画面の表だけで完結します。"
 pubDate: 2026-09-11
 category: "release"
 ogImage: "/images/form-connect-banner.png"
 ---
 
-kintone プラグイン **「フォーム連携 for kintone」v1.0.0** を公開しました。プレミアムプラグインの第15弾です。
+kintone プラグイン **「フォーム連携 for Kintone」v1.0.0** を公開しました。プレミアムプラグインの第15弾です。
 
 ## 打ち直しをやめる
 
@@ -31,4 +31,4 @@ kintone プラグイン **「フォーム連携 for kintone」v1.0.0** を公開
 
 なお、Google フォームのファイルアップロード（添付）とサブテーブルへの取り込みは v1.0.0 では対応していません。PC のレコード一覧画面でお使いください。
 
-[フォーム連携 for kintone の製品ページを見る →](/plugins/form-connect/)
+[フォーム連携 for Kintone の製品ページを見る →](/plugins/form-connect/)

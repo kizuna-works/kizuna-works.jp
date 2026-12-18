@@ -1,12 +1,12 @@
 ---
-title: "「デザイン Pro for kintone」を v1.2.0 にアップデートしました：印刷画面を開かず PDF を保存するだけで終えられます"
-description: "デザイン Pro for kintone を v1.2.0 にアップデート。印刷パターンの PDF 保存で印刷画面を開かず保存だけで終えられるようになり、帳票のテンプレート編集には方眼線の表示とグリッド間隔の選択を追加しました。"
+title: "「デザイン Pro for Kintone」を v1.2.0 にアップデートしました：印刷画面を開かず PDF を保存するだけで終えられます"
+description: "デザイン Pro for Kintone を v1.2.0 にアップデート。印刷パターンの PDF 保存で印刷画面を開かず保存だけで終えられるようになり、帳票のテンプレート編集には方眼線の表示とグリッド間隔の選択を追加しました。"
 pubDate: 2026-11-06T11:00:00+09:00
 category: update
 ogImage: "/images/design-pro-banner.png"
 ---
 
-kintone プラグイン「**デザイン Pro for kintone**」を **v1.2.0** にアップデートしました。
+kintone プラグイン「**デザイン Pro for Kintone**」を **v1.2.0** にアップデートしました。
 
 ## 印刷パターンの PDF 保存で、印刷画面を開くかを選べます
 
@@ -27,4 +27,4 @@ kintone プラグイン「**デザイン Pro for kintone**」を **v1.2.0** に�
 
 最新版は kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグイン ID は変わらないため、設定はそのまま引き継がれ、設定しなければこれまでの動作は変わりません。
 
-[デザイン Pro for kintone の製品ページを見る →](/plugins/design-pro/)
+[デザイン Pro for Kintone の製品ページを見る →](/plugins/design-pro/)

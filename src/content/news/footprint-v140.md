@@ -1,12 +1,12 @@
 ---
-title: "足あと for kintone v1.4.0 を公開しました（ゲストユーザーの足あとを一覧と閲覧状況に表示）"
-description: "足あと for kintone を v1.4.0 に更新。ゲストスペースのアプリで、ゲストユーザーを一覧の「ユーザーの足あと」の候補と閲覧状況に表示します。設定画面では、まだ足あとがないアドレスに「まだ足あとがありません」と出ます。"
+title: "足あと for Kintone v1.4.0 を公開しました（ゲストユーザーの足あとを一覧と閲覧状況に表示）"
+description: "足あと for Kintone を v1.4.0 に更新。ゲストスペースのアプリで、ゲストユーザーを一覧の「ユーザーの足あと」の候補と閲覧状況に表示します。設定画面では、まだ足あとがないアドレスに「まだ足あとがありません」と出ます。"
 pubDate: 2026-11-26
 category: update
 ogImage: "/images/footprint-banner.png"
 ---
 
-[足あと for kintone](/plugins/footprint/) を **v1.4.0** にアップデートしました。
+[足あと for Kintone](/plugins/footprint/) を **v1.4.0** にアップデートしました。
 
 ## 今回の変更内容
 
@@ -30,4 +30,4 @@ ogImage: "/images/footprint-banner.png"
 
 製品ページから `kw-footprint-v1.4.0.zip` をダウンロードし、kintone システム管理の「プラグイン」から上書きで読み込みます（アプリごとの設定は保持されます）。
 
-[足あと for kintone のページを見る →](/plugins/footprint/)
+[足あと for Kintone のページを見る →](/plugins/footprint/)

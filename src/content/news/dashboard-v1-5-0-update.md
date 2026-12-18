@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「ダッシュボード for kintone」を v1.5.0 にアップデートしました"
+title: "プラグイン「ダッシュボード for Kintone」を v1.5.0 にアップデートしました"
 description: "カードごとに絞り込みの条件を設定できるようになりました。テーブルの中の項目（ルックアップを含む）で、条件に合う行だけを集計できます。割合の条件で日付が正しく判定されない不具合も修正しました。"
 pubDate: 2026-10-03
 category: update
 ogImage: "/images/dashboard-banner.png"
 ---
 
-kintone プラグイン **[ダッシュボード for kintone](/plugins/dashboard/)** を **v1.5.0** にアップデートしました。プレミアム年間サポーター向けのプラグインです。
+kintone プラグイン **[ダッシュボード for Kintone](/plugins/dashboard/)** を **v1.5.0** にアップデートしました。プレミアム年間サポーター向けのプラグインです。
 
 ## カードごとに条件を設定できるようになりました
 
@@ -35,5 +35,5 @@ v1.4.0 で追加したテーブル（サブテーブル）の集計と組み合�
 
 最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[ダッシュボード for kintone](/plugins/dashboard/)
+- 製品ページ：[ダッシュボード for Kintone](/plugins/dashboard/)
 - 設定レシピ集：[ダッシュボードの設定レシピ](/plugins/dashboard/recipes/)

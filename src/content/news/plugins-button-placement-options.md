@@ -11,12 +11,12 @@ kintone プラグイン6製品の一覧画面ボタンについて、**設置位
 
 | プラグイン | 新バージョン |
 |---|---|
-| [ステータス一括実行 for kintone](/plugins/status-bulk-action/) | v1.0.1 |
-| [かんたん一括更新 for kintone](/plugins/bulk-update/) | v1.0.1 |
-| [かんたんCSV出力 for kintone](/plugins/csv-export/) | v1.2.1 |
-| [メールアシスト for kintone](/plugins/mail-assist/) | v1.1.1 |
-| [経過計算アシスト for kintone](/plugins/elapsed-assist/) | v1.0.3 |
-| [クイックサーチ for kintone](/plugins/quick-search/) | v1.2.2 |
+| [ステータス一括実行 for Kintone](/plugins/status-bulk-action/) | v1.0.1 |
+| [かんたん一括更新 for Kintone](/plugins/bulk-update/) | v1.0.1 |
+| [かんたんCSV出力 for Kintone](/plugins/csv-export/) | v1.2.1 |
+| [メールアシスト for Kintone](/plugins/mail-assist/) | v1.1.1 |
+| [経過計算アシスト for Kintone](/plugins/elapsed-assist/) | v1.0.3 |
+| [クイックサーチ for Kintone](/plugins/quick-search/) | v1.2.2 |
 
 ## ボタン設置位置の選択肢
 

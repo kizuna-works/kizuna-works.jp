@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「カレンダービュー for kintone」を v2.15.0 にアップデートしました"
-description: "カレンダービュー for kintone を v2.15.0 にアップデート。タイムラインに6か月の表示と日ごとの目盛り、左端の列が加わりました。別のアプリから選ぶ候補のソート順も設定できます。"
+title: "プラグイン「カレンダービュー for Kintone」を v2.15.0 にアップデートしました"
+description: "カレンダービュー for Kintone を v2.15.0 にアップデート。タイムラインに6か月の表示と日ごとの目盛り、左端の列が加わりました。別のアプリから選ぶ候補のソート順も設定できます。"
 pubDate: 2026-12-17T03:00:00+09:00
 category: update
 ogImage: "/images/calendar-view-banner.png"
 ---
 
-kintone プラグイン **[カレンダービュー for kintone](/plugins/calendar-view/)** を **v2.15.0** にアップデートしました。
+kintone プラグイン **[カレンダービュー for Kintone](/plugins/calendar-view/)** を **v2.15.0** にアップデートしました。
 
 ## タイムラインを改善しました
 
@@ -27,4 +27,4 @@ kintone プラグイン **[カレンダービュー for kintone](/plugins/calend
 
 最新バージョンを kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。何も変えなければ、これまでと同じ表示です。
 
-- 製品ページ：[カレンダービュー for kintone](/plugins/calendar-view/)
+- 製品ページ：[カレンダービュー for Kintone](/plugins/calendar-view/)

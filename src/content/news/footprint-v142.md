@@ -1,12 +1,12 @@
 ---
-title: "足あと for kintone v1.4.2 を公開しました（ゲストユーザーの足あとが表示されない場合がある問題を改善）"
-description: "足あと for kintone を v1.4.2 に更新。ゲストスペースで、ゲストユーザーの足あとが一覧の足あと列・ユーザーの足あと・閲覧状況に表示されない場合がある問題を改善しました。上書きで、これまでの足あとも表示されます。"
+title: "足あと for Kintone v1.4.2 を公開しました（ゲストユーザーの足あとが表示されない場合がある問題を改善）"
+description: "足あと for Kintone を v1.4.2 に更新。ゲストスペースで、ゲストユーザーの足あとが一覧の足あと列・ユーザーの足あと・閲覧状況に表示されない場合がある問題を改善しました。上書きで、これまでの足あとも表示されます。"
 pubDate: 2026-11-30
 category: update
 ogImage: "/images/footprint-banner.png"
 ---
 
-[足あと for kintone](/plugins/footprint/) を **v1.4.2** にアップデートしました。
+[足あと for Kintone](/plugins/footprint/) を **v1.4.2** にアップデートしました。
 
 ## 今回の変更内容
 
@@ -31,4 +31,4 @@ ogImage: "/images/footprint-banner.png"
 
 製品ページから `kw-footprint-v1.4.2.zip` をダウンロードし、kintone システム管理の「プラグイン」から上書きで読み込みます（アプリごとの設定は保持されます）。
 
-[足あと for kintone のページを見る →](/plugins/footprint/)
+[足あと for Kintone のページを見る →](/plugins/footprint/)

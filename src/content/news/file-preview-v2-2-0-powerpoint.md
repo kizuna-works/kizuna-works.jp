@@ -1,12 +1,12 @@
 ---
-title: "「添付ファイルプレビュー for kintone」v2.2.0 公開：PowerPoint（pptx）に対応"
-description: "添付ファイルプレビュー for kintone を v2.2.0 にアップデート。PowerPoint（pptx）のプレビューに新対応し、各スライドを画面全体でその場で確認できます。あわせて Word の描画を強化、Excel 大容量ファイルの読み込み表示も改善しました。"
+title: "「添付ファイルプレビュー for Kintone」v2.2.0 公開：PowerPoint（pptx）に対応"
+description: "添付ファイルプレビュー for Kintone を v2.2.0 にアップデート。PowerPoint（pptx）のプレビューに新対応し、各スライドを画面全体でその場で確認できます。あわせて Word の描画を強化、Excel 大容量ファイルの読み込み表示も改善しました。"
 pubDate: 2026-07-15
 category: update
 ogImage: "/images/file-preview-banner.png"
 ---
 
-kintone プラグイン「**添付ファイルプレビュー for kintone**」を **v2.2.0** にアップデートしました。**PowerPoint（pptx）のプレビュー**に新しく対応しています。
+kintone プラグイン「**添付ファイルプレビュー for Kintone**」を **v2.2.0** にアップデートしました。**PowerPoint（pptx）のプレビュー**に新しく対応しています。
 
 ## 今回のアップデート内容
 
@@ -28,4 +28,4 @@ Word の描画エンジンを強化し、**装飾図形・テキストボック�
 
 最新版（v2.2.0）をダウンロードし、kintone のシステム管理 → プラグインから**上書きアップロード**するだけで適用できます（設定の再登録は不要）。
 
-[添付ファイルプレビュー for kintone の製品ページを見る →](/plugins/file-preview/)
+[添付ファイルプレビュー for Kintone の製品ページを見る →](/plugins/file-preview/)

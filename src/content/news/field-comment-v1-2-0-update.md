@@ -1,12 +1,12 @@
 ---
-title: "フィールドコメント for kintone v1.2.0 を公開しました（グループの見出し・ラベルにもコメント）"
-description: "フィールドコメント for kintone を v1.2.0 に更新。グループの見出しと、フォームに置いたラベルにもコメントを付けられます。見出しに1つ付ければ、その下に並ぶ複数の項目への説明をまとめて伝えられます。"
+title: "フィールドコメント for Kintone v1.2.0 を公開しました（グループの見出し・ラベルにもコメント）"
+description: "フィールドコメント for Kintone を v1.2.0 に更新。グループの見出しと、フォームに置いたラベルにもコメントを付けられます。見出しに1つ付ければ、その下に並ぶ複数の項目への説明をまとめて伝えられます。"
 pubDate: 2026-10-06
 category: update
 ogImage: "/images/field-comment-banner.png"
 ---
 
-[フィールドコメント for kintone](/plugins/field-comment/) を **v1.2.0** に更新しました。ご利用中のお客様からいただいたご要望にお応えしたものです。
+[フィールドコメント for Kintone](/plugins/field-comment/) を **v1.2.0** に更新しました。ご利用中のお客様からいただいたご要望にお応えしたものです。
 
 ## 今回の変更内容
 
@@ -30,4 +30,4 @@ ogImage: "/images/field-comment-banner.png"
 
 製品ページから配布ファイルをダウンロードし、kintone の［システム管理］→［プラグイン］→［読み込む］で上書きしてください。**アプリごとの設定は保持されます。**
 
-[フィールドコメント for kintone の製品ページを見る →](/plugins/field-comment/)
+[フィールドコメント for Kintone の製品ページを見る →](/plugins/field-comment/)

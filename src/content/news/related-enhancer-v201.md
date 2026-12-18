@@ -1,12 +1,12 @@
 ---
-title: "関連レコード拡張 for kintone v2.0.1 を公開しました（時刻形式の計算フィールドの案内を設定画面に追加）"
-description: "関連レコード拡張 for kintone を v2.0.1 にアップデートしました。表示形式が「時刻」の計算フィールドは集計できない理由と、「時間」に変えれば集計できる対処を、設定画面で案内します。"
+title: "関連レコード拡張 for Kintone v2.0.1 を公開しました（時刻形式の計算フィールドの案内を設定画面に追加）"
+description: "関連レコード拡張 for Kintone を v2.0.1 にアップデートしました。表示形式が「時刻」の計算フィールドは集計できない理由と、「時間」に変えれば集計できる対処を、設定画面で案内します。"
 pubDate: 2026-10-13
 category: update
 ogImage: "/images/related-enhancer-banner.png"
 ---
 
-[関連レコード拡張 for kintone](/plugins/related-enhancer/) を **v2.0.1** にアップデートしました。
+[関連レコード拡張 for Kintone](/plugins/related-enhancer/) を **v2.0.1** にアップデートしました。
 
 ## 設定画面の案内を分かりやすくしました
 

@@ -1,12 +1,12 @@
 ---
-title: "サーチ Pro for kintone を v1.3.0 にアップデートしました"
-description: "サーチ Pro for kintone を v1.3.0 にアップデートしました。検索窓の長さと高さを大・中・小から選べます。プレースホルダーを表示しない設定も追加しました。"
+title: "サーチ Pro for Kintone を v1.3.0 にアップデートしました"
+description: "サーチ Pro for Kintone を v1.3.0 にアップデートしました。検索窓の長さと高さを大・中・小から選べます。プレースホルダーを表示しない設定も追加しました。"
 pubDate: 2026-10-29T10:40:00+09:00
 category: update
 ogImage: "/images/search-pro-banner.png"
 ---
 
-[サーチ Pro for kintone](/plugins/search-pro/) を **v1.3.0** にアップデートしました。
+[サーチ Pro for Kintone](/plugins/search-pro/) を **v1.3.0** にアップデートしました。
 
 ## 検索窓の大きさを選べるようになりました
 

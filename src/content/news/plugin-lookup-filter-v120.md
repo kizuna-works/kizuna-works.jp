@@ -1,5 +1,5 @@
 ---
-title: "プラグイン「ルックアップ絞り込み for kintone」を v1.2.0 にアップデートしました"
+title: "プラグイン「ルックアップ絞り込み for Kintone」を v1.2.0 にアップデートしました"
 description: "絞り込まないルックアップでも、打つたびに候補が絞れていく検索画面を使えるようになりました。参照先の件数が多いときは、キーワードで全件（最大1万件）から探し、見つかった分から表示します。開いた直後や画面が描き直された直後の動きも安定させました。"
 pubDate: 2026-10-09T13:00:00+09:00
 category: update
@@ -7,7 +7,7 @@ supersededBy: "/plugins/lookup-filter/"
 ogImage: "/images/lookup-filter-banner.png"
 ---
 
-kintone プラグイン **[ルックアップ絞り込み for kintone](/plugins/lookup-filter/)** を **v1.2.0** にアップデートしました。
+kintone プラグイン **[ルックアップ絞り込み for Kintone](/plugins/lookup-filter/)** を **v1.2.0** にアップデートしました。
 
 ## 絞り込まないルックアップも、探しやすい検索画面に
 
@@ -34,4 +34,4 @@ kintone プラグイン **[ルックアップ絞り込み for kintone](/plugins/
 
 [製品ページ](/plugins/lookup-filter/)から最新版（v1.2.0）をダウンロードし、kintone のシステム管理 → プラグインから上書きアップロードしてください。設定はそのまま引き継がれ、これまでの絞り込みは変わりません。
 
-[ルックアップ絞り込み for kintone のページを見る →](/plugins/lookup-filter/)
+[ルックアップ絞り込み for Kintone のページを見る →](/plugins/lookup-filter/)

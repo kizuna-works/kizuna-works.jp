@@ -1,12 +1,12 @@
 ---
-title: "「デザイン Pro for kintone」を v1.8.0 にアップデートしました：漢字を入力すると、読みの欄に自動で入るようになりました"
-description: "デザイン Pro for kintone を v1.8.0 にアップデート。漢字を入力すると、読みの欄にひらがな・カタカナが自動で入ります。"
+title: "「デザイン Pro for Kintone」を v1.8.0 にアップデートしました：漢字を入力すると、読みの欄に自動で入るようになりました"
+description: "デザイン Pro for Kintone を v1.8.0 にアップデート。漢字を入力すると、読みの欄にひらがな・カタカナが自動で入ります。"
 pubDate: 2026-11-30T12:00:00+09:00
 category: update
 ogImage: "/images/design-pro-banner.png"
 ---
 
-kintone プラグイン「**デザイン Pro for kintone**」を **v1.8.0** にアップデートしました。フィールドスタイラー v2.13.0 の内容を取り込んでいます。
+kintone プラグイン「**デザイン Pro for Kintone**」を **v1.8.0** にアップデートしました。フィールドスタイラー v2.13.0 の内容を取り込んでいます。
 
 ## 氏名や会社名の読みを、打ち直さずに入力できるよう改善しました
 
@@ -24,4 +24,4 @@ kintone プラグイン「**デザイン Pro for kintone**」を **v1.8.0** に�
 
 最新版は kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグイン ID は変わらないため、設定はそのまま引き継がれます。
 
-[デザイン Pro for kintone の製品ページを見る →](/plugins/design-pro/)
+[デザイン Pro for Kintone の製品ページを見る →](/plugins/design-pro/)

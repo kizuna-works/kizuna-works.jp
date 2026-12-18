@@ -1,12 +1,12 @@
 ---
-title: "関連レコード拡張 for kintone を v2.5.3 にアップデートしました（同じアプリを参照する集計の数え方を改善）"
-description: "関連レコード拡張 for kintone を v2.5.3 にアップデート。参照先が同じアプリのとき、表示中のレコード自身を除いて集計するようになりました。参照先にこのアプリを入力できないようにもしました。"
+title: "関連レコード拡張 for Kintone を v2.5.3 にアップデートしました（同じアプリを参照する集計の数え方を改善）"
+description: "関連レコード拡張 for Kintone を v2.5.3 にアップデート。参照先が同じアプリのとき、表示中のレコード自身を除いて集計するようになりました。参照先にこのアプリを入力できないようにもしました。"
 pubDate: 2026-11-07T18:30:00+09:00
 category: update
 ogImage: "/images/related-enhancer-banner.png"
 ---
 
-[関連レコード拡張 for kintone](/plugins/related-enhancer/) を **v2.5.3** にアップデートしました。
+[関連レコード拡張 for Kintone](/plugins/related-enhancer/) を **v2.5.3** にアップデートしました。
 
 ## 同じアプリを参照する関連レコード一覧の集計を改善しました
 
@@ -20,4 +20,4 @@ ogImage: "/images/related-enhancer-banner.png"
 
 製品ページから配布ファイルをダウンロードし、kintone の［システム管理］→［プラグイン］→［読み込む］で上書きしてください。**アプリごとの設定は保持されます。**
 
-[関連レコード拡張 for kintone のページを見る →](/plugins/related-enhancer/)
+[関連レコード拡張 for Kintone のページを見る →](/plugins/related-enhancer/)

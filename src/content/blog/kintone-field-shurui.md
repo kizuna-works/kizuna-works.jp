@@ -216,9 +216,9 @@ kintoneのフィールドは、見た目や入力の決まりを細かく変え�
 
 ![フィールドスタイラーで、フィールド名に区分ごとの背景色と文字色を付けたkintoneの詳細画面。会社名・メールアドレス・案件担当者名・確度・単価・小計などの見出しが色分けされている](/images/field-styler-v260-label.png)
 
-- [フィールドスタイラー for kintone](/plugins/field-styler/) — フィールドの背景色・文字色・文字サイズを、コードを書かずに変えられる
-- [条件分岐フォーム for kintone](/plugins/conditional-form/) — 条件によってフィールドの表示・非表示、必須、読み取り専用を切り替える
-- [入力アシスト for kintone](/plugins/input-assist/) — 過去の入力値を候補に出し、狭い欄は大きなダイアログで入力できる
+- [フィールドスタイラー for Kintone](/plugins/field-styler/) — フィールドの背景色・文字色・文字サイズを、コードを書かずに変えられる
+- [条件分岐フォーム for Kintone](/plugins/conditional-form/) — 条件によってフィールドの表示・非表示、必須、読み取り専用を切り替える
+- [入力アシスト for Kintone](/plugins/input-assist/) — 過去の入力値を候補に出し、狭い欄は大きなダイアログで入力できる
 
 アプリの設計やプラグイン選定のご相談は、[お問い合わせ](/contact/)からお気軽にご連絡ください。
 

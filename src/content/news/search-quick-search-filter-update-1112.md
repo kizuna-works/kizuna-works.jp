@@ -8,9 +8,9 @@ ogImage: "/images/quick-search-banner.png"
 
 次の 3 つの kintone プラグインをアップデートしました。
 
-- [サーチ Pro for kintone](/plugins/search-pro/) v1.8.2
-- [クイックサーチ for kintone](/plugins/quick-search/) v1.9.2
-- [クイックフィルター for kintone](/plugins/quick-filter/) v1.4.1
+- [サーチ Pro for Kintone](/plugins/search-pro/) v1.8.2
+- [クイックサーチ for Kintone](/plugins/quick-search/) v1.9.2
+- [クイックフィルター for Kintone](/plugins/quick-filter/) v1.4.1
 
 ## 検索結果の一覧から、続けて検索できるように修正しました
 

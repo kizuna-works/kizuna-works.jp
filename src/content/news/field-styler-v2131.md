@@ -1,12 +1,12 @@
 ---
-title: "フィールドスタイラー for kintone を v2.13.1 にアップデートしました"
-description: "フィールドスタイラー for kintone を v2.13.1 にアップデート。日付・日時・時刻のフィールドに文字サイズや太字を設定したとき、作成・編集画面の入力欄が文字の大きさに合わせて自動で広がります。"
+title: "フィールドスタイラー for Kintone を v2.13.1 にアップデートしました"
+description: "フィールドスタイラー for Kintone を v2.13.1 にアップデート。日付・日時・時刻のフィールドに文字サイズや太字を設定したとき、作成・編集画面の入力欄が文字の大きさに合わせて自動で広がります。"
 pubDate: 2026-12-09T15:00:00+09:00
 category: update
 ogImage: "/images/field-styler-banner.png"
 ---
 
-[フィールドスタイラー for kintone](/plugins/field-styler/) を **v2.13.1** にアップデートしました。
+[フィールドスタイラー for Kintone](/plugins/field-styler/) を **v2.13.1** にアップデートしました。
 
 ## 日付が切れたり、時刻の欄と重なったりしないよう改善しました
 

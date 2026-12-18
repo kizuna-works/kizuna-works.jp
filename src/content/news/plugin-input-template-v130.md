@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/input-template-banner.png"
 ---
 
-**入力テンプレート for kintone** を **v1.3.0** にアップデートしました。
+**入力テンプレート for Kintone** を **v1.3.0** にアップデートしました。
 
 **個人テンプレートを削除できます**
 
@@ -30,4 +30,4 @@ ogImage: "/images/input-template-banner.png"
 
 最新版（v1.3.0）をダウンロードし、kintone のシステム管理 → プラグインから**上書きアップロード**してください。設定や作成済みのテンプレートはそのまま引き継がれます。
 
-[入力テンプレート for kintone の製品ページを見る →](/plugins/input-template/)
+[入力テンプレート for Kintone の製品ページを見る →](/plugins/input-template/)

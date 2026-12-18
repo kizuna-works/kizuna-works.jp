@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/excel-paste-banner.png"
 ---
 
-**エクセル一括貼り付け for kintone** を **v1.2.0** にアップデートしました。
+**エクセル一括貼り付け for Kintone** を **v1.2.0** にアップデートしました。
 
 **金額の表示のまま貼り付けられます**
 
@@ -36,4 +36,4 @@ v1.2.0 からは、円記号・「円」・桁区切り・▲・括弧を外し�
 
 最新版（v1.2.0）をダウンロードし、kintone のシステム管理 → プラグインから**上書きアップロード**してください。設定はそのまま引き継がれます。
 
-[エクセル一括貼り付け for kintone の製品ページを見る →](/plugins/excel-paste/)
+[エクセル一括貼り付け for Kintone の製品ページを見る →](/plugins/excel-paste/)

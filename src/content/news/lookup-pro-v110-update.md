@@ -1,12 +1,12 @@
 ---
-title: "ルックアップ Pro for kintone を v1.1.0 にアップデートしました"
-description: "ルックアップ Pro for kintone を v1.1.0 にアップデートしました。日本語・英語・中国語（簡体字）の表示に対応し、機能ごとに「使う」を選べるようにしました。"
+title: "ルックアップ Pro for Kintone を v1.1.0 にアップデートしました"
+description: "ルックアップ Pro for Kintone を v1.1.0 にアップデートしました。日本語・英語・中国語（簡体字）の表示に対応し、機能ごとに「使う」を選べるようにしました。"
 pubDate: 2026-10-28T09:50:00+09:00
 category: update
 ogImage: "/images/lookup-pro-banner.png"
 ---
 
-[ルックアップ Pro for kintone](/plugins/lookup-pro/) を **v1.1.0** にアップデートしました。
+[ルックアップ Pro for Kintone](/plugins/lookup-pro/) を **v1.1.0** にアップデートしました。
 
 ## 日本語・英語・中国語（簡体字）の表示に対応しました
 

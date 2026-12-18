@@ -1,12 +1,12 @@
 ---
-title: "「シート編集 for kintone」を v1.10.2 にアップデートしました（シート Pro v1.0.1 も同時）"
-description: "シート編集 for kintone を v1.10.2 にアップデート。自動保存で表示の最後の行も確定した時点で保存され、保存していない行があるまま画面を離れるときは確認を出します。シート Pro v1.0.1 も同じ内容です。"
+title: "「シート編集 for Kintone」を v1.10.2 にアップデートしました（シート Pro v1.0.1 も同時）"
+description: "シート編集 for Kintone を v1.10.2 にアップデート。自動保存で表示の最後の行も確定した時点で保存され、保存していない行があるまま画面を離れるときは確認を出します。シート Pro v1.0.1 も同じ内容です。"
 pubDate: 2026-11-26T12:00:00+09:00
 category: update
 ogImage: "/images/sheet-edit-banner.png"
 ---
 
-kintone プラグイン「**シート編集 for kintone**」を **v1.10.2** にアップデートしました。KIZUNA Pro プラグイン「**シート Pro for kintone**」も **v1.0.1** で同じ内容を取り込んでいます。
+kintone プラグイン「**シート編集 for Kintone**」を **v1.10.2** にアップデートしました。KIZUNA Pro プラグイン「**シート Pro for Kintone**」も **v1.0.1** で同じ内容を取り込んでいます。
 
 ## 保存まわりの安心感を高め、一覧を見やすく改善しました
 
@@ -16,5 +16,5 @@ kintone プラグイン「**シート編集 for kintone**」を **v1.10.2** に�
 
 最新版は kintone のシステム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグイン ID は変わらないため、保存済みの設定はそのまま引き継がれます。
 
-- [シート編集 for kintone の製品ページを見る →](/plugins/sheet-edit/)
-- [シート Pro for kintone の製品ページを見る →](/plugins/sheet-pro/)
+- [シート編集 for Kintone の製品ページを見る →](/plugins/sheet-edit/)
+- [シート Pro for Kintone の製品ページを見る →](/plugins/sheet-pro/)

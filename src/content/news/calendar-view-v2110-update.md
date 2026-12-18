@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「カレンダービュー for kintone」を v2.11.0 にアップデートしました"
-description: "カレンダービュー for kintone を v2.11.0 にアップデート。KIZUNA Pro のポータル Pro の「一覧の表示」に置くと、月表示が枠の高さに収まり、スクロールが要らなくなりました。"
+title: "プラグイン「カレンダービュー for Kintone」を v2.11.0 にアップデートしました"
+description: "カレンダービュー for Kintone を v2.11.0 にアップデート。KIZUNA Pro のポータル Pro の「一覧の表示」に置くと、月表示が枠の高さに収まり、スクロールが要らなくなりました。"
 pubDate: 2026-11-19T13:20:00+09:00
 category: update
 ogImage: "/images/calendar-view-banner.png"
 ---
 
-kintone プラグイン **[カレンダービュー for kintone](/plugins/calendar-view/)** を **v2.11.0** にアップデートしました。
+kintone プラグイン **[カレンダービュー for Kintone](/plugins/calendar-view/)** を **v2.11.0** にアップデートしました。
 
 ## ポータル Pro の「一覧の表示」で、月表示が枠に収まるようになりました
 
@@ -23,4 +23,4 @@ KIZUNA Pro の [ポータル Pro](/plugins/portal-pro/) の「一覧の表示」
 
 最新バージョンを kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[カレンダービュー for kintone](/plugins/calendar-view/)
+- 製品ページ：[カレンダービュー for Kintone](/plugins/calendar-view/)

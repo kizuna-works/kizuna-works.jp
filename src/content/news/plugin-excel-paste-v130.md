@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/excel-paste-banner.png"
 ---
 
-**エクセル一括貼り付け for kintone** を **v1.3.0** にアップデートしました。
+**エクセル一括貼り付け for Kintone** を **v1.3.0** にアップデートしました。
 
 **Excel に無い列には、フィールドの初期値が入ります**
 
@@ -32,4 +32,4 @@ v1.3.0 からは、取り込まない列のフィールドに、kintone のフ�
 
 最新版（v1.3.0）をダウンロードし、kintone のシステム管理 → プラグインから**上書きアップロード**してください。設定はそのまま引き継がれます。
 
-[エクセル一括貼り付け for kintone の製品ページを見る →](/plugins/excel-paste/)
+[エクセル一括貼り付け for Kintone の製品ページを見る →](/plugins/excel-paste/)

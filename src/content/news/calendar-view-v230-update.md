@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「カレンダービュー for kintone」を v2.3.0 にアップデートしました"
+title: "プラグイン「カレンダービュー for Kintone」を v2.3.0 にアップデートしました"
 description: "他のアプリの予定とも重複を判定でき、ログインユーザーの予定を目立たせる・担当者ごとに色を分けることもできます。追加モーダルから標準の追加画面へ入力値ごと移れ、ゲストユーザーも選べます。"
 pubDate: 2026-11-05T09:30:00+09:00
 category: update
 ogImage: "/images/calendar-view-banner.png"
 ---
 
-kintone プラグイン **[カレンダービュー for kintone](/plugins/calendar-view/)** を **v2.3.0** にアップデートしました。
+kintone プラグイン **[カレンダービュー for Kintone](/plugins/calendar-view/)** を **v2.3.0** にアップデートしました。
 
 ## 他のアプリの予定とも、重複を判定できます
 
@@ -28,4 +28,4 @@ kintone プラグイン **[カレンダービュー for kintone](/plugins/calend
 
 最新バージョンを kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[カレンダービュー for kintone](/plugins/calendar-view/)
+- 製品ページ：[カレンダービュー for Kintone](/plugins/calendar-view/)

@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「カードボード for kintone」を v1.4.0 にアップデートしました"
+title: "プラグイン「カードボード for Kintone」を v1.4.0 にアップデートしました"
 description: "カードの添付ファイルを、レコードを開かずに確認できるようになりました。カードにファイル名を並べ、クリックでプレビューを開けます。表示項目にカーソルを合わせるとフィールド名も表示します。"
 pubDate: 2026-11-12
 category: update
 ogImage: "/images/card-board-banner.png"
 ---
 
-kintone プレミアムプラグイン **[カードボード for kintone](/plugins/card-board/)** を **v1.4.0** にアップデートしました。
+kintone プレミアムプラグイン **[カードボード for Kintone](/plugins/card-board/)** を **v1.4.0** にアップデートしました。
 
 カードの添付ファイルを、レコードを開かずに確認できるように改善しました。
 
@@ -28,4 +28,4 @@ kintone プレミアムプラグイン **[カードボード for kintone](/plugi
 
 最新バージョンを kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[カードボード for kintone](/plugins/card-board/)
+- 製品ページ：[カードボード for Kintone](/plugins/card-board/)

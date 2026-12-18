@@ -1,12 +1,12 @@
 ---
-title: "「シート編集 for kintone」を v1.10.0 にアップデートしました"
-description: "シート編集 for kintone を v1.10.0 にアップデート。絞り込み条件で作業者（プロセス管理）にログインユーザーを指定でき、作業者の列とコピーも名前で表示されるようになりました。"
+title: "「シート編集 for Kintone」を v1.10.0 にアップデートしました"
+description: "シート編集 for Kintone を v1.10.0 にアップデート。絞り込み条件で作業者（プロセス管理）にログインユーザーを指定でき、作業者の列とコピーも名前で表示されるようになりました。"
 pubDate: 2026-11-12T12:00:00+09:00
 category: update
 ogImage: "/images/sheet-edit-banner.png"
 ---
 
-kintone プラグイン「**シート編集 for kintone**」を **v1.10.0** にアップデートしました。
+kintone プラグイン「**シート編集 for Kintone**」を **v1.10.0** にアップデートしました。
 
 ## 作業者での絞り込みと、表示・コピーを改善しました
 
@@ -16,4 +16,4 @@ kintone プラグイン「**シート編集 for kintone**」を **v1.10.0** に�
 
 最新版は kintone のシステム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグイン ID は変わらないため、保存済みの設定はそのまま引き継がれます。
 
-[シート編集 for kintone の製品ページを見る →](/plugins/sheet-edit/)
+[シート編集 for Kintone の製品ページを見る →](/plugins/sheet-edit/)

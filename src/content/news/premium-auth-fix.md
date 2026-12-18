@@ -13,10 +13,10 @@ category: update
 
 ## 対象プラグイン（プレミアム）
 
-- [ルックアップ自動同期 for kintone](/plugins/lookup-sync/)（v1.0.1）
-- [ダッシュボード for kintone](/plugins/dashboard/)（v1.1.1）
-- [帳票デザイナー for kintone](/plugins/report-designer/)（v1.0.1）
-- [属性制御フィルター for kintone](/plugins/attribute-filter/)（v1.0.1）
+- [ルックアップ自動同期 for Kintone](/plugins/lookup-sync/)（v1.0.1）
+- [ダッシュボード for Kintone](/plugins/dashboard/)（v1.1.1）
+- [帳票デザイナー for Kintone](/plugins/report-designer/)（v1.0.1）
+- [属性制御フィルター for Kintone](/plugins/attribute-filter/)（v1.0.1）
 
 ## 更新方法
 

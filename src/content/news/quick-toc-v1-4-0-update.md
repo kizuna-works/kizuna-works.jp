@@ -1,12 +1,12 @@
 ---
-title: "クイック目次 for kintone を v1.4.0 にアップデートしました（エリア表示・条件による目次の出し分け）"
-description: "クイック目次 for kintone を v1.4.0 にアップデートしました。目次をクリックするとその目次のエリアだけを表示でき、ステータスや値の条件で表示する目次を出し分けられます。"
+title: "クイック目次 for Kintone を v1.4.0 にアップデートしました（エリア表示・条件による目次の出し分け）"
+description: "クイック目次 for Kintone を v1.4.0 にアップデートしました。目次をクリックするとその目次のエリアだけを表示でき、ステータスや値の条件で表示する目次を出し分けられます。"
 pubDate: 2026-11-14
 category: update
 ogImage: "/images/quick-toc-banner.png"
 ---
 
-[クイック目次 for kintone](/plugins/quick-toc/) を **v1.4.0** にアップデートしました。
+[クイック目次 for Kintone](/plugins/quick-toc/) を **v1.4.0** にアップデートしました。
 
 ## 目次をクリックして、その目次のエリアだけを表示できます
 
@@ -31,4 +31,4 @@ ogImage: "/images/quick-toc-banner.png"
 
 最新バージョン（v1.4.0）を製品ページからダウンロードし、kintone のシステム管理 → プラグインから上書きアップロードしてください。既存の設定はそのまま引き継がれ、エリア表示は「オフ」・条件ルールなしで、これまでと同じ動きです。
 
-[クイック目次 for kintone の製品ページを見る →](/plugins/quick-toc/)
+[クイック目次 for Kintone の製品ページを見る →](/plugins/quick-toc/)

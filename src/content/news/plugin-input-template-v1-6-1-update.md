@@ -1,12 +1,12 @@
 ---
-title: "入力テンプレート for kintone を v1.6.1 にアップデートしました"
+title: "入力テンプレート for Kintone を v1.6.1 にアップデートしました"
 description: "入力テンプレートを v1.6.1 にアップデートしました。「ヘッダーメニュー右」を選んだときのボタンの位置と、保管アプリの自動作成・ゲストスペースでの動作を改善しました。"
 pubDate: 2026-11-30T18:00:00+09:00
 category: update
 ogImage: "/images/input-template-banner.png"
 ---
 
-kintone プラグイン **[入力テンプレート for kintone](/plugins/input-template/)** を **v1.6.1** にアップデートしました。
+kintone プラグイン **[入力テンプレート for Kintone](/plugins/input-template/)** を **v1.6.1** にアップデートしました。
 
 ## 「ヘッダーメニュー右」を選ぶと、ボタンが右端に出るよう改善しました
 

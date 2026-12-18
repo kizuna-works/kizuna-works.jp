@@ -1,12 +1,12 @@
 ---
-title: "入力テンプレート for kintone を v1.4.0 にアップデートしました（コピーボタン）"
+title: "入力テンプレート for Kintone を v1.4.0 にアップデートしました（コピーボタン）"
 description: "入力テンプレートを v1.4.0 にアップデートしました。ボタン1つで、設定した「コピー元 → コピー先」のフィールドの値をまとめてコピーできます。追加画面・編集画面で使えます。"
 pubDate: 2026-10-28T11:20:00+09:00
 category: update
 ogImage: "/images/input-template-banner.png"
 ---
 
-kintone プラグイン **[入力テンプレート for kintone](/plugins/input-template/)** を **v1.4.0** にアップデートしました。
+kintone プラグイン **[入力テンプレート for Kintone](/plugins/input-template/)** を **v1.4.0** にアップデートしました。
 
 ## ボタン1つでフィールドの値をまとめてコピーできます
 

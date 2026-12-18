@@ -1,12 +1,12 @@
 ---
-title: "フィールドスタイラー for kintone を v2.13.0 にアップデートしました"
-description: "フィールドスタイラー for kintone を v2.13.0 にアップデートしました。漢字を入力すると、読みの欄にひらがな・カタカナが自動で入ります。"
+title: "フィールドスタイラー for Kintone を v2.13.0 にアップデートしました"
+description: "フィールドスタイラー for Kintone を v2.13.0 にアップデートしました。漢字を入力すると、読みの欄にひらがな・カタカナが自動で入ります。"
 pubDate: 2026-11-30T12:00:00+09:00
 category: update
 ogImage: "/images/field-styler-banner.png"
 ---
 
-[フィールドスタイラー for kintone](/plugins/field-styler/) を **v2.13.0** にアップデートしました。
+[フィールドスタイラー for Kintone](/plugins/field-styler/) を **v2.13.0** にアップデートしました。
 
 ## 氏名や会社名の読みを、打ち直さずに入力できるよう改善しました
 

@@ -6,6 +6,6 @@ category: release
 ogImage: "/images/blog/kintone-cyouhyou-sonomama.png"
 ---
 
-kintoneの標準印刷では作れない「自社フォーマットの帳票」を、今までのPDF・Excelレイアウトを背景にしたまま出力する方法を解説しました。帳票デザイナー for kintone を例に、背景PDF＋ドラッグ配置の手順と無料プランの始め方を紹介しています。
+kintoneの標準印刷では作れない「自社フォーマットの帳票」を、今までのPDF・Excelレイアウトを背景にしたまま出力する方法を解説しました。帳票デザイナー for Kintone を例に、背景PDF＋ドラッグ配置の手順と無料プランの始め方を紹介しています。
 
 [kintoneの帳票を“今のフォーマットのまま”出力する方法 を読む →](/blog/kintone-cyouhyou-sonomama/)

@@ -1,12 +1,12 @@
 ---
-title: "ユーザーオートフィル for kintone を v1.5.0 にアップデートしました"
-description: "ユーザーオートフィル for kintone を v1.5.0 に更新。テーブル内のユーザー選択から、同じ行の欄へ転記できるようになりました。これまでの設定と同時に使えます。"
+title: "ユーザーオートフィル for Kintone を v1.5.0 にアップデートしました"
+description: "ユーザーオートフィル for Kintone を v1.5.0 に更新。テーブル内のユーザー選択から、同じ行の欄へ転記できるようになりました。これまでの設定と同時に使えます。"
 pubDate: 2026-11-13T15:00:00+09:00
 category: update
 ogImage: "/images/user-autofill-banner.png"
 ---
 
-[ユーザーオートフィル for kintone](/plugins/user-autofill/) を **v1.5.0** にアップデートしました。
+[ユーザーオートフィル for Kintone](/plugins/user-autofill/) を **v1.5.0** にアップデートしました。
 
 ## 今回の変更内容
 
@@ -26,4 +26,4 @@ ogImage: "/images/user-autofill-banner.png"
 
 製品ページから `kw-user-autofill-v1.5.0.zip` をダウンロードし、kintone システム管理の「プラグイン」から上書きで読み込みます（アプリごとの設定は保持されます）。
 
-[ユーザーオートフィル for kintone のページを見る →](/plugins/user-autofill/)
+[ユーザーオートフィル for Kintone のページを見る →](/plugins/user-autofill/)

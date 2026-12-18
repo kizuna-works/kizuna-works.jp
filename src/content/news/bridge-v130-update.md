@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「KIZUNAブリッジ for kintone」を v1.3.0 にアップデートしました"
+title: "プラグイン「KIZUNAブリッジ for Kintone」を v1.3.0 にアップデートしました"
 description: "ボタンを新規作成・編集の画面にも置けるようになりました。ボタンで日付や値をその場で入れ、実際の画面を見ながら置き場所を決められます。"
 pubDate: 2026-11-04T18:00:00+09:00
 category: update
 ogImage: "/images/bridge-banner.png"
 ---
 
-kintone プラグイン **[KIZUNAブリッジ for kintone](/plugins/bridge/)** を **v1.3.0** にアップデートしました。
+kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** を **v1.3.0** にアップデートしました。
 
 ## 新規作成・編集の画面に、ボタンを置けるようになりました
 

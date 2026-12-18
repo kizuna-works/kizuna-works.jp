@@ -1,12 +1,12 @@
 ---
-title: "関連レコード拡張 for kintone を v2.2.0 にアップデートしました（複数のアプリの関連レコードを1か所にまとめる「まとめ一覧」）"
-description: "関連レコード拡張 for kintone を v2.2.0 にアップデート。複数のアプリの関連レコードを、フォームのスペース1か所にまとめて表示する「まとめ一覧」を追加しました（プレミアム）。"
+title: "関連レコード拡張 for Kintone を v2.2.0 にアップデートしました（複数のアプリの関連レコードを1か所にまとめる「まとめ一覧」）"
+description: "関連レコード拡張 for Kintone を v2.2.0 にアップデート。複数のアプリの関連レコードを、フォームのスペース1か所にまとめて表示する「まとめ一覧」を追加しました（プレミアム）。"
 pubDate: 2026-10-18
 category: update
 ogImage: "/images/related-enhancer-banner.png"
 ---
 
-[関連レコード拡張 for kintone](/plugins/related-enhancer/) を **v2.2.0** にアップデートしました。
+[関連レコード拡張 for Kintone](/plugins/related-enhancer/) を **v2.2.0** にアップデートしました。
 
 ## まとめ一覧を追加しました（プレミアム）
 
@@ -24,4 +24,4 @@ PC の詳細・新規・編集・印刷画面と、モバイルの詳細・新�
 
 製品ページから配布ファイルをダウンロードし、kintone の［システム管理］→［プラグイン］→［読み込む］で上書きしてください。**アプリごとの設定は保持されます。**
 
-[関連レコード拡張 for kintone のページを見る →](/plugins/related-enhancer/)
+[関連レコード拡張 for Kintone のページを見る →](/plugins/related-enhancer/)

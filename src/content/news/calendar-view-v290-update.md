@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「カレンダービュー for kintone」を v2.9.0 にアップデートしました"
+title: "プラグイン「カレンダービュー for Kintone」を v2.9.0 にアップデートしました"
 description: "日時フィールドの時刻を、kintone のユーザー設定のタイムゾーンで表示・入力・保存するようにしました。詳細画面と同じ時刻で表示されます。"
 pubDate: 2026-11-10T18:00:00+09:00
 category: update
 ogImage: "/images/calendar-view-banner.png"
 ---
 
-kintone プラグイン **[カレンダービュー for kintone](/plugins/calendar-view/)** を **v2.9.0** にアップデートしました。
+kintone プラグイン **[カレンダービュー for Kintone](/plugins/calendar-view/)** を **v2.9.0** にアップデートしました。
 
 ## 日時の時刻を、詳細画面と同じタイムゾーンで表示します
 
@@ -27,4 +27,4 @@ v2.9.0 からは、kintone のユーザー設定のタイムゾーンで表示�
 
 最新バージョンを kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[カレンダービュー for kintone](/plugins/calendar-view/)
+- 製品ページ：[カレンダービュー for Kintone](/plugins/calendar-view/)

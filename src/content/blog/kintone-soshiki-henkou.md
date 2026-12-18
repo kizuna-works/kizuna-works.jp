@@ -106,9 +106,9 @@ kintone標準の機能だけでは、次の3つが手に入りません。
 
 > 作業者をフィールド（ユーザー選択など）で決めているアプリは、プロセス管理の設定を見ても異常は見つかりません。値を入れている側のマスタアプリまで点検の対象に入れておきましょう。
 
-## 記録して比べる：管理者アシスト for kintone
+## 記録して比べる：管理者アシスト for Kintone
 
-ここまでの手順のうち、「変更前を記録する」「比べる」「逆引きする」を自動にしたのが、当社の[管理者アシスト for kintone](/plugins/admin-assist/)です。2026年12月7日に公開しました。
+ここまでの手順のうち、「変更前を記録する」「比べる」「逆引きする」を自動にしたのが、当社の[管理者アシスト for Kintone](/plugins/admin-assist/)です。2026年12月7日に公開しました。
 
 ### 開くたびに状態を自動で記録する
 
@@ -202,7 +202,7 @@ Chrome拡張は入れた人のブラウザの中だけで動き、結果も手�
 - 外れたあとの設定は正しく見えるため、**変更前の記録がないと気づけない**
 - 異動では作業者の設定は変わらず、**元の部署の人に回り続ける**ことがある
 - 段取りは「**先に作業者を付け替えてから、組織を削除する**」。順番だけで止まる時間をなくせる
-- 変更前の記録・比較・逆引きは、[管理者アシスト for kintone](/plugins/admin-assist/)で自動にできる。一度きりの棚卸しなら無料のChrome拡張も使える
+- 変更前の記録・比較・逆引きは、[管理者アシスト for Kintone](/plugins/admin-assist/)で自動にできる。一度きりの棚卸しなら無料のChrome拡張も使える
 
 ## kintoneの運用管理でお困りではありませんか？
 
@@ -215,6 +215,6 @@ KIZUNA Worksでは、プロセス管理の設計見直しや、管理者の手�
 - [kintoneのプロセス管理の使い方｜設定手順・条件分岐・差し戻し](/blog/kintone-process-management/)
 - [kintoneのステータスを一括変更・戻す方法と、変更できない原因](/blog/kintone-status-henkou/)
 - [kintone承認フローのプラグイン比較](/blog/kintone-shonin-flow-plugin-hikaku/)
-- [管理者アシスト for kintone](/plugins/admin-assist/)
-- [KW Plugin Inventory for kintone（無料Chrome拡張）](/extensions/kw-plugin-inventory-for-kintone/)
-- [KW App Exporter for kintone（無料Chrome拡張）](/extensions/kw-app-exporter-for-kintone/)
+- [管理者アシスト for Kintone](/plugins/admin-assist/)
+- [KW Plugin Inventory for Kintone（無料Chrome拡張）](/extensions/kw-plugin-inventory-for-kintone/)
+- [KW App Exporter for Kintone（無料Chrome拡張）](/extensions/kw-app-exporter-for-kintone/)

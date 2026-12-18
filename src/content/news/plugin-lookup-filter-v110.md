@@ -7,7 +7,7 @@ supersededBy: "/plugins/lookup-filter/"
 ogImage: "/images/lookup-filter-banner.png"
 ---
 
-**ルックアップ絞り込み for kintone** を **v1.1.0** にアップデートしました。ご利用中のお客様からのご要望をもとにした機能追加です。
+**ルックアップ絞り込み for Kintone** を **v1.1.0** にアップデートしました。ご利用中のお客様からのご要望をもとにした機能追加です。
 
 **条件に合わない値を「確認して保存」できるようになりました**
 
@@ -29,4 +29,4 @@ ogImage: "/images/lookup-filter-banner.png"
 
 最新版（v1.1.0）をダウンロードし、kintone のシステム管理 → プラグインから**上書きアップロード**してください。設定はそのまま引き継がれ、保存時の動きは既定の「保存を止める」のまま変わりません。
 
-[ルックアップ絞り込み for kintone の製品ページを見る →](/plugins/lookup-filter/)
+[ルックアップ絞り込み for Kintone の製品ページを見る →](/plugins/lookup-filter/)

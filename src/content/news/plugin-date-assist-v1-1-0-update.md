@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「日付入力アシスト for kintone」を v1.1.0 にアップデートしました"
+title: "プラグイン「日付入力アシスト for Kintone」を v1.1.0 にアップデートしました"
 description: "日付入力アシストを v1.1.0 にアップデートしました。契約開始日の N 年後の前日（満了日）を入れられるようになり、月のずらしは前後50年まで選べます。設定画面の左メニューに候補を並べ、候補の並べ替えと削除もできます。設定は別のアプリへ書き出して読み込めます。"
 pubDate: 2026-11-09
 category: update
 ogImage: "/images/date-assist-banner.png"
 ---
 
-プラグイン「**日付入力アシスト for kintone**」を v1.1.0 にアップデートしました。
+プラグイン「**日付入力アシスト for Kintone**」を v1.1.0 にアップデートしました。
 
 ## 契約の満了日（N年後の前日）を入れられます
 
@@ -40,4 +40,4 @@ ogImage: "/images/date-assist-banner.png"
 
 これまでの設定はそのまま使えます。最新バージョンを kintone のシステム管理 → プラグインから上書きアップロードしてください。
 
-[日付入力アシスト for kintone のページを見る →](/plugins/date-assist/)
+[日付入力アシスト for Kintone のページを見る →](/plugins/date-assist/)

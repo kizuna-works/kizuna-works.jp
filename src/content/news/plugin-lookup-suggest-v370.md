@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「ルックアップサジェスト for kintone」を v3.7.0 にアップデートしました"
+title: "プラグイン「ルックアップサジェスト for Kintone」を v3.7.0 にアップデートしました"
 description: "候補から値を選んでも取得されなかったとき、入力欄の下に案内を表示するようにしました。日本語・英語・中国語に対応しています。"
 pubDate: 2026-11-18T22:30:00+09:00
 category: update
 ogImage: "/images/lookup-suggest-banner.png"
 ---
 
-kintone プラグイン **[ルックアップサジェスト for kintone](/plugins/lookup-suggest/)** を **v3.7.0** にアップデートしました。
+kintone プラグイン **[ルックアップサジェスト for Kintone](/plugins/lookup-suggest/)** を **v3.7.0** にアップデートしました。
 
 ## 値を取得できなかったときの案内を改善しました
 
@@ -18,4 +18,4 @@ v3.7.0 では、取得できなかったとき、入力欄の下に案内を表�
 
 [製品ページ](/plugins/lookup-suggest/)から最新版（v3.7.0）をダウンロードし、kintone のシステム管理 → プラグインから上書きアップロードしてください。設定はそのまま引き継がれます。
 
-[ルックアップサジェスト for kintone のページを見る →](/plugins/lookup-suggest/)
+[ルックアップサジェスト for Kintone のページを見る →](/plugins/lookup-suggest/)

@@ -6,7 +6,7 @@ category: release
 ogImage: "/images/drive-connect-banner.png"
 ---
 
-kintone プラグイン「**ドライブ連携 for kintone**」**v1.0.0** を公開しました。プレミアムプラグインの第13弾です。
+kintone プラグイン「**ドライブ連携 for Kintone**」**v1.0.0** を公開しました。プレミアムプラグインの第13弾です。
 
 ## 添付は、ドライブへ。kintone にはリンクだけ。
 
@@ -36,4 +36,4 @@ kintone のディスク容量は 1 ユーザーあたり 5GB です。図面・�
 
 [自社の Google Cloud で使う設定手順を見る →](/plugins/drive-connect/google-cloud/)
 
-[ドライブ連携 for kintone の製品ページを見る →](/plugins/drive-connect/)
+[ドライブ連携 for Kintone の製品ページを見る →](/plugins/drive-connect/)

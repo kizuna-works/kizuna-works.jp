@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「クイックフィルター for kintone」を v1.1.0 にアップデートしました"
+title: "プラグイン「クイックフィルター for Kintone」を v1.1.0 にアップデートしました"
 description: "文字列（複数行）の窓を使えるようになりました。改行で分けた1行ずつから絞り込めます。長いメモ欄は、キーワードを入力して絞り込む窓にもできます。候補パネルの検索欄では、Enter でまとめてチェックできます。"
 pubDate: 2026-10-17T10:00:00+09:00
 category: update
 ogImage: "/images/quick-filter-banner.png"
 ---
 
-kintone プラグイン **[クイックフィルター for kintone](/plugins/quick-filter/)** を **v1.1.0** にアップデートしました。
+kintone プラグイン **[クイックフィルター for Kintone](/plugins/quick-filter/)** を **v1.1.0** にアップデートしました。
 
 ## メモ欄のような長い文字列でも絞り込めるように改善しました
 
@@ -20,4 +20,4 @@ kintone プラグイン **[クイックフィルター for kintone](/plugins/qui
 
 上書きアップロードで適用できます。設定はそのまま引き継がれます。
 
-[クイックフィルター for kintone の製品ページを見る →](/plugins/quick-filter/)
+[クイックフィルター for Kintone の製品ページを見る →](/plugins/quick-filter/)

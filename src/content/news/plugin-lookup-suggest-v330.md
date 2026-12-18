@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「ルックアップサジェスト for kintone」を v3.3.0 にアップデートしました"
+title: "プラグイン「ルックアップサジェスト for Kintone」を v3.3.0 にアップデートしました"
 description: "ハイフン等の区切りが無い英数字のコード（例：AB123）でも、途中まで入力した段階で候補が出るようになりました。"
 pubDate: 2026-10-20T12:00:00+09:00
 category: update
 ogImage: "/images/lookup-suggest-banner.png"
 ---
 
-kintone プラグイン **[ルックアップサジェスト for kintone](/plugins/lookup-suggest/)** を **v3.3.0** にアップデートしました。
+kintone プラグイン **[ルックアップサジェスト for Kintone](/plugins/lookup-suggest/)** を **v3.3.0** にアップデートしました。
 
 ## 区切りの無い英数字のコードも、途中から候補が出るようにしました
 
@@ -22,4 +22,4 @@ kintone プラグイン **[ルックアップサジェスト for kintone](/plugi
 
 [製品ページ](/plugins/lookup-suggest/)から最新版（v3.3.0）をダウンロードし、kintone のシステム管理 → プラグインから上書きアップロードしてください。設定はそのまま引き継がれます。
 
-[ルックアップサジェスト for kintone のページを見る →](/plugins/lookup-suggest/)
+[ルックアップサジェスト for Kintone のページを見る →](/plugins/lookup-suggest/)

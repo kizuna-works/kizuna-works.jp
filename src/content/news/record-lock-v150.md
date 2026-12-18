@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「レコードロック for kintone」を v1.5.0 にアップデートしました"
+title: "プラグイン「レコードロック for Kintone」を v1.5.0 にアップデートしました"
 description: "ロック中のレコードで、変更履歴の「このバージョンに戻す」からロックした内容を戻せてしまう不具合を修正しました。ゲストスペースで除外グループ・除外組織が効かないことがある不具合も修正しました。"
 pubDate: 2026-11-06T11:00:00+09:00
 category: update
 ogImage: "/images/record-lock-banner.png"
 ---
 
-kintone プラグイン **[レコードロック for kintone](/plugins/record-lock/)** を **v1.5.0** にアップデートしました。無料でご利用いただけます。
+kintone プラグイン **[レコードロック for Kintone](/plugins/record-lock/)** を **v1.5.0** にアップデートしました。無料でご利用いただけます。
 
 ## ロック中のレコードを、変更履歴から戻せないように改善しました
 
@@ -20,4 +20,4 @@ kintone プラグイン **[レコードロック for kintone](/plugins/record-lo
 
 最新版をダウンロードして、kintone の「システム管理 → プラグイン」から**上書きアップロード**してください。既存の設定はそのまま使えます。
 
-[レコードロック for kintone のページを見る →](/plugins/record-lock/)
+[レコードロック for Kintone のページを見る →](/plugins/record-lock/)

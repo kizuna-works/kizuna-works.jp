@@ -8,8 +8,8 @@ ogImage: "/images/quick-filter-banner.png"
 
 次の 2 つの kintone プラグインをアップデートしました。
 
-- [クイックフィルター for kintone](/plugins/quick-filter/) v1.5.0
-- [サーチ Pro for kintone](/plugins/search-pro/) v1.9.0（クイックフィルター v1.5.0 を取り込み）
+- [クイックフィルター for Kintone](/plugins/quick-filter/) v1.5.0
+- [サーチ Pro for Kintone](/plugins/search-pro/) v1.9.0（クイックフィルター v1.5.0 を取り込み）
 
 ## 絞り込みの窓に［絞り込む］ボタンを追加しました
 

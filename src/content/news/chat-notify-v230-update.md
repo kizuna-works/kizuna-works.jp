@@ -1,12 +1,12 @@
 ---
 title: "プラグイン「チャット通知」を v2.3.0 にアップデートしました（数値と日時の表示を改善）"
-description: "チャット通知 for kintone を v2.3.0 にアップデートしました。通知本文に差し込む数値を桁区切り・小数点以下の桁数・単位までフィールドの設定どおりに、日時をユーザーのタイムゾーンで表示します。"
+description: "チャット通知 for Kintone を v2.3.0 にアップデートしました。通知本文に差し込む数値を桁区切り・小数点以下の桁数・単位までフィールドの設定どおりに、日時をユーザーのタイムゾーンで表示します。"
 pubDate: 2026-11-12T12:00:00+09:00
 category: update
 ogImage: "/images/chat-notify-banner.png"
 ---
 
-kintone プラグイン **[チャット通知 for kintone](/plugins/chat-notify/)** を **v2.3.0** にアップデートしました。
+kintone プラグイン **[チャット通知 for Kintone](/plugins/chat-notify/)** を **v2.3.0** にアップデートしました。
 
 ## 数値と日時を、フィールドの設定どおりに表示します
 
@@ -29,4 +29,4 @@ kintone プラグイン **[チャット通知 for kintone](/plugins/chat-notify/
 
 最新バージョン（v2.3.0）を製品ページからダウンロードし、kintone のシステム管理 → プラグインから上書きアップロードしてください。保存済みの設定はそのまま引き継がれます。
 
-[チャット通知 for kintone の製品ページを見る →](/plugins/chat-notify/)
+[チャット通知 for Kintone の製品ページを見る →](/plugins/chat-notify/)

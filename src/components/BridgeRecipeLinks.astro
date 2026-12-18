@@ -16,7 +16,7 @@ interface Props {
 
 const { pluginId } = Astro.props;
 const product = allPlugins.find((p) => p.id === pluginId);
-const shortName = (product?.name ?? '').replace(/\s*for kintone$/, '');
+const shortName = (product?.name ?? '').replace(/\s*for kintone$/i, '');
 const recipes = bridgeRecipes.filter((r) => (r.partners ?? []).includes(pluginId));
 ---
 
@@ -26,7 +26,7 @@ const recipes = bridgeRecipes.filter((r) => (r.partners ?? []).includes(pluginId
       <p class="brl-kicker">KIZUNA Pro プラグインと組み合わせる</p>
       <h2 id="brl-heading" class="brl-title">KIZUNAブリッジと組み合わせると</h2>
       <p class="brl-lead">
-        {shortName}は、<a href="/plugins/bridge/">KIZUNAブリッジ for kintone</a> と組み合わせると、アプリをまたいだ処理と一緒に動かせます。たとえば次のような使い方です。
+        {shortName}は、<a href="/plugins/bridge/">KIZUNAブリッジ for Kintone</a> と組み合わせると、アプリをまたいだ処理と一緒に動かせます。たとえば次のような使い方です。
       </p>
       <ul class="brl-list">
         {recipes.map((r) => (

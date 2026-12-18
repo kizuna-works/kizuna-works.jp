@@ -22,7 +22,7 @@ export function getStaticPaths() {
   return banners
     .filter((b) => b && b.type !== 'default' && typeof b.id === 'string' && /^[A-Za-z0-9_-]+$/.test(b.id)
       && typeof b.link === 'string' && /^https:\/\//.test(b.link))
-    .map((b) => ({ params: { id: b.id }, props: { dest: b.link, label: b.alt || b.text || b.id } }));
+    .map((b) => ({ params: { id: b.id }, props: { dest: b.link, label: (b.alt || b.text || b.id).replace(/ for kintone/g, ' for Kintone') } }));
 }
 
 const { id } = Astro.params;

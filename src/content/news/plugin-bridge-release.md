@@ -6,7 +6,7 @@ category: release
 ogImage: "/images/bridge-banner.png"
 ---
 
-kintone プラグイン「**KIZUNAブリッジ for kintone**」**v1.0.0** を公開しました。KIZUNA Pro プラグインです。
+kintone プラグイン「**KIZUNAブリッジ for Kintone**」**v1.0.0** を公開しました。KIZUNA Pro プラグインです。
 
 ## アプリをまたぐ作業も、プラグインの連携も、自動化
 
@@ -31,4 +31,4 @@ kintone プラグイン「**KIZUNAブリッジ for kintone**」**v1.0.0** を公
 
 ご利用には、プレミアム年間サポーターと KIZUNA Pro 拡張パックのご契約が必要です。30日間無料で試せます。
 
-[KIZUNAブリッジ for kintone のページを見る →](/plugins/bridge/)
+[KIZUNAブリッジ for Kintone のページを見る →](/plugins/bridge/)

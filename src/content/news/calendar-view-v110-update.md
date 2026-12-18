@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「カレンダービュー for kintone」を v1.1.0 にアップデートしました"
+title: "プラグイン「カレンダービュー for Kintone」を v1.1.0 にアップデートしました"
 description: "サブテーブルの行を予定として表示しているとき、テーブル内のドロップダウンをラベルに選んで、行ごとに色を分けられるようになりました。テーブル内の選択肢の追加・削除も設定画面からできます。"
 pubDate: 2026-10-01
 category: update
 ogImage: "/images/calendar-view-banner.png"
 ---
 
-kintone プラグイン **[カレンダービュー for kintone](/plugins/calendar-view/)** を **v1.1.0** にアップデートしました。1件のレコードに工程や作業を何行も持つアプリで、サブテーブルの行ごとに色を分けられるようになりました。
+kintone プラグイン **[カレンダービュー for Kintone](/plugins/calendar-view/)** を **v1.1.0** にアップデートしました。1件のレコードに工程や作業を何行も持つアプリで、サブテーブルの行ごとに色を分けられるようになりました。
 
 ## テーブル内のドロップダウンをラベルに選べます
 
@@ -30,4 +30,4 @@ kintone プラグイン **[カレンダービュー for kintone](/plugins/calend
 
 最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[カレンダービュー for kintone](/plugins/calendar-view/)
+- 製品ページ：[カレンダービュー for Kintone](/plugins/calendar-view/)

@@ -1,12 +1,12 @@
 ---
-title: "ルックアップ Pro for kintone を v1.2.0 にアップデートしました"
-description: "ルックアップ Pro for kintone を v1.2.0 にアップデートしました。ルックアップで取得したとき、取得元のレコードのテーブルの行を、このアプリのテーブルへまとめて写せるようになりました。"
+title: "ルックアップ Pro for Kintone を v1.2.0 にアップデートしました"
+description: "ルックアップ Pro for Kintone を v1.2.0 にアップデートしました。ルックアップで取得したとき、取得元のレコードのテーブルの行を、このアプリのテーブルへまとめて写せるようになりました。"
 pubDate: 2026-10-29T17:30:00+09:00
 category: update
 ogImage: "/images/lookup-pro-banner.png"
 ---
 
-[ルックアップ Pro for kintone](/plugins/lookup-pro/) を **v1.2.0** にアップデートしました。
+[ルックアップ Pro for Kintone](/plugins/lookup-pro/) を **v1.2.0** にアップデートしました。
 
 ## ルックアップで取得したとき、取得元のテーブルの行をまとめて写せるようになりました
 

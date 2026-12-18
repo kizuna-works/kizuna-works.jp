@@ -1,5 +1,5 @@
 ---
-title: "プラグイン「ルックアップ絞り込み for kintone」を v1.3.0 にアップデートしました"
+title: "プラグイン「ルックアップ絞り込み for Kintone」を v1.3.0 にアップデートしました"
 description: "［取得］の画面の項目と並びを、kintone のルックアップの設定どおりにしました。選択肢・数値・日付・ユーザー・組織・グループなど、文字列以外の項目も検索欄から探せます。設定画面には［取得］の画面のプレビューを加えました。"
 pubDate: 2026-10-10T14:00:00+09:00
 category: update
@@ -7,7 +7,7 @@ supersededBy: "/plugins/lookup-filter/"
 ogImage: "/images/lookup-filter-banner.png"
 ---
 
-kintone プラグイン **[ルックアップ絞り込み for kintone](/plugins/lookup-filter/)** を **v1.3.0** にアップデートしました。
+kintone プラグイン **[ルックアップ絞り込み for Kintone](/plugins/lookup-filter/)** を **v1.3.0** にアップデートしました。
 
 ## ［取得］の画面を、kintone のルックアップの設定どおりに
 
@@ -34,4 +34,4 @@ kintone のルックアップには、<strong>「コピー元のレコードの�
 
 [製品ページ](/plugins/lookup-filter/)から最新版（v1.3.0）をダウンロードし、kintone のシステム管理 → プラグインから上書きアップロードしてください。設定はそのまま引き継がれます。以前の既定のまま使っていた列の設定は、自動で「kintone のルックアップの設定に従う」になります。列を選び直していた設定は、そのまま残ります。
 
-[ルックアップ絞り込み for kintone のページを見る →](/plugins/lookup-filter/)
+[ルックアップ絞り込み for Kintone のページを見る →](/plugins/lookup-filter/)

@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/record-acl-assist-banner.png"
 ---
 
-レコード権限アシスト for kintone を v1.1.0 にアップデートしました。
+レコード権限アシスト for Kintone を v1.1.0 にアップデートしました。
 
 ## 組織・グループ・ユーザーを、1 つの設定で使えます
 

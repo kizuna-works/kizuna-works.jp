@@ -1,12 +1,12 @@
 ---
-title: "入力テンプレート for kintone を v1.6.0 にアップデートしました（KIZUNAブリッジとの連携）"
+title: "入力テンプレート for Kintone を v1.6.0 にアップデートしました（KIZUNAブリッジとの連携）"
 description: "入力テンプレートを v1.6.0 にアップデートしました。テンプレートを適用した直後に、KIZUNAブリッジ v1.10.0 以降のルールが動きます。内容プレビューの数値と日時は、フィールドの設定どおりに表示します。"
 pubDate: 2026-11-13T12:05:00+09:00
 category: update
 ogImage: "/images/input-template-banner.png"
 ---
 
-kintone プラグイン **[入力テンプレート for kintone](/plugins/input-template/)** を **v1.6.0** にアップデートしました。
+kintone プラグイン **[入力テンプレート for Kintone](/plugins/input-template/)** を **v1.6.0** にアップデートしました。
 
 ## テンプレートを適用した値でも、KIZUNAブリッジのルールが動くようになりました
 

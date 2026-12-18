@@ -65,7 +65,7 @@ relatedPlugins: ["comment-control", "sticky-board"]
 
 ## プラグインで解決する（コメントコントロール）
 
-ここからは、標準で届かない部分を補う方法です。自社で開発した [コメントコントロール for kintone](/plugins/comment-control/) を例に、何がどう変わるかを見ていきます。
+ここからは、標準で届かない部分を補う方法です。自社で開発した [コメントコントロール for Kintone](/plugins/comment-control/) を例に、何がどう変わるかを見ていきます。
 
 ### 一覧で「自分宛」がひと目で分かる
 
@@ -113,7 +113,7 @@ kintone標準のコメント件数バッジを活かしつつ、自分宛メン�
 - kintoneのコメントは、メンション（@）で宛先を指定すると相手に通知が届く
 - 運用では「自分宛の見落とし」「一覧で分からない」「画面が狭い」が起きやすい
 - 標準でも通知・ビューの工夫で対応できるが、一覧の可視化や初期表示の制御には限界がある
-- [コメントコントロール for kintone](/plugins/comment-control/) なら、一覧の色分け・ホバー全文表示・サイドバーの開閉制御で、これらをまとめて解決できる
+- [コメントコントロール for Kintone](/plugins/comment-control/) なら、一覧の色分け・ホバー全文表示・サイドバーの開閉制御で、これらをまとめて解決できる
 
 コメントは「書く」だけでなく「気づける・確認しやすい」状態を整えてこそ活きてきます。今の運用で取りこぼしが起きていないか、一度見直してみてください。
 
@@ -123,5 +123,5 @@ kintone標準のコメント件数バッジを活かしつつ、自分宛メン�
 - [kintone一覧でレコードを閲覧・編集できるプラグイン比較](/blog/kintone-quick-side-view-plugin-hikaku/)
 - [kintoneが「使いにくい」と言われる原因と定着のコツ](/blog/kintone-tsukainikunai-genin/)
 - [kintoneの変更履歴の見方と保存期間｜CSV出力できない理由と代わりの残し方](/blog/kintone-henkou-rireki/)
-- チームの伝達・対応漏れ防止には [付箋ボード for kintone](/plugins/sticky-board/) も便利です
+- チームの伝達・対応漏れ防止には [付箋ボード for Kintone](/plugins/sticky-board/) も便利です
 - 導入のご相談は [お問い合わせ](/contact/) からどうぞ

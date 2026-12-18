@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「レコードロック for kintone」を v1.3.0 にアップデートしました"
+title: "プラグイン「レコードロック for Kintone」を v1.3.0 にアップデートしました"
 description: "ロックのアイコンを設定ごとに選べるようになりました。24 種類の内蔵アイコン、アイコンなし、お手持ちの画像から選べ、一覧の行の左端とバナーに表示します。設定の並びも［▲］［▼］で入れ替えられます。"
 pubDate: 2026-10-16T15:00:00+09:00
 category: update
 ogImage: "/images/record-lock-banner.png"
 ---
 
-kintone プラグイン **[レコードロック for kintone](/plugins/record-lock/)** を **v1.3.0** にアップデートしました。無料でご利用いただけます。
+kintone プラグイン **[レコードロック for Kintone](/plugins/record-lock/)** を **v1.3.0** にアップデートしました。無料でご利用いただけます。
 
 ## ロックのアイコンを設定ごとに選べるようになりました
 
@@ -24,4 +24,4 @@ kintone プラグイン **[レコードロック for kintone](/plugins/record-lo
 
 最新版をダウンロードして、kintone の「システム管理 → プラグイン」から**上書きアップロード**してください。既存の設定はそのまま使えます。アイコンを選んでいない設定は、これまでと同じ鍵のアイコンで表示されます。
 
-[レコードロック for kintone のページを見る →](/plugins/record-lock/)
+[レコードロック for Kintone のページを見る →](/plugins/record-lock/)

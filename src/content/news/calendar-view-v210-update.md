@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「カレンダービュー for kintone」を v2.1.0 にアップデートしました"
+title: "プラグイン「カレンダービュー for Kintone」を v2.1.0 にアップデートしました"
 description: "編集モーダルで添付ファイルを受け取れ、コメントも読めます。タイムラインの行は開始が早い順に並べられ、時刻間隔を変えても見ていた時刻が先頭のままになります。"
 pubDate: 2026-11-04T09:30:00+09:00
 category: update
 ogImage: "/images/calendar-view-banner.png"
 ---
 
-kintone プラグイン **[カレンダービュー for kintone](/plugins/calendar-view/)** を **v2.1.0** にアップデートしました。
+kintone プラグイン **[カレンダービュー for Kintone](/plugins/calendar-view/)** を **v2.1.0** にアップデートしました。
 
 ## 編集モーダルで、添付ファイルを受け取れます
 
@@ -28,4 +28,4 @@ kintone プラグイン **[カレンダービュー for kintone](/plugins/calend
 
 最新バージョンを kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[カレンダービュー for kintone](/plugins/calendar-view/)
+- 製品ページ：[カレンダービュー for Kintone](/plugins/calendar-view/)

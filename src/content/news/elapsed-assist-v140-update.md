@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/elapsed-assist-banner.png"
 ---
 
-kintone プラグイン「**経過計算アシスト for kintone**」を **v1.4.0** にアップデートしました。
+kintone プラグイン「**経過計算アシスト for Kintone**」を **v1.4.0** にアップデートしました。
 
 ## 日付の欄に「N か月後の末日」を入れられるようになりました
 
@@ -32,4 +32,4 @@ kintone プラグイン「**経過計算アシスト for kintone**」を **v1.4.
 
 最新版（v1.4.0）をダウンロードして、kintone の**システム管理 → プラグイン**から上書きアップロードするだけで適用できます。設定はそのまま引き継がれます。
 
-[経過計算アシスト for kintone の製品ページを見る →](/plugins/elapsed-assist/)
+[経過計算アシスト for Kintone の製品ページを見る →](/plugins/elapsed-assist/)

@@ -20,4 +20,4 @@ kintone プラグイン **[付箋ボード](/plugins/sticky-board/)** を **v1.3
 
 [製品ページ](/plugins/sticky-board/)から v1.3.1 の zip をダウンロードし、kintone の［kintone システム管理］→［プラグイン］で上書きして読み込んでください。設定と既存の付箋はそのまま引き継がれます。
 
-[付箋ボード for kintone のページを見る →](/plugins/sticky-board/)
+[付箋ボード for Kintone のページを見る →](/plugins/sticky-board/)

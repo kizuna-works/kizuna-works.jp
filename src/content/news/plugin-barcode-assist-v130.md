@@ -39,4 +39,4 @@ kintone のユーザーの言語設定に合わせて、次の表示が切り替
 から上書きアップロードしてください。プラグインIDは変わらないため、**既存の設定はそのまま
 引き継がれます**。
 
-[バーコードアシスト for kintone のページを見る →](/plugins/barcode-assist/)
+[バーコードアシスト for Kintone のページを見る →](/plugins/barcode-assist/)

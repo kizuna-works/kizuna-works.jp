@@ -1,12 +1,12 @@
 ---
-title: "kintone プラグイン「画像圧縮 for kintone」v1.0.0 を公開しました"
+title: "kintone プラグイン「画像圧縮 for Kintone」v1.0.0 を公開しました"
 description: "レコードを保存した直後に、添付された画像を自動で圧縮して差し替えます。サブテーブル内の写真も対象で、登録済みのレコードは設定画面からまとめて圧縮できます。ファイル名は変わらず、利用者の操作も変わりません。無料でご利用いただけます。"
 pubDate: 2026-09-05
 category: release
 ogImage: "/images/image-compress-banner.png"
 ---
 
-kintone プラグイン **「画像圧縮 for kintone」v1.0.0** を公開しました。無料でご利用いただけます。
+kintone プラグイン **「画像圧縮 for Kintone」v1.0.0** を公開しました。無料でご利用いただけます。
 
 ## 入口で小さくする
 
@@ -45,4 +45,4 @@ kintone プラグイン **「画像圧縮 for kintone」v1.0.0** を公開しま
 - 圧縮は kintone のレコード更新として行うため、**「レコードの編集」の条件通知を設定していると通知が届きます。**
 - **変更履歴を記録しているアプリでは、圧縮前の原本が履歴に残ります。** その間はディスクの使用量が減りません。
 
-[画像圧縮 for kintone の製品ページを見る →](/plugins/image-compress/)
+[画像圧縮 for Kintone の製品ページを見る →](/plugins/image-compress/)

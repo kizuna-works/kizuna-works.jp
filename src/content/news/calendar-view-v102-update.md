@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「カレンダービュー for kintone」を v1.0.2 にアップデートしました"
+title: "プラグイン「カレンダービュー for Kintone」を v1.0.2 にアップデートしました"
 description: "iPhone・Android の kintone アプリやスマートフォンのブラウザで、カレンダーが開いてすぐ、画面の幅に収まって表示されるようになりました。ご自分で作ったカスタマイズビューでもスマートフォンに表示されます。"
 pubDate: 2026-09-30
 category: update
 ogImage: "/images/calendar-view-banner.png"
 ---
 
-kintone プラグイン **[カレンダービュー for kintone](/plugins/calendar-view/)** を **v1.0.2** にアップデートしました。iPhone・Android の kintone アプリやスマートフォンのブラウザで、より快適にお使いいただけるよう改善しています。
+kintone プラグイン **[カレンダービュー for Kintone](/plugins/calendar-view/)** を **v1.0.2** にアップデートしました。iPhone・Android の kintone アプリやスマートフォンのブラウザで、より快適にお使いいただけるよう改善しています。
 
 ## 開いてすぐに表示されます
 
@@ -26,4 +26,4 @@ kintone プラグイン **[カレンダービュー for kintone](/plugins/calend
 
 最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[カレンダービュー for kintone](/plugins/calendar-view/)
+- 製品ページ：[カレンダービュー for Kintone](/plugins/calendar-view/)

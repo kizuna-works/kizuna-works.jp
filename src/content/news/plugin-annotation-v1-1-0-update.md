@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/annotation-banner.png"
 ---
 
-kintone プラグイン **[注釈アシスト for kintone](/plugins/annotation/)** を **v1.1.0** にアップデートしました。お客様からいただいたご要望をもとにした改善です。
+kintone プラグイン **[注釈アシスト for Kintone](/plugins/annotation/)** を **v1.1.0** にアップデートしました。お客様からいただいたご要望をもとにした改善です。
 
 ## ［申請する］を押したら消える注釈を作れます
 
@@ -32,4 +32,4 @@ kintone の用語に合わせて、［出す画面］は［表示する画面］
 
 最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。これまでの注釈は、すべてのステータスで今までどおり表示されます。
 
-- 製品ページ：[注釈アシスト for kintone](/plugins/annotation/)
+- 製品ページ：[注釈アシスト for Kintone](/plugins/annotation/)

@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「PDF編集アシスト for kintone」を v1.2.7 にアップデートしました"
+title: "プラグイン「PDF編集アシスト for Kintone」を v1.2.7 にアップデートしました"
 description: "回転の指定がある PDF（縦向きのページを横向きに表示しているものなど）でも、編集画面で置いた押印・サイン・文字・図形が、保存後も同じ位置・同じ向きになるようにしました。90度・180度・270度のどの回転にも対応しています。"
 pubDate: 2026-09-27
 category: update
 ogImage: "/images/pdf-edit-banner.png"
 ---
 
-kintone プラグイン「PDF編集アシスト for kintone」を **v1.2.7** にアップデートしました。
+kintone プラグイン「PDF編集アシスト for Kintone」を **v1.2.7** にアップデートしました。
 
 ## 回転の指定がある PDF でも、置いた位置のまま保存されます
 
@@ -20,4 +20,4 @@ v1.2.6 以前では、回転の指定がある PDF で、保存時に書き込�
 
 すでにお使いの方は、kintone のシステム管理のプラグイン画面から新しい zip を**上書きでアップロード**してください。プラグインを削除する必要はなく、**アプリごとの設定はそのまま引き継がれます**。
 
-[PDF編集アシスト for kintone のページを見る →](/plugins/pdf-edit/)
+[PDF編集アシスト for Kintone のページを見る →](/plugins/pdf-edit/)

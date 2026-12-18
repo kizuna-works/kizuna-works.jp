@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「KIZUNAブリッジ for kintone」を v1.10.0 にアップデートしました"
+title: "プラグイン「KIZUNAブリッジ for Kintone」を v1.10.0 にアップデートしました"
 description: "テーブルの日付を、前の行の日付に日数を足して上の行から順に自動で入れられるようになりました。暦日・営業日を選べます。入力テンプレートで入れた値でもルールが動きます。"
 pubDate: 2026-11-13T12:00:00+09:00
 category: update
 ogImage: "/images/bridge-banner.png"
 ---
 
-kintone プラグイン **[KIZUNAブリッジ for kintone](/plugins/bridge/)** を **v1.10.0** にアップデートしました。
+kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** を **v1.10.0** にアップデートしました。
 
 ## テーブルの日付を、前の行の日付に日数を足して自動で入れられるようになりました
 

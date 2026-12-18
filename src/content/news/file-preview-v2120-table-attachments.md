@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/file-preview-banner.png"
 ---
 
-kintone プラグイン「**添付ファイルプレビュー for kintone**」を **v2.12.0** に、**KIZUNA Pro プラグイン「添付ファイル Pro for kintone」** を **v2.3.0** にアップデートしました。
+kintone プラグイン「**添付ファイルプレビュー for Kintone**」を **v2.12.0** に、**KIZUNA Pro プラグイン「添付ファイル Pro for Kintone」** を **v2.3.0** にアップデートしました。
 
 ## 今回のアップデート内容
 
@@ -18,5 +18,5 @@ kintone プラグイン「**添付ファイルプレビュー for kintone**」�
 
 設定の追加はありません。保存済みの設定は、そのまま使えます。最新版をダウンロードして、kintone の**システム管理 → プラグイン**から上書きアップロードするだけで適用できます。
 
-[添付ファイルプレビュー for kintone の製品ページを見る →](/plugins/file-preview/)
-[添付ファイル Pro for kintone の製品ページを見る →](/plugins/file-pro/)
+[添付ファイルプレビュー for Kintone の製品ページを見る →](/plugins/file-preview/)
+[添付ファイル Pro for Kintone の製品ページを見る →](/plugins/file-pro/)

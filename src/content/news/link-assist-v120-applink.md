@@ -1,12 +1,12 @@
 ---
-title: "リンクアシスト for kintone を v1.2.0 にアップデートしました"
+title: "リンクアシスト for Kintone を v1.2.0 にアップデートしました"
 description: "「MANUAL-1 経費精算の手順」のようなアプリコード付きの参照を入力しやすくしました。詳細画面の［レコードのリンクをコピー］と、「MANUAL-」のように打つと出る候補から入力できます。"
 pubDate: 2026-12-10T18:54:00+09:00
 category: update
 ogImage: "/images/link-assist-banner.png"
 ---
 
-[リンクアシスト for kintone](/plugins/link-assist/) を **v1.2.0** にアップデートしました。
+[リンクアシスト for Kintone](/plugins/link-assist/) を **v1.2.0** にアップデートしました。
 
 ## アプリコード付きの参照を、入力しやすくしました
 
@@ -21,4 +21,4 @@ kintone は、文章の中の「MANUAL-1」（アプリコード-レコード番
 
 最新バージョン（v1.2.0）を製品ページからダウンロードし、kintone のシステム管理 → プラグインから上書きアップロードしてください。保存済みの設定はそのまま引き継がれます。
 
-[リンクアシスト for kintone の製品ページを見る →](/plugins/link-assist/)
+[リンクアシスト for Kintone の製品ページを見る →](/plugins/link-assist/)

@@ -1,12 +1,12 @@
 ---
-title: "関連レコード拡張 for kintone を v2.4.0 にアップデートしました（グループ別の集計をサブテーブルへ書き込めます）"
-description: "関連レコード拡張 for kintone を v2.4.0 にアップデート。関連サブテーブル一覧で、グループごとの件数・合計をこのアプリのサブテーブルへ書き込めます（プレミアム）。日本語・英語・中国語（簡体字）にも対応しました。"
+title: "関連レコード拡張 for Kintone を v2.4.0 にアップデートしました（グループ別の集計をサブテーブルへ書き込めます）"
+description: "関連レコード拡張 for Kintone を v2.4.0 にアップデート。関連サブテーブル一覧で、グループごとの件数・合計をこのアプリのサブテーブルへ書き込めます（プレミアム）。日本語・英語・中国語（簡体字）にも対応しました。"
 pubDate: 2026-10-31T17:20:00+09:00
 category: update
 ogImage: "/images/related-enhancer-banner.png"
 ---
 
-[関連レコード拡張 for kintone](/plugins/related-enhancer/) を **v2.4.0** にアップデートしました。
+[関連レコード拡張 for Kintone](/plugins/related-enhancer/) を **v2.4.0** にアップデートしました。
 
 ## グループ別の集計を、サブテーブルへ書き込めます（プレミアム）
 
@@ -28,4 +28,4 @@ ogImage: "/images/related-enhancer-banner.png"
 
 製品ページから配布ファイルをダウンロードし、kintone の［システム管理］→［プラグイン］→［読み込む］で上書きしてください。**アプリごとの設定は保持されます。**
 
-[関連レコード拡張 for kintone のページを見る →](/plugins/related-enhancer/)
+[関連レコード拡張 for Kintone のページを見る →](/plugins/related-enhancer/)

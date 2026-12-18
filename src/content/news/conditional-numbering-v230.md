@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/conditional-numbering-banner.png"
 ---
 
-kintone プラグイン「**条件分岐自動採番 for kintone**」を **v2.3.0** にアップデートしました。
+kintone プラグイン「**条件分岐自動採番 for Kintone**」を **v2.3.0** にアップデートしました。
 
 ## 商品IDごとに 001 から番号を振る「枝番」に対応しました
 
@@ -20,7 +20,7 @@ v2.3.0 では、設定画面の「連番の数え方」に **「枝番（連番�
 - 番号の元になる商品IDが空のときは、保存を止めて知らせます
 - CSV インポート後の一括採番も、商品ごとに番号を振ります
 
-複数のマスタの ID を組み合わせたキー（例：PRD-00001-001@LOC-001）は、無料の[文字列結合 for kintone](/plugins/text-join/)で作れます。
+複数のマスタの ID を組み合わせたキー（例：PRD-00001-001@LOC-001）は、無料の[文字列結合 for Kintone](/plugins/text-join/)で作れます。
 
 ## あわせて改善したこと
 

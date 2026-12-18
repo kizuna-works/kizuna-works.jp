@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「ダッシュボード for kintone」を v1.8.0 にアップデートしました"
-description: "ダッシュボード for kintone を v1.8.0 にアップデート。KIZUNA Pro のポータル Pro の「一覧の表示」で、ボード全体だけでなく、カードを 1 枚選んで置けるようになりました。"
+title: "プラグイン「ダッシュボード for Kintone」を v1.8.0 にアップデートしました"
+description: "ダッシュボード for Kintone を v1.8.0 にアップデート。KIZUNA Pro のポータル Pro の「一覧の表示」で、ボード全体だけでなく、カードを 1 枚選んで置けるようになりました。"
 pubDate: 2026-11-19T13:20:00+09:00
 category: update
 ogImage: "/images/dashboard-banner.png"
 ---
 
-kintone プラグイン **[ダッシュボード for kintone](/plugins/dashboard/)** を **v1.8.0** にアップデートしました。
+kintone プラグイン **[ダッシュボード for Kintone](/plugins/dashboard/)** を **v1.8.0** にアップデートしました。
 
 ## ポータル Pro で、カードを 1 枚ずつ置けるようになりました
 
@@ -21,4 +21,4 @@ KIZUNA Pro の [ポータル Pro](/plugins/portal-pro/) の「一覧の表示」
 
 最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[ダッシュボード for kintone](/plugins/dashboard/)
+- 製品ページ：[ダッシュボード for Kintone](/plugins/dashboard/)

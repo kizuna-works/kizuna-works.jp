@@ -1,12 +1,12 @@
 ---
-title: "Chrome 拡張機能「KW Field Viewer for kintone」を v2.2.0 にアップデートしました"
+title: "Chrome 拡張機能「KW Field Viewer for Kintone」を v2.2.0 にアップデートしました"
 description: "GROUP フィールド配下の親子関係を CSV／JSON／Markdown／HTML エクスポートに反映。グループ内フィールドはインデント表示され、フォームの階層構造を保ったままドキュメント化できるようになりました。"
 pubDate: 2026-06-03
 category: update
 ogImage: "/images/extensions/kw-field-viewer-banner.png"
 ---
 
-Chrome 拡張機能「KW Field Viewer for kintone」を **v2.2.0** にアップデートしました。GROUP（グループ）フィールド配下のフィールドが、どのグループに属しているかをエクスポート結果から判別できるようになりました。
+Chrome 拡張機能「KW Field Viewer for Kintone」を **v2.2.0** にアップデートしました。GROUP（グループ）フィールド配下のフィールドが、どのグループに属しているかをエクスポート結果から判別できるようになりました。
 
 ## v2.2.0 で新しくできるようになったこと
 
@@ -19,4 +19,4 @@ Chrome 拡張機能「KW Field Viewer for kintone」を **v2.2.0** にアップ�
 
 これまで通りオーバーレイ表示・一括コピー・各エクスポート機能はすべて動作します。Chrome ウェブストア経由で自動的に v2.2.0 へ更新されます。
 
-[KW Field Viewer for kintone ページを見る →](/extensions/kw-field-viewer-for-kintone/)
+[KW Field Viewer for Kintone ページを見る →](/extensions/kw-field-viewer-for-kintone/)

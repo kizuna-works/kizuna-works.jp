@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/conditional-form-banner.png"
 ---
 
-kintone プラグイン「条件分岐フォーム for kintone」を **v2.0.0** にアップデートしました。今回の目玉は、**「対象ユーザー」条件**の追加です。
+kintone プラグイン「条件分岐フォーム for Kintone」を **v2.0.0** にアップデートしました。今回の目玉は、**「対象ユーザー」条件**の追加です。
 
 ## 新機能：ルールを特定のユーザー・組織・グループだけに適用
 

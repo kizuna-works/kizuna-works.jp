@@ -1,13 +1,13 @@
 ---
-title: "「Box連携 for kintone」v1.5.0 公開：添付ファイルのフィールドが無いアプリでも、レコードごとの Box フォルダを作れるように"
-description: "Box連携 for kintone を v1.5.0 にアップデート。添付ファイルのフィールドが無いアプリでもレコードごとのフォルダを作れ、フォルダの中身の表示から Box へ直接ファイルを追加できます。"
+title: "「Box連携 for Kintone」v1.5.0 公開：添付ファイルのフィールドが無いアプリでも、レコードごとの Box フォルダを作れるように"
+description: "Box連携 for Kintone を v1.5.0 にアップデート。添付ファイルのフィールドが無いアプリでもレコードごとのフォルダを作れ、フォルダの中身の表示から Box へ直接ファイルを追加できます。"
 pubDate: 2026-11-17
 category: update
 supersededBy: "/plugins/box-connect/"
 ogImage: "/images/box-connect-banner.png"
 ---
 
-kintone プラグイン「**Box連携 for kintone**」を **v1.5.0** にアップデートしました。
+kintone プラグイン「**Box連携 for Kintone**」を **v1.5.0** にアップデートしました。
 
 ## 今回のアップデート内容
 
@@ -19,4 +19,4 @@ kintone プラグイン「**Box連携 for kintone**」を **v1.5.0** にアッ�
 
 これまでの設定はそのまま引き継がれ、動きは変わりません。最新版（v1.5.0）をダウンロードして、kintone の**システム管理 → プラグイン**から上書きアップロードしてください。
 
-[Box連携 for kintone の製品ページを見る →](/plugins/box-connect/)
+[Box連携 for Kintone の製品ページを見る →](/plugins/box-connect/)

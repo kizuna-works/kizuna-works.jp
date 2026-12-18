@@ -1,6 +1,6 @@
 ---
 title: "【2026年版】kintoneのポータルをカスタマイズする3つの方法｜標準設定・JavaScript・プラグインを比較"
-description: "kintoneのポータルは、標準の設定・JavaScript・プラグインの3通りで整えられます。1枚目と2枚目以降・スペースのポータルの違い、標準でできることと限界、portal.showを使うJavaScriptの書き方、ポータル Pro for kintone で人ごとに出し分ける方法まで比較します。"
+description: "kintoneのポータルは、標準の設定・JavaScript・プラグインの3通りで整えられます。1枚目と2枚目以降・スペースのポータルの違い、標準でできることと限界、portal.showを使うJavaScriptの書き方、ポータル Pro for Kintone で人ごとに出し分ける方法まで比較します。"
 pubDate: 2026-11-19
 author: "KIZUNA Works"
 tags: ["kintone", "ポータル", "カスタマイズ", "スペース", "JavaScript"]
@@ -170,9 +170,9 @@ kintoneには、ポータル用のJavaScript APIが用意されています。�
 
 なお、ワイドコースを契約している場合は、サイボウズ公式の「ポータル拡張」で、組織やグループごとにポータルの表示内容を変えられます。ワイドコース以外では動かないので、詳細は[ポータル拡張のマニュアル（PDF）](https://kintone.cybozu.co.jp/assets_2025/pdf/wide-course/download/portal-extension_v1.2.0_manual.pdf)で確認してください。
 
-### ポータル Pro for kintone でできること
+### ポータル Pro for Kintone でできること
 
-KIZUNA Worksの[ポータル Pro for kintone](/plugins/portal-pro/)は、1枚目のポータルとスペースのポータルに、ウィジェットを並べた画面をドラッグ＆ドロップで組み立てるプラグインです。標準ではできなかった4つの項目を、コードを書かずに埋められます。
+KIZUNA Worksの[ポータル Pro for Kintone](/plugins/portal-pro/)は、1枚目のポータルとスペースのポータルに、ウィジェットを並べた画面をドラッグ＆ドロップで組み立てるプラグインです。標準ではできなかった4つの項目を、コードを書かずに埋められます。
 
 ![kintoneのポータルに、時計・お知らせ・アプリ一覧・自分の担当のウィジェットが並んだ画面](/images/portal-pro-home.png)
 
@@ -207,7 +207,7 @@ KIZUNA Worksの[ポータル Pro for kintone](/plugins/portal-pro/)は、1枚目
 
 ### グラフや予定だけを足したい場合
 
-「ポータル全体を作り替えるほどではなく、売上のグラフや今週の予定を置きたいだけ」という場合もあるでしょう。グラフなら[ダッシュボード for kintone](/plugins/dashboard/)で作った集計をポータルに常設でき、考え方は[kintoneでBIツールのようにデータを可視化する方法](/blog/kintone-bi-tool-dashboard/)で解説しています。予定は[カレンダービュー for kintone](/plugins/calendar-view/)で表示できます。
+「ポータル全体を作り替えるほどではなく、売上のグラフや今週の予定を置きたいだけ」という場合もあるでしょう。グラフなら[ダッシュボード for Kintone](/plugins/dashboard/)で作った集計をポータルに常設でき、考え方は[kintoneでBIツールのようにデータを可視化する方法](/blog/kintone-bi-tool-dashboard/)で解説しています。予定は[カレンダービュー for Kintone](/plugins/calendar-view/)で表示できます。
 
 ## どの方法を選ぶか
 
@@ -249,7 +249,7 @@ KIZUNA Worksの[ポータル Pro for kintone](/plugins/portal-pro/)は、1枚目
 - kintoneのポータルは**1枚目・2枚目以降・スペースのポータル**の3種類。部署の入口はスペースで作るのが標準での近道
 - 標準の設定では、エリアの表示と非表示・名前・カバー画像・お知らせ掲示板・ウィジェットまでが範囲。**並べ替えと人ごとの出し分けはできない**
 - JavaScriptは `portal.show` と `kintone.portal.getContentSpaceElement()` が基本。**2枚目以降のポータルでは動かない**点と、保守する人の確保に注意
-- 部署や担当ごとに違う画面を見せたい、ポータルから入力したい、お知らせの既読を確かめたい場合は、[ポータル Pro for kintone](/plugins/portal-pro/)のようなプラグインが向いている
+- 部署や担当ごとに違う画面を見せたい、ポータルから入力したい、お知らせの既読を確かめたい場合は、[ポータル Pro for Kintone](/plugins/portal-pro/)のようなプラグインが向いている
 
 ## kintone活用でお困りではありませんか？
 
@@ -257,7 +257,7 @@ KIZUNA Worksでは、kintoneの「ここがもう少し便利なら」を解決�
 
 **関連記事・関連ページ**
 
-- [ポータル Pro for kintone（ポータルをウィジェットで組み立てる）](/plugins/portal-pro/)
+- [ポータル Pro for Kintone（ポータルをウィジェットで組み立てる）](/plugins/portal-pro/)
 - [kintoneでBIツールのようにデータを可視化する方法](/blog/kintone-bi-tool-dashboard/)
 - [kintone 2026年8月アップデートの解説（ポータルが10枚まで）](/blog/kintone-2026-08-update/)
 - [kintoneが定着しない理由](/blog/kintone-teichaku-shinai-riyu/)

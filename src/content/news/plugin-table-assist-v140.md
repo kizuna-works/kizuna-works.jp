@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/table-assist-banner.png"
 ---
 
-**テーブルアシスト for kintone** を **v1.4.0** にアップデートしました。
+**テーブルアシスト for Kintone** を **v1.4.0** にアップデートしました。
 
 **テーブルを隠したとき、集計カードも隠せるようになりました**
 
@@ -24,4 +24,4 @@ kintone の表示言語に合わせて切り替わります。
 
 最新版（v1.4.0）をダウンロードし、kintone のシステム管理 → プラグインから**上書きアップロード**してください。設定はそのまま引き継がれ、新しい 2 つの設定は選ぶまで動きません。
 
-[テーブルアシスト for kintone の製品ページを見る →](/plugins/table-assist/)
+[テーブルアシスト for Kintone の製品ページを見る →](/plugins/table-assist/)

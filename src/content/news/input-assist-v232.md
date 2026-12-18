@@ -1,12 +1,12 @@
 ---
-title: "「入力アシスト for kintone」を v2.3.2 にアップデートしました"
-description: "入力アシスト for kintone を v2.3.2 にアップデート。添付ファイルを添付すると、入力順ガイドが次の項目へ進み、「未入力」の表示も消えるように改善しました。"
+title: "「入力アシスト for Kintone」を v2.3.2 にアップデートしました"
+description: "入力アシスト for Kintone を v2.3.2 にアップデート。添付ファイルを添付すると、入力順ガイドが次の項目へ進み、「未入力」の表示も消えるように改善しました。"
 pubDate: 2026-11-10T18:00:00+09:00
 category: update
 ogImage: "/images/input-assist-banner.png"
 ---
 
-kintone プラグイン「**入力アシスト for kintone**」を **v2.3.2** にアップデートしました。
+kintone プラグイン「**入力アシスト for Kintone**」を **v2.3.2** にアップデートしました。
 
 ## 添付ファイルを添付したあとの表示を改善しました
 
@@ -20,4 +20,4 @@ kintone プラグイン「**入力アシスト for kintone**」を **v2.3.2** �
 
 設定はそのまま使えます。最新バージョンは kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。
 
-[入力アシスト for kintone の製品ページを見る →](/plugins/input-assist/)
+[入力アシスト for Kintone の製品ページを見る →](/plugins/input-assist/)

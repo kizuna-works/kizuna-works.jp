@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/quick-toc-banner.png"
 ---
 
-[クイック目次 for kintone](/plugins/quick-toc/) を **v1.5.0**、[クイックタブ for kintone](/plugins/quick-tab/) を **v1.5.1**、[アコーディオンタブ for kintone](/plugins/accordion-tab/) を **v2.1.2** にアップデートしました。
+[クイック目次 for Kintone](/plugins/quick-toc/) を **v1.5.0**、[クイックタブ for Kintone](/plugins/quick-tab/) を **v1.5.1**、[アコーディオンタブ for Kintone](/plugins/accordion-tab/) を **v2.1.2** にアップデートしました。
 
 画面を区切る3つのプラグインを同じアプリで併用したときの動きを改善しています。
 
@@ -34,4 +34,4 @@ ogImage: "/images/quick-toc-banner.png"
 
 併用するときは、**3つとも今回の版にそろえてください**。クイック目次だけが新しいと、タブは切り替わらず、目次の横に吹き出しが出ます。
 
-[クイック目次 for kintone の製品ページを見る →](/plugins/quick-toc/)
+[クイック目次 for Kintone の製品ページを見る →](/plugins/quick-toc/)

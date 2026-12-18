@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「KIZUNAブリッジ for kintone」を v2.1.0 にアップデートしました"
+title: "プラグイン「KIZUNAブリッジ for Kintone」を v2.1.0 にアップデートしました"
 description: "テーブルの前の行の値を次の行へ入れるルールで、前の行を直すと次の行も合わせて直るようになりました。手で直した値は残ります。"
 pubDate: 2026-11-16T12:00:00+09:00
 category: update
 ogImage: "/images/bridge-banner.png"
 ---
 
-kintone プラグイン **[KIZUNAブリッジ for kintone](/plugins/bridge/)** を **v2.1.0** にアップデートしました。
+kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** を **v2.1.0** にアップデートしました。
 
 ## 前の行の値を直すと、次の行も合わせて直るようになりました
 

@@ -1,12 +1,12 @@
 ---
-title: "「ダッシュボード for kintone」を v1.17.1 にアップデートしました：最初に表示する期間の設定を見つけやすく"
-description: "ダッシュボード for kintone を v1.17.1 にアップデート。一覧を開いたときに最初に表示する期間を決める「既定の期間」を、設定画面の STEP 1 ですぐに選べる位置へ移しました。"
+title: "「ダッシュボード for Kintone」を v1.17.1 にアップデートしました：最初に表示する期間の設定を見つけやすく"
+description: "ダッシュボード for Kintone を v1.17.1 にアップデート。一覧を開いたときに最初に表示する期間を決める「既定の期間」を、設定画面の STEP 1 ですぐに選べる位置へ移しました。"
 pubDate: 2026-12-18
 category: update
 ogImage: "/images/dashboard-banner.png"
 ---
 
-kintone プラグイン「**ダッシュボード for kintone**」を **v1.17.1** にアップデートしました。
+kintone プラグイン「**ダッシュボード for Kintone**」を **v1.17.1** にアップデートしました。
 
 ## 「既定の期間」を、設定画面ですぐに選べる位置へ移しました
 
@@ -24,4 +24,4 @@ kintone プラグイン「**ダッシュボード for kintone**」を **v1.17.1*
 
 最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、保存済みの設定はそのまま使えます。
 
-[ダッシュボード for kintone の製品ページを見る →](/plugins/dashboard/)
+[ダッシュボード for Kintone の製品ページを見る →](/plugins/dashboard/)

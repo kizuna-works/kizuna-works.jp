@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「ダッシュボード for kintone」を v1.12.0 にアップデートしました"
-description: "ダッシュボード for kintone を v1.12.0 にアップデート。合計の件数から 0 円の行を外し、必ず 0 になる条件は設定画面が赤字で知らせます。条件の説明も例つきに改めました。"
+title: "プラグイン「ダッシュボード for Kintone」を v1.12.0 にアップデートしました"
+description: "ダッシュボード for Kintone を v1.12.0 にアップデート。合計の件数から 0 円の行を外し、必ず 0 になる条件は設定画面が赤字で知らせます。条件の説明も例つきに改めました。"
 pubDate: 2026-12-08T12:00:00+09:00
 category: update
 ogImage: "/images/dashboard-banner.png"
 ---
 
-kintone プラグイン **[ダッシュボード for kintone](/plugins/dashboard/)** を **v1.12.0** にアップデートしました。
+kintone プラグイン **[ダッシュボード for Kintone](/plugins/dashboard/)** を **v1.12.0** にアップデートしました。
 
 ## 合計の「件数も表示する」で、0 円の行を数えないようにしました
 
@@ -32,4 +32,4 @@ kintone プラグイン **[ダッシュボード for kintone](/plugins/dashboard
 
 最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[ダッシュボード for kintone](/plugins/dashboard/)
+- 製品ページ：[ダッシュボード for Kintone](/plugins/dashboard/)

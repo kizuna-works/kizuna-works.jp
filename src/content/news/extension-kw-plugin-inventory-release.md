@@ -1,5 +1,5 @@
 ---
-title: "Chrome 拡張機能「KW Plugin Inventory for kintone」を公開しました"
+title: "Chrome 拡張機能「KW Plugin Inventory for Kintone」を公開しました"
 description: "kintone のドメイン内の全アプリに入っているプラグインと JavaScript／CSS カスタマイズを読み取り、見直しが必要なものを一覧にする Chrome 拡張機能を公開しました。完全無料でご利用いただけます。"
 pubDate: 2026-10-17
 category: release
@@ -8,7 +8,7 @@ ogImage: "/images/extensions/kw-plugin-inventory-banner.png"
 
 kintone を長く使っていると、アプリごとに追加したプラグインや JavaScript／CSS カスタマイズが増えていきます。「このファイルはまだ使っているのか」「テスト中の設定が残っていないか」を確かめるには、アプリの設定画面を1つずつ開くしかありませんでした。
 
-Chrome 拡張機能「KW Plugin Inventory for kintone」は、ドメイン内の全アプリのプラグインとカスタマイズを読み取り、1つのレポートにまとめます。
+Chrome 拡張機能「KW Plugin Inventory for Kintone」は、ドメイン内の全アプリのプラグインとカスタマイズを読み取り、1つのレポートにまとめます。
 
 - どのアプリにも使われていないプラグイン、無効のまま残っているプラグインなど、見直しが必要なものを10種類の区分で「要対応」に一覧表示します
 - 外部のサイトからスクリプトを読み込んでいるアプリと、その読込先が分かります
@@ -21,4 +21,4 @@ cybozu.com 共通管理者が実行するとドメイン内の全アプリ、そ
 
 [Chrome ウェブストアで入手する →](https://chromewebstore.google.com/detail/omeedaflcbnkeijjgodldpdndikibdjo)
 
-[KW Plugin Inventory for kintone ページを見る →](/extensions/kw-plugin-inventory-for-kintone/)
+[KW Plugin Inventory for Kintone ページを見る →](/extensions/kw-plugin-inventory-for-kintone/)

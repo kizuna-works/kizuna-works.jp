@@ -1,7 +1,7 @@
 import type { PluginEnPage } from '../../plugins-en';
 
 const page: PluginEnPage = {
-  metaTitle: 'Theme Styler for kintone - Free App Theme Plugin | KIZUNA Works',
+  metaTitle: 'Theme Styler for Kintone - Free App Theme Plugin | KIZUNA Works',
   metaDescription: 'Free kintone plugin to color a whole app from one theme color and add a title band with up to 5 link buttons to related apps, your portal and external sites.',
   definition: 'Theme Styler is a free kintone plugin that colors a whole app from one theme color and adds a title band with text and up to 5 link buttons to related kintone apps, internal portals, manuals and external sites.',
   highlights: [

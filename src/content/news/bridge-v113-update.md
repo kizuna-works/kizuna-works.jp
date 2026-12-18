@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「KIZUNAブリッジ for kintone」を v1.1.3 にアップデートしました"
+title: "プラグイン「KIZUNAブリッジ for Kintone」を v1.1.3 にアップデートしました"
 description: "ルールの条件「変更前の値」で、日時フィールドは時刻まで比べるようになりました。同じ日のうちに時刻だけ変えたときも「が変わった」で判定されます。"
 pubDate: 2026-10-31T16:00:00+09:00
 category: update
 ogImage: "/images/bridge-banner.png"
 ---
 
-kintone プラグイン **[KIZUNAブリッジ for kintone](/plugins/bridge/)** を **v1.1.3** にアップデートしました。
+kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** を **v1.1.3** にアップデートしました。
 
 ## 日時フィールドの「変更前の値」の判定を改善しました
 

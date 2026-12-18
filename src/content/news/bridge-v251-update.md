@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「KIZUNAブリッジ for kintone」を v2.5.1 にアップデートしました"
+title: "プラグイン「KIZUNAブリッジ for Kintone」を v2.5.1 にアップデートしました"
 description: "設定画面の［ルールを試す］で、「ステータスを進める」の相手のレコードの今のステータスを正しく表示するようにしました。「取ってくる」の見本も、実際の動きに合わせました。"
 pubDate: 2026-11-30T12:00:00+09:00
 category: update
 ogImage: "/images/bridge-banner.png"
 ---
 
-kintone プラグイン **[KIZUNAブリッジ for kintone](/plugins/bridge/)** を **v2.5.1** にアップデートしました。
+kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** を **v2.5.1** にアップデートしました。
 
 ## ［ルールを試す］の表示を改善しました
 

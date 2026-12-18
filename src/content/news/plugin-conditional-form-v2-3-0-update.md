@@ -57,4 +57,4 @@ kintone プラグイン「条件分岐フォーム」を **v2.4.0** にアップ
 
 プラグインは自動更新されません。お手数ですが、最新版をダウンロードし、kintone のシステム管理 → プラグインから**上書きアップロード**してください。
 
-[条件分岐フォーム for kintone の製品ページを見る →](/plugins/conditional-form/)
+[条件分岐フォーム for Kintone の製品ページを見る →](/plugins/conditional-form/)

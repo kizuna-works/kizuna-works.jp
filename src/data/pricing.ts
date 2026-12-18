@@ -65,7 +65,7 @@ export const PRO_SET_PLAN = {
 
 /** 拡張パックの標準の説明文（HP・Square 共通。ブリッジ限定に読める書き方にしない） */
 export const PRO_ADDON_DESCRIPTION =
-  'プレミアム年間サポーターに追加していただくプランです。KIZUNA Works の上位版のプラグイン「KIZUNA Pro プラグイン」をすべてお使いいただけます。アプリをまたぐ作業もプラグインの連携も自動化する「KIZUNAブリッジ for kintone」をはじめ、今後リリースされる KIZUNA Pro プラグインも追加料金なしで順次ご利用いただけます。';
+  'プレミアム年間サポーターに追加していただくプランです。KIZUNA Works の上位版のプラグイン「KIZUNA Pro プラグイン」をすべてお使いいただけます。アプリをまたぐ作業もプラグインの連携も自動化する「KIZUNAブリッジ for Kintone」をはじめ、今後リリースされる KIZUNA Pro プラグインも追加料金なしで順次ご利用いただけます。';
 
 /** 今の年間サポーター（改定の前後で切り替わる） */
 export const SUPPORTER_PLAN = PRICE_REVISION_LIVE ? CHOKO_PLAN : INDIVIDUAL_PLAN;

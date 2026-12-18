@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「KIZUNAブリッジ for kintone」を v2.4.0 にアップデートしました"
+title: "プラグイン「KIZUNAブリッジ for Kintone」を v2.4.0 にアップデートしました"
 description: "ユーザー・組織・グループの欄に氏名で入れても、ログイン名（コード）が案内され、［置き換える］で入れ直せるようになりました。ログイン名に空白がある人も 1 名として入ります。"
 pubDate: 2026-11-26T12:00:00+09:00
 category: update
 ogImage: "/images/bridge-banner.png"
 ---
 
-kintone プラグイン **[KIZUNAブリッジ for kintone](/plugins/bridge/)** を **v2.4.0** にアップデートしました。
+kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** を **v2.4.0** にアップデートしました。
 
 ## 氏名で入れても、ログイン名を案内して置き換えられます
 

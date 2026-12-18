@@ -7,7 +7,7 @@ supersededBy: "/plugins/split-view/"
 ogImage: "/images/split-view-banner.png"
 ---
 
-kintone プラグイン「**分割ビュー for kintone**」**v1.0.0** を公開しました。
+kintone プラグイン「**分割ビュー for Kintone**」**v1.0.0** を公開しました。
 
 ## 上下に長いフォームを、左右に並べて
 

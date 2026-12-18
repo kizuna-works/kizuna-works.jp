@@ -1,12 +1,12 @@
 ---
-title: "ユーザーオートフィル for kintone を v1.4.1 にアップデートしました"
-description: "ユーザーオートフィル for kintone を v1.4.1 に更新。ゲストスペースのアプリでも所属組織が表示されるようにし、狭いウィンドウでも設定画面の転記設定の選択欄が収まるようにしました。"
+title: "ユーザーオートフィル for Kintone を v1.4.1 にアップデートしました"
+description: "ユーザーオートフィル for Kintone を v1.4.1 に更新。ゲストスペースのアプリでも所属組織が表示されるようにし、狭いウィンドウでも設定画面の転記設定の選択欄が収まるようにしました。"
 pubDate: 2026-11-12T05:28:00+09:00
 category: update
 ogImage: "/images/user-autofill-banner.png"
 ---
 
-[ユーザーオートフィル for kintone](/plugins/user-autofill/) を **v1.4.1** にアップデートしました。
+[ユーザーオートフィル for Kintone](/plugins/user-autofill/) を **v1.4.1** にアップデートしました。
 
 ## 今回の変更内容
 
@@ -22,4 +22,4 @@ ogImage: "/images/user-autofill-banner.png"
 
 製品ページから `kw-user-autofill-v1.4.1.zip` をダウンロードし、kintone システム管理の「プラグイン」から上書きで読み込みます（アプリごとの設定は保持されます）。
 
-[ユーザーオートフィル for kintone のページを見る →](/plugins/user-autofill/)
+[ユーザーオートフィル for Kintone のページを見る →](/plugins/user-autofill/)

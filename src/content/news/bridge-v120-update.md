@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「KIZUNAブリッジ for kintone」を v1.2.0 にアップデートしました"
+title: "プラグイン「KIZUNAブリッジ for Kintone」を v1.2.0 にアップデートしました"
 description: "設定画面の［ルール］タブで、選んでいるルールの行の［↑］［↓］から、ルールの順番（実行の順）をあとから入れ替えられるようになりました。作り直しは要りません。"
 pubDate: 2026-11-03T11:00:00+09:00
 category: update
 ogImage: "/images/bridge-banner.png"
 ---
 
-kintone プラグイン **[KIZUNAブリッジ for kintone](/plugins/bridge/)** を **v1.2.0** にアップデートしました。
+kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** を **v1.2.0** にアップデートしました。
 
 ## ルールの順番をあとから入れ替えられるようになりました
 

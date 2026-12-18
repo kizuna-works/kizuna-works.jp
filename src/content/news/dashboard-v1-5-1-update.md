@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「ダッシュボード for kintone」を v1.5.1 にアップデートしました"
+title: "プラグイン「ダッシュボード for Kintone」を v1.5.1 にアップデートしました"
 description: "絞り込みの条件に「いずれも含まない」を追加し、指定した値をまとめて除外して集計できるようにしました。ドロップダウンやユーザー選択などの条件の選び方もわかりやすくしました。"
 pubDate: 2026-10-05
 category: update
 ogImage: "/images/dashboard-banner.png"
 ---
 
-kintone プラグイン **[ダッシュボード for kintone](/plugins/dashboard/)** を **v1.5.1** にアップデートしました。プレミアム年間サポーター向けのプラグインです。
+kintone プラグイン **[ダッシュボード for Kintone](/plugins/dashboard/)** を **v1.5.1** にアップデートしました。プレミアム年間サポーター向けのプラグインです。
 
 ## 条件に「いずれも含まない」を追加しました
 
@@ -26,5 +26,5 @@ kintone プラグイン **[ダッシュボード for kintone](/plugins/dashboard
 
 最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[ダッシュボード for kintone](/plugins/dashboard/)
+- 製品ページ：[ダッシュボード for Kintone](/plugins/dashboard/)
 - 設定レシピ集：[ダッシュボードの設定レシピ](/plugins/dashboard/recipes/)

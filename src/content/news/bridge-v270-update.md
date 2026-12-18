@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「KIZUNAブリッジ for kintone」を v2.7.0 にアップデートしました"
+title: "プラグイン「KIZUNAブリッジ for Kintone」を v2.7.0 にアップデートしました"
 description: "営業日の計算で、日本の祝日を休みに数えられるようになりました。ステータス一括実行でも、「アクションを実行した後」のルールを動かせます。"
 pubDate: 2026-12-10T08:37:00+09:00
 category: update
 ogImage: "/images/bridge-banner.png"
 ---
 
-kintone プラグイン **[KIZUNAブリッジ for kintone](/plugins/bridge/)** を **v2.7.0** にアップデートしました。
+kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** を **v2.7.0** にアップデートしました。
 
 ## 営業日の計算で、日本の祝日を休みに数えられるように改善しました
 

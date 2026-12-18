@@ -6,7 +6,7 @@ category: release
 ogImage: "/images/pdf-edit-banner.png"
 ---
 
-kintone プラグイン「**PDF編集アシスト for kintone**」を公開しました。プレミアムプラグイン第11弾です。
+kintone プラグイン「**PDF編集アシスト for Kintone**」を公開しました。プレミアムプラグイン第11弾です。
 
 ## 添付 PDF の編集が、レコード画面の中で終わります
 
@@ -40,4 +40,4 @@ kintone プラグイン「**PDF編集アシスト for kintone**」を公開し�
 
 **テキスト挿入・図形・矢印・墨消し**の4つが、プレミアム年間サポーター（税込 ¥16,500/年）の対象です。本プラグインの単品販売はありません。
 
-[PDF編集アシスト for kintone の製品ページを見る →](/plugins/pdf-edit/)
+[PDF編集アシスト for Kintone の製品ページを見る →](/plugins/pdf-edit/)

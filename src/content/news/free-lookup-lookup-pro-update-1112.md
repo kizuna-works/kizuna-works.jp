@@ -8,8 +8,8 @@ ogImage: "/images/free-lookup-banner.png"
 
 次の 2 つの kintone プラグインをアップデートしました。
 
-- [フリールックアップ for kintone](/plugins/free-lookup/) v1.4.1
-- [ルックアップ Pro for kintone](/plugins/lookup-pro/) v1.5.1
+- [フリールックアップ for Kintone](/plugins/free-lookup/) v1.4.1
+- [ルックアップ Pro for Kintone](/plugins/lookup-pro/) v1.5.1
 
 ## レコード詳細画面の「開く」リンクを、安定して表示するようにしました
 

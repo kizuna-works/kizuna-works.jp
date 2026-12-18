@@ -1,12 +1,12 @@
 ---
-title: "kintone プラグイン「テーブルプレビュー for kintone」v1.0.0 を公開しました"
+title: "kintone プラグイン「テーブルプレビュー for Kintone」v1.0.0 を公開しました"
 description: "レコード一覧に列を1本足して、明細（サブテーブル）の件数と合計をバッジで表示します。マウスを乗せると明細がポップアップで開き、クリックで固定すればその場で値を直して保存できます。詳細画面を開いて戻る往復をなくす無料プラグインです。"
 pubDate: 2026-09-05
 category: release
 ogImage: "/images/table-preview-banner.png"
 ---
 
-kintone プラグイン **「テーブルプレビュー for kintone」v1.0.0** を公開しました。無料でご利用いただけます。
+kintone プラグイン **「テーブルプレビュー for Kintone」v1.0.0** を公開しました。無料でご利用いただけます。
 
 ## 一覧のまま、明細が見える
 
@@ -40,4 +40,4 @@ kintone プラグイン **「テーブルプレビュー for kintone」v1.0.0** 
 - ポップアップからの保存では、保存時に動くカスタマイズやプラグインの処理は動きません
 - パソコン版のみ（モバイル表示では何も表示しません）・ゲストスペース対応
 
-[テーブルプレビュー for kintone の製品ページを見る →](/plugins/table-preview/)
+[テーブルプレビュー for Kintone の製品ページを見る →](/plugins/table-preview/)

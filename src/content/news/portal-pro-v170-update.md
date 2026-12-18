@@ -1,12 +1,12 @@
 ---
-title: "ポータル Pro for kintone を v1.7.0 にアップデートしました"
-description: "ポータル Pro for kintone を v1.7.0 にアップデートしました。文字の大きさに「特大」を加え、画像・バナーにタイトルの見出しを出せるようにし、レコード一覧の添付ファイルを押して開けるようにしました。"
+title: "ポータル Pro for Kintone を v1.7.0 にアップデートしました"
+description: "ポータル Pro for Kintone を v1.7.0 にアップデートしました。文字の大きさに「特大」を加え、画像・バナーにタイトルの見出しを出せるようにし、レコード一覧の添付ファイルを押して開けるようにしました。"
 pubDate: 2026-12-05T12:00:00+09:00
 category: update
 ogImage: "/images/portal-pro-banner.png"
 ---
 
-[ポータル Pro for kintone](/plugins/portal-pro/) を **v1.7.0** にアップデートしました。
+[ポータル Pro for Kintone](/plugins/portal-pro/) を **v1.7.0** にアップデートしました。
 
 ## 文字の大きさを改善しました
 
@@ -30,4 +30,4 @@ ogImage: "/images/portal-pro-banner.png"
 
 最新バージョン（v1.7.0）を製品ページからダウンロードし、kintone のシステム管理 → プラグインから上書きアップロードしてください。そのあと、設定画面の［ポータル用JS］から PC 用・スマホ用の JS をダウンロードし直し、kintone システム管理の［JavaScript / CSS でカスタマイズ］に登録し直してください。ポータルの表示はポータル用 JS に入っているため、登録し直すまでは変わりません。文字の大きさを［標準］以外にしている画面は、今まで変わらなかった文字も大きくなります。保存済みの画面の設定は、そのまま引き継がれます。
 
-[ポータル Pro for kintone のページを見る →](/plugins/portal-pro/)
+[ポータル Pro for Kintone のページを見る →](/plugins/portal-pro/)

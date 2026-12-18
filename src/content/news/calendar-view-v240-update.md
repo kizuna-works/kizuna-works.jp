@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「カレンダービュー for kintone」を v2.4.0 にアップデートしました"
+title: "プラグイン「カレンダービュー for Kintone」を v2.4.0 にアップデートしました"
 description: "テーブルの行を予定にしたカレンダーで、行の追加・削除・複製ができます。重ねるレイヤーの値ごとの色分けと、選択肢の値に応じた欄の出し分けにも対応しました。"
 pubDate: 2026-11-06T15:00:00+09:00
 category: update
 ogImage: "/images/calendar-view-banner.png"
 ---
 
-kintone プラグイン **[カレンダービュー for kintone](/plugins/calendar-view/)** を **v2.4.0** にアップデートしました。
+kintone プラグイン **[カレンダービュー for Kintone](/plugins/calendar-view/)** を **v2.4.0** にアップデートしました。
 
 ## テーブルの行を、カレンダーから追加・削除・複製できます
 
@@ -35,4 +35,4 @@ kintone プラグイン **[カレンダービュー for kintone](/plugins/calend
 
 最新バージョンを kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[カレンダービュー for kintone](/plugins/calendar-view/)
+- 製品ページ：[カレンダービュー for Kintone](/plugins/calendar-view/)

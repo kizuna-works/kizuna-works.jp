@@ -29,22 +29,22 @@ kintone には、**1 つのアプリで 1 日に実行できる API リクエス
 
 | 製品 | 最新版 |
 |---|---|
-| [添付ファイルプレビュー for kintone](/plugins/file-preview/) | v2.3.1 |
-| [テーブルプレビュー for kintone](/plugins/table-preview/) | v1.2.2 |
-| [クイックサーチ for kintone](/plugins/quick-search/) | v1.2.4 |
-| [条件分岐フォーム for kintone](/plugins/conditional-form/) | v2.7.1 |
-| [フィールドスタイラー for kintone](/plugins/field-styler/) | v2.5.2 |
-| [ルックアップ絞り込み for kintone](/plugins/lookup-filter/) | v1.1.1 |
-| [ルックアップサジェスト for kintone](/plugins/lookup-suggest/) | v3.0.2 |
-| [入力アシスト for kintone](/plugins/input-assist/) | v2.1.1 |
-| [ルックアップ新規登録 for kintone](/plugins/lookup-add/) | v1.0.3 |
-| [PDF編集アシスト for kintone](/plugins/pdf-edit/) | v1.2.8 |
-| [あいまい照合 for kintone](/plugins/ambiguous-match/) | v1.0.2 |
-| [ステータス一括実行 for kintone](/plugins/status-bulk-action/) | v1.1.1 |
-| [かんたん一括更新 for kintone](/plugins/bulk-update/) | v1.0.4 |
-| [フォーム連携 for kintone](/plugins/form-connect/) | v1.0.2 |
-| [メールアシスト for kintone](/plugins/mail-assist/) | v1.7.1 |
-| [クイックサイドビュー for kintone](/plugins/quick-side-view/) | v1.0.7 |
+| [添付ファイルプレビュー for Kintone](/plugins/file-preview/) | v2.3.1 |
+| [テーブルプレビュー for Kintone](/plugins/table-preview/) | v1.2.2 |
+| [クイックサーチ for Kintone](/plugins/quick-search/) | v1.2.4 |
+| [条件分岐フォーム for Kintone](/plugins/conditional-form/) | v2.7.1 |
+| [フィールドスタイラー for Kintone](/plugins/field-styler/) | v2.5.2 |
+| [ルックアップ絞り込み for Kintone](/plugins/lookup-filter/) | v1.1.1 |
+| [ルックアップサジェスト for Kintone](/plugins/lookup-suggest/) | v3.0.2 |
+| [入力アシスト for Kintone](/plugins/input-assist/) | v2.1.1 |
+| [ルックアップ新規登録 for Kintone](/plugins/lookup-add/) | v1.0.3 |
+| [PDF編集アシスト for Kintone](/plugins/pdf-edit/) | v1.2.8 |
+| [あいまい照合 for Kintone](/plugins/ambiguous-match/) | v1.0.2 |
+| [ステータス一括実行 for Kintone](/plugins/status-bulk-action/) | v1.1.1 |
+| [かんたん一括更新 for Kintone](/plugins/bulk-update/) | v1.0.4 |
+| [フォーム連携 for Kintone](/plugins/form-connect/) | v1.0.2 |
+| [メールアシスト for Kintone](/plugins/mail-assist/) | v1.7.1 |
+| [クイックサイドビュー for Kintone](/plugins/quick-side-view/) | v1.0.7 |
 
 ## アップデートの方法
 

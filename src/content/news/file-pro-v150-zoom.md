@@ -1,12 +1,12 @@
 ---
-title: "添付ファイル Pro for kintone を v1.5.0 にアップデートしました"
-description: "添付ファイル Pro for kintone を v1.5.0 にアップデートしました。プレビューの PDF と画像を、拡大・縮小できるように改善しました。"
+title: "添付ファイル Pro for Kintone を v1.5.0 にアップデートしました"
+description: "添付ファイル Pro for Kintone を v1.5.0 にアップデートしました。プレビューの PDF と画像を、拡大・縮小できるように改善しました。"
 pubDate: 2026-11-06T17:00:00+09:00
 category: update
 ogImage: "/images/file-pro-banner.png"
 ---
 
-[添付ファイル Pro for kintone](/plugins/file-pro/) を **v1.5.0** にアップデートしました。
+[添付ファイル Pro for Kintone](/plugins/file-pro/) を **v1.5.0** にアップデートしました。
 
 ## プレビューの PDF と画像を、拡大・縮小できるように改善しました
 

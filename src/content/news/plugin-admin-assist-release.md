@@ -6,7 +6,7 @@ category: release
 ogImage: "/images/admin-assist-banner.png"
 ---
 
-kintone プラグイン「**管理者アシスト for kintone**」**v1.0.0** を公開しました。プレミアムプラグインです。
+kintone プラグイン「**管理者アシスト for Kintone**」**v1.0.0** を公開しました。プレミアムプラグインです。
 
 ## 組織変更のあと、作業者の外れを見つける
 
@@ -25,4 +25,4 @@ kintone は、組織を削除したりユーザーを停止したりすると、
 
 作業者の設定チェック・記録日の比較・アプリ点検・CSV の出力は、プレミアム年間サポーターのご契約が必要です。30日間無料で試せます。
 
-[管理者アシスト for kintone のページを見る →](/plugins/admin-assist/)
+[管理者アシスト for Kintone のページを見る →](/plugins/admin-assist/)

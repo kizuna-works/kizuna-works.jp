@@ -6,7 +6,7 @@ category: release
 ogImage: "/images/lookup-add-banner.png"
 ---
 
-kintone プラグイン「**ルックアップ新規登録 for kintone**」**v1.0.0** を公開しました。プレミアムプラグイン第 16 弾です。
+kintone プラグイン「**ルックアップ新規登録 for Kintone**」**v1.0.0** を公開しました。プレミアムプラグイン第 16 弾です。
 
 ## 「まだマスタに無い」で、入力が止まらない
 

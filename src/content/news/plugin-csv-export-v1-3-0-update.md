@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/csv-export-banner.png"
 ---
 
-kintone プラグイン「かんたんCSV出力 for kintone」を **v1.3.0** にアップデートしました。今回の主な変更は、**1 テンプレートに設定できる列を 100 列から 500 列へ拡張**したことです。
+kintone プラグイン「かんたんCSV出力 for Kintone」を **v1.3.0** にアップデートしました。今回の主な変更は、**1 テンプレートに設定できる列を 100 列から 500 列へ拡張**したことです。
 
 ## 出力できる列を 100 列 → 500 列に
 
@@ -28,4 +28,4 @@ kintone プラグイン「かんたんCSV出力 for kintone」を **v1.3.0** に
 
 最新版（v1.3.0）をダウンロードし、kintone のシステム管理 → プラグインから**上書きアップロード**するだけで適用できます。設定済みのテンプレートはそのまま引き継がれます。
 
-[かんたんCSV出力 for kintone のプラグインページを見る →](/plugins/csv-export/)
+[かんたんCSV出力 for Kintone のプラグインページを見る →](/plugins/csv-export/)

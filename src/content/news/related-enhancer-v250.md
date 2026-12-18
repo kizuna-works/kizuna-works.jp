@@ -1,12 +1,12 @@
 ---
-title: "関連レコード拡張 for kintone を v2.5.0 にアップデートしました（グループ別集計のコピー先を最大5つに）"
-description: "関連レコード拡張 for kintone を v2.5.0 にアップデート。グループ別集計のコピー先を最大5つに増やし、手入力した列を残したまま更新できるようになりました（プレミアム）。"
+title: "関連レコード拡張 for Kintone を v2.5.0 にアップデートしました（グループ別集計のコピー先を最大5つに）"
+description: "関連レコード拡張 for Kintone を v2.5.0 にアップデート。グループ別集計のコピー先を最大5つに増やし、手入力した列を残したまま更新できるようになりました（プレミアム）。"
 pubDate: 2026-11-02T10:30:00+09:00
 category: update
 ogImage: "/images/related-enhancer-banner.png"
 ---
 
-[関連レコード拡張 for kintone](/plugins/related-enhancer/) を **v2.5.0** にアップデートしました。
+[関連レコード拡張 for Kintone](/plugins/related-enhancer/) を **v2.5.0** にアップデートしました。
 
 ## グループ別集計のコピー先を、最大5つに増やしました（プレミアム）
 
@@ -29,4 +29,4 @@ ogImage: "/images/related-enhancer-banner.png"
 
 製品ページから配布ファイルをダウンロードし、kintone の［システム管理］→［プラグイン］→［読み込む］で上書きしてください。**アプリごとの設定は保持されます。**
 
-[関連レコード拡張 for kintone のページを見る →](/plugins/related-enhancer/)
+[関連レコード拡張 for Kintone のページを見る →](/plugins/related-enhancer/)

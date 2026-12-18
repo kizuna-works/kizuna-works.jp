@@ -1,12 +1,12 @@
 ---
-title: "入力テンプレート for kintone を v1.5.0 にアップデートしました（記録しないフィールドの指定）"
+title: "入力テンプレート for Kintone を v1.5.0 にアップデートしました（記録しないフィールドの指定）"
 description: "入力テンプレートを v1.5.0 にアップデートしました。設定画面で「テンプレートに記録しないフィールド」を選べます。レコードごとに違う値を入れる欄を、テンプレートの値で上書きしてしまう事故を防げます。"
 pubDate: 2026-11-06T12:00:00+09:00
 category: update
 ogImage: "/images/input-template-banner.png"
 ---
 
-kintone プラグイン **[入力テンプレート for kintone](/plugins/input-template/)** を **v1.5.0** にアップデートしました。
+kintone プラグイン **[入力テンプレート for Kintone](/plugins/input-template/)** を **v1.5.0** にアップデートしました。
 
 ## テンプレートに記録しないフィールドを選べるようになりました
 

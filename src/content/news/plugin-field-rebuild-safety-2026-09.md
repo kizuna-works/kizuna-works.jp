@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/attribute-filter-banner.png"
 ---
 
-kintone プラグイン「**抽選ルーレット for kintone**」を **v1.0.3** に、「**属性制御フィルター for kintone**」を **v2.1.1** に更新しました。どちらも、**設定で指定したフィールドを、あとから別の型で作り直した場合の動作**を見直したものです。
+kintone プラグイン「**抽選ルーレット for Kintone**」を **v1.0.3** に、「**属性制御フィルター for Kintone**」を **v2.1.1** に更新しました。どちらも、**設定で指定したフィールドを、あとから別の型で作り直した場合の動作**を見直したものです。
 
 ## 背景：kintone ではフィールドの型を後から変更できません
 
@@ -33,5 +33,5 @@ kintone にはフィールドの型を変更する機能がないため、たと
 
 上記の状態に該当していた場合は、アップロード後にプラグインの設定画面を開き、案内に従ってフィールドを選び直して保存してください。
 
-- [抽選ルーレット for kintone の製品ページを見る →](/plugins/lottery-roulette/)
-- [属性制御フィルター for kintone の製品ページを見る →](/plugins/attribute-filter/)
+- [抽選ルーレット for Kintone の製品ページを見る →](/plugins/lottery-roulette/)
+- [属性制御フィルター for Kintone の製品ページを見る →](/plugins/attribute-filter/)

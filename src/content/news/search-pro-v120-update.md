@@ -1,12 +1,12 @@
 ---
-title: "サーチ Pro for kintone を v1.2.0 にアップデートしました"
-description: "サーチ Pro for kintone を v1.2.0 にアップデートしました。CSV出力のテンプレートごとに出力できる人を限定でき、色の欄に共通のカラーパレットが付きました。新しい表示は英語・中国語（簡体字）にも対応します。"
+title: "サーチ Pro for Kintone を v1.2.0 にアップデートしました"
+description: "サーチ Pro for Kintone を v1.2.0 にアップデートしました。CSV出力のテンプレートごとに出力できる人を限定でき、色の欄に共通のカラーパレットが付きました。新しい表示は英語・中国語（簡体字）にも対応します。"
 pubDate: 2026-10-29T10:30:00+09:00
 category: update
 ogImage: "/images/search-pro-banner.png"
 ---
 
-[サーチ Pro for kintone](/plugins/search-pro/) を **v1.2.0** にアップデートしました。
+[サーチ Pro for Kintone](/plugins/search-pro/) を **v1.2.0** にアップデートしました。
 
 ## CSV出力のテンプレートごとに、出力できる人を限定できるようになりました
 

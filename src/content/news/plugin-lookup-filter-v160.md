@@ -1,5 +1,5 @@
 ---
-title: "プラグイン「ルックアップ絞り込み for kintone」を v1.6.0 にアップデートしました"
+title: "プラグイン「ルックアップ絞り込み for Kintone」を v1.6.0 にアップデートしました"
 description: "ルックアップで値を取得できなかったとき、入力欄の下に案内を表示するようにしました。日本語・英語・中国語に対応しています。"
 pubDate: 2026-11-18T22:30:00+09:00
 category: update
@@ -7,7 +7,7 @@ supersededBy: "/plugins/lookup-filter/"
 ogImage: "/images/lookup-filter-banner.png"
 ---
 
-kintone プラグイン **[ルックアップ絞り込み for kintone](/plugins/lookup-filter/)** を **v1.6.0** にアップデートしました。
+kintone プラグイン **[ルックアップ絞り込み for Kintone](/plugins/lookup-filter/)** を **v1.6.0** にアップデートしました。
 
 ## 値を取得できなかったときの案内を改善しました
 
@@ -23,4 +23,4 @@ v1.6.0 では、取得できなかったとき、入力欄の下に案内を表�
 
 [製品ページ](/plugins/lookup-filter/)から最新版（v1.6.0）をダウンロードし、kintone のシステム管理 → プラグインから上書きアップロードしてください。設定はそのまま引き継がれます。
 
-[ルックアップ絞り込み for kintone のページを見る →](/plugins/lookup-filter/)
+[ルックアップ絞り込み for Kintone のページを見る →](/plugins/lookup-filter/)

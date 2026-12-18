@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「KIZUNAブリッジ for kintone」を v1.1.0 にアップデートしました"
+title: "プラグイン「KIZUNAブリッジ for Kintone」を v1.1.0 にアップデートしました"
 description: "カレンダービューのモーダルや一括更新などで保存したレコードにも、条件分岐自動採番などのプラグインの処理を当てられるようになりました。ルールの動作［プラグインの処理を当てる（採番など）］を追加しています。"
 pubDate: 2026-10-27T11:00:00+09:00
 category: update
 ogImage: "/images/bridge-banner.png"
 ---
 
-kintone プラグイン **[KIZUNAブリッジ for kintone](/plugins/bridge/)** を **v1.1.0** にアップデートしました。
+kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** を **v1.1.0** にアップデートしました。
 
 ## 保存したレコードにも、採番などの処理を当てられます
 
@@ -39,4 +39,4 @@ v1.1.0 では、ルールの動かす内容に［プラグインの処理を当�
 
 最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[KIZUNAブリッジ for kintone](/plugins/bridge/)
+- 製品ページ：[KIZUNAブリッジ for Kintone](/plugins/bridge/)

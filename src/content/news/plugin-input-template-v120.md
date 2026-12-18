@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/input-template-banner.png"
 ---
 
-**入力テンプレート for kintone** を **v1.2.0** にアップデートしました。ご利用中のお客様からのご要望をもとにした機能追加です（本日公開した v1.1.0 の内容も含みます）。
+**入力テンプレート for Kintone** を **v1.2.0** にアップデートしました。ご利用中のお客様からのご要望をもとにした機能追加です（本日公開した v1.1.0 の内容も含みます）。
 
 **テーブルの日付・時刻を「本日」「現在日時」でテンプレートにできます**
 
@@ -39,4 +39,4 @@ ogImage: "/images/input-template-banner.png"
 
 最新版（v1.2.0）をダウンロードし、kintone のシステム管理 → プラグインから**上書きアップロード**してください。設定や作成済みのテンプレートはそのまま引き継がれます。
 
-[入力テンプレート for kintone の製品ページを見る →](/plugins/input-template/)
+[入力テンプレート for Kintone の製品ページを見る →](/plugins/input-template/)

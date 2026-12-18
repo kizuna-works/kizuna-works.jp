@@ -1,12 +1,12 @@
 ---
-title: "フィールドスタイラー for kintone を v2.9.0 にアップデートしました"
-description: "フィールドスタイラー for kintone を v2.9.0 にアップデートしました。条件付きスタイルを「今月・先月・来月」で判定でき、リンク欄の値にも色や文字の装飾を設定できます。"
+title: "フィールドスタイラー for Kintone を v2.9.0 にアップデートしました"
+description: "フィールドスタイラー for Kintone を v2.9.0 にアップデートしました。条件付きスタイルを「今月・先月・来月」で判定でき、リンク欄の値にも色や文字の装飾を設定できます。"
 pubDate: 2026-11-04T13:50:00+09:00
 category: update
 ogImage: "/images/field-styler-banner.png"
 ---
 
-[フィールドスタイラー for kintone](/plugins/field-styler/) を **v2.9.0** にアップデートしました。
+[フィールドスタイラー for Kintone](/plugins/field-styler/) を **v2.9.0** にアップデートしました。
 
 ## 今月・先月・来月の日付に色を付けられるよう改善しました
 

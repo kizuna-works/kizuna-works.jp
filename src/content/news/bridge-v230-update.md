@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「KIZUNAブリッジ for kintone」を v2.3.0 にアップデートしました"
+title: "プラグイン「KIZUNAブリッジ for Kintone」を v2.3.0 にアップデートしました"
 description: "他のアプリに、回数ぶんの予定のレコードをまとめて作れるようになりました。総額を回数で分けた請求予定や、毎月の点検予定に使えます。作る前に予定の表で金額と日付を直せます。"
 pubDate: 2026-11-24T12:00:00+09:00
 category: update
 ogImage: "/images/bridge-banner.png"
 ---
 
-kintone プラグイン **[KIZUNAブリッジ for kintone](/plugins/bridge/)** を **v2.3.0** にアップデートしました。
+kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** を **v2.3.0** にアップデートしました。
 
 ## 回数に分けて、予定のレコードをまとめて作れるようになりました
 

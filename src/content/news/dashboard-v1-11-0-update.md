@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「ダッシュボード for kintone」を v1.11.0 にアップデートしました"
-description: "ダッシュボード for kintone を v1.11.0 にアップデート。クロス集計表で、件数と成約件数のように複数の数値を各列の下に並べられます。行を2段にして、行項目ごとの小計も出せます。"
+title: "プラグイン「ダッシュボード for Kintone」を v1.11.0 にアップデートしました"
+description: "ダッシュボード for Kintone を v1.11.0 にアップデート。クロス集計表で、件数と成約件数のように複数の数値を各列の下に並べられます。行を2段にして、行項目ごとの小計も出せます。"
 pubDate: 2026-12-07T12:00:00+09:00
 category: update
 ogImage: "/images/dashboard-banner.png"
 ---
 
-kintone プラグイン **[ダッシュボード for kintone](/plugins/dashboard/)** を **v1.11.0** にアップデートしました。
+kintone プラグイン **[ダッシュボード for Kintone](/plugins/dashboard/)** を **v1.11.0** にアップデートしました。
 
 ## クロス集計表に、複数の数値を並べられるようになりました
 
@@ -32,4 +32,4 @@ kintone プラグイン **[ダッシュボード for kintone](/plugins/dashboard
 
 最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[ダッシュボード for kintone](/plugins/dashboard/)
+- 製品ページ：[ダッシュボード for Kintone](/plugins/dashboard/)

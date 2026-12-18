@@ -1,12 +1,12 @@
 ---
-title: "サーチ Pro for kintone を v1.1.0 にアップデートしました"
-description: "サーチ Pro for kintone を v1.1.0 にアップデートしました。使う機能を機能ごとに選べるようにし、日本語・英語・中国語（簡体字）の表示に対応し、kintone 標準の［絞り込み］で条件を足しても条件の帯が消えないようにしました。"
+title: "サーチ Pro for Kintone を v1.1.0 にアップデートしました"
+description: "サーチ Pro for Kintone を v1.1.0 にアップデートしました。使う機能を機能ごとに選べるようにし、日本語・英語・中国語（簡体字）の表示に対応し、kintone 標準の［絞り込み］で条件を足しても条件の帯が消えないようにしました。"
 pubDate: 2026-10-28T09:30:00+09:00
 category: update
 ogImage: "/images/search-pro-banner.png"
 ---
 
-[サーチ Pro for kintone](/plugins/search-pro/) を **v1.1.0** にアップデートしました。
+[サーチ Pro for Kintone](/plugins/search-pro/) を **v1.1.0** にアップデートしました。
 
 ## 使う機能を機能ごとに選べるようになりました
 

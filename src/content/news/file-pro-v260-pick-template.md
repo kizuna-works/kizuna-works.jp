@@ -1,12 +1,12 @@
 ---
-title: "KIZUNA Pro プラグイン「添付ファイル Pro for kintone」を v2.6.0 にアップデートしました"
-description: "添付ファイル Pro for kintone を v2.6.0 にアップデート。ZIP出力で、レコード詳細画面の「ファイルを選んで出力」の出力のたびにテンプレートを選べるようになりました。一覧の行ごとの「⤓」メニューもテンプレートごとに並びます。"
+title: "KIZUNA Pro プラグイン「添付ファイル Pro for Kintone」を v2.6.0 にアップデートしました"
+description: "添付ファイル Pro for Kintone を v2.6.0 にアップデート。ZIP出力で、レコード詳細画面の「ファイルを選んで出力」の出力のたびにテンプレートを選べるようになりました。一覧の行ごとの「⤓」メニューもテンプレートごとに並びます。"
 pubDate: 2026-12-17T17:06:00+09:00
 category: update
 ogImage: "/images/file-pro-banner.png"
 ---
 
-KIZUNA Pro プラグイン **[添付ファイル Pro for kintone](/plugins/file-pro/)** を **v2.6.0** にアップデートしました。添付ファイル出力 v1.3.0 を取り込みました。
+KIZUNA Pro プラグイン **[添付ファイル Pro for Kintone](/plugins/file-pro/)** を **v2.6.0** にアップデートしました。添付ファイル出力 v1.3.0 を取り込みました。
 
 ## 出力のたびにテンプレートを選べるように改善しました
 
@@ -34,4 +34,4 @@ KIZUNA Pro プラグイン **[添付ファイル Pro for kintone](/plugins/file-
 
 kintone の「システム管理 → プラグイン」から、新しい zip を上書きでアップロードしてください。保存済みの設定はそのまま引き継がれます。
 
-[添付ファイル Pro for kintone のページを見る →](/plugins/file-pro/)
+[添付ファイル Pro for Kintone のページを見る →](/plugins/file-pro/)

@@ -393,7 +393,7 @@ const groups = [
                 <option value="">選択してください</option>
                 {groups.map((g) => (
                   <optgroup label={g.label}>
-                    {g.items.map((p) => <option value={p.id}>{p.formName}</option>)}
+                    {g.items.map((p) => <option value={p.id} data-name={p.formName}>{p.formName.replace(/ for kintone$/, ' for Kintone')}</option>)}
                   </optgroup>
                 ))}
               </select>
@@ -658,7 +658,7 @@ const groups = [
           displayName: displayName(),
           email: v('email'),
           pluginId: pluginSelect.value,
-          pluginName: pluginSelect.value ? pluginSelect.options[pluginSelect.selectedIndex].textContent : '',
+          pluginName: pluginSelect.value ? (pluginSelect.options[pluginSelect.selectedIndex].dataset.name || pluginSelect.options[pluginSelect.selectedIndex].textContent) : '',
           body: v('body'),
           message: v('message'),
           agreePublish: form.agreePublish.checked,

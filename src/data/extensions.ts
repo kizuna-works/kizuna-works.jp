@@ -32,15 +32,15 @@ export interface Extension {
 export const extensions: Extension[] = [
   {
     slug: 'kw-plugin-updater-for-kintone',
-    name: 'KW Plugin Updater for kintone',
+    name: 'KW Plugin Updater for Kintone',
     description:
       'kintone に導入済みの KIZUNA Works プラグインの版を照合し、更新できるものをツールバーのバッジ・通知・プラグイン管理画面の印で知らせる Chrome 拡張機能。最新版 ZIP のダウンロードまで一直線に繋がり、未導入のおすすめ・新着プラグインも確認できます。',
     shortDescription:
       '導入済みプラグインの更新をバッジと通知でお知らせ。管理画面にも印が付きます。',
     bannerImage: '/images/extensions/kw-plugin-updater-banner.png',
-    bannerAlt: 'KW Plugin Updater for kintone のバナー画像',
+    bannerAlt: 'KW Plugin Updater for Kintone のバナー画像',
     iconImage: '/images/extensions/kw-plugin-updater-icon.png',
-    iconAlt: 'KW Plugin Updater for kintone アイコン',
+    iconAlt: 'KW Plugin Updater for Kintone アイコン',
     chromeWebStoreUrl:
       'https://chromewebstore.google.com/detail/kw-plugin-updater-for-kin/pcmjebbhcbnfkdlfoengcllinnjfcfcj',
     audienceTag: 'プラグイン利用者向け',
@@ -48,15 +48,15 @@ export const extensions: Extension[] = [
   },
   {
     slug: 'kw-field-viewer-for-kintone',
-    name: 'KW Field Viewer for kintone',
+    name: 'KW Field Viewer for Kintone',
     description:
       'kintone アプリのフィールドコード・フィールドタイプを画面上にオーバーレイ表示する Chrome 拡張機能。CSV / JSON / Markdown / HTML 形式でのエクスポートにも対応。',
     shortDescription:
       'フィールドコードをページ上にオーバーレイ表示。CSV/JSON/Markdown/HTML 出力対応。',
     bannerImage: '/images/extensions/kw-field-viewer-banner.png',
-    bannerAlt: 'KW Field Viewer for kintone のバナー画像',
+    bannerAlt: 'KW Field Viewer for Kintone のバナー画像',
     iconImage: '/images/extensions/kw-field-viewer-icon.png',
-    iconAlt: 'KW Field Viewer for kintone アイコン',
+    iconAlt: 'KW Field Viewer for Kintone アイコン',
     chromeWebStoreUrl:
       'https://chromewebstore.google.com/detail/kw-field-viewer-for-kinto/fcnbfaedmhllphnbpmngfblfogdjcfaj',
     audienceTag: '開発者向け',
@@ -64,15 +64,15 @@ export const extensions: Extension[] = [
   },
   {
     slug: 'kw-app-exporter-for-kintone',
-    name: 'KW App Exporter for kintone',
+    name: 'KW App Exporter for Kintone',
     description:
       'kintone アプリの設定情報（フィールド構成・レイアウト・一覧・権限・プロセス管理・カテゴリー・プラグイン・JavaScript/CSS）を HTML / JSON / Excel / Markdown 形式で一括エクスポートできる Chrome 拡張機能。カスタマイズファイルの中身は ZIP で同梱。',
     shortDescription:
       'アプリの設定情報・カテゴリー・プラグイン・JavaScript/CSS を HTML/JSON/Excel/Markdown 形式で一括エクスポート。',
     bannerImage: '/images/extensions/kw-app-exporter-banner.png',
-    bannerAlt: 'KW App Exporter for kintone のバナー画像',
+    bannerAlt: 'KW App Exporter for Kintone のバナー画像',
     iconImage: '/images/extensions/kw-app-exporter-icon.png',
-    iconAlt: 'KW App Exporter for kintone アイコン',
+    iconAlt: 'KW App Exporter for Kintone アイコン',
     chromeWebStoreUrl:
       'https://chromewebstore.google.com/detail/kw-app-exporter-for-kinto/kojeebklgjlejjpfadmaaobdmbmjcfld',
     audienceTag: '開発者・管理者向け',
@@ -80,15 +80,15 @@ export const extensions: Extension[] = [
   },
   {
     slug: 'kw-plugin-inventory-for-kintone',
-    name: 'KW Plugin Inventory for kintone',
+    name: 'KW Plugin Inventory for Kintone',
     description:
       'kintone のドメイン内の全アプリに入っているプラグインと JavaScript / CSS カスタマイズを読み取り、1つのレポートにまとめる Chrome 拡張機能。未反映の変更・外部ドメインからの読み込み・使われていないカスタマイズなど、見直しが必要なものを10種類の判定で一覧にし、Excel / CSV / HTML / PDF などで出力できます。',
     shortDescription:
       '全アプリのプラグインと JavaScript / CSS を棚卸し。見直しが必要なものを自動で一覧にします。',
     bannerImage: '/images/extensions/kw-plugin-inventory-banner.png',
-    bannerAlt: 'KW Plugin Inventory for kintone のバナー画像',
+    bannerAlt: 'KW Plugin Inventory for Kintone のバナー画像',
     iconImage: '/images/extensions/kw-plugin-inventory-icon.png',
-    iconAlt: 'KW Plugin Inventory for kintone アイコン',
+    iconAlt: 'KW Plugin Inventory for Kintone アイコン',
     chromeWebStoreUrl:
       'https://chromewebstore.google.com/detail/omeedaflcbnkeijjgodldpdndikibdjo',
     audienceTag: '管理者向け',

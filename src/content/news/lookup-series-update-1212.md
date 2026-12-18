@@ -8,8 +8,8 @@ ogImage: "/images/lookup-filter-banner.png"
 
 次の 2 つの kintone プラグインをアップデートしました。
 
-- [ルックアップ絞り込み for kintone](/plugins/lookup-filter/) v1.8.0
-- [ルックアップ Pro for kintone](/plugins/lookup-pro/) v1.10.0
+- [ルックアップ絞り込み for Kintone](/plugins/lookup-filter/) v1.8.0
+- [ルックアップ Pro for Kintone](/plugins/lookup-pro/) v1.10.0
 
 ## スマートフォンのテーブルの中でも、絞り込みの選択画面を使えるようになりました
 

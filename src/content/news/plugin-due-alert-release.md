@@ -7,7 +7,7 @@ supersededBy: "/plugins/due-alert/"
 ogImage: "/images/due-alert-banner.png"
 ---
 
-kintone プラグイン「**期限アラート for kintone**」**v1.0.0** を公開しました。プレミアムプラグインです。
+kintone プラグイン「**期限アラート for Kintone**」**v1.0.0** を公開しました。プレミアムプラグインです。
 
 ## 通知を増やさずに、開いた画面で期限に気づける
 
@@ -32,4 +32,4 @@ kintone プラグイン「**期限アラート for kintone**」**v1.0.0** を公
 
 ご利用にはプレミアム年間サポーターのご契約が必要です。30日間無料で試せます。ブリッジとポータル Pro のご利用には、KIZUNA Pro 拡張パックのご契約も必要です。
 
-[期限アラート for kintone のページを見る →](/plugins/due-alert/)
+[期限アラート for Kintone のページを見る →](/plugins/due-alert/)

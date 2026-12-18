@@ -1,12 +1,12 @@
 ---
 title: "プラグイン「メールアシスト」を v2.0.0 にアップデートしました（数値と日時の表示を改善）"
-description: "メールアシスト for kintone を v2.0.0 にアップデートしました。件名・本文に差し込む数値を桁区切り・小数点以下の桁数・単位までフィールドの設定どおりに、日時をユーザーのタイムゾーンで表示します。"
+description: "メールアシスト for Kintone を v2.0.0 にアップデートしました。件名・本文に差し込む数値を桁区切り・小数点以下の桁数・単位までフィールドの設定どおりに、日時をユーザーのタイムゾーンで表示します。"
 pubDate: 2026-11-12T13:00:00+09:00
 category: update
 ogImage: "/images/mail-assist-banner.png"
 ---
 
-kintone プラグイン **[メールアシスト for kintone](/plugins/mail-assist/)** を **v2.0.0** にアップデートしました。
+kintone プラグイン **[メールアシスト for Kintone](/plugins/mail-assist/)** を **v2.0.0** にアップデートしました。
 
 ## 数値と日時を、フィールドの設定どおりに表示します
 
@@ -29,4 +29,4 @@ kintone プラグイン **[メールアシスト for kintone](/plugins/mail-assi
 
 最新バージョン（v2.0.0）を製品ページからダウンロードし、kintone のシステム管理 → プラグインから上書きアップロードしてください。保存済みの設定はそのまま引き継がれます。
 
-[メールアシスト for kintone の製品ページを見る →](/plugins/mail-assist/)
+[メールアシスト for Kintone の製品ページを見る →](/plugins/mail-assist/)

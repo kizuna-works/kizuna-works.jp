@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「ダッシュボード for kintone」を v1.9.0 にアップデートしました"
-description: "ダッシュボード for kintone を v1.9.0 にアップデート。グラフのカードで、売上予定額と売上確定額のような複数の数値を、月ごとに積み上げて表示できるようになりました。"
+title: "プラグイン「ダッシュボード for Kintone」を v1.9.0 にアップデートしました"
+description: "ダッシュボード for Kintone を v1.9.0 にアップデート。グラフのカードで、売上予定額と売上確定額のような複数の数値を、月ごとに積み上げて表示できるようになりました。"
 pubDate: 2026-12-05T22:45:00+09:00
 category: update
 ogImage: "/images/dashboard-banner.png"
 ---
 
-kintone プラグイン **[ダッシュボード for kintone](/plugins/dashboard/)** を **v1.9.0** にアップデートしました。
+kintone プラグイン **[ダッシュボード for Kintone](/plugins/dashboard/)** を **v1.9.0** にアップデートしました。
 
 ## グラフで、複数の数値を月ごとに積み上げられるようになりました
 
@@ -27,4 +27,4 @@ kintone プラグイン **[ダッシュボード for kintone](/plugins/dashboard
 
 最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[ダッシュボード for kintone](/plugins/dashboard/)
+- 製品ページ：[ダッシュボード for Kintone](/plugins/dashboard/)

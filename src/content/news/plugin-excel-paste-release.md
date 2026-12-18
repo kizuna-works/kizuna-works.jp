@@ -1,12 +1,12 @@
 ---
-title: "kintone プラグイン「エクセル一括貼り付け for kintone」v1.0.0 を公開しました"
-description: "Excel等の表データを貼り付けるだけで kintone に一括入力できる新プラグイン「エクセル一括貼り付け for kintone」v1.0.0 を公開しました。作成・編集画面ではサブテーブルへ複数行を流し込み、一覧画面では貼り付けだけで複数レコードを一括作成。見出し行を含めれば列名で自動マッピング。CSV不要・kintone完結。"
+title: "kintone プラグイン「エクセル一括貼り付け for Kintone」v1.0.0 を公開しました"
+description: "Excel等の表データを貼り付けるだけで kintone に一括入力できる新プラグイン「エクセル一括貼り付け for Kintone」v1.0.0 を公開しました。作成・編集画面ではサブテーブルへ複数行を流し込み、一覧画面では貼り付けだけで複数レコードを一括作成。見出し行を含めれば列名で自動マッピング。CSV不要・kintone完結。"
 pubDate: 2026-07-05
 category: release
 ogImage: "/images/excel-paste-banner.png"
 ---
 
-Excel などの表データを貼り付けるだけで kintone に一括入力できる新プラグイン「**エクセル一括貼り付け for kintone**」v1.0.0 を公開しました。1行ずつの手入力や CSV ファイル作成の手間なく、その場で複数行・複数レコードを流し込めます。
+Excel などの表データを貼り付けるだけで kintone に一括入力できる新プラグイン「**エクセル一括貼り付け for Kintone**」v1.0.0 を公開しました。1行ずつの手入力や CSV ファイル作成の手間なく、その場で複数行・複数レコードを流し込めます。
 
 ## 主な機能
 
@@ -19,4 +19,4 @@ Excel などの表データを貼り付けるだけで kintone に一括入力�
 
 「Excelのコピペで、テーブル入力がまるごと終わる。」を1つのプラグインで実現します。
 
-[エクセル一括貼り付け for kintone プラグインページを見る →](/plugins/excel-paste/)
+[エクセル一括貼り付け for Kintone プラグインページを見る →](/plugins/excel-paste/)

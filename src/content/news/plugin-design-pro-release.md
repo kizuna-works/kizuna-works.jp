@@ -6,7 +6,7 @@ category: release
 ogImage: "/images/design-pro-banner.png"
 ---
 
-kintone プラグイン「**デザイン Pro for kintone**」**v1.0.0** を公開しました。KIZUNA Pro プラグインです。
+kintone プラグイン「**デザイン Pro for Kintone**」**v1.0.0** を公開しました。KIZUNA Pro プラグインです。
 
 ## 画面を整えて、そのまま好きなレイアウトで印刷
 
@@ -29,4 +29,4 @@ kintone プラグイン「**デザイン Pro for kintone**」**v1.0.0** を公�
 
 ご利用には、プレミアム年間サポーターと KIZUNA Pro 拡張パックのご契約が必要です。30日間無料で試せます。表示は日本語・英語・中国語（簡体字）に対応します。
 
-[デザイン Pro for kintone のページを見る →](/plugins/design-pro/)
+[デザイン Pro for Kintone のページを見る →](/plugins/design-pro/)

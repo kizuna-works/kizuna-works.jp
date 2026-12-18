@@ -1,12 +1,12 @@
 ---
-title: "Chrome 拡張機能「KW App Exporter for kintone」を v1.2.0 にアップデートしました"
+title: "Chrome 拡張機能「KW App Exporter for Kintone」を v1.2.0 にアップデートしました"
 description: "アプリに追加されているプラグインと、JavaScript / CSS カスタマイズの設定をエクスポートできるようになりました。カスタマイズファイルの中身は ZIP に同梱。アクセス権限が空欄で出力される不具合も修正しています。"
 pubDate: 2026-09-19
 category: update
 ogImage: "/images/extensions/kw-app-exporter-banner.png"
 ---
 
-Chrome 拡張機能「KW App Exporter for kintone」を **v1.2.0** にアップデートしました。これまでの設定情報に加えて、そのアプリが**何で動いているか**——追加されているプラグインと、適用されている JavaScript / CSS カスタマイズ——まで書き出せるようになりました。
+Chrome 拡張機能「KW App Exporter for Kintone」を **v1.2.0** にアップデートしました。これまでの設定情報に加えて、そのアプリが**何で動いているか**——追加されているプラグインと、適用されている JavaScript / CSS カスタマイズ——まで書き出せるようになりました。
 
 ## v1.2.0 で新しくできるようになったこと
 
@@ -25,4 +25,4 @@ Chrome 拡張機能「KW App Exporter for kintone」を **v1.2.0** にアップ�
 
 なお、**ゲストスペース内のアプリは対象外**です。開いた場合はその旨を表示するようにしました。
 
-[KW App Exporter for kintone ページを見る →](/extensions/kw-app-exporter-for-kintone/)
+[KW App Exporter for Kintone ページを見る →](/extensions/kw-app-exporter-for-kintone/)

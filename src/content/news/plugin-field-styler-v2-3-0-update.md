@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/field-styler-after.png"
 ---
 
-kintone プラグイン「フィールドスタイラー for kintone」を **v2.3.0** にアップデートしました。条件付きスタイルの使い勝手を改善しています。
+kintone プラグイン「フィールドスタイラー for Kintone」を **v2.3.0** にアップデートしました。条件付きスタイルの使い勝手を改善しています。
 
 ## 改善：条件付きスタイルの背景色・文字色を「変更しない」に設定できます
 

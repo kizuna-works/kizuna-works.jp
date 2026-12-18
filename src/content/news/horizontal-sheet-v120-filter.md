@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「横並びシート for kintone」を v1.2.0 にアップデートしました"
-description: "横並びシート for kintone を v1.2.0 にアップデート。年度や部門が増えて横に長くなった表を、見出しの▼から見たい年度・部門の列だけに絞り込めるようになりました。"
+title: "プラグイン「横並びシート for Kintone」を v1.2.0 にアップデートしました"
+description: "横並びシート for Kintone を v1.2.0 にアップデート。年度や部門が増えて横に長くなった表を、見出しの▼から見たい年度・部門の列だけに絞り込めるようになりました。"
 pubDate: 2026-12-17T16:00:00+09:00
 category: update
 ogImage: "/images/horizontal-sheet-banner.png"
 ---
 
-kintone プラグイン **[横並びシート for kintone](/plugins/horizontal-sheet/)** を **v1.2.0** にアップデートしました。
+kintone プラグイン **[横並びシート for Kintone](/plugins/horizontal-sheet/)** を **v1.2.0** にアップデートしました。
 
 ## 横に長い表を、見たい列だけに絞り込めるように改善しました
 
@@ -29,4 +29,4 @@ kintone プラグイン **[横並びシート for kintone](/plugins/horizontal-s
 
 kintone の「システム管理 → プラグイン」から、新しい zip を上書きでアップロードし、アプリを更新してください。保存済みの設定はそのまま引き継がれます。
 
-[横並びシート for kintone のページを見る →](/plugins/horizontal-sheet/)
+[横並びシート for Kintone のページを見る →](/plugins/horizontal-sheet/)

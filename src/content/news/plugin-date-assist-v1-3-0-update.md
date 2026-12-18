@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「日付入力アシスト for kintone」を v1.3.0 にアップデートしました"
+title: "プラグイン「日付入力アシスト for Kintone」を v1.3.0 にアップデートしました"
 description: "時刻の候補を、開始・終了・刻みを決めた範囲でまとめて作れるようになりました。候補の一覧を、欄をクリックしたときに開く設定も追加しました。"
 pubDate: 2026-11-16
 category: update
 ogImage: "/images/date-assist-banner.png"
 ---
 
-プラグイン「**日付入力アシスト for kintone**」を v1.3.0 にアップデートしました。
+プラグイン「**日付入力アシスト for Kintone**」を v1.3.0 にアップデートしました。
 
 ## 時刻の候補を、範囲でまとめて作れるようになりました
 
@@ -29,4 +29,4 @@ ogImage: "/images/date-assist-banner.png"
 
 これまでの設定はそのまま使えます。最新バージョンを kintone のシステム管理 → プラグインから上書きアップロードしてください。
 
-[日付入力アシスト for kintone のページを見る →](/plugins/date-assist/)
+[日付入力アシスト for Kintone のページを見る →](/plugins/date-assist/)

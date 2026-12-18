@@ -14,7 +14,7 @@ kintone プラグイン **[付箋ボード](/plugins/sticky-board/)** を **v1.7
 
 一覧の件数バーには「うち期限切れ N」が出ます。付箋一覧は「貼った順／期限順」、［並べて表示］は「古い順／新しい順／期限順」で並べ替えられます。
 
-レコードそのものの期限を一覧で知らせたいときは、[期限アラート for kintone](/plugins/due-alert/) をお使いください。
+レコードそのものの期限を一覧で知らせたいときは、[期限アラート for Kintone](/plugins/due-alert/) をお使いください。
 
 ## 付箋を最小化できます
 
@@ -36,4 +36,4 @@ kintone プラグイン **[付箋ボード](/plugins/sticky-board/)** を **v1.7
 
 期限を使うには、設定画面で［保管アプリを最新にする］を押してください（アプリ管理者の操作です）。
 
-[付箋ボード for kintone のページを見る →](/plugins/sticky-board/)
+[付箋ボード for Kintone のページを見る →](/plugins/sticky-board/)

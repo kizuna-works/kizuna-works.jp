@@ -1,12 +1,12 @@
 ---
-title: "添付ファイル Pro for kintone を v1.7.0 にアップデートしました"
-description: "添付ファイル Pro for kintone を v1.7.0 にアップデートしました。ファイル名をクリックしたときの開き方を、プレビュー・別タブ・別ウインドウから選べるように改善しました。"
+title: "添付ファイル Pro for Kintone を v1.7.0 にアップデートしました"
+description: "添付ファイル Pro for Kintone を v1.7.0 にアップデートしました。ファイル名をクリックしたときの開き方を、プレビュー・別タブ・別ウインドウから選べるように改善しました。"
 pubDate: 2026-11-10T02:41:00+09:00
 category: update
 ogImage: "/images/file-pro-banner.png"
 ---
 
-[添付ファイル Pro for kintone](/plugins/file-pro/) を **v1.7.0** にアップデートしました。添付ファイルプレビュー v2.8.0 を取り込んでいます。
+[添付ファイル Pro for Kintone](/plugins/file-pro/) を **v1.7.0** にアップデートしました。添付ファイルプレビュー v2.8.0 を取り込んでいます。
 
 ## ファイル名をクリックしたときの開き方を、選べるように改善しました
 

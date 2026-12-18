@@ -1,12 +1,12 @@
 ---
-title: "ルックアップ Pro for kintone を v1.5.0 にアップデートしました"
-description: "ルックアップ Pro for kintone を v1.5.0 にアップデートしました。候補の一覧の数値と日時を、参照先アプリのフィールドの設定どおりに表示します。入力中の候補はキーボードでも選べます。"
+title: "ルックアップ Pro for Kintone を v1.5.0 にアップデートしました"
+description: "ルックアップ Pro for Kintone を v1.5.0 にアップデートしました。候補の一覧の数値と日時を、参照先アプリのフィールドの設定どおりに表示します。入力中の候補はキーボードでも選べます。"
 pubDate: 2026-11-11T22:40:00+09:00
 category: update
 ogImage: "/images/lookup-pro-banner.png"
 ---
 
-[ルックアップ Pro for kintone](/plugins/lookup-pro/) を **v1.5.0** にアップデートしました。[フリールックアップ](/plugins/free-lookup/) v1.4.0 と [ルックアップサジェスト](/plugins/lookup-suggest/) v3.5.0 を取り込んでいます。
+[ルックアップ Pro for Kintone](/plugins/lookup-pro/) を **v1.5.0** にアップデートしました。[フリールックアップ](/plugins/free-lookup/) v1.4.0 と [ルックアップサジェスト](/plugins/lookup-suggest/) v3.5.0 を取り込んでいます。
 
 ## 候補の一覧の数値と日時を、参照先アプリの設定どおりに表示します
 

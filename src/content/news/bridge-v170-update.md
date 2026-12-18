@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「KIZUNAブリッジ for kintone」を v1.7.0 にアップデートしました"
+title: "プラグイン「KIZUNAブリッジ for Kintone」を v1.7.0 にアップデートしました"
 description: "他のプラグインが書き込んだレコードを、書き込み先のアプリのチャット通知で送る動かす内容を加えました。付箋ボードの付箋をチャットへ送れます。"
 pubDate: 2026-11-08T23:00:00+09:00
 category: update
 ogImage: "/images/bridge-banner.png"
 ---
 
-kintone プラグイン **[KIZUNAブリッジ for kintone](/plugins/bridge/)** を **v1.7.0** にアップデートしました。
+kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** を **v1.7.0** にアップデートしました。
 
 ## 書き込まれたレコードを、チャット通知で送れるようにしました
 

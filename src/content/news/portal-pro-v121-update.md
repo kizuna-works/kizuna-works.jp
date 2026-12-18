@@ -1,12 +1,12 @@
 ---
-title: "ポータル Pro for kintone を v1.2.1 にアップデートしました"
-description: "ポータル Pro for kintone を v1.2.1 にアップデートしました。kintone のアップデートオプションを有効にしていても無効でも、標準の表示が設定どおりに隠れるようになりました。"
+title: "ポータル Pro for Kintone を v1.2.1 にアップデートしました"
+description: "ポータル Pro for Kintone を v1.2.1 にアップデートしました。kintone のアップデートオプションを有効にしていても無効でも、標準の表示が設定どおりに隠れるようになりました。"
 pubDate: 2026-11-23T09:05:00+09:00
 category: update
 ogImage: "/images/portal-pro-banner.png"
 ---
 
-[ポータル Pro for kintone](/plugins/portal-pro/) を **v1.2.1** にアップデートしました。
+[ポータル Pro for Kintone](/plugins/portal-pro/) を **v1.2.1** にアップデートしました。
 
 ## kintone 標準の表示が、どの画面でも設定どおりに隠れるようになりました
 
@@ -27,4 +27,4 @@ ogImage: "/images/portal-pro-banner.png"
 
 最新バージョン（v1.2.1）を製品ページからダウンロードし、kintone のシステム管理 → プラグインから上書きアップロードしてください。そのあと、設定画面の［ポータル用JS］から PC 用・スマホ用の JS をダウンロードし直し、kintone システム管理の［JavaScript / CSS でカスタマイズ］に登録し直してください。標準の表示の改善はポータル用 JS に入っているため、登録し直すまでは変わりません。
 
-[ポータル Pro for kintone のページを見る →](/plugins/portal-pro/)
+[ポータル Pro for Kintone のページを見る →](/plugins/portal-pro/)

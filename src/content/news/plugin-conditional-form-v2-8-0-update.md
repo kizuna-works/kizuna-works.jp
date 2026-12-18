@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「条件分岐フォーム for kintone」を v2.8.0 にアップデートしました（ラベル・罫線の出し分けほか）"
+title: "プラグイン「条件分岐フォーム for Kintone」を v2.8.0 にアップデートしました（ラベル・罫線の出し分けほか）"
 description: "入力欄と一緒に、説明のラベルや区切りの罫線・スペースも条件で隠せるようになりました。ルールの複製と、項目を文字で探して選べる選択欄にも対応しています。"
 pubDate: 2026-10-05
 category: update
 ogImage: "/images/conditional-form-banner.png"
 ---
 
-kintone プラグイン **[条件分岐フォーム for kintone](/plugins/conditional-form/)** を **v2.8.0** にアップデートしました。お客様からいただいたご要望をもとに、3つの機能を追加しています。
+kintone プラグイン **[条件分岐フォーム for Kintone](/plugins/conditional-form/)** を **v2.8.0** にアップデートしました。お客様からいただいたご要望をもとに、3つの機能を追加しています。
 
 ## 説明のラベルや罫線も、入力欄と一緒に隠せます
 
@@ -28,4 +28,4 @@ kintone プラグイン **[条件分岐フォーム for kintone](/plugins/condit
 
 最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
-- 製品ページ：[条件分岐フォーム for kintone](/plugins/conditional-form/)
+- 製品ページ：[条件分岐フォーム for Kintone](/plugins/conditional-form/)

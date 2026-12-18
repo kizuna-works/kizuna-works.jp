@@ -54,7 +54,7 @@ export interface PluginEnPage {
 }
 
 export interface PluginEn {
-  /** English product name, "<Name> for kintone". */
+  /** English product name, "<Name> for Kintone". */
   name: string;
   /** One or two sentences for the catalogue card. Lead with what it does. */
   summary: string;
@@ -64,357 +64,357 @@ export interface PluginEn {
 export const pluginsEn: Record<string, PluginEn> = {
   // ---- Free plugins -------------------------------------------------------
   'kw-field-styler': {
-    name: 'Field Styler for kintone',
+    name: 'Field Styler for Kintone',
     summary: 'Style fields without code: background and text colors, fonts, sizes, label colors and conditional styles (up to 10 conditions, including "this month"), on detail, create, edit and print screens.',
     page: fieldStyler,
   },
   'kw-conditional-numbering': {
-    name: 'Conditional Auto Numbering for kintone',
+    name: 'Conditional Auto Numbering for Kintone',
     summary: 'Assign sequential numbers that switch rules by field values such as department or category. Sub-numbers per product ID, up to 3 numbers at once, bulk numbering after CSV import and duplicate repair.',
     page: conditionalNumbering,
   },
   'kw-form-deco': {
-    name: 'FormDeco for kintone',
+    name: 'FormDeco for Kintone',
     summary: 'Decorate the record form without code: border styles, and space fields as headings, text, images, callouts and link buttons. Collapsible headings, sticky headings and page breaks for printing.',
   },
   'kw-lookup-suggest': {
-    name: 'Lookup Suggest for kintone',
+    name: 'Lookup Suggest for Kintone',
     summary: 'Show lookup candidates live as you type and pick one with the arrow and Enter keys, without opening the lookup dialog. Searches several fields at once and works inside subtables and on mobile.',
     page: lookupSuggest,
   },
   'kw-quick-search': {
-    name: 'Quick Search for kintone',
+    name: 'Quick Search for Kintone',
     summary: 'Add a search bar to the record list. AND/OR keyword search across fields, exact phrases, date ranges, user and organization fields, related records and attachment file names.',
     page: quickSearch,
   },
   'kw-file-icon-marker': {
-    name: 'Attachment Icons for kintone',
+    name: 'Attachment Icons for Kintone',
     summary: 'Show whether each record has attachments, their file types and how many, as icons in the record list. 28 file-type icons with count badges.',
   },
   'kw-quick-side-view': {
-    name: 'Quick Side View for kintone',
+    name: 'Quick Side View for Kintone',
     summary: 'Click a row in the record list to open the record in a side panel. View and edit up to 5 records side by side without leaving the list.',
     page: quickSideView,
   },
   'kw-record-lock': {
-    name: 'Record Lock for kintone',
+    name: 'Record Lock for Kintone',
     summary: 'Lock records automatically by status, date or field values. Lock the whole record or chosen fields, set different rules per status, and exempt chosen users.',
   },
   'kw-field-comment': {
-    name: 'Field Comment for kintone',
+    name: 'Field Comment for Kintone',
     summary: 'Add help icons or always-visible comments next to field labels, group headings, form labels, table names and table column headers. Hover, click or always-on display, also on create and edit screens.',
   },
   'kw-theme-styler': {
-    name: 'Theme Styler for kintone',
+    name: 'Theme Styler for Kintone',
     summary: 'Color the whole app at once: header, rows, borders and form background. Add a title band with links to related apps, your portal or external sites.',
     page: themeStyler,
   },
   'kw-address-assist': {
-    name: 'Address Assist for kintone',
+    name: 'Address Assist for Kintone',
     summary: 'Fill in addresses from Japanese postal codes and the other way round, embed a Google Maps preview and copy addresses in one click. Sort addresses into regions such as the 8 regions of Japan or your own sales areas. Designed for Japanese addresses.',
   },
   'kw-quick-history-view': {
-    name: 'Quick History View for kintone',
+    name: 'Quick History View for Kintone',
     summary: 'Record who changed which field, from what to what and when, on every save, and show it as a timeline table on the record details screen. Subtable row edits, additions and deletions are recorded too, and you can switch the view to show only edits to entered values.',
   },
   'kw-related-record-popup': {
-    name: 'Related Records Popup for kintone',
+    name: 'Related Records Popup for Kintone',
     summary: 'Hover an icon on a list row to see its related records in a popup, without opening the record. Tabs for several related-records fields and automatic paging.',
   },
   'kw-summary-bar': {
-    name: 'Summary Bar for kintone',
+    name: 'Summary Bar for Kintone',
     summary: 'Show sum, average, max, min and count cards above the record list. Recalculates as you filter, totals hours and minutes, sets decimals and rounding per card, and colors cards by value.',
   },
   'kw-csv-export': {
-    name: 'Easy CSV Export for kintone',
+    name: 'Easy CSV Export for Kintone',
     summary: 'Export the filtered list to CSV in one click with saved templates for columns, header names, encoding and conditions. Subtable rows, related records and up to 500 columns.',
   },
   'kw-quick-tab': {
-    name: 'Quick Tab for kintone',
+    name: 'Quick Tab for Kintone',
     summary: 'Split long record forms into tabs automatically, using space fields as boundaries. An "All" tab, required-field error jump, sticky tab bar and per-tab visibility rules.',
     page: quickTab,
   },
   'kw-file-preview': {
-    name: 'File Preview for kintone',
+    name: 'File Preview for Kintone',
     summary: 'Preview attached images, PDF, Excel, Word, PowerPoint and text files full-screen without downloading. Zoom, print, search inside PDFs, copy a link to the page or the selected text you are viewing (also from the record list), browse several files in a row, and open password-protected files in the browser.',
     page: filePreview,
   },
   'kw-quick-toc': {
-    name: 'Quick Table of Contents for kintone',
+    name: 'Quick Table of Contents for Kintone',
     summary: 'Show a table-of-contents side menu on record screens. Jump to a section in one click or show only that section, with conditions per status or field value.',
   },
   'kw-list-styler': {
-    name: 'List Styler for kintone',
+    name: 'List Styler for Kintone',
     summary: 'Show subtable rows as rows of the record list, freeze key columns, add zebra stripes, row numbers and hover, and color rows by date, choice or empty-value conditions.',
   },
   'kw-input-assist': {
-    name: 'Input Assist for kintone',
+    name: 'Input Assist for Kintone',
     summary: 'Pick values from past entries or other apps, clean up pasted values with per-field dictionaries, open narrow fields in a large editor, guide input order and check duplicates before saving.',
   },
   'kw-conditional-form': {
-    name: 'Conditional Form for kintone',
+    name: 'Conditional Form for Kintone',
     summary: 'Show, hide, require, lock, auto-fill and filter fields by conditions on values, status or user. Validate formats, and stop or confirm before save, approve or delete.',
     page: conditionalForm,
   },
   'kw-sheet-edit': {
-    name: 'Sheet Edit for kintone',
+    name: 'Sheet Edit for Kintone',
     summary: 'Turn a custom view into a spreadsheet-style grid and edit records in place. Copy and paste, range edit, autofill, subtable rows, conditional colors, frozen columns and Excel export.',
     page: sheetEdit,
   },
   'kw-sticky-board': {
-    name: 'Sticky Board for kintone',
+    name: 'Sticky Board for Kintone',
     summary: 'Pin sticky notes on records, address them to people and get "Got it" replies back. Category counts above the list and note marks on each row keep hand-overs from getting lost. Add due dates and sort by them, and minimize notes into a tray at the bottom.',
   },
   'kw-mail-assist': {
-    name: 'Mail Assist for kintone',
+    name: 'Mail Assist for Kintone',
     summary: 'Build the subject, body and recipients from record values and open your mail client in one click. Templates, several recipient fields, subtable values and BCC.',
   },
   'kw-comment-control': {
-    name: 'Comment Control for kintone',
+    name: 'Comment Control for Kintone',
     summary: 'Open records with the comment sidebar collapsed for more space, and show color-coded comment count badges in the record list with full-text previews.',
   },
   'kw-user-autofill': {
-    name: 'User Autofill for kintone',
+    name: 'User Autofill for Kintone',
     summary: 'Copy the selected user\'s organization, title, email and other profile data into fields automatically. Show profile cards and approval stamps that also print.',
   },
   'kw-bulk-update': {
-    name: 'Easy Bulk Update for kintone',
+    name: 'Easy Bulk Update for Kintone',
     summary: 'Update or clear one field across every record in the filtered list. Add or subtract numbers, undo right away, and roll back later from the change history.',
   },
   'kw-excel-paste': {
-    name: 'Excel Paste for kintone',
+    name: 'Excel Paste for Kintone',
     summary: 'Paste a table from Excel to fill many subtable rows or create many records at once. Preview the values first; header rows are matched to fields automatically.',
   },
   'kw-ambiguous-match': {
-    name: 'Fuzzy Match for kintone',
+    name: 'Fuzzy Match for Kintone',
     summary: 'While you type a company or customer name, show similar existing records despite spelling variations, so duplicates are caught before saving. Tuned for Japanese name variants.',
   },
   'kw-status-bulk-action': {
-    name: 'Status Bulk Action for kintone',
+    name: 'Status Bulk Action for Kintone',
     summary: 'Run process management actions on many records at once from the record list. Groups records by status, sets the next assignee automatically and skips records that fail your conditions.',
   },
   'kw-accordion-tab': {
-    name: 'Accordion Tab for kintone',
+    name: 'Accordion Tab for Kintone',
     summary: 'Split long record forms into collapsible sections using space fields as headings. Completion badges, sticky headings and per-user or password-protected sections.',
   },
   'kw-elapsed-assist': {
-    name: 'Elapsed Time Assist for kintone',
+    name: 'Elapsed Time Assist for Kintone',
     summary: 'Calculate elapsed days, years, age, days remaining and tenure from a date field, refreshed to today on every view, and add durations to a start date or time.',
   },
   'kw-reuse-control': {
-    name: 'Reuse Control for kintone',
+    name: 'Reuse Control for Kintone',
     summary: 'Choose which fields and subtable columns are kept when a record is reused; everything else is cleared. Different patterns per user, organization or group.',
   },
   'kw-record-recovery': {
-    name: 'Record Recovery for kintone',
+    name: 'Record Recovery for Kintone',
     summary: 'Back up a record, attachments included, just before it is deleted, and restore it later from the record list or the settings in one click.',
   },
   'kw-read-check': {
-    name: 'Read Check for kintone',
+    name: 'Read Check for Kintone',
     summary: 'Log who opened each record automatically and show who read it, when and how many times in a sidebar tab. Logs are kept in a separate app.',
   },
   'kw-text-join': {
-    name: 'Text Join for kintone',
+    name: 'Text Join for Kintone',
     summary: 'Join values from several fields, including drop-downs, users and dates, into one text field with formatting. Subtable rows, conditional rules and duplicate checks.',
   },
   'kw-view-control': {
-    name: 'View Control for kintone',
+    name: 'View Control for Kintone',
     summary: 'Show or hide record list views and graphs per user, organization or group, choose which view opens first, and guard direct links to hidden views.',
   },
   'kw-table-assist': {
-    name: 'Table Assist for kintone',
+    name: 'Table Assist for Kintone',
     summary: 'Reorder subtable rows by drag and drop, duplicate and move rows, total only the ticked rows into a number field, and page or filter long tables.',
   },
   'kw-file-export': {
-    name: 'Attachment Export for kintone',
+    name: 'Attachment Export for Kintone',
     summary: 'Download the attachments of filtered or selected records as one ZIP with your own folder structure and file names. Type filter, size estimate and automatic splitting. On the record details screen you can pick the template each time you export.',
   },
   'kw-after-save': {
-    name: 'After-Save Navigation for kintone',
+    name: 'After-Save Navigation for Kintone',
     summary: 'Choose where kintone goes after saving: the record, a new record form, a list view, another app or a URL. Separate settings for create and edit, and per user or value.',
   },
   'kw-lottery-roulette': {
-    name: 'Lottery Roulette for kintone',
+    name: 'Lottery Roulette for Kintone',
     summary: 'Assign people or categories automatically: random, round-robin, load-balanced or weighted, with a roulette animation. Assign many records at once from the list.',
   },
   'kw-autosave-assist': {
-    name: 'Autosave Assist for kintone',
+    name: 'Autosave Assist for Kintone',
     summary: 'Save a record automatically when the create or edit screen is left idle, so input is never lost. Autosaved records are marked in the list.',
   },
   'kw-link-assist': {
-    name: 'Link Assist for kintone',
+    name: 'Link Assist for Kintone',
     summary: 'Clean URLs on save: remove tracking parameters and normalize scheme, www, trailing slash and query order to prevent duplicates. Turns mail and phone values into links, and copies or suggests references such as "MANUAL-1 Title".',
   },
   'kw-clip-assist': {
-    name: 'Copy Assist for kintone',
+    name: 'Copy Assist for Kintone',
     summary: 'Copy selected rows, the current page or every filtered record, or a field, a whole record or a subtable, to the clipboard. Numbers and dates paste correctly into Excel.',
   },
   'kw-split-view': {
-    name: 'Split View for kintone',
+    name: 'Split View for Kintone',
     summary: 'Split record screens into two independently scrolling panes at two space fields, so distant fields can be compared side by side. Width is remembered per user.',
   },
   'kw-table-preview': {
-    name: 'Table Preview for kintone',
+    name: 'Table Preview for Kintone',
     summary: 'Add a column to the record list that shows each record\'s subtable row count and totals as a badge. Hover to see the rows, and edit them in place.',
   },
   'kw-image-compress': {
-    name: 'Image Compress for kintone',
+    name: 'Image Compress for Kintone',
     summary: 'Compress attached images automatically right after saving, including photos in subtables. Choose a preset or a size limit, and compress existing records in bulk.',
   },
   'kw-footprint': {
-    name: 'Footprint for kintone',
+    name: 'Footprint for Kintone',
     summary: 'Show who viewed and who edited each record as marks in a list column and next to fields. See who has not looked yet and filter to those records. Can also show a banner with the name and start time when someone is editing the same record.',
   },
   'kw-date-assist': {
-    name: 'Date Input Assist for kintone',
+    name: 'Date Input Assist for Kintone',
     summary: 'Speed up date and time entry: quick-pick buttons such as "end of last month", business-day aware calendars and shorthand like +3. Works in subtables and on mobile. Can also show dates in the Japanese era calendar on detail, list and print screens.',
   },
   'kw-my-shortcut': {
-    name: 'My Shortcut for kintone',
+    name: 'My Shortcut for Kintone',
     summary: 'Register values you type often to your own shortcut keys, then fill a field by pressing the key. Personal and shared entries, up to 5,000 characters each. Entries without a key can be picked from the list.',
   },
   'kw-option-search': {
-    name: 'Option Search for kintone',
+    name: 'Option Search for Kintone',
     summary: 'Type to filter the options of drop-down, multi-choice and checkbox fields, and pick with the keyboard alone. Find options by aliases such as readings or codes, and see recently used options first.',
   },
 
   // ---- KIZUNA Pro ------------------------------------------------------------
   'kw-bridge': {
-    name: 'KIZUNA Bridge for kintone',
+    name: 'KIZUNA Bridge for Kintone',
     summary: 'Automate work across apps with rules: create and update records in other apps, advance statuses and fill subtable rows on save or at the press of a button, and connect KIZUNA Works plugins.',
   },
   'kw-search-pro': {
-    name: 'Search Pro for kintone',
+    name: 'Search Pro for Kintone',
     summary: 'Search, filters, summary cards and CSV export in one plugin, linked by one set of conditions. Saved conditions and bulk actions on the results.',
   },
   'kw-lookup-pro': {
-    name: 'Lookup Pro for kintone',
+    name: 'Lookup Pro for Kintone',
     summary: 'Live suggestions, candidate filtering, registering new master records in place, free lookups and master sync in one plugin with one settings screen.',
   },
   'kw-file-pro': {
-    name: 'File Pro for kintone',
-    summary: 'Attachment preview, list icons, ZIP export, image compression and PDF editing in one plugin, plus storage reports, attachment search and download restrictions. On the record detail screen you can pick the export template each time. The preview can search inside PDFs, copy a link to the spot or selected text you are viewing, and can also be turned on for kintone mobile.',
+    name: 'File Pro for Kintone',
+    summary: 'Attachment preview, list icons, ZIP export, image compression and PDF editing in one plugin, plus storage reports, attachment search and download restrictions. On the record detail screen you can pick the export template each time. The preview can search inside PDFs, copy a link to the spot or selected text you are viewing, and can also be turned on for Kintone mobile.',
   },
   'kw-design-pro': {
-    name: 'Design Pro for kintone',
+    name: 'Design Pro for Kintone',
     summary: 'Six design plugins in one: field styles, form decoration, themes, comment control, user autofill and printable reports, plus display patterns and print layouts.',
   },
   'kw-portal-pro': {
-    name: 'Portal Pro for kintone',
+    name: 'Portal Pro for Kintone',
     summary: 'Build the kintone portal and space portals from widgets by drag and drop: app lists, notices, record lists, charts, cards, calendars, embedded list views and quick entry forms. Content changes per viewer, with 20 styles, a hero band and a left menu. On screens where the administrator allows it, users can rearrange their own portal on a PC: move, resize, hide and add widgets (locked ones stay put), choose where the app menu sits, and build their own widgets from apps they can view.',
   },
   'kw-sheet-pro': {
-    name: 'Sheet Pro for kintone',
+    name: 'Sheet Pro for Kintone',
     summary: 'Work in the record list with Excel-style operations, import and export Excel files, and get a pivot-style summary. Includes Sheet Edit, Excel Paste, Copy Assist and Horizontal Sheet.',
   },
   'kw-layout-pro': {
-    name: 'Layout Pro for kintone',
+    name: 'Layout Pro for Kintone',
     summary: 'Build the record screen layout in one settings screen: left and right panes, tabs, accordions and the table of contents. Step-by-step input, a list of unfilled required fields, and section links. Includes Quick TOC, Quick Tab, Accordion Tab, Split View and Sidebar Enhancer.',
   },
 
   // ---- Premium plugins -------------------------------------------------------
   'kw-report-designer': {
-    name: 'Report Designer for kintone',
+    name: 'Report Designer for Kintone',
     summary: 'Place record values, subtable rows and related record lists on your own PDF or a blank page to create printable forms and reports. Shapes, tables, check marks and stamps.',
   },
   'kw-dashboard': {
-    name: 'Dashboard for kintone',
+    name: 'Dashboard for Kintone',
     summary: 'Charts, number cards and cross tabs on one always-on dashboard in a custom view. A shared period selector, cross-app totals and custom fiscal periods.',
   },
   'kw-attribute-filter': {
-    name: 'Attribute Filter for kintone',
+    name: 'Attribute Filter for Kintone',
     summary: 'Narrow user, organization and group choices by the person\'s organization, title, other field values or status, and block values outside the list on save.',
   },
   'kw-lookup-sync': {
-    name: 'Lookup Sync for kintone',
+    name: 'Lookup Sync for Kintone',
     summary: 'Push changes in master records to the lookup copies in other apps automatically. Target apps and fields are found by scanning.',
   },
   'kw-related-enhancer': {
-    name: 'Related Records Enhancer for kintone',
+    name: 'Related Records Enhancer for Kintone',
     summary: 'Add totals, styling, search and grouping to related-records lists, aggregate subtable rows from other apps, and write the totals back to fields.',
   },
   'kw-card-board': {
-    name: 'Card Board for kintone',
+    name: 'Card Board for Kintone',
     summary: 'Show the record list as a two-tier kanban board and drag cards to change status, choices or text values. Totals per lane and attachment thumbnails. Lanes can also be users, organizations or groups.',
   },
   'kw-chat-notify': {
-    name: 'Chat Notify for kintone',
+    name: 'Chat Notify for Kintone',
     summary: 'Send record events (create, update, delete, status change) to Slack, Microsoft Teams, Google Chat, LINE WORKS or Chatwork with templates and conditions.',
   },
   'kw-sidebar-enhancer': {
-    name: 'Sidebar Enhancer for kintone',
+    name: 'Sidebar Enhancer for Kintone',
     summary: 'Add tabs to the record sidebar: create records in other apps, preview URLs and maps, status history with days in status, checklists and an app guide.',
   },
   'kw-input-template': {
-    name: 'Input Template for kintone',
+    name: 'Input Template for Kintone',
     summary: 'Fill several fields and subtable rows at once by picking a saved set of values. Shared templates from admins and personal templates for each user. Lookups are fetched automatically on apply.',
   },
   'kw-barcode-assist': {
-    name: 'Barcode Assist for kintone',
+    name: 'Barcode Assist for Kintone',
     summary: 'Scan barcodes and QR codes with a phone camera or a scanner to fill fields, find records and check planned against actual, and print A4 label sheets.',
   },
   'kw-pdf-edit': {
-    name: 'PDF Edit Assist for kintone',
+    name: 'PDF Edit Assist for Kintone',
     summary: 'Add stamps, handwriting, text, shapes and arrows to attached PDFs and save them. A mobile signing mode, true redaction and version history.',
   },
   'kw-calendar-view': {
-    name: 'Calendar View for kintone',
+    name: 'Calendar View for Kintone',
     summary: 'Show records on year, month, week, day and list calendars and on timelines per person or room. Drag to reschedule, find free time, warn on double booking, and switch time zones.',
   },
   'kw-drive-connect': {
-    name: 'Google Drive Connect for kintone',
+    name: 'Google Drive Connect for Kintone',
     summary: 'Move attachments to Google Drive and keep only the link in kintone. Per-record folders, no double transfers, and optional deletion to save storage.',
   },
   'kw-lookup-filter': {
-    name: 'Lookup Filter for kintone',
+    name: 'Lookup Filter for Kintone',
     summary: 'Turn the lookup dialog into a searchable screen and narrow candidates by values on the record you are editing. Handles masters with tens of thousands of records.',
   },
   'kw-form-connect': {
-    name: 'Google Forms Connect for kintone',
+    name: 'Google Forms Connect for Kintone',
     summary: 'Import Google Forms responses into a kintone app through the response spreadsheet. Map columns to fields in a table, with no script and no duplicates.',
   },
   'kw-lookup-add': {
-    name: 'Lookup Add for kintone',
+    name: 'Lookup Add for Kintone',
     summary: 'Register a master record that is missing from the lookup without leaving the record you are typing, then fetch it right away. Shows similar records first.',
   },
   'kw-annotation': {
-    name: 'Annotation Assist for kintone',
+    name: 'Annotation Assist for Kintone',
     summary: 'Pin notes where kintone cannot place a label, such as next to a button or at the top of the screen. Place them by dragging, and show them by status or viewer.',
   },
   'kw-sheets-sync': {
-    name: 'Spreadsheet Sync for kintone',
+    name: 'Spreadsheet Sync for Kintone',
     summary: 'Two-way sync between Google Sheets and kintone. Rows entered in the sheet become records, and kintone edits are written back to the same row.',
   },
   'kw-quick-filter': {
-    name: 'Quick Filter for kintone',
+    name: 'Quick Filter for Kintone',
     summary: 'Put filter boxes above the record list and filter by picking values with counts. Works with subtable values, lookups, related records and date ranges.',
   },
   'kw-horizontal-sheet': {
-    name: 'Horizontal Sheet for kintone',
+    name: 'Horizontal Sheet for Kintone',
     summary: 'A custom view that lays records out as columns under up to three header levels, with in-place editing, Excel-style column filtering, divider lines and per-value colors for categories, aggregate columns and conditional formatting.',
   },
   'kw-free-lookup': {
-    name: 'Free Lookup for kintone',
+    name: 'Free Lookup for Kintone',
     summary: 'Add Fetch and Clear buttons to a text field and copy values from records in another app, without a lookup field. Switch source apps and fetch per subtable row.',
   },
   'kw-box-connect': {
-    name: 'Box Connect for kintone',
+    name: 'Box Connect for Kintone',
     summary: 'Move attachments to Box and keep only the link in kintone. Per-record folders, shared links, bulk transfer from the list and adding files to Box directly.',
   },
   'kw-record-acl-assist': {
-    name: 'Record Permission Assist for kintone',
+    name: 'Record Permission Assist for Kintone',
     summary: 'Fill the fields used by record permissions from the record\'s own values on every save, including parent organizations and mapped values.',
   },
   'kw-due-alert': {
-    name: 'Due Alert for kintone',
+    name: 'Due Alert for Kintone',
     summary: 'Show records that are due soon or overdue with colors and marks in the list, a count band and a notice on the detail screen, without adding notifications.',
   },
   'kw-acl-checker': {
-    name: 'Access Permission Checker for kintone',
+    name: 'Access Permission Checker for Kintone',
     summary: 'Preview record screens as another user, department or group without switching accounts. Shows which permission row applied, and detects unreachable rows with how to fix them.',
   },
   'kw-admin-assist': {
-    name: 'Admin Assist for kintone',
+    name: 'Admin Assist for Kintone',
     summary: 'Find process management assignees that dropped out after a reorganization by comparing recorded past states with today, with an org chart, process flow diagrams and an app list on one screen. Also lists the plugins and JavaScript/CSS customizations in your apps to find ones that need review, and exports app settings documents.',
   },
 };

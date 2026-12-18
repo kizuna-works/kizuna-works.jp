@@ -1,12 +1,12 @@
 ---
 title: "プラグイン「メールアシスト」を v2.2.0 にアップデートしました（一覧の一斉送信を下書きファイルで作成）"
-description: "メールアシスト for kintone を v2.2.0 にアップデートしました。一覧の一斉送信で、送信方法が「下書きファイル（.eml）を作る」のとき、全員を BCC にまとめた下書きファイルを 1 つ作るようにしました。"
+description: "メールアシスト for Kintone を v2.2.0 にアップデートしました。一覧の一斉送信で、送信方法が「下書きファイル（.eml）を作る」のとき、全員を BCC にまとめた下書きファイルを 1 つ作るようにしました。"
 pubDate: 2026-12-11T18:00:00+09:00
 category: update
 ogImage: "/images/mail-assist-banner.png"
 ---
 
-kintone プラグイン **[メールアシスト for kintone](/plugins/mail-assist/)** を **v2.2.0** にアップデートしました。
+kintone プラグイン **[メールアシスト for Kintone](/plugins/mail-assist/)** を **v2.2.0** にアップデートしました。
 
 ## 一覧の一斉送信を、下書きファイルで作れるようにしました
 

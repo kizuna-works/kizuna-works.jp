@@ -1,12 +1,12 @@
 ---
-title: "添付ファイル Pro for kintone を v1.2.0 にアップデートしました"
-description: "添付ファイル Pro for kintone を v1.2.0 にアップデートしました。使う機能を機能ごとに選べるようにし、単品のプラグインを無効にしただけでも動くようにし、プレビューを右に並べたときの操作を改善しました。"
+title: "添付ファイル Pro for Kintone を v1.2.0 にアップデートしました"
+description: "添付ファイル Pro for Kintone を v1.2.0 にアップデートしました。使う機能を機能ごとに選べるようにし、単品のプラグインを無効にしただけでも動くようにし、プレビューを右に並べたときの操作を改善しました。"
 pubDate: 2026-10-28T09:40:00+09:00
 category: update
 ogImage: "/images/file-pro-banner.png"
 ---
 
-[添付ファイル Pro for kintone](/plugins/file-pro/) を **v1.2.0** にアップデートしました。
+[添付ファイル Pro for Kintone](/plugins/file-pro/) を **v1.2.0** にアップデートしました。
 
 ## 使う機能を機能ごとに選べるようになりました
 

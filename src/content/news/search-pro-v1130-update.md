@@ -1,12 +1,12 @@
 ---
-title: "サーチ Pro for kintone を v1.13.0 にアップデートしました"
-description: "サーチ Pro for kintone を v1.13.0 にアップデートしました。集計カードの絞り込みに、関連レコード一覧の項目と「が空」「が空でない」を使えます。集計サマリーバー v2.9.0 を取り込みました。"
+title: "サーチ Pro for Kintone を v1.13.0 にアップデートしました"
+description: "サーチ Pro for Kintone を v1.13.0 にアップデートしました。集計カードの絞り込みに、関連レコード一覧の項目と「が空」「が空でない」を使えます。集計サマリーバー v2.9.0 を取り込みました。"
 pubDate: 2026-12-08T12:10:00+09:00
 category: update
 ogImage: "/images/search-pro-banner.png"
 ---
 
-[サーチ Pro for kintone](/plugins/search-pro/) を **v1.13.0** にアップデートしました。集計サマリーバー v2.9.0 を取り込みました。
+[サーチ Pro for Kintone](/plugins/search-pro/) を **v1.13.0** にアップデートしました。集計サマリーバー v2.9.0 を取り込みました。
 
 ## 関連レコード一覧の項目で、集計カードを絞り込めるようになりました
 

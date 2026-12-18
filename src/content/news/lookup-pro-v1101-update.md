@@ -1,12 +1,12 @@
 ---
-title: "ルックアップ Pro for kintone を v1.10.1 にアップデートしました"
+title: "ルックアップ Pro for Kintone を v1.10.1 にアップデートしました"
 description: "レイアウト Pro と同じアプリに入れたとき、取得元の更新のお知らせとテーブルのコピーが動かない点、KIZUNAブリッジの書き込み後に「処理中のエラー」と表示される点を改善しました。"
 pubDate: 2026-12-17T01:50:00+09:00
 category: update
 ogImage: "/images/lookup-pro-banner.png"
 ---
 
-[ルックアップ Pro for kintone](/plugins/lookup-pro/) を **v1.10.1** にアップデートしました。
+[ルックアップ Pro for Kintone](/plugins/lookup-pro/) を **v1.10.1** にアップデートしました。
 
 ## レイアウト Pro と同じアプリで使ったときの動作を改善しました
 

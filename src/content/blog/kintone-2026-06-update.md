@@ -115,7 +115,7 @@ OR検索が効くのは、全体検索・アプリ内検索・スペース内検
 
 あわせて、モバイルの**ヘッダー・グローバルナビゲーション・通知一覧のフロントエンド基盤が刷新**されました。見た目の大きな変化は控えめですが、今後の改善スピードを上げるための土台づくりという位置づけです。独自にモバイルUIをカスタマイズしている場合は、刷新後の画面で表示崩れがないかを念のため確認しておくと安心です。
 
-こうしたAPIを書くときに欠かせないのが、各フィールドの「フィールドコード」の確認です。KIZUNA Worksの無料Chrome拡張機能「[KW Field Viewer for kintone](/extensions/kw-field-viewer-for-kintone/)」を使えば、アプリ画面上にフィールドコードをワンクリックで重ねて表示でき、新しい削除イベントを試すスニペットもすぐ書き始められます。
+こうしたAPIを書くときに欠かせないのが、各フィールドの「フィールドコード」の確認です。KIZUNA Worksの無料Chrome拡張機能「[KW Field Viewer for Kintone](/extensions/kw-field-viewer-for-kintone/)」を使えば、アプリ画面上にフィールドコードをワンクリックで重ねて表示でき、新しい削除イベントを試すスニペットもすぐ書き始められます。
 
 ---
 
@@ -171,8 +171,8 @@ OR検索、JavaScript APIの拡充、モバイルヘッダーの刷新、AIア�
 
 標準機能は着実に進化していますが、現場の「あとちょっと」をすべて満たすわけではありません。KIZUNA Worksでは、検索・入力・帳票・デザインなどの不便を補う[kintoneプラグインを無料で配布](/plugins/)しています。
 
-- フィールドコードの確認・エクスポートに：[KW Field Viewer for kintone](/extensions/kw-field-viewer-for-kintone/)
-- 複雑なルールの連番付与に：[条件分岐自動採番 for kintone](/plugins/kw-conditional-numbering/)
+- フィールドコードの確認・エクスポートに：[KW Field Viewer for Kintone](/extensions/kw-field-viewer-for-kintone/)
+- 複雑なルールの連番付与に：[条件分岐自動採番 for Kintone](/plugins/kw-conditional-numbering/)
 - 導入したのに定着しない、を解きほぐす：[kintoneが定着しない理由と対策](/blog/kintone-teichaku-shinai-riyu/)
 
 機能の相談や「うちの業務だとどう使う？」といったご質問は、[お問い合わせ](/contact/)からお気軽にどうぞ。最新のkintone活用情報は、これからも分かりやすくお届けしていきます。

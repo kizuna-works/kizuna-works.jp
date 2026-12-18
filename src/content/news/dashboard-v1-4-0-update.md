@@ -1,12 +1,12 @@
 ---
-title: "プラグイン「ダッシュボード for kintone」を v1.4.0 にアップデートしました"
+title: "プラグイン「ダッシュボード for Kintone」を v1.4.0 にアップデートしました"
 description: "テーブル（サブテーブル）の数値を、グラフ・数値カード・クロス集計表で集計できるようになりました。カードごとに集計するテーブルを選べ、明細の製品×月のような表が作れます。"
 pubDate: 2026-10-01
 category: update
 ogImage: "/images/dashboard-banner.png"
 ---
 
-kintone プラグイン **[ダッシュボード for kintone](/plugins/dashboard/)** を **v1.4.0** にアップデートしました。プレミアム年間サポーター向けのプラグインです。
+kintone プラグイン **[ダッシュボード for Kintone](/plugins/dashboard/)** を **v1.4.0** にアップデートしました。プレミアム年間サポーター向けのプラグインです。
 
 ## テーブル（サブテーブル）の数値を集計できるようになりました
 
@@ -30,5 +30,5 @@ kintone プラグイン **[ダッシュボード for kintone](/plugins/dashboard
 
 最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。「集計の単位」を「レコード」のままにしたカードは、これまでどおり1レコードを1件として集計します。
 
-- 製品ページ：[ダッシュボード for kintone](/plugins/dashboard/)
+- 製品ページ：[ダッシュボード for Kintone](/plugins/dashboard/)
 - 設定レシピ集：[ダッシュボードの設定レシピ](/plugins/dashboard/recipes/)
