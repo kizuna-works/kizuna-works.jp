@@ -1,0 +1,97 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import ResellerCard from '../../../components/ResellerCard.astro';
+import { resellers } from '../../../data/resellers';
+
+const url = 'https://kizuna-works.jp/plugins/resellers/';
+const title = '販売代理店のご紹介 | KIZUNA Works の kintone プラグイン';
+const description = 'KIZUNA Works の kintone プラグインのライセンスをご購入いただける販売代理店の一覧です。プラグインの設定や kintone アプリの構築とあわせて、窓口をひとつにして導入をご相談いただけます。';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'ホーム', item: 'https://kizuna-works.jp/' },
+        { '@type': 'ListItem', position: 2, name: 'kintone プラグイン', item: 'https://kizuna-works.jp/plugins/' },
+        { '@type': 'ListItem', position: 3, name: '販売代理店のご紹介', item: url },
+      ],
+    },
+    {
+      '@type': 'ItemList',
+      name: 'KIZUNA Works の販売代理店',
+      itemListElement: resellers.map((r, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: { '@type': 'Organization', name: r.name, url: r.siteUrl },
+      })),
+    },
+  ],
+};
+---
+
+<Layout
+  title={title}
+  description={description}
+  ogTitle={title}
+  ogDescription={description}
+  ogUrl={url}
+  canonical={url}
+>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </Fragment>
+  <style is:global>
+    .rsp-header {
+      background:
+        linear-gradient(135deg, rgba(27, 58, 107, 0.35) 0%, rgba(42, 82, 152, 0.3) 100%),
+        url('/images/resellers-bg.webp') center center / cover no-repeat,
+        #1b3a6b;
+      color: #ffffff;
+      padding: 56px 20px;
+      text-align: center;
+      border-bottom: 6px solid #2e8b2e;
+    }
+
+    .rsp-header h1 {
+      margin: 0 0 12px;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .rsp-header p {
+      max-width: 720px;
+      margin: 0 auto;
+      font-size: 15px;
+      line-height: 1.8;
+    }
+
+    .rsp-main {
+      flex: 1;
+      width: 100%;
+      box-sizing: border-box;
+      padding: 16px 20px 64px;
+      background-color: #f0f4f8;
+    }
+
+    @media (max-width: 768px) {
+      .rsp-header {
+        padding: 40px 20px;
+      }
+
+      .rsp-header h1 {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+
+  <header class="rsp-header">
+    <h1>販売代理店のご紹介</h1>
+    <p>KIZUNA Works の kintone プラグインのライセンスを、ご購入いただける会社です。</p>
+  </header>
+  <main class="rsp-main">
+    <ResellerCard listPage />
+  </main>
+</Layout>

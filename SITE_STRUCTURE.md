@@ -60,7 +60,7 @@ c:\kizuna-works.jp\
 │   │   ├── BridgeDocStyles.astro # KIZUNAブリッジの手引きページ2つ（/plugins/bridge/guide/・/plugins/bridge/formula/）の共通 CSS（is:global）。表は .bd-scroll の中に置く（モバイルの横はみ出し対策）
 │   │   ├── PremiumPlanCard.astro # ちょこっと製品ページのプラン欄3枚目（プレミアム年間サポーター）。ページ側の `.pricing-card` 等をそのまま使い、紺のアクセントだけスコープ付きCSSで足す＝各ページの見た目に自動で馴染む。プレミアム製品ページでは使わない（年間サポーターを掲載しないため2枚のまま）
 │   │   ├── SupporterPlanCard.astro # ちょこっと製品ページのプラン欄2枚目（年間サポーター）。料金は src/data/pricing.ts から出し、PRICE_REVISION_LIVE で改定前（1 製品・¥3,300）と改定後（ちょこっとプラグインすべて・¥8,250）を切り替える。props は pluginId（申込フォームへ渡す）と features（ページごとの機能の行）
-│   │   ├── ResellerCard.astro  # プラン欄の下に出る「販売代理店からのご購入」カード（全63製品ページ共通）。掲載先は src/data/resellers.ts。登録0件のあいだは何も出力しない＝契約締結前に社名が出ない。ページ側CSSに依存せず自前のスコープ付きCSSで完結
+│   │   ├── ResellerCard.astro  # プラン欄の下に出る「販売代理店からのご購入」カード（全86製品ページ共通・KIZUNA Pro 8製品は料金の節の末尾）。会社ごとにロゴ・社名・表記・「サイトを見る」「購入について問い合わせる」（フォームは別タブ／mailto はアドレスも表示）・紹介の枠（最大3つ）を出し、下に /plugins/resellers/ への導線。掲載先は src/data/resellers.ts。登録0件のあいだは何も出力しない＝契約締結前に社名が出ない。ページ側CSSに依存せず自前のスコープ付きCSSで完結
 │   │   ├── ExtensionNotice.astro # Chrome拡張「KW Plugin Updater」の案内帯。トップ（プラグインセクション直後）・/plugins/（リードと絞り込みバーの間）・/plugins/ranking/（一覧直下）の3か所で使用。見出しと本文だけ props で差し替え、ストアURLは extensions.ts から取得。CTAクリックで GA4 の ext_updater_click（surface/link_kind）を送る。下段に「更新が見つかったら」＝KIZUNAブリッジの一括更新（/plugins/bridge/#plugin-update）への1行（bridge={false} で非表示・2026-10-27）
 │   │   ├── SupporterVoicesBand.astro # トップページの「サポーターの声」の帯。supporter-voices.ts から新しい順に3件（各声の最初の段落）を出し、/plugins/supporter/voices/ へ案内する。VOICES_ARE_SAMPLE が true の間は出さない
 │   │   ├── SupporterVoicesQuotes.astro # サポーターのページの「サポーター企業の声」。supporter-voices.ts から1社1件（担当者の「KIZUNA Works へのひとこと」の最初の段落）を吹き出しで出し、声のページへ案内する。VOICES_ARE_SAMPLE が true の間は出さない
@@ -76,7 +76,7 @@ c:\kizuna-works.jp\
 │   │   ├── pluginCategories.ts # プラグインの目的カテゴリ14種の定義（名称・URLスラッグ・一言説明・チップ列のグループ分け）。/plugins/ の絞り込みバーとカード上のタグ、/plugins/problems/ の課題索引が参照。カテゴリを増減するときは index.astro と problems/index.astro のチップ色（--cat-bg/--cat-fg）も追加する
 │   │   ├── glossary.ts         # kintone 用語集の単一情報源（/glossary/ 一覧と DefinedTermSet JSON-LD を生成）。hasPage/longDescription/useCases/faq を持つ語は /glossary/<id>/ の個別ページも生成。`supersededBy` を持つ語は個別ページを noindex＋sitemap 除外にし、同じ検索意図で上位のブログ記事へ誘導する（自社2ページで表示回数を食い合うのを防ぐ。付与は GSC で順位を確認してから）
 │   │   ├── plugin-security.ts  # プラグインごとのセキュリティ事実（外部通信・同梱ライブラリ）の単一情報源。SecurityBox が参照
-│   │   ├── resellers.ts        # 販売代理店マスタ（ResellerCard が参照）。1件でも登録すると全63製品ページに代理店カードが出る。**掲載は販売代理店契約の締結後**（契約書 第9条第4項）。現在は空配列＝非表示
+│   │   ├── resellers.ts        # 販売代理店マスタ（ResellerCard と /plugins/resellers/ が参照）。社名・表記・サイト・問い合わせ先・ロゴ（public/images/resellers/）・紹介の枠。**掲載は販売代理店契約の締結後、掲載内容を先方に確認してから**（契約書 第9条第4項）。2026-12-19 時点で合同会社フローの1社
 │   │   ├── licenseEndpoint.ts  # ライセンス GAS の /exec の URL（申込フォーム・/apply/ のページが使う）。環境変数 PUBLIC_LICENSE_GAS_URL があればそちら（試験用の GAS につなぐときだけ）
 │   │   ├── bridge-recipes.ts   # KIZUNAブリッジの使い方の例の単一情報源（場面・今の作業・ルール・結果・組み合わせるプラグイン）。featured の例は製品ページにも出る。**USAGE で確かめた、実在の機能だけで組めるルールしか書かない**（2026-11-06：各例に setup「設定のしかた」を持てる。日付を指定・ドロップダウンの空のレシピ3件を追加）
 │   │   ├── bridge-recipe-guides.ts # 使い方の例の個別ページ（/plugins/bridge/recipes/<id>/）の本文（説明文・アプリ構成・手順と画面・結果・ポイント・FAQ・関連の例）と recipeHref()。ここに無い例は一覧の #id のまま。中身の薄いページを増やさないため、実機スクショがそろった例だけ足す
@@ -128,6 +128,8 @@ c:\kizuna-works.jp\
 │   │   │   ├── index.astro     # プラグイン一覧ページ（/plugins/）― キーワード検索（2026-11-30 追加・`?q=` に反映・製品ページの本文まで検索してカードの下に「製品ページの記載」を出す。仕組みは public/js/plugin-search.js）と目的カテゴリ14種の絞り込みバー（複数選択OR・`?cat=` に反映・カード上のタグをクリックしても絞れる）。キーワードとカテゴリは AND。カードは stretched link 構造（タグを button にするため外側の <a> をやめ、タイトルリンクを ::after でカード全体に広げている）。長文の「特長」と無料範囲の表はグリッドの下（#about / #free-scope）。カテゴリ数は pluginCategories.length から動的
 │   │   │   ├── problems/
 │   │   │   │   └── index.astro # kintoneの困りごとから探す（/plugins/problems/）― 全製品の problemTitle / problemDesc を主カテゴリ（categories[0]）別に並べた課題索引。1製品1行なので重複なし。キーワード検索（空白区切りAND・全角空白も分割）＋カテゴリチップ（複数選択OR）で絞り込み、`?q=` / `?cat=` に反映。2026-11-30 からキーワードは製品ページの本文（UPDATE・機能・FAQ）とカード文まで検索し、行に出ていない文で一致したときは行の下に「製品ページの記載」を出す（public/js/plugin-search.js を /plugins/ と共用）。トップページの「こんなことで困っていませんか？」が全件掲載で27行まで伸びていたのを、代表9件（plugins.ts の `problemFeatured`）＋このページに分割した。カテゴリ色は /plugins/ と同じ配色を複製（カテゴリ追加時は両方に足す）。hero背景=plugins-bg.webp
+│   │   │   ├── resellers/
+│   │   │   │   └── index.astro # 販売代理店のご紹介（/plugins/resellers/）― resellers.ts の全社を ResellerCard で一覧表示。JSON-LD は BreadcrumbList と ItemList（Organization）。見出しの帯の背景は public/images/resellers-bg.webp（Gemini で生成・1920×600・元画像は SECRET/partner/_掲載の下書き/images/）。ヘッダー「もっと見る」と各製品ページの代理店カードからリンク
 │   │   │   ├── ranking/
 │   │   │   │   └── index.astro # プラグイン ダウンロードランキング全件ページ（/plugins/ranking/）― GAS から全件取得し順位付け表示。同数時はリリース日が古い方を上位
 │   │   │   ├── supporter/

@@ -90,6 +90,7 @@ const knownPluginPages = new Set([
   'update',
   'problems',
   'kizuna-pro',
+  'resellers',
 ]);
 const stale = [...linked.plugins].filter((s) => !knownPluginPages.has(s)).map((s) => `/plugins/${s}/`);
 

@@ -10,6 +10,13 @@
  */
 import Picture from './Picture.astro';
 import { resellers } from '../data/resellers';
+
+interface Props {
+  /** 一覧ページ（/plugins/resellers/）で使うときに true。一覧へのリンクを出さない */
+  listPage?: boolean;
+}
+const { listPage = false } = Astro.props;
+const isMail = (url: string) => url.startsWith('mailto:');
 ---
 
 {resellers.length > 0 && (
@@ -17,23 +24,8 @@ import { resellers } from '../data/resellers';
     <span class="rs-badge">販売代理店からのご購入</span>
     <h3 class="rs-heading" id="rs-heading">導入のご相談まで、あわせてお任せいただけます</h3>
     <p class="rs-lead">
-      サイボウズ オフィシャルパートナーである販売代理店からも、プレミアム年間サポーターライセンスをご購入いただけます。
+      プレミアム年間サポーター・KIZUNA Pro 年間サポーター・KIZUNA Pro 拡張パックは、販売代理店からもご購入いただけます。
     </p>
-
-    <ul class="rs-merits">
-      <li>
-        <span class="rs-merit-title">設定・導入までサポート</span>
-        プラグインの設定や kintone アプリへの組み込みまで、担当者がご相談に応じます。
-      </li>
-      <li>
-        <span class="rs-merit-title">kintone まわりをまとめて</span>
-        アプリ構築・運用改善とあわせて、窓口をひとつにできます。
-      </li>
-      <li>
-        <span class="rs-merit-title">法人とのお取引</span>
-        見積書・請求書の発行や支払条件は、販売代理店の商流に沿ってご対応いただけます。
-      </li>
-    </ul>
 
     <ul class={resellers.length === 1 ? 'rs-list is-solo' : 'rs-list'}>
       {resellers.map((r) => (
@@ -51,13 +43,29 @@ import { resellers } from '../data/resellers';
             )}
             <span class="rs-names">
               <span class="rs-name">{r.name}</span>
-              <span class="rs-title">{r.title}</span>
+              {r.title && <span class="rs-title">{r.title}</span>}
+              {isMail(r.contactUrl) && <span class="rs-title">お問い合わせ先：{r.contactUrl.replace("mailto:", "")}</span>}
             </span>
           </div>
           <div class="rs-actions">
             <a href={r.siteUrl} class="rs-btn rs-btn-ghost" target="_blank" rel="noopener">サイトを見る</a>
-            <a href={r.contactUrl} class="rs-btn rs-btn-solid" target="_blank" rel="noopener">購入について問い合わせる</a>
+            <a
+              href={r.contactUrl}
+              class="rs-btn rs-btn-solid"
+              target={isMail(r.contactUrl) ? undefined : '_blank'}
+              rel={isMail(r.contactUrl) ? undefined : 'noopener'}
+            >購入について問い合わせる</a>
           </div>
+          {r.points && r.points.length > 0 && (
+            <ul class="rs-merits">
+              {r.points.map((p) => (
+                <li>
+                  <span class="rs-merit-title">{p.title}</span>
+                  {p.text}
+                </li>
+              ))}
+            </ul>
+          )}
         </li>
       ))}
     </ul>
@@ -65,9 +73,10 @@ import { resellers } from '../data/resellers';
     <p class="rs-fine">
       ご購入・ご請求・導入サポートは、販売代理店との直接のお取引になります。
       個別のプラグインを対象とする年間サポーターライセンスは、<a href="/plugins/supporter/">当社から直接お申し込みください</a>。
-      ライセンスの機能・有効期間・対象プラグインは、プレミアム年間サポーターライセンスを当社から直接ご購入いただく場合と同一です。
+      ライセンスの機能・有効期間・対象プラグインは、当社から直接ご購入いただく場合と同一です。
       販売価格は各販売代理店が定めます。
     </p>
+    {!listPage && <p class="rs-fine"><a href="/plugins/resellers/">販売代理店の一覧を見る →</a></p>}
   </section>
 )}
 
@@ -111,8 +120,10 @@ import { resellers } from '../data/resellers';
   .rs-merits {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
+    flex: 1 0 100%;
     gap: 14px;
-    margin: 0 0 24px;
+    box-sizing: border-box;
+    margin: 0;
     padding: 0;
     list-style: none;
   }
@@ -161,14 +172,20 @@ import { resellers } from '../data/resellers';
 
   .rs-identity {
     display: flex;
+    flex: 1 1 380px;
     align-items: center;
-    gap: 16px;
+    gap: 20px;
     min-width: 0;
+  }
+
+  .rs-logo {
+    flex: none;
   }
 
   .rs-logo :global(img) {
     display: block;
-    max-width: 180px;
+    width: 180px;
+    max-width: 100%;
     height: auto;
   }
 
@@ -187,7 +204,9 @@ import { resellers } from '../data/resellers';
 
   .rs-title {
     font-size: 12.5px;
+    line-height: 1.6;
     color: #666666;
+    overflow-wrap: anywhere;
   }
 
   .rs-actions {
@@ -246,12 +265,20 @@ import { resellers } from '../data/resellers';
     }
 
     .rs-merits {
+      flex: none;
       grid-template-columns: 1fr;
     }
 
     .rs-item {
-      align-items: flex-start;
+      align-items: stretch;
       flex-direction: column;
+    }
+
+    .rs-identity {
+      flex: none;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
     }
 
     .rs-actions {
