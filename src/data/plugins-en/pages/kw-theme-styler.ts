@@ -91,7 +91,7 @@ const page: PluginEnPage = {
     'kintone mobile is not supported.',
     'If kintone updates change its screen structure, the title band customization may not apply correctly. Update to the latest version in that case.',
     'We recommend the latest version of Google Chrome.',
-    'This plugin is developed independently by KIZUNA Works and is not provided or guaranteed by Cybozu, Inc. kintone is a registered trademark of Cybozu, Inc.',
+    'This plugin is developed independently by KIZUNA Works and is not provided or guaranteed by Cybozu, Inc. Kintone is a registered trademark of Cybozu, Inc.',
   ],
   faqs: [
     {

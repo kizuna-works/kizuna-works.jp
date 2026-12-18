@@ -103,7 +103,7 @@ const page: PluginEnPage = {
     'Boundary space fields cannot be placed inside a subtable, but a tab can contain a subtable.',
     'Group fields are not supported.',
     'We recommend the latest version of Google Chrome or Microsoft Edge.',
-    'This plugin is developed independently by KIZUNA Works and is not provided or guaranteed by Cybozu, Inc. kintone is a registered trademark of Cybozu, Inc.',
+    'This plugin is developed independently by KIZUNA Works and is not provided or guaranteed by Cybozu, Inc. Kintone is a registered trademark of Cybozu, Inc.',
   ],
   faqs: [
     {

@@ -101,7 +101,7 @@ const page: PluginEnPage = {
     'Label styling changes background color, text color and bold only; the font and font size of labels do not change. Labels are not shown on the record list, so label styling does not apply there.',
     'Rich text, calculated, attachment, user/organization/group selection, related records, record number, group and table fields support label styling only. Link fields also support value styling (since v2.9.0) and, since v2.12.0, placeholders (outside tables only) and character type limits (inside and outside tables); link columns inside tables support label styling and character type limits.',
     'The settings screen is available in Japanese, English and Simplified Chinese.',
-    'This plugin is developed independently by KIZUNA Works and is not provided or guaranteed by Cybozu, Inc. kintone is a registered trademark of Cybozu, Inc.',
+    'This plugin is developed independently by KIZUNA Works and is not provided or guaranteed by Cybozu, Inc. Kintone is a registered trademark of Cybozu, Inc.',
   ],
   faqs: [
     {

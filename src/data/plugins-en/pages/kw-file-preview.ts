@@ -111,7 +111,7 @@ const page: PluginEnPage = {
     'PDFs show the first 50 pages; download the file to see the rest.',
     'Viewer libraries for PDF, Excel and Word are loaded from kizuna-works.jp with SRI on first use. File contents are never sent outside. Strict network or CSP restrictions may block these formats; images and text need no library.',
     'Recommended browsers: the latest Google Chrome or Microsoft Edge.',
-    'This plugin is developed independently by KIZUNA Works and is not provided or guaranteed by Cybozu, Inc. kintone is a registered trademark of Cybozu, Inc.',
+    'This plugin is developed independently by KIZUNA Works and is not provided or guaranteed by Cybozu, Inc. Kintone is a registered trademark of Cybozu, Inc.',
   ],
   faqs: [
     {

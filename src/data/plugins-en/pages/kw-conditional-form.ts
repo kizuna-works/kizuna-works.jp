@@ -110,7 +110,7 @@ const page: PluginEnPage = {
     'The print screen setting affects kintone\'s standard record print screen only, not external reporting services or report plugins.',
     'Labels, borders and spaces can be targeted only if they have an element ID in the form settings.',
     'Tested on the latest version of Google Chrome, which is recommended.',
-    'This plugin is developed independently by KIZUNA Works and is not provided or guaranteed by Cybozu, Inc. kintone is a registered trademark of Cybozu, Inc.',
+    'This plugin is developed independently by KIZUNA Works and is not provided or guaranteed by Cybozu, Inc. Kintone is a registered trademark of Cybozu, Inc.',
   ],
   faqs: [
     {

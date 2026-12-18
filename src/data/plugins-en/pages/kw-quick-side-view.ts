@@ -95,7 +95,7 @@ const page: PluginEnPage = {
     'Works only on record list views in table format. It does not work on calendar views, custom views or kintone mobile.',
     'Attachment, subtable, related records, category and status cannot be edited. User, department and group selection and date and time fields are shown read-only.',
     'We recommend the latest version of Google Chrome.',
-    'This plugin is developed independently by KIZUNA Works and is not provided or guaranteed by Cybozu, Inc. kintone is a registered trademark of Cybozu, Inc.',
+    'This plugin is developed independently by KIZUNA Works and is not provided or guaranteed by Cybozu, Inc. Kintone is a registered trademark of Cybozu, Inc.',
   ],
   faqs: [
     {

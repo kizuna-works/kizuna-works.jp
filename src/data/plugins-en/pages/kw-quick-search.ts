@@ -99,7 +99,7 @@ const page: PluginEnPage = {
     'Works on record list views in table format only. The search bar is not shown on calendar views or custom views.',
     'The date range filter works with date, date and time, Created datetime and Updated datetime fields (not time fields). Each list uses one date field at a time, switched among the candidates chosen in the settings.',
     'We recommend the latest version of Google Chrome.',
-    'This plugin is developed independently by KIZUNA Works and is not provided or guaranteed by Cybozu, Inc. kintone is a registered trademark of Cybozu, Inc.',
+    'This plugin is developed independently by KIZUNA Works and is not provided or guaranteed by Cybozu, Inc. Kintone is a registered trademark of Cybozu, Inc.',
   ],
   faqs: [
     {

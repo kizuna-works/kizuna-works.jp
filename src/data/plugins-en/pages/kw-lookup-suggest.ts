@@ -105,7 +105,7 @@ const page: PluginEnPage = {
     'Suggestions inside subtables work on desktop only.',
     'Suggestions are not triggered during IME composition (for Japanese and similar input); the search runs after the text is confirmed.',
     'Tested on the latest version of Google Chrome, which is recommended.',
-    'This plugin is developed independently by KIZUNA Works and is not provided or guaranteed by Cybozu, Inc. kintone is a registered trademark of Cybozu, Inc.',
+    'This plugin is developed independently by KIZUNA Works and is not provided or guaranteed by Cybozu, Inc. Kintone is a registered trademark of Cybozu, Inc.',
   ],
   faqs: [
     {

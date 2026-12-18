@@ -102,7 +102,7 @@ const page: PluginEnPage = {
     'Excel export uses the SheetJS xlsx library (Apache-2.0), bundled in the plugin. Nothing is loaded from an external CDN or sent to an external service.',
     'Some display details such as the sticky header and borders may look slightly different depending on browser zoom and high-DPI settings.',
     'We recommend the latest version of Google Chrome.',
-    'This plugin is developed independently by KIZUNA Works and is not provided or guaranteed by Cybozu, Inc. kintone is a registered trademark of Cybozu, Inc.',
+    'This plugin is developed independently by KIZUNA Works and is not provided or guaranteed by Cybozu, Inc. Kintone is a registered trademark of Cybozu, Inc.',
   ],
   faqs: [
     {

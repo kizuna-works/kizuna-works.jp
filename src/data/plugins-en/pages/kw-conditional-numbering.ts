@@ -96,7 +96,7 @@ const page: PluginEnPage = {
     'For datetime fields used as the base date, the date is taken in Japan time (JST).',
     'On the app\'s test environment screen, the same number is assigned every time, because the plugin can only count records in the live app.',
     'Tested on the latest version of Google Chrome, which is recommended.',
-    'This plugin is developed independently by KIZUNA Works and is not provided or guaranteed by Cybozu, Inc. kintone is a registered trademark of Cybozu, Inc.',
+    'This plugin is developed independently by KIZUNA Works and is not provided or guaranteed by Cybozu, Inc. Kintone is a registered trademark of Cybozu, Inc.',
   ],
   faqs: [
     {
