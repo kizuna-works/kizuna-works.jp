@@ -263,7 +263,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-footprint': {
     name: 'Footprint for kintone',
-    summary: 'Show who viewed and who edited each record as marks in a list column and next to fields. See who has not looked yet and filter to those records.',
+    summary: 'Show who viewed and who edited each record as marks in a list column and next to fields. See who has not looked yet and filter to those records. Can also show a banner with the name and start time when someone is editing the same record.',
   },
   'kw-date-assist': {
     name: 'Date Input Assist for kintone',
