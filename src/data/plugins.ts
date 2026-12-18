@@ -2430,6 +2430,7 @@ export const premiumPlugins: Plugin[] = [
     problemTitle: '名刺の手入力が面倒で登録が滞り、社内で誰がどの会社と名刺交換したのか分からない',
     problemDesc:
       '展示会や商談でもらった名刺を、あとからまとめて手入力している。登録が後回しになり、名刺が個人の机に眠る。同じ会社に別々の担当者が営業してしまう。相手が異動・昇進しても追えず、同じ人のレコードが増える。名刺管理サービスと Kintone の連携は費用がかさむ',
+    bornFrom: 'supporter-request',
     releaseDate: '2026-12-19',
     summaryVersion: '1.0.0',
   },
