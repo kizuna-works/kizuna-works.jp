@@ -36,7 +36,7 @@ const page: PluginEnPage = {
     },
     {
       title: 'Read-only and set values',
-      desc: 'Lock fields, set fixed values (including TODAY, TODAY+7 and TODAY-3 for dates), clear them, or copy another field\'s value, either when the condition is met or when the screen opens.',
+      desc: 'Lock fields, set fixed values (including TODAY, TODAY+7 and TODAY-3 for dates), clear them, or copy another field\'s value, either when the condition is met or when the screen opens. Subtable columns can be locked one by one, and the add and remove row buttons of a subtable can be hidden.',
     },
     {
       title: 'Filter choices',
@@ -102,7 +102,7 @@ const page: PluginEnPage = {
     'Works on the record create, edit and details screens (desktop and mobile) and on the print screen (desktop only). Required, read-only, set values and filter choices work on the create and edit screens only; on the details and print screens only show/hide applies.',
     'Not supported in calendar views or custom views.',
     'On mobile, blocking deletes from the record list is not available, because kintone mobile has no matching mechanism. When a delete or action is stopped on the details screen, the reason is shown in a dialog.',
-    'Fields inside subtables can be used as conditions only in checks on save, action and delete, not in form rules. Setting values, read-only and filtering choices cannot target fields inside subtables.',
+    'Fields inside subtables can be used as conditions only in checks on save, action and delete, not in form rules. Setting values and filtering choices cannot target fields inside subtables. Hiding the add and remove row buttons only hides the buttons on the screen; rows added or removed by lookups or other plugins are not blocked.',
     'Hiding a field only hides it; its value is kept and saved, and still appears in CSV exports.',
     'Fields that are required in kintone\'s own settings cannot be made optional by a condition.',
     'Process management status conditions use the status at the time the screen is opened.',
