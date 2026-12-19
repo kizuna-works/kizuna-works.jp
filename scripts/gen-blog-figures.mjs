@@ -987,6 +987,44 @@ const FIGURES = [
       { n: '3', name: 'アクセス権チェッカー', desc: '指定した人の画面を管理者のまま再現し、効いている設定の行まで示す。', tag: 'プラグイン', paid: false },
     ], 400),
   },
+  {
+    name: 'kintone-yuubin-bangou-jusho-overview',
+    w: 1000, h: 400,
+    el: overview5([
+      { n: '1', name: 'ルックアップ＋郵便番号マスタ', desc: '日本郵便のデータをアプリに入れ、標準のルックアップで引く。', tag: '標準・無料', paid: false },
+      { n: '2', name: 'JavaScript＋郵便番号API', desc: '入力に合わせて外部APIに問い合わせ、住所の欄に書き込む。', tag: '開発が必要', paid: true },
+      { n: '3', name: 'プラグイン', desc: '郵便番号を入れるだけで自動入力。逆引きや地図も設定だけで。', tag: '設定だけ', paid: false },
+    ], 400),
+  },
+  {
+    name: 'kintone-yuubin-bangou-jusho-lookup-flow',
+    w: 1000, h: 210,
+    el: flowCaptioned(['日本郵便の\nCSVを入手', '10万行以下に\n分けて読み込む', '郵便番号\nマスタアプリ', 'ルックアップで\n［取得］'], C.navy, '約12万件あるので、CSVの読み込みは2回に分ける（1回10万件まで）'),
+  },
+  {
+    name: 'kintone-yuubin-bangou-jusho-api-flow',
+    w: 1000, h: 210,
+    el: flowCaptioned(['郵便番号を\n入力', 'changeイベント\nで検知', '郵便番号APIに\n問い合わせ', '住所の欄に\n書き込む'], C.green, '問い合わせは非同期。取得後に kintone.app.record.set で書き込む'),
+  },
+  {
+    name: 'kintone-yuubin-bangou-jusho-overwrite',
+    w: 1000, h: 300,
+    el: contrastPanel(
+      { title: '合う住所なら残す', desc: '郵便番号と同じ地域の住所が入っていれば触らない。番地や建物名はそのまま。' },
+      { title: '常に上書きする', desc: '郵便番号を入れ直すたびに町名までの住所に戻り、手で足した番地が消える。' }
+    ),
+  },
+  {
+    name: 'kintone-yuubin-bangou-jusho-pitfalls',
+    w: 1000, h: 596,
+    el: overview5([
+      { n: '1', name: 'ハイフンの有無がそろわない', desc: 'マスタが「1000001」で入力が「100-0001」だと、ルックアップで一致しない。', tag: 'ルックアップ', paid: true },
+      { n: '2', name: '1つの郵便番号に町域が複数', desc: '同じ番号に複数の町名がある地域がある。候補から選ぶ前提で設計する。', tag: '全方式', paid: true },
+      { n: '3', name: '「以下に掲載がない場合」', desc: '町域が決まらない番号では、この文言が町名の位置に入っている。', tag: 'マスタ', paid: true },
+      { n: '4', name: 'Excelで開くと先頭の0が消える', desc: '「0600042」が「600042」になる。CSVは文字列のまま扱う。', tag: 'マスタ', paid: true },
+      { n: '5', name: '新しい郵便番号に追いつかない', desc: '日本郵便のデータは毎月更新。マスタは入れ直さないと古くなる。', tag: 'マスタ', paid: true },
+    ]),
+  },
 ];
 
 // The bundled Noto Sans JP WOFF is a subset without arrows and similar symbols;
