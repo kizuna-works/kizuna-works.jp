@@ -423,6 +423,6 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-ai-card-assist': {
     name: 'AI Business Card Assist for Kintone',
-    summary: 'Photograph a business card and your own generative AI (Gemini, OpenAI, Claude or Azure OpenAI) reads it. Check the result, then register it in a business card app. Works on smartphones, links cards to a company master and warns about duplicates. Card images go only to the AI provider you choose, never to KIZUNA Works.',
+    summary: 'Photograph a business card and your own generative AI (Gemini, OpenAI, Claude or Azure OpenAI) reads it. Check the result, then register it in a business card app. Works on smartphones, links cards to a company master (also after registration), fills in the missing furigana or English name, and warns about duplicates. Card images go only to the AI provider you choose, never to KIZUNA Works.',
   },
 };

@@ -54,10 +54,10 @@ import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
           "name": "AI名刺アシスト for Kintone",
           "applicationCategory": "BusinessApplication",
           "operatingSystem": "Kintone",
-          "softwareVersion": "1.0.0",
-          "dateModified": "2026-12-19",
+          "softwareVersion": "1.1.0",
+          "dateModified": "2026-12-20",
           "url": "https://kizuna-works.jp/plugins/ai-card-assist/",
-          "downloadUrl": "https://kizuna-works.jp/downloads/kw-ai-card-assist-v1.0.0.zip",
+          "downloadUrl": "https://kizuna-works.jp/downloads/kw-ai-card-assist-v1.1.0.zip",
           "image": "https://kizuna-works.jp/images/ai-card-assist-banner.png",
           "offers": [
             {
@@ -85,6 +85,8 @@ import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
             "スマホのカメラからその場で登録",
             "名刺アプリと取引先マスタをプラグインから自動で作成",
             "取引先マスタへの紐づけ（社名で判定）と、同じ人が登録済みのときのお知らせ",
+            "登録後の名刺を、詳細画面から取引先に紐づける（新規登録も可）。一致する会社が無いときの初めの選択を設定で決められる",
+            "ふりがなと英字氏名の、書かれていないほうを AI が補う（補った欄は黄色で表示）",
             "詳細画面から vCard を書き出し、スマホの連絡先へ追加",
             "名刺の画像は Kintone のプロキシを経由して、選んだ AI 事業者へだけ送信（KIZUNA Works には送らない）",
             "Gemini の無料枠は入力が Google の改善に使われるため使用不可（有料枠の確認が必須）",
@@ -365,13 +367,13 @@ import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
       <img class="afp-hero-icon" src="/images/ai-card-assist-icon.png" alt="AI名刺アシスト for Kintone アイコン" width="200" height="200" loading="eager" />
       <div class="afp-hero-badges">
         <span class="afp-badge-premium"><span class="crown" aria-hidden="true">👑</span><span class="label">PREMIUM PLUGIN</span></span>
-        <span class="afp-hero-version">v1.0.0</span>
+        <span class="afp-hero-version">v1.1.0</span>
       </div>
       <HeroSubBadges pluginId="kw-ai-card-assist" />
       <h1>AI名刺アシスト for Kintone</h1>
       <p class="afp-tagline">名刺を撮るだけで、AI が読み取って顧客台帳に。</p>
-      <p class="afp-sub">名刺を撮影すると、お客様が契約している生成 AI（Gemini・OpenAI・Claude・Azure OpenAI）が内容を読み取ります。読み取った結果を確認画面で確かめてから、Kintone の名刺アプリに登録できます。スマホならその場で登録でき、取引先マスタへの紐づけや、同じ人がすでに登録されているときのお知らせにも対応しています。名刺の画像は、お客様が選んだ AI 事業者にだけ送られ、KIZUNA Works には送られません。両面の読み取り、まとめての読み取り、異動履歴、社内の知り合いの表示などは、プレミアムでお使いいただけます。日本語・英語・中国語（簡体字）に対応しています。</p>
-      <HeroDownload href="/downloads/kw-ai-card-assist-v1.0.0.zip" premium />
+      <p class="afp-sub">名刺を撮影すると、お客様が契約している生成 AI（Gemini・OpenAI・Claude・Azure OpenAI）が内容を読み取ります。読み取った結果を確認画面で確かめてから、Kintone の名刺アプリに登録できます。スマホならその場で登録でき、取引先マスタへの紐づけ（登録のあとからでも可能）や、同じ人がすでに登録されているときのお知らせにも対応しています。名刺の画像は、お客様が選んだ AI 事業者にだけ送られ、KIZUNA Works には送られません。両面の読み取り、まとめての読み取り、異動履歴、社内の知り合いの表示などは、プレミアムでお使いいただけます。日本語・英語・中国語（簡体字）に対応しています。</p>
+      <HeroDownload href="/downloads/kw-ai-card-assist-v1.1.0.zip" premium />
     </section>
     <div class="afp-hero-gradient-line"></div>
     <RequestOriginBadge as="note" />
@@ -425,6 +427,14 @@ import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
           <div class="afp-feat-card">
             <h3>取引先への紐づけと、重複のお知らせ</h3>
             <p>社名で取引先マスタに紐づけます。同じ人が登録済みなら、確認画面で知らせます（無料）。メールドメインや日英の別名での判定は、プレミアムです。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>あとから取引先に紐づける</h3>
+            <p>登録のときに取引先を紐づけなかった名刺は、詳細画面の［取引先に紐づける］から、その名刺だけあとで紐づけられます。取引先マスタの会社を選ぶか、新規登録して紐づけます。設定で、一致する会社が無いときに「新規登録して紐づける」を初めから選ぶこともできます（無料）。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>ふりがなと英字氏名を補う</h3>
+            <p>英字氏名だけの名刺はふりがなを、ふりがなだけの名刺は英字氏名を、AI が補います。補った欄は黄色で知らせます。漢字の氏名だけから読みを推測することはしません（無料）。</p>
           </div>
           <div class="afp-feat-card">
             <h3>会社名は名刺の表記のまま</h3>
@@ -637,7 +647,7 @@ import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
               <li>✅ 詳細画面からの vCard の書き出し</li>
               <li>✅ 利用期限なし（レコード一覧画面に控えめな広告あり）</li>
             </ul>
-            <a href="/downloads/kw-ai-card-assist-v1.0.0.zip" download class="afp-plan-cta" id="btn-download">無料でダウンロード</a>
+            <a href="/downloads/kw-ai-card-assist-v1.1.0.zip" download class="afp-plan-cta" id="btn-download">無料でダウンロード</a>
           </div>
 
           <div class="afp-plan-card recommended">
@@ -782,10 +792,10 @@ import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
       if (dl && typeof gtag === 'function') {
         dl.addEventListener('click', function () {
           gtag('event', 'file_download', {
-            file_name: 'kw-ai-card-assist-v1.0.0.zip',
+            file_name: 'kw-ai-card-assist-v1.1.0.zip',
             file_extension: 'zip',
             link_text: '無料でダウンロード',
-            link_url: '/downloads/kw-ai-card-assist-v1.0.0.zip'
+            link_url: '/downloads/kw-ai-card-assist-v1.1.0.zip'
           });
         });
       }
