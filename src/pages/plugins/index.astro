@@ -1230,7 +1230,7 @@ const freeFaqJsonLd = {
 
     .pro-card {
       display: grid;
-      grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 50%) minmax(0, 1fr);
       align-items: stretch;
       border-radius: 14px;
       overflow: hidden;
@@ -1312,11 +1312,17 @@ const freeFaqJsonLd = {
       line-height: 1.4;
     }
 
+    /* Clamped so the text column stays close to the banner height; the full text is on the product page. */
     .pro-card-desc {
       margin: 0;
       font-size: 0.95rem;
       line-height: 1.8;
       color: rgba(255, 255, 255, 0.9);
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 4;
+      line-clamp: 4;
+      overflow: hidden;
     }
 
     .pro-card-plan {
@@ -1334,13 +1340,6 @@ const freeFaqJsonLd = {
       background: linear-gradient(135deg, #e8c766 0%, #b8862b 100%);
       color: #1a1405;
       font-weight: 800;
-    }
-
-    /* Equal row heights keep the banner margins identical across cards. */
-    @media (min-width: 761px) {
-      .pro-grid {
-        grid-auto-rows: 1fr;
-      }
     }
 
     @media (max-width: 760px) {
