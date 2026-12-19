@@ -1,12 +1,12 @@
 ---
-title: "kintone プラグイン「レイアウト Pro」v1.0.1 を公開しました"
+title: "Kintone プラグイン「レイアウト Pro」v1.0.1 を公開しました"
 description: "レコード画面の左右の枠・タブ・折りたたみ・目次を 1 つの設定画面で組み立てられる KIZUNA Pro プラグインです。入力ステップ、未入力の必須項目の一覧、区画を直接開くリンクにも対応します。"
 pubDate: 2026-11-30
 category: release
 ogImage: "/images/layout-pro-banner.png"
 ---
 
-kintone プラグイン「**レイアウト Pro for Kintone**」**v1.0.1** を公開しました。KIZUNA Pro プラグインです。
+Kintone プラグイン「**レイアウト Pro for Kintone**」**v1.0.1** を公開しました。KIZUNA Pro プラグインです。
 
 ## レコード画面の区切り方を、1 か所で組み立てる
 

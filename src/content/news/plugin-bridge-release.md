@@ -1,12 +1,12 @@
 ---
-title: "kintone プラグイン「KIZUNAブリッジ」v1.0.0 を公開しました"
+title: "Kintone プラグイン「KIZUNAブリッジ」v1.0.0 を公開しました"
 description: "保存やアクションをきっかけに、他のアプリのレコードを作る・変える・ステータスを進める処理を、ノーコードのルールで自動化する KIZUNA Pro プラグインです。予行演習・実行の記録・連携の流れで、書き込む前後を確かめられます。"
 pubDate: 2026-10-25T10:00:00+09:00
 category: release
 ogImage: "/images/bridge-banner.png"
 ---
 
-kintone プラグイン「**KIZUNAブリッジ for Kintone**」**v1.0.0** を公開しました。KIZUNA Pro プラグインです。
+Kintone プラグイン「**KIZUNAブリッジ for Kintone**」**v1.0.0** を公開しました。KIZUNA Pro プラグインです。
 
 ## アプリをまたぐ作業も、プラグインの連携も、自動化
 

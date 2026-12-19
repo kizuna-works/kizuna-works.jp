@@ -6,7 +6,7 @@ category: update
 ogImage: /images/sticky-board-banner.png
 ---
 
-kintone プラグイン **[付箋ボード](/plugins/sticky-board/)** を **v1.3.0** にアップデートしました。
+Kintone プラグイン **[付箋ボード](/plugins/sticky-board/)** を **v1.3.0** にアップデートしました。
 
 ## 付箋をチャットに知らせられるようになりました
 
@@ -20,6 +20,6 @@ kintone プラグイン **[付箋ボード](/plugins/sticky-board/)** を **v1.3
 
 ## アップデート方法
 
-[製品ページ](/plugins/sticky-board/)から v1.3.0 の zip をダウンロードし、kintone の［kintone システム管理］→［プラグイン］で上書きして読み込んでください。設定と既存の付箋はそのまま引き継がれます。
+[製品ページ](/plugins/sticky-board/)から v1.3.0 の zip をダウンロードし、Kintone の［Kintone システム管理］→［プラグイン］で上書きして読み込んでください。設定と既存の付箋はそのまま引き継がれます。
 
 [付箋ボード for Kintone のページを見る →](/plugins/sticky-board/)

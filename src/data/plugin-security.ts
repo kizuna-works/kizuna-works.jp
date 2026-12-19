@@ -4,8 +4,8 @@
 //
 // Most plugins share the same profile: the only outbound communication is the
 // license check (plugin ID + domain name, relayed via kintone.proxy), no record
-// data ever leaves kintone, no runtime CDN is loaded, and settings are stored in
-// kintone's encrypted config area. Plugins that talk to an extra endpoint or
+// data ever leaves Kintone, no runtime CDN is loaded, and settings are stored in
+// Kintone's encrypted config area. Plugins that talk to an extra endpoint or
 // bundle a third-party library declare it here as an override.
 
 import { plugins, premiumPlugins } from './plugins';
@@ -19,11 +19,11 @@ export interface ExtraComm {
   /**
    * Where the request actually goes.
    *
-   * 'external' — leaves the customer's kintone domain and reaches a third-party
+   * 'external' — leaves the customer's Kintone domain and reaches a third-party
    *   host (zipcloud, an admin-chosen site in an iframe, a chat webhook). Only
    *   these may be listed under the "外部通信" item, and their presence rewrites
    *   the "業務データを外部に送信しません" claim, which would otherwise be false.
-   * 'internal' — stays inside the customer's own kintone domain (the kintone
+   * 'internal' — stays inside the customer's own Kintone domain (the Kintone
    *   REST API, cybozu.com common administration API). This is NOT external
    *   communication, so listing it under "外部通信はライセンス認証のみ" both
    *   contradicted that heading and made the plugin look worse than it is.
@@ -56,12 +56,12 @@ export interface RuntimeLib {
 
 /**
  * Declared when a plugin's very purpose is to send record values to a service
- * outside kintone (e.g. kw-chat-notify posting to Slack / Teams / Google Chat).
+ * outside Kintone (e.g. kw-chat-notify posting to Slack / Teams / Google Chat).
  *
  * For such a plugin the two shared claims — "レコード等の業務データを外部に送信
  * しません" and "外部通信はライセンス認証のみ" — are simply untrue, so the box
  * must not print them. Setting this replaces both with an honest description of
- * what leaves kintone, where it goes, and what the user controls.
+ * what leaves Kintone, where it goes, and what the user controls.
  */
 export interface OutboundData {
   /** Headline shown in place of the "送信しません" claim. */
@@ -74,9 +74,9 @@ export interface OutboundData {
 
 /**
  * Declared when a plugin reaches an external service only to PULL data into
- * kintone (kw-form-connect reading a Google 回答スプレッドシート).
+ * Kintone (kw-form-connect reading a Google 回答スプレッドシート).
  *
- * The direction matters: no record value ever leaves kintone, so the shared
+ * The direction matters: no record value ever leaves Kintone, so the shared
  * "レコード等の業務データを外部に送信しません" claim stays true and must be
  * kept — printing the `extraComm` variant ("業務データを外部に送信するのは、
  * 下記の機能だけです") would understate the plugin. What is false for such a
@@ -92,7 +92,7 @@ export interface InboundData {
 
 export interface SecurityProfile {
   /**
-   * Set only for plugins that intentionally send business data out of kintone.
+   * Set only for plugins that intentionally send business data out of Kintone.
    * Replaces the default "外部に送信しません" / "外部通信はライセンス認証のみ"
    * claims, which would otherwise be false.
    */
@@ -139,21 +139,21 @@ export const securityProfiles: Record<string, SecurityProfile> = {
     outbound: {
       title: '設定した本文を、指定のチャットへ送信します',
       detail:
-        'このプラグインは「kintone の内容をチャットに届ける」ことが目的のため、業務データが kintone の外に出ます。送信先は、管理者ご自身が登録した Webhook URL（Slack / Microsoft Teams / Google Chat / LINE WORKS）と、Chatwork のルーム（API トークンで投稿）だけです。送られるのは、通知ルールの本文テンプレートに書いた内容（差し込んだフィールドの値・レコードURL・操作者名など）と、その送信結果です。当社のサーバーを経由せず、kintone から各サービスへ直接送信します（中継サーバーはありません）。テンプレートに書いていないフィールドは送信されません。',
+        'このプラグインは「Kintone の内容をチャットに届ける」ことが目的のため、業務データが Kintone の外に出ます。送信先は、管理者ご自身が登録した Webhook URL（Slack / Microsoft Teams / Google Chat / LINE WORKS）と、Chatwork のルーム（API トークンで投稿）だけです。送られるのは、通知ルールの本文テンプレートに書いた内容（差し込んだフィールドの値・レコードURL・操作者名など）と、その送信結果です。当社のサーバーを経由せず、Kintone から各サービスへ直接送信します（中継サーバーはありません）。テンプレートに書いていないフィールドは送信されません。',
       control:
-        '何を送るかは本文テンプレートで、いつ送るかはトリガーと条件（最大5件）で管理者が決められます。ルールを無効にすれば送信は止まります。送信の成否は同じスペース内の保管アプリに記録され、失敗時は kintone のベル通知でお知らせします。',
+        '何を送るかは本文テンプレートで、いつ送るかはトリガーと条件（最大5件）で管理者が決められます。ルールを無効にすれば送信は止まります。送信の成否は同じスペース内の保管アプリに記録され、失敗時は Kintone のベル通知でお知らせします。',
     },
     extraComm: [
       {
         label: 'チャットサービスへの通知送信（Slack / Microsoft Teams / Google Chat / LINE WORKS / Chatwork）',
         scope: 'external',
         detail:
-          '管理者が登録した Webhook URL へ、通知本文を JSON で POST します。Chatwork へは、管理者が登録したルーム宛てに API（api.chatwork.com）で投稿し、API トークンは外部連携の設定（アプリ管理者だけが扱える領域）に保存してレコード画面からは参照できない形で使います。通信は kintone のプロキシ（kintone.plugin.app.proxy）を経由し、当社サーバーは介在しません。送信先・送信内容・送信条件はすべて管理者の設定次第です。',
+          '管理者が登録した Webhook URL へ、通知本文を JSON で POST します。Chatwork へは、管理者が登録したルーム宛てに API（api.chatwork.com）で投稿し、API トークンは外部連携の設定（アプリ管理者だけが扱える領域）に保存してレコード画面からは参照できない形で使います。通信は Kintone のプロキシ（kintone.plugin.app.proxy）を経由し、当社サーバーは介在しません。送信先・送信内容・送信条件はすべて管理者の設定次第です。',
       },
       {
         label: '送信履歴の記録（自ドメイン内）',
         detail:
-          '送信結果を記録するため、同じスペース内に自動生成した保管アプリへ kintone REST API（/k/v1/record・/k/v1/records）でレコードを追加します。エラー通知のため /k/v1/app/notifications/perRecord も更新します。いずれも自ドメイン内で完結し、外部へは送信しません。記録モードを「記録しない」にすれば記録も行いません。',
+          '送信結果を記録するため、同じスペース内に自動生成した保管アプリへ Kintone REST API（/k/v1/record・/k/v1/records）でレコードを追加します。エラー通知のため /k/v1/app/notifications/perRecord も更新します。いずれも自ドメイン内で完結し、外部へは送信しません。記録モードを「記録しない」にすれば記録も行いません。',
       },
     ],
   },
@@ -222,13 +222,13 @@ export const securityProfiles: Record<string, SecurityProfile> = {
         label: '予定の読み書きとビューの作成',
         scope: 'internal',
         detail:
-          'ご利用中の kintone ドメイン内の REST API だけを使います（表示期間のレコード取得 GET /k/v1/records/cursor、設定で選んだ項目の把握 GET /k/v1/app/form/fields、プロセス管理の有効判定 GET /k/v1/app/status、ドラッグや登録での更新 PUT/POST /k/v1/record）。カスタマイズビューの作成・削除、繰り返し用フィールドの追加、ラベルの選択肢の追加・削除は、アプリ管理者が設定画面のボタンを押したときだけ実行します（動作テスト環境の API とアプリの更新はこの経路だけで使います）。カレンダーとタイムラインの描画、空き枠の計算、重複の判定、絞り込みはすべてブラウザの中で行います。日本の祝日はプラグインに同梱しているため、外部の祝日 API を呼びません。',
+          'ご利用中の Kintone ドメイン内の REST API だけを使います（表示期間のレコード取得 GET /k/v1/records/cursor、設定で選んだ項目の把握 GET /k/v1/app/form/fields、プロセス管理の有効判定 GET /k/v1/app/status、ドラッグや登録での更新 PUT/POST /k/v1/record）。カスタマイズビューの作成・削除、繰り返し用フィールドの追加、ラベルの選択肢の追加・削除は、アプリ管理者が設定画面のボタンを押したときだけ実行します（動作テスト環境の API とアプリの更新はこの経路だけで使います）。カレンダーとタイムラインの描画、空き枠の計算、重複の判定、絞り込みはすべてブラウザの中で行います。日本の祝日はプラグインに同梱しているため、外部の祝日 API を呼びません。',
       },
       {
         label: '削除の通知（設定でオンにしたときだけ・既定はオフ）',
         scope: 'external',
         detail:
-          '管理者が設定画面の［削除の通知］をオンにして登録した URL（https・10 件まで）へ、カレンダー上でレコードを削除したときに、kintone の Webhook（レコードの削除）と同じ形の JSON を POST します。送るのは、削除の通知の識別子・アプリ ID とアプリ名・削除したレコード番号・削除の日時・削除した人のログイン名と表示名だけで、レコードのフィールドの値は含みません。通信は kintone のプロキシ（kintone.proxy）を経由し、当社サーバーは介在しません。オフのとき、この通信は発生しません。',
+          '管理者が設定画面の［削除の通知］をオンにして登録した URL（https・10 件まで）へ、カレンダー上でレコードを削除したときに、Kintone の Webhook（レコードの削除）と同じ形の JSON を POST します。送るのは、削除の通知の識別子・アプリ ID とアプリ名・削除したレコード番号・削除の日時・削除した人のログイン名と表示名だけで、レコードのフィールドの値は含みません。通信は Kintone のプロキシ（kintone.proxy）を経由し、当社サーバーは介在しません。オフのとき、この通信は発生しません。',
       },
     ],
   },
@@ -244,7 +244,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
         label: '添付ファイルの取得と保存',
         scope: 'internal',
         detail:
-          'ご利用中の kintone ドメイン内の REST API だけを使います（添付ファイルの取得 GET /k/v1/file、編集後 PDF のアップロード POST /k/v1/file、レコードの更新 PUT /k/v1/record、対象フィールドの把握 GET /k/v1/app/form/fields、編集権限の判定 GET /k/v1/app/acl）。PDF の読み込み・編集・書き出しはすべてブラウザの中で行い、ファイルの中身を外部へ送ることはありません。変換サービスや OCR のような外部 API は使いません。パスワード付き PDF のパスワードは、どこにも保存せず編集画面を閉じた時点で破棄します。',
+          'ご利用中の Kintone ドメイン内の REST API だけを使います（添付ファイルの取得 GET /k/v1/file、編集後 PDF のアップロード POST /k/v1/file、レコードの更新 PUT /k/v1/record、対象フィールドの把握 GET /k/v1/app/form/fields、編集権限の判定 GET /k/v1/app/acl）。PDF の読み込み・編集・書き出しはすべてブラウザの中で行い、ファイルの中身を外部へ送ることはありません。変換サービスや OCR のような外部 API は使いません。パスワード付き PDF のパスワードは、どこにも保存せず編集画面を閉じた時点で破棄します。',
       },
     ],
   },
@@ -261,7 +261,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
         label: '参照先レコードの同期・参照先アプリの設定',
         scope: 'internal',
         detail:
-          'ご利用中の kintone ドメイン内の REST API だけを使います。マスターを保存したときは、参照先アプリのレコードを検索（GET /k/v1/records）し、ルックアップのキーを入れ直して kintone にコピーし直させます（PUT /k/v1/records）。設定画面では、参照先のスキャン（GET /k/v1/apps・/k/v1/app/form/fields）に加え、方式2と「自動更新しない項目」を使うときだけ、ボタンを押したときに参照先アプリのルックアップ設定の変更・参照先用スクリプトの登録・アプリの更新（/k/v1/preview/app/form/fields・/k/v1/preview/app/customize・/k/v1/preview/app/deploy・/k/v1/file）を行います。外部へ送ることはありません。',
+          'ご利用中の Kintone ドメイン内の REST API だけを使います。マスターを保存したときは、参照先アプリのレコードを検索（GET /k/v1/records）し、ルックアップのキーを入れ直して Kintone にコピーし直させます（PUT /k/v1/records）。設定画面では、参照先のスキャン（GET /k/v1/apps・/k/v1/app/form/fields）に加え、方式2と「自動更新しない項目」を使うときだけ、ボタンを押したときに参照先アプリのルックアップ設定の変更・参照先用スクリプトの登録・アプリの更新（/k/v1/preview/app/form/fields・/k/v1/preview/app/customize・/k/v1/preview/app/deploy・/k/v1/file）を行います。外部へ送ることはありません。',
       },
     ],
   },
@@ -280,7 +280,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
         label: 'まとめて更新・添付書込',
         scope: 'internal',
         detail:
-          'ご利用中の kintone ドメイン内の REST API だけを使います（読み取ったコードに当たるレコードの検索 GET /k/v1/records、項目の書き換え PUT /k/v1/records、ステータスを進める PUT /k/v1/records/status、生成したコード画像の添付 POST /k/v1/file）。まとめて更新は確認画面で「更新する」を押したときだけ書き換えます。カメラの映像も読み取った値もブラウザの中だけで処理し、外部へ送ることはありません。電波が途切れても読み取りを失わないよう、読み取った値を端末のブラウザに一時的に控えます（レコードの保存・まとめて更新が済むと消去し、残っていれば次に開いたときに反映するか破棄するかを確認します）。読み取り用の部品も端末に保存し、使うたびに改ざんされていないかを確かめます。',
+          'ご利用中の Kintone ドメイン内の REST API だけを使います（読み取ったコードに当たるレコードの検索 GET /k/v1/records、項目の書き換え PUT /k/v1/records、ステータスを進める PUT /k/v1/records/status、生成したコード画像の添付 POST /k/v1/file）。まとめて更新は確認画面で「更新する」を押したときだけ書き換えます。カメラの映像も読み取った値もブラウザの中だけで処理し、外部へ送ることはありません。電波が途切れても読み取りを失わないよう、読み取った値を端末のブラウザに一時的に控えます（レコードの保存・まとめて更新が済むと消去し、残っていれば次に開いたときに反映するか破棄するかを確認します）。読み取り用の部品も端末に保存し、使うたびに改ざんされていないかを確かめます。',
       },
     ],
   },
@@ -289,7 +289,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       {
         label: 'ユーザー／組織／グループ候補の取得',
         detail:
-          'ユーザー選択・組織選択・グループ選択フィールドを一括更新するときや、実行権限（グループ所属）を判定するときに、ご利用中の kintone ドメイン内の cybozu.com 共通管理API（/v1/users・/v1/organizations・/v1/groups 等）を呼び出して候補を取得します。呼び出しはすべて自ドメイン内で完結し、外部の第三者へは送信しません。レコードの取得・更新・履歴からの復元もすべて自ドメインの kintone REST API で行い、変更前後のスナップショットは同一スペース内に自動生成する保管アプリ（kintoneアプリ）に保存します。',
+          'ユーザー選択・組織選択・グループ選択フィールドを一括更新するときや、実行権限（グループ所属）を判定するときに、ご利用中の Kintone ドメイン内の cybozu.com 共通管理API（/v1/users・/v1/organizations・/v1/groups 等）を呼び出して候補を取得します。呼び出しはすべて自ドメイン内で完結し、外部の第三者へは送信しません。レコードの取得・更新・履歴からの復元もすべて自ドメインの Kintone REST API で行い、変更前後のスナップショットは同一スペース内に自動生成する保管アプリ（Kintoneアプリ）に保存します。',
       },
     ],
   },
@@ -298,7 +298,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       {
         label: 'ユーザー／グループ候補の取得・実行権限の判定',
         detail:
-          'モードB（一覧からの一括作成）で「実行できるユーザー」を「指定ユーザー・グループ」に設定した場合に、候補の取得や所属判定のため、ご利用中の kintone ドメイン内の cybozu.com 共通管理API（/v1/users・/v1/groups・/v1/group/users 等）を呼び出します。呼び出しはすべて自ドメイン内で完結し、外部の第三者へは送信しません。貼り付けたデータの解析はブラウザ内で行い、サブテーブルへの反映（JS API）とレコードの作成（kintone REST API /k/v1/records）はすべて自ドメイン内で完結します。CSV読み込み機能は使用しません。',
+          'モードB（一覧からの一括作成）で「実行できるユーザー」を「指定ユーザー・グループ」に設定した場合に、候補の取得や所属判定のため、ご利用中の Kintone ドメイン内の cybozu.com 共通管理API（/v1/users・/v1/groups・/v1/group/users 等）を呼び出します。呼び出しはすべて自ドメイン内で完結し、外部の第三者へは送信しません。貼り付けたデータの解析はブラウザ内で行い、サブテーブルへの反映（JS API）とレコードの作成（Kintone REST API /k/v1/records）はすべて自ドメイン内で完結します。CSV読み込み機能は使用しません。',
       },
     ],
   },
@@ -307,7 +307,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       {
         label: '既存レコードの照合取得（自ドメイン内）',
         detail:
-          '入力中の照合のため、対象アプリの既存レコードを自ドメインの kintone REST API（/k/v1/records、設定画面のフィールド一覧は /k/v1/app/form/fields）で取得します。取得するのは照合に使うフィールドのみ（対象フィールド・参照フィールド）で、すべて自ドメイン内で完結し、外部の第三者へは送信しません。取得した値は類似度の計算に使うだけです。kintone の API リクエスト数を節約するため、v1.0.2 から取得した値をお使いのブラウザ（IndexedDB）に最大 12 時間控え、2 回目以降は更新された分だけを取ります。控えはログインしている人ごとで、別の人が同じブラウザでログインすると使われずに消えます（500 件以下のアプリでは控えません）。外部保存・外部送信は行いません。レコードの作成・更新・削除は一切行いません（候補の提示のみ）。表記ゆれの正規化は照合の内部比較にのみ使用し、入力値・保存値は変更しません。',
+          '入力中の照合のため、対象アプリの既存レコードを自ドメインの Kintone REST API（/k/v1/records、設定画面のフィールド一覧は /k/v1/app/form/fields）で取得します。取得するのは照合に使うフィールドのみ（対象フィールド・参照フィールド）で、すべて自ドメイン内で完結し、外部の第三者へは送信しません。取得した値は類似度の計算に使うだけです。Kintone の API リクエスト数を節約するため、v1.0.2 から取得した値をお使いのブラウザ（IndexedDB）に最大 12 時間控え、2 回目以降は更新された分だけを取ります。控えはログインしている人ごとで、別の人が同じブラウザでログインすると使われずに消えます（500 件以下のアプリでは控えません）。外部保存・外部送信は行いません。レコードの作成・更新・削除は一切行いません（候補の提示のみ）。表記ゆれの正規化は照合の内部比較にのみ使用し、入力値・保存値は変更しません。',
       },
     ],
   },
@@ -316,7 +316,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       {
         label: '関連レコードの集計取得・集計結果の書き込み（自ドメイン内）',
         detail:
-          '集計のため、参照先アプリのレコードを自ドメインの kintone REST API（カーソルAPI：/k/v1/records/cursor、フィールド一覧は /k/v1/app/form/fields）で取得します。設定画面では条件に使うステータス名を知るため参照先のプロセス管理の設定（/k/v1/app/status）を、モバイルでは同じ名前の関連レコード一覧を見分けるため自アプリのレイアウト（/k/v1/app/form/layout）を読むことがあります（いずれもレコードの値は含みません）。取得は閲覧しているユーザー自身のセッション権限で行い（APIトークンの発行・保管はありません）、すべて自ドメイン内で完結し、外部の第三者へは送信しません。取得したデータはブラウザのメモリ上で集計・表示するだけで、外部保存・外部送信は行いません。「集計結果の書き込み保存」を有効にした場合のみ、集計した数値を自アプリの数値フィールドへ /k/v1/record（PUT・自ドメイン）で書き込みます（書き込むのは集計値のみ）。v2.0.0 の「関連サブテーブル一覧」では、設定画面で参照先アプリを選ぶためにアプリの一覧（/k/v1/apps）を取得します（アプリ名・アプリIDなどで、レコードの値は含みません）。表は詳細・新規・編集・印刷の各画面に出し、別アプリのレコードを同じ方法で取得してブラウザ内で行に展開・集計します。「行のコピー」を一覧画面の一括保存で使う場合のみ、自アプリのレコードへ /k/v1/records（PUT・自ドメイン）で書き込みます。この版で外部への通信は増えていません。第三者CDN・外部サーバーは利用しません。',
+          '集計のため、参照先アプリのレコードを自ドメインの Kintone REST API（カーソルAPI：/k/v1/records/cursor、フィールド一覧は /k/v1/app/form/fields）で取得します。設定画面では条件に使うステータス名を知るため参照先のプロセス管理の設定（/k/v1/app/status）を、モバイルでは同じ名前の関連レコード一覧を見分けるため自アプリのレイアウト（/k/v1/app/form/layout）を読むことがあります（いずれもレコードの値は含みません）。取得は閲覧しているユーザー自身のセッション権限で行い（APIトークンの発行・保管はありません）、すべて自ドメイン内で完結し、外部の第三者へは送信しません。取得したデータはブラウザのメモリ上で集計・表示するだけで、外部保存・外部送信は行いません。「集計結果の書き込み保存」を有効にした場合のみ、集計した数値を自アプリの数値フィールドへ /k/v1/record（PUT・自ドメイン）で書き込みます（書き込むのは集計値のみ）。v2.0.0 の「関連サブテーブル一覧」では、設定画面で参照先アプリを選ぶためにアプリの一覧（/k/v1/apps）を取得します（アプリ名・アプリIDなどで、レコードの値は含みません）。表は詳細・新規・編集・印刷の各画面に出し、別アプリのレコードを同じ方法で取得してブラウザ内で行に展開・集計します。「行のコピー」を一覧画面の一括保存で使う場合のみ、自アプリのレコードへ /k/v1/records（PUT・自ドメイン）で書き込みます。この版で外部への通信は増えていません。第三者CDN・外部サーバーは利用しません。',
       },
     ],
   },
@@ -325,7 +325,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       {
         label: '実行権限の判定・次の作業者候補の取得（自ドメイン内）',
         detail:
-          '実行権限（ユーザー／組織／グループ所属）の判定や、次の作業者候補（グループ・組織のメンバー）の解決のため、ご利用中の kintone ドメイン内の cybozu.com 共通管理API（/v1/users・/v1/group/users・/v1/organization/users・/v1/user/groups・/v1/user/organizations）を呼び出します。呼び出しはすべて自ドメイン内で完結し、外部の第三者へは送信しません。プロセス管理設定の取得（/k/v1/app/status.json）、レコードの取得・ステータス変更（/k/v1/records・/k/v1/records/status.json）もすべて自ドメインの kintone REST API で行います。滞留日数の可視化を使う場合のみ、設定画面のボタン操作で対象アプリに非表示の日時フィールドを1つ追加します（そのステータスになった時刻だけを記録・外部送信なし）。',
+          '実行権限（ユーザー／組織／グループ所属）の判定や、次の作業者候補（グループ・組織のメンバー）の解決のため、ご利用中の Kintone ドメイン内の cybozu.com 共通管理API（/v1/users・/v1/group/users・/v1/organization/users・/v1/user/groups・/v1/user/organizations）を呼び出します。呼び出しはすべて自ドメイン内で完結し、外部の第三者へは送信しません。プロセス管理設定の取得（/k/v1/app/status.json）、レコードの取得・ステータス変更（/k/v1/records・/k/v1/records/status.json）もすべて自ドメインの Kintone REST API で行います。滞留日数の可視化を使う場合のみ、設定画面のボタン操作で対象アプリに非表示の日時フィールドを1つ追加します（そのステータスになった時刻だけを記録・外部送信なし）。',
       },
     ],
   },
@@ -335,7 +335,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       {
         label: '次の作業者候補の取得・添付サムネイルの取得（自ドメイン内）',
         detail:
-          'ドラッグ&ドロップでプロセス管理ステータスを変更する際、次の作業者候補（グループ・組織のメンバー）の解決のため、ご利用中の kintone ドメイン内の cybozu.com 共通管理API（/v1/user/groups・/v1/user/organizations・/v1/group/users・/v1/organization/users）を呼び出します。詳細カードのサムネイル表示のため、添付ファイル（/k/v1/file.json）を取得します。レコードの取得・値の変更（/k/v1/records・/k/v1/record・/k/v1/record/status）、プロセス管理設定の取得（/k/v1/app/status.json）もすべて自ドメインの kintone REST API で行います。呼び出しはすべて自ドメイン内で完結し、外部の第三者へは送信しません。対象アプリのフォーム定義（フィールド）は変更しません。',
+          'ドラッグ&ドロップでプロセス管理ステータスを変更する際、次の作業者候補（グループ・組織のメンバー）の解決のため、ご利用中の Kintone ドメイン内の cybozu.com 共通管理API（/v1/user/groups・/v1/user/organizations・/v1/group/users・/v1/organization/users）を呼び出します。詳細カードのサムネイル表示のため、添付ファイル（/k/v1/file.json）を取得します。レコードの取得・値の変更（/k/v1/records・/k/v1/record・/k/v1/record/status）、プロセス管理設定の取得（/k/v1/app/status.json）もすべて自ドメインの Kintone REST API で行います。呼び出しはすべて自ドメイン内で完結し、外部の第三者へは送信しません。対象アプリのフォーム定義（フィールド）は変更しません。',
       },
     ],
   },
@@ -344,7 +344,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       {
         label: '見出しバッジ算出のためのフォーム情報取得（自ドメイン内・読み取りのみ）',
         detail:
-          '見出しの「未入力の必須項目数」「入力状況」バッジを算出するために、ご利用中の kintone ドメイン内のフォーム情報API（/k/v1/app/form/fields・/k/v1/app/form/layout）を読み取ります。呼び出しはすべて自ドメイン内で完結し、外部の第三者へは送信しません。各セクションの入力状況の判定に使うレコード値は画面上の値（kintone.app.record.get）から取得し、送信は行いません。対象アプリのフォーム定義・レコードデータを変更することはありません。',
+          '見出しの「未入力の必須項目数」「入力状況」バッジを算出するために、ご利用中の Kintone ドメイン内のフォーム情報API（/k/v1/app/form/fields・/k/v1/app/form/layout）を読み取ります。呼び出しはすべて自ドメイン内で完結し、外部の第三者へは送信しません。各セクションの入力状況の判定に使うレコード値は画面上の値（kintone.app.record.get）から取得し、送信は行いません。対象アプリのフォーム定義・レコードデータを変更することはありません。',
       },
     ],
   },
@@ -353,7 +353,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       {
         label: 'アプリ全体のレコードの読み取り（APIトークン・任意設定・自ドメイン内）',
         detail:
-          '既定では追加の通信はありません。設定画面で「番号を決めるときに読むレコード」を「アプリのすべてのレコード（APIトークンを使う）」にしたときだけ、番号の最大値を調べるために、ご利用中の kintone ドメイン内の REST API（/k/v1/records の GET）を、管理者が登録したレコード閲覧だけの APIトークンで呼び出します。読み込みは kintone のサーバー経由（kintone.plugin.app.proxy）で行い、保存する人の閲覧権限を通りません。APIトークンはプラグインの秘匿領域（setProxyConfig）にだけ保存し、利用者の画面側の JavaScript、プラグインの設定、画面上には出ません。開発者ツールを使える利用者は、このトークンを通して見られないレコードを読み出せる可能性があるため、機密性の高いアプリでは影響を確かめてから使ってください。いずれもご利用中の kintone ドメイン内で完結し、外部の第三者へは送信しません。',
+          '既定では追加の通信はありません。設定画面で「番号を決めるときに読むレコード」を「アプリのすべてのレコード（APIトークンを使う）」にしたときだけ、番号の最大値を調べるために、ご利用中の Kintone ドメイン内の REST API（/k/v1/records の GET）を、管理者が登録したレコード閲覧だけの APIトークンで呼び出します。読み込みは Kintone のサーバー経由（kintone.plugin.app.proxy）で行い、保存する人の閲覧権限を通りません。APIトークンはプラグインの秘匿領域（setProxyConfig）にだけ保存し、利用者の画面側の JavaScript、プラグインの設定、画面上には出ません。開発者ツールを使える利用者は、このトークンを通して見られないレコードを読み出せる可能性があるため、機密性の高いアプリでは影響を確かめてから使ってください。いずれもご利用中の Kintone ドメイン内で完結し、外部の第三者へは送信しません。',
       },
     ],
   },
@@ -362,13 +362,13 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       {
         label: '一括再計算・管理用フィールドの追加（自ドメイン内）',
         detail:
-          '一覧・詳細のその場再計算と保存時の書き込みは、kintone が画面に渡すデータだけで行い、追加の通信は発生しません。「一括再計算」ボタンを押したときだけ、対象レコードの取得・書き込みを自ドメインの kintone REST API（/k/v1/records の GET／PUT）で行います。カウント停止条件や最終更新日時を使う場合は、設定画面のボタン操作で対象アプリに非表示の日時フィールドを追加します（/k/v1/preview/app/form/fields・/k/v1/preview/app/deploy）。いずれもご利用中の kintone ドメイン内で完結し、外部の第三者へは送信しません。第三者CDN・外部サーバーは利用しません。',
+          '一覧・詳細のその場再計算と保存時の書き込みは、Kintone が画面に渡すデータだけで行い、追加の通信は発生しません。「一括再計算」ボタンを押したときだけ、対象レコードの取得・書き込みを自ドメインの Kintone REST API（/k/v1/records の GET／PUT）で行います。カウント停止条件や最終更新日時を使う場合は、設定画面のボタン操作で対象アプリに非表示の日時フィールドを追加します（/k/v1/preview/app/form/fields・/k/v1/preview/app/deploy）。いずれもご利用中の Kintone ドメイン内で完結し、外部の第三者へは送信しません。第三者CDN・外部サーバーは利用しません。',
       },
     ],
   },
   // The URL-preview tab renders a site the administrator chose, so the viewer's
   // browser talks to that third party directly. That is worth stating plainly
-  // even though the plugin itself sends nothing outside kintone.
+  // even though the plugin itself sends nothing outside Kintone.
   'kw-sidebar-enhancer': {
     extraComm: [
       {
@@ -380,7 +380,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       {
         label: 'レコード追加・チェック状態の保存・ステータス一覧の取得（自ドメイン内）',
         detail:
-          '「追加」タブの追加先スキーマ取得と登録は、自ドメインの kintone REST API（/k/v1/preview/app/form/fields・/k/v1/app/form/layout・/k/v1/record の POST・/k/v1/file の GET／POST）で行います。表示できるアプリの判定に /k/v1/apps、書き込み可否の判定に /k/v1/app/acl・/k/v1/field/acl を参照します（アプリ管理権限がない場合は取得できないため、その際は kintone 自身の判定に委ねます）。「確認」タブのチェック状態は、同一スペース内に自動生成する「チェックリスト管理」保管アプリへ /k/v1/records の GET／POST／PUT で保存し、保管アプリの生成・不足項目の追加・アクセス権設定は preview/app 系 API で行います。「進捗」タブが使うプロセス管理のステータス一覧は kintone.app.getStatus()（レコード画面）と /k/v1/preview/app/status（設定画面）から取得し、ステータスの変更履歴はレコード内の専用フィールドに保存します（外部には出しません）。設定画面のユーザー・組織・グループ候補の取得は、ご利用中の kintone ドメイン内の cybozu.com 共通管理API（/v1/users・/v1/organizations・/v1/groups）を呼び出します。レコード画面では、実行権限や対象ユーザーに組織・グループを指定している場合にかぎり、ログインユーザー自身の所属（/v1/user/organizations・/v1/user/groups）を確認します（ユーザー指定のみ・未指定の場合は呼び出しません）。いずれもご利用中の kintone ドメイン内で完結し、外部の第三者へは送信しません。第三者CDN・外部サーバーは利用しません。',
+          '「追加」タブの追加先スキーマ取得と登録は、自ドメインの Kintone REST API（/k/v1/preview/app/form/fields・/k/v1/app/form/layout・/k/v1/record の POST・/k/v1/file の GET／POST）で行います。表示できるアプリの判定に /k/v1/apps、書き込み可否の判定に /k/v1/app/acl・/k/v1/field/acl を参照します（アプリ管理権限がない場合は取得できないため、その際は Kintone 自身の判定に委ねます）。「確認」タブのチェック状態は、同一スペース内に自動生成する「チェックリスト管理」保管アプリへ /k/v1/records の GET／POST／PUT で保存し、保管アプリの生成・不足項目の追加・アクセス権設定は preview/app 系 API で行います。「進捗」タブが使うプロセス管理のステータス一覧は kintone.app.getStatus()（レコード画面）と /k/v1/preview/app/status（設定画面）から取得し、ステータスの変更履歴はレコード内の専用フィールドに保存します（外部には出しません）。設定画面のユーザー・組織・グループ候補の取得は、ご利用中の Kintone ドメイン内の cybozu.com 共通管理API（/v1/users・/v1/organizations・/v1/groups）を呼び出します。レコード画面では、実行権限や対象ユーザーに組織・グループを指定している場合にかぎり、ログインユーザー自身の所属（/v1/user/organizations・/v1/user/groups）を確認します（ユーザー指定のみ・未指定の場合は呼び出しません）。いずれもご利用中の Kintone ドメイン内で完結し、外部の第三者へは送信しません。第三者CDN・外部サーバーは利用しません。',
       },
     ],
   },
@@ -389,7 +389,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       {
         label: '所属情報・一覧定義の取得（自ドメイン内）',
         detail:
-          'レコード一覧・グラフの表示制御は、ブラウザ内の判定だけで行います。ご利用中の kintone ドメイン内の API を呼び出すのは次の場合だけです。①対象者に組織・グループを指定している場合、ログインユーザー自身の所属を確認します（cybozu.com 共通管理API の /v1/user/organizations・/v1/user/groups）。ログインしてから最初の 1 回だけで、以降はブラウザ内（sessionStorage）に保持した情報で判定します。対象者をユーザー指定だけにしている場合は呼び出しません。②「アプリ管理者は制御対象外にする」を ON にした場合のみ、管理者かどうかの判定に /k/v1/app/acl を 1 回参照します（結果もセッション内に保持します）。③設定画面で一覧・グラフの定義（/k/v1/app/views・/k/v1/app/reports）と、対象者候補のユーザー・組織・グループ（/v1/users・/v1/organizations・/v1/groups）を取得します。レコードの値は一切読み取らず、アプリのフォーム定義（フィールドの追加・変更・削除）も行いません。表示制御は kintone 公式の JS API（showViewSelectorItems／showReportSelectorItems）で行い、一覧切替の DOM は操作しません。いずれもご利用中の kintone ドメイン内で完結し、外部の第三者へは送信しません。第三者CDN・外部サーバーは利用しません。',
+          'レコード一覧・グラフの表示制御は、ブラウザ内の判定だけで行います。ご利用中の Kintone ドメイン内の API を呼び出すのは次の場合だけです。①対象者に組織・グループを指定している場合、ログインユーザー自身の所属を確認します（cybozu.com 共通管理API の /v1/user/organizations・/v1/user/groups）。ログインしてから最初の 1 回だけで、以降はブラウザ内（sessionStorage）に保持した情報で判定します。対象者をユーザー指定だけにしている場合は呼び出しません。②「アプリ管理者は制御対象外にする」を ON にした場合のみ、管理者かどうかの判定に /k/v1/app/acl を 1 回参照します（結果もセッション内に保持します）。③設定画面で一覧・グラフの定義（/k/v1/app/views・/k/v1/app/reports）と、対象者候補のユーザー・組織・グループ（/v1/users・/v1/organizations・/v1/groups）を取得します。レコードの値は一切読み取らず、アプリのフォーム定義（フィールドの追加・変更・削除）も行いません。表示制御は Kintone 公式の JS API（showViewSelectorItems／showReportSelectorItems）で行い、一覧切替の DOM は操作しません。いずれもご利用中の Kintone ドメイン内で完結し、外部の第三者へは送信しません。第三者CDN・外部サーバーは利用しません。',
       },
     ],
   },
@@ -398,7 +398,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       {
         label: 'テーブル内の欄の特定・休日マスタの取得（自ドメイン内）',
         detail:
-          '候補の計算・カレンダーの表示・略記の変換は、ブラウザ内の処理だけで行い、日付を入れるときは kintone の画面内の仕組み（record.get / record.set）を使います。祝日のデータはプラグインに同梱しているため、取得のための通信はありません。自ドメインの kintone REST API を使うのは次の場合だけです。①レコード画面でテーブル内の日付欄の位置を特定するとき（/k/v1/app/form/fields・/k/v1/app/form/layout の GET）。テーブル内に対象の欄を設定したときのみで、画面ごとに1回です。②設定画面の休日タブで「カレンダービューの非稼働日マスタ」を使う設定にしたとき、レコード画面を開いた最初の1回だけ、今日の前後13か月分の休日を取得します（/k/v1/records の GET・日付と「毎年」の列だけ）。③設定画面で、フィールドの一覧・並び順と、マスタアプリの日付フィールドを取得します（/k/v1/preview/app/form/fields・/k/v1/preview/app/form/layout・/k/v1/app/form/fields の GET）。いずれもご利用中の kintone ドメイン内で完結し、外部の第三者へは送信しません。アプリのフォーム定義（フィールドの追加・変更・削除）は一切行いません。第三者CDN・外部サーバーは利用しません。',
+          '候補の計算・カレンダーの表示・略記の変換は、ブラウザ内の処理だけで行い、日付を入れるときは Kintone の画面内の仕組み（record.get / record.set）を使います。祝日のデータはプラグインに同梱しているため、取得のための通信はありません。自ドメインの Kintone REST API を使うのは次の場合だけです。①レコード画面でテーブル内の日付欄の位置を特定するとき（/k/v1/app/form/fields・/k/v1/app/form/layout の GET）。テーブル内に対象の欄を設定したときのみで、画面ごとに1回です。②設定画面の休日タブで「カレンダービューの非稼働日マスタ」を使う設定にしたとき、レコード画面を開いた最初の1回だけ、今日の前後13か月分の休日を取得します（/k/v1/records の GET・日付と「毎年」の列だけ）。③設定画面で、フィールドの一覧・並び順と、マスタアプリの日付フィールドを取得します（/k/v1/preview/app/form/fields・/k/v1/preview/app/form/layout・/k/v1/app/form/fields の GET）。いずれもご利用中の Kintone ドメイン内で完結し、外部の第三者へは送信しません。アプリのフォーム定義（フィールドの追加・変更・削除）は一切行いません。第三者CDN・外部サーバーは利用しません。',
       },
     ],
   },
@@ -407,7 +407,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       {
         label: '登録の保存と読み込み・保管アプリの作成（自ドメイン内）',
         detail:
-          '登録したキーと値は、外部のサーバーには送りません。利用者の kintone の中にある「保管アプリ」に保存し、読み込みもそこから行います。自ドメインの kintone REST API を使うのは次の場合だけです。①レコード画面を開いたとき、保管アプリの登録を読み込む（/k/v1/records の GET。画面ごとに1回）。②登録・編集・削除の操作をしたとき、保管アプリのレコードを保存する（/k/v1/record の POST・PUT、/k/v1/records の DELETE）。③テーブル内のフィールドを扱うとき、フィールドの位置を特定する（/k/v1/app/form/fields・/k/v1/app/form/layout の GET）。④設定画面で、保管アプリの検出とフィールドの一覧を取得する。⑤設定画面で管理者が［保管アプリを作成］を押したときだけ、保管アプリを作る（/k/v1/preview/app 系）。個人の登録はレコードのアクセス権で本人だけが見られ、共通の登録は設定で指定した管理者が作ったものだけを有効にします。いずれもゲストスペースに対応しています。',
+          '登録したキーと値は、外部のサーバーには送りません。利用者の Kintone の中にある「保管アプリ」に保存し、読み込みもそこから行います。自ドメインの Kintone REST API を使うのは次の場合だけです。①レコード画面を開いたとき、保管アプリの登録を読み込む（/k/v1/records の GET。画面ごとに1回）。②登録・編集・削除の操作をしたとき、保管アプリのレコードを保存する（/k/v1/record の POST・PUT、/k/v1/records の DELETE）。③テーブル内のフィールドを扱うとき、フィールドの位置を特定する（/k/v1/app/form/fields・/k/v1/app/form/layout の GET）。④設定画面で、保管アプリの検出とフィールドの一覧を取得する。⑤設定画面で管理者が［保管アプリを作成］を押したときだけ、保管アプリを作る（/k/v1/preview/app 系）。個人の登録はレコードのアクセス権で本人だけが見られ、共通の登録は設定で指定した管理者が作ったものだけを有効にします。いずれもゲストスペースに対応しています。',
       },
     ],
   },
@@ -416,7 +416,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       {
         label: 'フィールド情報の取得（自ドメイン内）',
         detail:
-          '設定画面では対象にできるフィールドの一覧を、レコード画面では選択肢の並びと必須かどうかを、自ドメインの kintone REST API（/k/v1/app/form/fields・/k/v1/app/form/layout）から読み取ります。読み取りだけで、レコードの値は書き込みません。絞り込みの検索はブラウザ内で行い、選んだ値は kintone の画面内の仕組み（record.get / record.set）で入れます。最近使った選択肢は、お使いのブラウザの中だけに保存し、外部には送りません。',
+          '設定画面では対象にできるフィールドの一覧を、レコード画面では選択肢の並びと必須かどうかを、自ドメインの Kintone REST API（/k/v1/app/form/fields・/k/v1/app/form/layout）から読み取ります。読み取りだけで、レコードの値は書き込みません。絞り込みの検索はブラウザ内で行い、選んだ値は Kintone の画面内の仕組み（record.get / record.set）で入れます。最近使った選択肢は、お使いのブラウザの中だけに保存し、外部には送りません。',
       },
     ],
   },
@@ -425,7 +425,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       {
         label: '重複チェックの照会・一括反映（自ドメイン内）',
         detail:
-          'レコード画面の表示中と入力中は通信しません。結合に必要なフィールド情報（数値の単位・選択肢の並び順・テーブル内の項目の種類）は設定を保存したときに取り込んでおくため、レコードを開くたびに問い合わせる必要がないからです。自ドメインの kintone REST API を使うのは次の場合だけです。①「結合結果の重複チェック」を有効にしたルールで保存したとき、同じ値のレコードがあるかを照会します（/k/v1/records の GET・取得するのはレコードIDのみ・最大5件）。②設定画面でフィールド一覧を取得するとき（/k/v1/preview/app/form/fields）と、ライブプレビューを「実データ」にしたとき最新レコードを1件取得するとき（/k/v1/records の GET）。③設定画面で「一括反映」を実行したとき、対象レコードの取得と書き込みを行います（/k/v1/records/cursor・/k/v1/records の PUT）。いずれもご利用中の kintone ドメイン内で完結し、外部の第三者へは送信しません。アプリのフォーム定義（フィールドの追加・変更・削除）は一切行いません。第三者CDN・外部サーバーは利用しません。',
+          'レコード画面の表示中と入力中は通信しません。結合に必要なフィールド情報（数値の単位・選択肢の並び順・テーブル内の項目の種類）は設定を保存したときに取り込んでおくため、レコードを開くたびに問い合わせる必要がないからです。自ドメインの Kintone REST API を使うのは次の場合だけです。①「結合結果の重複チェック」を有効にしたルールで保存したとき、同じ値のレコードがあるかを照会します（/k/v1/records の GET・取得するのはレコードIDのみ・最大5件）。②設定画面でフィールド一覧を取得するとき（/k/v1/preview/app/form/fields）と、ライブプレビューを「実データ」にしたとき最新レコードを1件取得するとき（/k/v1/records の GET）。③設定画面で「一括反映」を実行したとき、対象レコードの取得と書き込みを行います（/k/v1/records/cursor・/k/v1/records の PUT）。いずれもご利用中の Kintone ドメイン内で完結し、外部の第三者へは送信しません。アプリのフォーム定義（フィールドの追加・変更・削除）は一切行いません。第三者CDN・外部サーバーは利用しません。',
       },
     ],
   },
@@ -434,7 +434,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       {
         label: '設定画面のフィールド取得・一括反映・出力先の編集権限の確認（自ドメイン内）',
         detail:
-          '行の並べ替え・複製・一括操作・集計は kintone の画面内の仕組み（record.get / record.set）だけで行い、入力中や行の操作中は通信しません。テーブルの列構成や書き込み先の桁数・単位などの情報は、設定を保存したときに取り込んでおくためです。自ドメインの kintone REST API を使うのは次の場合だけです。⓪レコードの作成・編集画面を開いたとき、集計値の書き込み先を利用者が編集できるかを確かめる（/k/v1/records/acl/evaluate の GET。作成画面では判定に使う既存レコードの ID を1件だけ取得する /k/v1/records の GET）。読むのは権限の判定結果とレコード ID だけで、編集できない場合に「集計値は保存されません」と案内するためです（v1.2.0〜）。①設定画面でテーブル・フィールドの一覧と並び順を取得するとき（/k/v1/preview/app/form/fields・/preview/app/form/layout）。②設定画面で「一括反映」を実行したとき、対象レコードの取得と集計値の書き込みを行うとき（/k/v1/records/cursor・/k/v1/records の PUT）。③一括反映の実行権限を判定するときと、実行できるユーザーを指定するときに、ご利用中の kintone ドメイン内の共通管理API（/v1/users・/v1/organizations・/v1/groups・/v1/group/users・/v1/organization/users）。いずれもご利用中の kintone ドメイン内で完結し、外部の第三者へは送信しません。アプリのフォーム定義（フィールドの追加・変更・削除）は一切行わず、チェック用の列を自動生成することもしません。レコードに書き込むのは、利用者の操作による「テーブルの行の並び順・行の追加（複製）・行の削除」と、設定で指定した数値フィールドへの集計値だけです。第三者CDN・外部サーバーは利用しません。',
+          '行の並べ替え・複製・一括操作・集計は Kintone の画面内の仕組み（record.get / record.set）だけで行い、入力中や行の操作中は通信しません。テーブルの列構成や書き込み先の桁数・単位などの情報は、設定を保存したときに取り込んでおくためです。自ドメインの Kintone REST API を使うのは次の場合だけです。⓪レコードの作成・編集画面を開いたとき、集計値の書き込み先を利用者が編集できるかを確かめる（/k/v1/records/acl/evaluate の GET。作成画面では判定に使う既存レコードの ID を1件だけ取得する /k/v1/records の GET）。読むのは権限の判定結果とレコード ID だけで、編集できない場合に「集計値は保存されません」と案内するためです（v1.2.0〜）。①設定画面でテーブル・フィールドの一覧と並び順を取得するとき（/k/v1/preview/app/form/fields・/preview/app/form/layout）。②設定画面で「一括反映」を実行したとき、対象レコードの取得と集計値の書き込みを行うとき（/k/v1/records/cursor・/k/v1/records の PUT）。③一括反映の実行権限を判定するときと、実行できるユーザーを指定するときに、ご利用中の Kintone ドメイン内の共通管理API（/v1/users・/v1/organizations・/v1/groups・/v1/group/users・/v1/organization/users）。いずれもご利用中の Kintone ドメイン内で完結し、外部の第三者へは送信しません。アプリのフォーム定義（フィールドの追加・変更・削除）は一切行わず、チェック用の列を自動生成することもしません。レコードに書き込むのは、利用者の操作による「テーブルの行の並び順・行の追加（複製）・行の削除」と、設定で指定した数値フィールドへの集計値だけです。第三者CDN・外部サーバーは利用しません。',
       },
     ],
   },
@@ -454,7 +454,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       {
         label: '添付ファイルの取得と出力（自ドメイン内）',
         detail:
-          '添付ファイルの取得も ZIP の生成も、すべてご利用者のブラウザの中で行います。ファイルが kintone の外へ出ることはありません。自ドメインの kintone REST API を使うのは次の場合だけです。①出力を実行したとき、対象レコードの取得（/k/v1/records の GET）・添付ファイル本体の取得（/k/v1/file の GET・1ファイル1リクエスト・同時5本まで）・ZIP のファイル名に使うアプリ名の取得（/k/v1/app）。②実行権限を判定するときの kintone.user.getOrganizations() / getGroups()（設定が実際に使う種別だけを呼び、ユーザー指定のみなら 0 本）。③設定画面でフィールドと一覧を取得するとき（/k/v1/preview/app/form/fields・/preview/app/views）と、実行できる相手を指定するための一覧取得（/v1/users・/v1/organizations・/v1/groups）、プレビューを「実データ」にしたときの先頭3件の取得（/k/v1/records の GET）。いずれもご利用中の kintone ドメイン内で完結し、外部の第三者へは送信しません。レコードの作成・更新・削除も、アプリのフォーム定義の変更も一切行いません（ソース中の書き込み系リクエストは1か所だけで、それも X-HTTP-Method-Override: GET を付けた読み取りです）。レコード一覧を開いただけではフィールド定義 API も呼びません。',
+          '添付ファイルの取得も ZIP の生成も、すべてご利用者のブラウザの中で行います。ファイルが Kintone の外へ出ることはありません。自ドメインの Kintone REST API を使うのは次の場合だけです。①出力を実行したとき、対象レコードの取得（/k/v1/records の GET）・添付ファイル本体の取得（/k/v1/file の GET・1ファイル1リクエスト・同時5本まで）・ZIP のファイル名に使うアプリ名の取得（/k/v1/app）。②実行権限を判定するときの kintone.user.getOrganizations() / getGroups()（設定が実際に使う種別だけを呼び、ユーザー指定のみなら 0 本）。③設定画面でフィールドと一覧を取得するとき（/k/v1/preview/app/form/fields・/preview/app/views）と、実行できる相手を指定するための一覧取得（/v1/users・/v1/organizations・/v1/groups）、プレビューを「実データ」にしたときの先頭3件の取得（/k/v1/records の GET）。いずれもご利用中の Kintone ドメイン内で完結し、外部の第三者へは送信しません。レコードの作成・更新・削除も、アプリのフォーム定義の変更も一切行いません（ソース中の書き込み系リクエストは1か所だけで、それも X-HTTP-Method-Override: GET を付けた読み取りです）。レコード一覧を開いただけではフィールド定義 API も呼びません。',
       },
     ],
   },
@@ -463,7 +463,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       {
         label: '既読／編集ログの記録・管理者候補の取得（自ドメイン内）',
         detail:
-          '既読・編集の記録と一覧表示は、同一スペース内に自動生成する「既読チェック管理」保管アプリ（kintoneアプリ）に対する自ドメインの kintone REST API（/k/v1/records の GET／POST／PUT）で行います。保管アプリの自動生成・不足項目の追加・アクセス権設定は preview/app 系 API（/k/v1/preview/app・/preview/app/form/fields・/preview/app/settings・/preview/app/acl・/preview/record/acl・/preview/app/deploy）で行います。設定画面の「既読ログ管理者」候補の取得のみ、ご利用中の kintone ドメイン内の cybozu.com 共通管理API（/v1/users・/v1/organizations・/v1/groups）を呼び出します。ログインユーザーの取得は kintone.getLoginUser()（通信なし）です。いずれもご利用中の kintone ドメイン内で完結し、外部の第三者へは送信しません。記録するのは「誰が・いつ・何回、閲覧／編集したか」のみで、レコードの入力値は保存しません。第三者CDN・外部サーバーは利用しません。',
+          '既読・編集の記録と一覧表示は、同一スペース内に自動生成する「既読チェック管理」保管アプリ（Kintoneアプリ）に対する自ドメインの Kintone REST API（/k/v1/records の GET／POST／PUT）で行います。保管アプリの自動生成・不足項目の追加・アクセス権設定は preview/app 系 API（/k/v1/preview/app・/preview/app/form/fields・/preview/app/settings・/preview/app/acl・/preview/record/acl・/preview/app/deploy）で行います。設定画面の「既読ログ管理者」候補の取得のみ、ご利用中の Kintone ドメイン内の cybozu.com 共通管理API（/v1/users・/v1/organizations・/v1/groups）を呼び出します。ログインユーザーの取得は kintone.getLoginUser()（通信なし）です。いずれもご利用中の Kintone ドメイン内で完結し、外部の第三者へは送信しません。記録するのは「誰が・いつ・何回、閲覧／編集したか」のみで、レコードの入力値は保存しません。第三者CDN・外部サーバーは利用しません。',
       },
     ],
   },
@@ -472,7 +472,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       {
         label: '足あとの記録と表示（自ドメイン内）',
         detail:
-          '足あとは、同じスペースに作る「足あと管理」足あと管理アプリ（kintone アプリ）に記録します。一覧・詳細画面を開いたときにその足あと管理アプリから足あとを取得し（/k/v1/records）、詳細画面を開いたときと値を変えて保存したときに、ご自身の足あとの行を作成・更新します（/k/v1/record の POST／PUT）。記録するのは「誰が・いつ・どのフィールドを」見た／直したかと回数、アプリ名（v1.2.0）だけで、値の中身（何から何へ変えたか）は記録しません（レコードのタイトルだけは、設定でオンにしたときに残せます）。プラグインを入れたアプリのレコードやフォームは書き換えず、変えたフィールドの判定も kintone が画面に渡すデータの比較で行います。既読チェック for Kintone の保管アプリがあれば、それを共用します。',
+          '足あとは、同じスペースに作る「足あと管理」足あと管理アプリ（Kintone アプリ）に記録します。一覧・詳細画面を開いたときにその足あと管理アプリから足あとを取得し（/k/v1/records）、詳細画面を開いたときと値を変えて保存したときに、ご自身の足あとの行を作成・更新します（/k/v1/record の POST／PUT）。記録するのは「誰が・いつ・どのフィールドを」見た／直したかと回数、アプリ名（v1.2.0）だけで、値の中身（何から何へ変えたか）は記録しません（レコードのタイトルだけは、設定でオンにしたときに残せます）。プラグインを入れたアプリのレコードやフォームは書き換えず、変えたフィールドの判定も Kintone が画面に渡すデータの比較で行います。既読チェック for Kintone の保管アプリがあれば、それを共用します。',
       },
       {
         label: '足あと管理アプリの作成と足あとの整理（自ドメイン内）',
@@ -482,7 +482,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       {
         label: 'フィールドと所属の読み取り（自ドメイン内）',
         detail:
-          '設定画面で、フィールド名・テーブルの列・一覧の定義（/k/v1/preview/app/form/fields・form/layout・views）を読み取ります。「足あとを見られる人」「記録しない人」を選ぶとき、および組織・グループのメンバーを展開して保存するときに、ご利用中の kintone ドメイン内の cybozu.com 共通管理API（/v1/users・/v1/organizations・/v1/groups・/v1/organization/users・/v1/group/users）を呼び出します。レコード画面での所属の判定は kintone の JS API（通信先はご利用中の kintone）で、組織・グループを指定したときだけ行います。いずれもご利用中の kintone ドメイン内で完結し、外部の第三者へは送信しません。',
+          '設定画面で、フィールド名・テーブルの列・一覧の定義（/k/v1/preview/app/form/fields・form/layout・views）を読み取ります。「足あとを見られる人」「記録しない人」を選ぶとき、および組織・グループのメンバーを展開して保存するときに、ご利用中の Kintone ドメイン内の cybozu.com 共通管理API（/v1/users・/v1/organizations・/v1/groups・/v1/organization/users・/v1/group/users）を呼び出します。レコード画面での所属の判定は Kintone の JS API（通信先はご利用中の Kintone）で、組織・グループを指定したときだけ行います。いずれもご利用中の Kintone ドメイン内で完結し、外部の第三者へは送信しません。',
       },
       {
         label: '足あとを読める人の制限と、作成者での判定（v1.2.1・自ドメイン内）',
@@ -514,7 +514,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       {
         label: '件数の集計・候補メンバーの取得（自ドメイン内）',
         detail:
-          '抽選そのものはブラウザーの中で完結します。配分方式が「完全ランダム」「重み付きランダム」のときは、候補が設定に保存済みのためレコード画面から通信は発生しません。ご利用中の kintone ドメイン内で通信するのは次の場合だけです。①配分方式が「順番」「件数平準化」のとき、いま誰が何件抱えているかを数えるため、対象フィールドと日時フィールドだけを指定してレコードを取得します（/k/v1/records。取得する項目を絞っているので通信量は抑えられます）。②抽選結果を書き込むとき（詳細画面は /k/v1/record、一覧からの一括配布は /k/v1/records を100件ずつ）。③「当選者に通知する」を有効にしたとき、レコードのコメントを投稿します（/k/v1/record/comment。宛先に当選者を指定するため、kintone の通知が本人に届きます）。④設定画面で、対象に選べるフィールドやスペース要素の一覧を取得するとき（/k/v1/app/form/fields・/k/v1/app/form/layout）。⑤設定画面で候補メンバーを選ぶとき、および「実行時に最新メンバーを取得する」を有効にしたとき、ユーザー・組織・グループの情報を取得します（/v1/users・/v1/organizations・/v1/groups・/v1/organization/users・/v1/group/users）。⑥「実行できるユーザー」を制限したとき、ログインしている方の所属またはアプリ管理権限を確認します（/v1/user/organizations・/v1/user/groups・/k/v1/app/acl）。いずれもご利用中の kintone ドメイン内で完結し、外部の第三者へは送信しません。抽選の履歴を外部に保管することはなく、「次は誰の番か」もどこにも保存せず、実行のたびにアプリのレコードから数え直します。アプリのフォーム定義（フィールドの追加・変更・削除）は行いません。第三者CDN・外部サーバーは利用しません。',
+          '抽選そのものはブラウザーの中で完結します。配分方式が「完全ランダム」「重み付きランダム」のときは、候補が設定に保存済みのためレコード画面から通信は発生しません。ご利用中の Kintone ドメイン内で通信するのは次の場合だけです。①配分方式が「順番」「件数平準化」のとき、いま誰が何件抱えているかを数えるため、対象フィールドと日時フィールドだけを指定してレコードを取得します（/k/v1/records。取得する項目を絞っているので通信量は抑えられます）。②抽選結果を書き込むとき（詳細画面は /k/v1/record、一覧からの一括配布は /k/v1/records を100件ずつ）。③「当選者に通知する」を有効にしたとき、レコードのコメントを投稿します（/k/v1/record/comment。宛先に当選者を指定するため、Kintone の通知が本人に届きます）。④設定画面で、対象に選べるフィールドやスペース要素の一覧を取得するとき（/k/v1/app/form/fields・/k/v1/app/form/layout）。⑤設定画面で候補メンバーを選ぶとき、および「実行時に最新メンバーを取得する」を有効にしたとき、ユーザー・組織・グループの情報を取得します（/v1/users・/v1/organizations・/v1/groups・/v1/organization/users・/v1/group/users）。⑥「実行できるユーザー」を制限したとき、ログインしている方の所属またはアプリ管理権限を確認します（/v1/user/organizations・/v1/user/groups・/k/v1/app/acl）。いずれもご利用中の Kintone ドメイン内で完結し、外部の第三者へは送信しません。抽選の履歴を外部に保管することはなく、「次は誰の番か」もどこにも保存せず、実行のたびにアプリのレコードから数え直します。アプリのフォーム定義（フィールドの追加・変更・削除）は行いません。第三者CDN・外部サーバーは利用しません。',
       },
     ],
   },
@@ -523,7 +523,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       {
         label: '所属の確認・設定画面の情報取得（自ドメイン内）',
         detail:
-          'レコードを保存した瞬間には通信しません。遷移先の URL は、いま開いている画面の URL から組み立てるだけだからです。条件の判定に必要なフィールドの種類や、遷移先の一覧名・アプリ名も、設定を保存したときに取り込んでおきます。ご利用中の kintone ドメイン内で通信するのは次の場合だけです。①組織やグループを条件に使う設定のとき、レコードの追加・編集画面を開いたタイミングで、ログインしている方の所属を確認します（kintone の JavaScript API。同じタブの中では一度だけ）。②遷移先を「別アプリのレコード追加画面」にしたとき、その画面の URL を組み立てます（kintone の JavaScript API）。③設定画面で、条件に使えるフィールドの一覧・遷移先に指定できる一覧とアプリの一覧を取得するとき（/k/v1/app/form/fields・/k/v1/app/views・/k/v1/apps）。④設定画面で対象のユーザー・組織・グループを選ぶときと、組織の親子関係を調べるとき（/v1/users・/v1/organizations・/v1/groups）。⑤設定を保存するとき、「レコードを保存できるのに閲覧権限が無い対象」がいないかを確認するため、アプリのアクセス権を取得します（/k/v1/app/acl。アプリ管理者しか開けない設定画面でのみ実行し、レコード画面では取得しません）。いずれもご利用中の kintone ドメイン内で完結し、外部の第三者へは送信しません。アプリのフォーム定義（フィールドの追加・変更・削除）も、レコードの値の書き換えも一切行いません。第三者CDN・外部サーバーは利用しません。',
+          'レコードを保存した瞬間には通信しません。遷移先の URL は、いま開いている画面の URL から組み立てるだけだからです。条件の判定に必要なフィールドの種類や、遷移先の一覧名・アプリ名も、設定を保存したときに取り込んでおきます。ご利用中の Kintone ドメイン内で通信するのは次の場合だけです。①組織やグループを条件に使う設定のとき、レコードの追加・編集画面を開いたタイミングで、ログインしている方の所属を確認します（Kintone の JavaScript API。同じタブの中では一度だけ）。②遷移先を「別アプリのレコード追加画面」にしたとき、その画面の URL を組み立てます（Kintone の JavaScript API）。③設定画面で、条件に使えるフィールドの一覧・遷移先に指定できる一覧とアプリの一覧を取得するとき（/k/v1/app/form/fields・/k/v1/app/views・/k/v1/apps）。④設定画面で対象のユーザー・組織・グループを選ぶときと、組織の親子関係を調べるとき（/v1/users・/v1/organizations・/v1/groups）。⑤設定を保存するとき、「レコードを保存できるのに閲覧権限が無い対象」がいないかを確認するため、アプリのアクセス権を取得します（/k/v1/app/acl。アプリ管理者しか開けない設定画面でのみ実行し、レコード画面では取得しません）。いずれもご利用中の Kintone ドメイン内で完結し、外部の第三者へは送信しません。アプリのフォーム定義（フィールドの追加・変更・削除）も、レコードの値の書き換えも一切行いません。第三者CDN・外部サーバーは利用しません。',
       },
     ],
   },
@@ -532,7 +532,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       {
         label: '自動保存の実行・管理用フィールドの追加（自ドメイン内）',
         detail:
-          '自動保存は、レコード画面の「保存」ボタンを実行することで行います。裏側で独自にデータを書き込むのではないため、必須チェック・重複禁止・アクセス権・アプリに入れている他のカスタマイズの保存時処理は、通常の保存とまったく同じように働きます。利用者の権限を越えて保存することはありません。放置の検知は画面の操作（マウス移動・キー入力・スクロールなど）が途切れた時間だけを見ており、入力された文字そのものを記録・送信することはありません。入力内容をブラウザーに溜め込む設計でもありません（下書きを localStorage 等に保持せず、kintone のレコードとして保存します。sessionStorage に一時的に置くのは「自動保存しました」という通知文と、編集画面へ戻すための対象レコード番号だけで、いずれも数十秒で失効します）。ご利用中の kintone ドメイン内で通信するのは次の場合だけです。①レコード画面を開いたとき、フィールドの種類・表示名と、ルックアップのコピー先を把握するため（/k/v1/app/form/fields。1画面につき1回で、以降はキャッシュを使います）。②レコード一覧で、色を付ける対象の列を知るため（kintone の JavaScript API。レコードの一括取得は行わず、kintone が渡してくる一覧のデータだけで判定します）。③保存ボタンが見つからない環境でのみ、保険としてレコードを保存するため（/k/v1/record。画面を開いてから変わったフィールドだけを送ります）。④設定画面で「管理用フィールドを追加」を押したとき、専用フィールド2つの追加とアプリの反映を行うため（/k/v1/preview/app/form/fields・/k/v1/preview/app/deploy）。⑤設定画面で、管理用フィールドが追加済みかを確認するため（/k/v1/preview/app/form/fields・/k/v1/app/form/fields）。いずれもご利用中の kintone ドメイン内で完結し、外部の第三者へは送信しません。フォーム定義を変更するのは④の管理者操作のときだけで、既存フィールドの変更・削除は行いません。レコードの削除も一切行いません。第三者CDN・外部サーバーは利用しません。',
+          '自動保存は、レコード画面の「保存」ボタンを実行することで行います。裏側で独自にデータを書き込むのではないため、必須チェック・重複禁止・アクセス権・アプリに入れている他のカスタマイズの保存時処理は、通常の保存とまったく同じように働きます。利用者の権限を越えて保存することはありません。放置の検知は画面の操作（マウス移動・キー入力・スクロールなど）が途切れた時間だけを見ており、入力された文字そのものを記録・送信することはありません。入力内容をブラウザーに溜め込む設計でもありません（下書きを localStorage 等に保持せず、Kintone のレコードとして保存します。sessionStorage に一時的に置くのは「自動保存しました」という通知文と、編集画面へ戻すための対象レコード番号だけで、いずれも数十秒で失効します）。ご利用中の Kintone ドメイン内で通信するのは次の場合だけです。①レコード画面を開いたとき、フィールドの種類・表示名と、ルックアップのコピー先を把握するため（/k/v1/app/form/fields。1画面につき1回で、以降はキャッシュを使います）。②レコード一覧で、色を付ける対象の列を知るため（Kintone の JavaScript API。レコードの一括取得は行わず、Kintone が渡してくる一覧のデータだけで判定します）。③保存ボタンが見つからない環境でのみ、保険としてレコードを保存するため（/k/v1/record。画面を開いてから変わったフィールドだけを送ります）。④設定画面で「管理用フィールドを追加」を押したとき、専用フィールド2つの追加とアプリの反映を行うため（/k/v1/preview/app/form/fields・/k/v1/preview/app/deploy）。⑤設定画面で、管理用フィールドが追加済みかを確認するため（/k/v1/preview/app/form/fields・/k/v1/app/form/fields）。いずれもご利用中の Kintone ドメイン内で完結し、外部の第三者へは送信しません。フォーム定義を変更するのは④の管理者操作のときだけで、既存フィールドの変更・削除は行いません。レコードの削除も一切行いません。第三者CDN・外部サーバーは利用しません。',
       },
     ],
   },
@@ -541,7 +541,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       {
         label: 'URLの整形と表示のリンク化（すべてブラウザー内で完結）',
         detail:
-          'このプラグインが行うのは「保存される値を整えること」と「表示をリンクに変えること」の2つだけです。レコードの追加・更新・削除を独自に実行することはなく、アプリのフォーム定義（フィールドの追加・変更・削除）も一切行いません。管理用のフィールドを作ることもありません。保存はあなたが押した保存にそのまま乗るため、必須項目のチェック・重複禁止・アクセス権・アプリに入れている他のカスタマイズの保存時処理は、通常の保存とまったく同じように働きます。URLの整形（追跡パラメータの除去・表記ゆれの統一・日本語のエンコード）と、メールアドレス・電話番号・長いURLのリンク化は、すべてご利用のブラウザーの中だけで処理します。扱ったURLやメールアドレスを外部へ送る経路はなく、到達確認や名前解決のためにURLへアクセスすることもしません（文字列として処理するだけです）。ご利用中の kintone ドメイン内で通信するのは、設定画面を開いたときに対象に選べるフィールドの一覧を取得するとき（/k/v1/app/form/fields）と、v1.3.0 で追加した設定画面でのリンク先アプリの検索（アプリの一覧の読み取り・/k/v1/apps）と、v1.2.0 で追加した「レコードのリンクをコピー」「アプリコードの候補入力」を使うときの読み取りだけです（アプリの名前・アプリコード・レコードの番号とタイトルを取得します）。URLの整形とリンク化では、レコードの読み書きに kintone の REST API を使うことはありません。表示のリンク化で作るリンクは、http:// もしくは https:// で始まるURL・メールアドレスの書式・数字だけの電話番号からしか作らないため、フィールドに何を書かれても javascript: のような実行を伴うリンクが生成されることはありません。画面に出す文字はすべてテキストとして描画し、HTML として解釈させません（リッチエディターを扱う際も、既存のタグ・装飾・リンクには触れずに文字の部分だけを差し替えます）。ブラウザーに一時的に置くのは「何を何件整えたか」という通知文だけで、30秒で失効します（URLやメールアドレスそのものは含みません）。第三者CDN・外部サーバーは利用しません。',
+          'このプラグインが行うのは「保存される値を整えること」と「表示をリンクに変えること」の2つだけです。レコードの追加・更新・削除を独自に実行することはなく、アプリのフォーム定義（フィールドの追加・変更・削除）も一切行いません。管理用のフィールドを作ることもありません。保存はあなたが押した保存にそのまま乗るため、必須項目のチェック・重複禁止・アクセス権・アプリに入れている他のカスタマイズの保存時処理は、通常の保存とまったく同じように働きます。URLの整形（追跡パラメータの除去・表記ゆれの統一・日本語のエンコード）と、メールアドレス・電話番号・長いURLのリンク化は、すべてご利用のブラウザーの中だけで処理します。扱ったURLやメールアドレスを外部へ送る経路はなく、到達確認や名前解決のためにURLへアクセスすることもしません（文字列として処理するだけです）。ご利用中の Kintone ドメイン内で通信するのは、設定画面を開いたときに対象に選べるフィールドの一覧を取得するとき（/k/v1/app/form/fields）と、v1.3.0 で追加した設定画面でのリンク先アプリの検索（アプリの一覧の読み取り・/k/v1/apps）と、v1.2.0 で追加した「レコードのリンクをコピー」「アプリコードの候補入力」を使うときの読み取りだけです（アプリの名前・アプリコード・レコードの番号とタイトルを取得します）。URLの整形とリンク化では、レコードの読み書きに Kintone の REST API を使うことはありません。表示のリンク化で作るリンクは、http:// もしくは https:// で始まるURL・メールアドレスの書式・数字だけの電話番号からしか作らないため、フィールドに何を書かれても javascript: のような実行を伴うリンクが生成されることはありません。画面に出す文字はすべてテキストとして描画し、HTML として解釈させません（リッチエディターを扱う際も、既存のタグ・装飾・リンクには触れずに文字の部分だけを差し替えます）。ブラウザーに一時的に置くのは「何を何件整えたか」という通知文だけで、30秒で失効します（URLやメールアドレスそのものは含みません）。第三者CDN・外部サーバーは利用しません。',
       },
     ],
   },
@@ -550,11 +550,11 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       {
         label: 'クリップボードへの書き出し（すべてブラウザー内で完結）',
         detail:
-          'このプラグインが行うのは「レコードの値を読んで、利用者のクリップボードへ置くこと」だけです。レコードの追加・更新・削除は一切行わず、アプリのフォーム定義（フィールドの追加・変更・削除）にも触れません。管理用フィールドや保管アプリを作ることもありません。値の整形（数値の桁区切りを外す・日付をそのままの形にする・選択肢を定義順で並べる・リッチエディターのタグを落とす）と、Excel／Word 向けの表組み HTML とタブ区切りテキストの組み立ては、すべてご利用のブラウザーの中だけで処理します。コピーした内容を外部へ送る経路はありません（クリップボードへ置いたあと、その内容がどこへ行くかは利用者が貼り付けた先だけで決まります）。ご利用中の kintone ドメイン内で通信するのは次の場合だけです。①一覧で「絞り込み結果の全件」を選んだときに、件数の確認と取得を行うため（/k/v1/records。500件ずつの $id ページングで、カーソルAPIの同時実行枠を他プラグインと奪い合いません）。②「実行できる人」を組織・グループで指定したときに、ログインユーザーの所属を調べるため（kintone の JavaScript API。ユーザー指定だけの設定なら、レコード画面での問い合わせは0本です）。③設定画面を開いたときに、フィールドの表示名・種類・レイアウト順を取得するため（/k/v1/preview/app/form/fields・/layout）。④設定画面で「実行できる人」の候補を出すため（/v1/users・/v1/organizations・/v1/groups）。一覧の選択行・表示中のコピーと、詳細画面のすべての操作では、kintone の REST API を1本も呼びません（kintone が画面に渡しているデータと、設定に保存済みのフィールド情報だけで完結します）。レコードのアクセス権は kintone の REST がそのまま効くため、見えないレコードは取得されません。アクセス権で見えないフィールドは列ごとコピーの対象から外し、その理由を画面に表示します。トースト・モーダルに出す文字はすべてテキストとして描画し、HTML として解釈させません。クリップボードへ出す HTML は table と br だけを組み立て、値は &・<・>・" をエスケープします（外部CSS・style・スクリプトは含めません）。所属情報の一時キャッシュ（sessionStorage）のキーにはログインユーザーコードを含めており、共用端末で別アカウントに切り替えても前の利用者の権限で判定されることはありません。第三者CDN・外部サーバー・同梱ライブラリはいずれも利用しません。なお、コピーは kintone 標準の「ファイル書き出し」権限では制限できない持ち出し経路です。抑止したい場合は設定の「実行できる人」をご指定ください（未設定のときは設定画面に常時その注意書きを表示します）。',
+          'このプラグインが行うのは「レコードの値を読んで、利用者のクリップボードへ置くこと」だけです。レコードの追加・更新・削除は一切行わず、アプリのフォーム定義（フィールドの追加・変更・削除）にも触れません。管理用フィールドや保管アプリを作ることもありません。値の整形（数値の桁区切りを外す・日付をそのままの形にする・選択肢を定義順で並べる・リッチエディターのタグを落とす）と、Excel／Word 向けの表組み HTML とタブ区切りテキストの組み立ては、すべてご利用のブラウザーの中だけで処理します。コピーした内容を外部へ送る経路はありません（クリップボードへ置いたあと、その内容がどこへ行くかは利用者が貼り付けた先だけで決まります）。ご利用中の Kintone ドメイン内で通信するのは次の場合だけです。①一覧で「絞り込み結果の全件」を選んだときに、件数の確認と取得を行うため（/k/v1/records。500件ずつの $id ページングで、カーソルAPIの同時実行枠を他プラグインと奪い合いません）。②「実行できる人」を組織・グループで指定したときに、ログインユーザーの所属を調べるため（Kintone の JavaScript API。ユーザー指定だけの設定なら、レコード画面での問い合わせは0本です）。③設定画面を開いたときに、フィールドの表示名・種類・レイアウト順を取得するため（/k/v1/preview/app/form/fields・/layout）。④設定画面で「実行できる人」の候補を出すため（/v1/users・/v1/organizations・/v1/groups）。一覧の選択行・表示中のコピーと、詳細画面のすべての操作では、Kintone の REST API を1本も呼びません（Kintone が画面に渡しているデータと、設定に保存済みのフィールド情報だけで完結します）。レコードのアクセス権は Kintone の REST がそのまま効くため、見えないレコードは取得されません。アクセス権で見えないフィールドは列ごとコピーの対象から外し、その理由を画面に表示します。トースト・モーダルに出す文字はすべてテキストとして描画し、HTML として解釈させません。クリップボードへ出す HTML は table と br だけを組み立て、値は &・<・>・" をエスケープします（外部CSS・style・スクリプトは含めません）。所属情報の一時キャッシュ（sessionStorage）のキーにはログインユーザーコードを含めており、共用端末で別アカウントに切り替えても前の利用者の権限で判定されることはありません。第三者CDN・外部サーバー・同梱ライブラリはいずれも利用しません。なお、コピーは Kintone 標準の「ファイル書き出し」権限では制限できない持ち出し経路です。抑止したい場合は設定の「実行できる人」をご指定ください（未設定のときは設定画面に常時その注意書きを表示します）。',
       },
     ],
   },
-  // ファイルの実体が kintone の外（Google ドライブ）へ出るため、共通の
+  // ファイルの実体が Kintone の外（Google ドライブ）へ出るため、共通の
   // 「業務データを外部に送信しません」は成り立たない。outbound で置き換える。
   'kw-drive-connect': {
     configScript:
@@ -562,7 +562,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
     outbound: {
       title: '添付ファイルを、指定した Google ドライブのフォルダへ送信します',
       detail:
-        'このプラグインは「kintone の添付ファイルをドライブへ移す」ことが目的のため、ファイルの実体が kintone の外に出ます。送信先は、アプリ管理者ご自身が Google の選択画面で選んだフォルダだけです。送られるのは、転送ルールで指定した添付フィールドのファイルと、レコード単位のフォルダ名に使うフィールドの値（フォルダ名として）だけで、レコードの他の値は送信しません。ファイルは利用者のブラウザから Google へ直接アップロードされ、当社のサーバーは経路に入りません（中継サーバーはありません）。',
+        'このプラグインは「Kintone の添付ファイルをドライブへ移す」ことが目的のため、ファイルの実体が Kintone の外に出ます。送信先は、アプリ管理者ご自身が Google の選択画面で選んだフォルダだけです。送られるのは、転送ルールで指定した添付フィールドのファイルと、レコード単位のフォルダ名に使うフィールドの値（フォルダ名として）だけで、レコードの他の値は送信しません。ファイルは利用者のブラウザから Google へ直接アップロードされ、当社のサーバーは経路に入りません（中継サーバーはありません）。',
       control:
         '何を送るかは転送ルールの対象フィールドで、いつ送るかは実行モード（手動／自動／自動＋条件 最大5件）で管理者が決められます。ルールを無効にすれば転送は止まります。設定画面の「接続を解除」で、保管している接続情報を削除できます。',
     },
@@ -577,26 +577,26 @@ export const securityProfiles: Record<string, SecurityProfile> = {
         label: 'Google の認可（OAuth 2.0）',
         scope: 'external',
         detail:
-          'アプリ管理者が接続するときだけ、Google の認可画面（accounts.google.com）と当社の静的な受け取りページ（kizuna-works.jp/drive-connect/callback.html）を使います。受け取りページは認可コードをブラウザ内で受け渡すだけで、ファイルや認可情報がサーバーに保存されることはありません。取得したトークンの更新は kintone のプロキシ（kintone.plugin.app.proxy）経由で行い、接続情報はプラグイン内に保管されてレコード画面の JavaScript からは読み出せません。',
+          'アプリ管理者が接続するときだけ、Google の認可画面（accounts.google.com）と当社の静的な受け取りページ（kizuna-works.jp/drive-connect/callback.html）を使います。受け取りページは認可コードをブラウザ内で受け渡すだけで、ファイルや認可情報がサーバーに保存されることはありません。取得したトークンの更新は Kintone のプロキシ（kintone.plugin.app.proxy）経由で行い、接続情報はプラグイン内に保管されてレコード画面の JavaScript からは読み出せません。',
       },
       {
         label: '添付ファイルの取得とリンクの書き戻し（自ドメイン内）',
         detail:
-          '転送するファイルの実体を取得するため kintone REST API（/k/v1/file.json）を、リンクの書き戻しと添付の削除のため /k/v1/record.json を呼びます。いずれも自ドメイン内で完結し、外部へは送信しません。',
+          '転送するファイルの実体を取得するため Kintone REST API（/k/v1/file.json）を、リンクの書き戻しと添付の削除のため /k/v1/record.json を呼びます。いずれも自ドメイン内で完結し、外部へは送信しません。',
       },
     ],
   },
 
-  // ファイルの実体が kintone の外（Box）へ出るため、共通の
+  // ファイルの実体が Kintone の外（Box）へ出るため、共通の
   // 「業務データを外部に送信しません」は成り立たない。outbound で置き換える。
   // 設定画面・レコード画面とも外部スクリプトは読み込まない（configScript なし）。
   'kw-box-connect': {
     outbound: {
       title: '添付ファイルを、指定した Box のフォルダへ送信します',
       detail:
-        'このプラグインは「kintone の添付ファイルを Box へ移す」ことが目的のため、ファイルの実体が kintone の外に出ます。送信先は、アプリ管理者ご自身が選んだ（または指定した）Box のフォルダとその下だけです。送られるのは、転送ルールで指定した添付フィールドのファイル（中身・ファイル名・サイズ）と、レコード単位のフォルダ名に使うフィールドの値（フォルダ名として）だけで、レコードの他の値は送信しません。ファイルは利用者のブラウザから Box へ直接アップロードされ、当社のサーバーは経路に入りません（中継サーバーはありません）。',
+        'このプラグインは「Kintone の添付ファイルを Box へ移す」ことが目的のため、ファイルの実体が Kintone の外に出ます。送信先は、アプリ管理者ご自身が選んだ（または指定した）Box のフォルダとその下だけです。送られるのは、転送ルールで指定した添付フィールドのファイル（中身・ファイル名・サイズ）と、レコード単位のフォルダ名に使うフィールドの値（フォルダ名として）だけで、レコードの他の値は送信しません。ファイルは利用者のブラウザから Box へ直接アップロードされ、当社のサーバーは経路に入りません（中継サーバーはありません）。',
       control:
-        '何を送るかは転送ルールの対象フィールドで、いつ送るかは実行モード（手動／自動／自動＋条件 最大5件）で管理者が決められます。ルールを無効にすれば転送は止まります。設定画面の［接続情報を削除］で、保管している接続情報を削除できます。転送に成功したファイルを kintone から削除する設定は既定でオフで、オンにするときは確認画面で「理解しました」のチェックが必要です。',
+        '何を送るかは転送ルールの対象フィールドで、いつ送るかは実行モード（手動／自動／自動＋条件 最大5件）で管理者が決められます。ルールを無効にすれば転送は止まります。設定画面の［接続情報を削除］で、保管している接続情報を削除できます。転送に成功したファイルを Kintone から削除する設定は既定でオフで、オンにするときは確認画面で「理解しました」のチェックが必要です。',
     },
     extraComm: [
       {
@@ -609,19 +609,19 @@ export const securityProfiles: Record<string, SecurityProfile> = {
         label: 'Box の認証（クライアント資格情報）',
         scope: 'external',
         detail:
-          'アクセストークンの取得のため、Box（api.box.com/oauth2/token）へクライアントID・クライアントシークレット・企業ID を送ります（業務データは含みません）。設定画面とレコード画面のどちらも kintone のプロキシ経由で、クライアントシークレットはプラグイン内に保管され、レコード画面の JavaScript からは読み出せません。取得したアクセストークンは、ブラウザの sessionStorage に保存します（タブを閉じると消えます。localStorage には保存しません）。当社が受け取るためのページはありません。',
+          'アクセストークンの取得のため、Box（api.box.com/oauth2/token）へクライアントID・クライアントシークレット・企業ID を送ります（業務データは含みません）。設定画面とレコード画面のどちらも Kintone のプロキシ経由で、クライアントシークレットはプラグイン内に保管され、レコード画面の JavaScript からは読み出せません。取得したアクセストークンは、ブラウザの sessionStorage に保存します（タブを閉じると消えます。localStorage には保存しません）。当社が受け取るためのページはありません。',
       },
       {
         label: '添付ファイルの取得とリンクの書き戻し（自ドメイン内）',
         detail:
-          '転送するファイルの実体を取得するため kintone REST API（/k/v1/file.json）を、リンクの書き戻しと添付の削除のため /k/v1/record.json を呼びます。設定画面ではフィールド・スペース・ステータスの一覧も取得します。いずれも自ドメイン内で完結し、外部へは送信しません。',
+          '転送するファイルの実体を取得するため Kintone REST API（/k/v1/file.json）を、リンクの書き戻しと添付の削除のため /k/v1/record.json を呼びます。設定画面ではフィールド・スペース・ステータスの一覧も取得します。いずれも自ドメイン内で完結し、外部へは送信しません。',
       },
     ],
   },
 
-  // 外部への送信先は増えない。自ドメインの kintone REST API（組織の一覧・ルール表アプリ・
+  // 外部への送信先は増えない。自ドメインの Kintone REST API（組織の一覧・ルール表アプリ・
   // 記録用アプリ・レコードの更新）だけを使う。レコードの値は外へ出ない。
-  // KIZUNA Pro. Cross-app reads/writes stay inside the customer's kintone domain and run
+  // KIZUNA Pro. Cross-app reads/writes stay inside the customer's Kintone domain and run
   // with the permissions of the person who triggered the rule. The only outside fetches
   // are downloads from our own site (update tab); nothing is sent.
   'kw-bridge': {
@@ -630,13 +630,13 @@ export const securityProfiles: Record<string, SecurityProfile> = {
         label: '他のアプリのレコードの読み書き（自ドメイン内）',
         scope: 'internal',
         detail:
-          'ルールで決めた他のアプリのレコードの取得・作成・更新・ステータスの変更、不在カレンダーと記録用アプリの読み書き、設定画面でのアプリ・フィールドの情報の取得に、ご利用中の kintone ドメイン内の API（/k/v1/...）だけを使います。いずれもルールを動かした人の権限で行い、閲覧・編集できないレコードには書き込みません。条件の判定のため、ユーザー・組織・グループの一覧（/v1/users.json・/v1/organizations.json・/v1/groups.json）も取得します。書き込み先のアプリに入っている当社のプラグインへの処理の依頼も、同じ kintone の中で完結します。外部へは送信しません。',
+          'ルールで決めた他のアプリのレコードの取得・作成・更新・ステータスの変更、不在カレンダーと記録用アプリの読み書き、設定画面でのアプリ・フィールドの情報の取得に、ご利用中の Kintone ドメイン内の API（/k/v1/...）だけを使います。いずれもルールを動かした人の権限で行い、閲覧・編集できないレコードには書き込みません。条件の判定のため、ユーザー・組織・グループの一覧（/v1/users.json・/v1/organizations.json・/v1/groups.json）も取得します。書き込み先のアプリに入っている当社のプラグインへの処理の依頼も、同じ Kintone の中で完結します。外部へは送信しません。',
       },
       {
         label: 'プラグインの更新（当社サイトからの取得のみ）',
         scope: 'external',
         detail:
-          '［プラグインの更新］タブを開いたときに、当社サイト（kizuna-works.jp）の versions.json から当社プラグインの最新版を調べます。［更新］を押したときだけ、当社サイトの配布 zip を取得して、kintone にアップロードします（kintone システム管理者のみ）。どちらも「ダウンロード」で、レコードの値や設定を送信することはありません。',
+          '［プラグインの更新］タブを開いたときに、当社サイト（kizuna-works.jp）の versions.json から当社プラグインの最新版を調べます。［更新］を押したときだけ、当社サイトの配布 zip を取得して、Kintone にアップロードします（Kintone システム管理者のみ）。どちらも「ダウンロード」で、レコードの値や設定を送信することはありません。',
       },
     ],
   },
@@ -647,13 +647,13 @@ export const securityProfiles: Record<string, SecurityProfile> = {
         label: '参照先のレコードの読み取り・マスターへの登録（自ドメイン内）',
         scope: 'internal',
         detail:
-          'ご利用中の kintone ドメイン内の REST API だけを使います。入力中の候補・［取得］の一覧・フリールックアップの取得では、参照先のアプリのレコードを利用者本人の権限で読み取ります（GET /k/v1/records）。テーブルのコピーでは、取得元のレコードを 1 件読み取り（GET /k/v1/record）、画面のテーブルへ書き込みます（保存はふつうの［保存］で行います）。KIZUNAブリッジから呼ばれたときだけは、保存済みのレコードについて、キーに一致する取得元のレコードを読み取り（GET /k/v1/records）、テーブルが変わっていればこのアプリのレコードを更新します（PUT /k/v1/record・revision 付き）。［＋新規登録］の［登録］を押したときだけマスターへレコードを 1 件追加し（POST /k/v1/record・添付を選んだときは /k/v1/file）、登録の直後に直したときはそのレコードだけを更新します。詳細画面で［最新の値にする］を押したときは、取得元の値を確かめてこのレコードを更新します（PUT /k/v1/record・revision 付き）。外部へは送信しません。',
+          'ご利用中の Kintone ドメイン内の REST API だけを使います。入力中の候補・［取得］の一覧・フリールックアップの取得では、参照先のアプリのレコードを利用者本人の権限で読み取ります（GET /k/v1/records）。テーブルのコピーでは、取得元のレコードを 1 件読み取り（GET /k/v1/record）、画面のテーブルへ書き込みます（保存はふつうの［保存］で行います）。KIZUNAブリッジから呼ばれたときだけは、保存済みのレコードについて、キーに一致する取得元のレコードを読み取り（GET /k/v1/records）、テーブルが変わっていればこのアプリのレコードを更新します（PUT /k/v1/record・revision 付き）。［＋新規登録］の［登録］を押したときだけマスターへレコードを 1 件追加し（POST /k/v1/record・添付を選んだときは /k/v1/file）、登録の直後に直したときはそのレコードだけを更新します。詳細画面で［最新の値にする］を押したときは、取得元の値を確かめてこのレコードを更新します（PUT /k/v1/record・revision 付き）。外部へは送信しません。',
       },
       {
         label: 'ルックアップを持つアプリのレコードの自動反映・そのアプリの設定（自ドメイン内）',
         scope: 'internal',
         detail:
-          'マスターを保存したときは、ルックアップを持つアプリのレコードを検索（GET /k/v1/records）し、ルックアップのキーを入れ直して kintone にコピーし直させます（PUT /k/v1/records）。設定画面では、アプリ・フィールド・設定済みのプラグインの読み取りに加え、自動反映の設定でボタンを押したときだけ、ルックアップを持つアプリのルックアップ設定の変更・そのアプリ用スクリプトの登録・アプリの更新（/k/v1/preview/app/form/fields・/k/v1/preview/app/customize・/k/v1/preview/app/deploy・/k/v1/file）を行います。アプリ管理権限が必要です。外部へは送信しません。',
+          'マスターを保存したときは、ルックアップを持つアプリのレコードを検索（GET /k/v1/records）し、ルックアップのキーを入れ直して Kintone にコピーし直させます（PUT /k/v1/records）。設定画面では、アプリ・フィールド・設定済みのプラグインの読み取りに加え、自動反映の設定でボタンを押したときだけ、ルックアップを持つアプリのルックアップ設定の変更・そのアプリ用スクリプトの登録・アプリの更新（/k/v1/preview/app/form/fields・/k/v1/preview/app/customize・/k/v1/preview/app/deploy・/k/v1/file）を行います。アプリ管理権限が必要です。外部へは送信しません。',
       },
     ],
   },
@@ -692,7 +692,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
         label: '添付ファイルの取得・圧縮・PDF の保存（自ドメイン内）',
         scope: 'internal',
         detail:
-          'ご利用中の kintone ドメイン内の REST API だけを使います。添付ファイルの取得（GET /k/v1/file）、フィールド・レイアウトの把握、一覧の ZIP 出力と［添付の容量］でのレコードの読み取り（GET /k/v1/records・カーソル）、編集できるかの判定（GET /k/v1/records/acl/evaluate）は、利用者本人の権限で読み取るだけです。書き込むのは、画像の圧縮（POST /k/v1/file・PUT /k/v1/record）と、PDF の書き込みの保存（POST /k/v1/file・PUT /k/v1/record・revision 付き）だけで、レコードを編集できる方の操作に限ります。画像の一括圧縮は、設定でオンにしたときだけ実行できます。ファイルの内容は、ブラウザの中で処理し、外部へは送信しません。',
+          'ご利用中の Kintone ドメイン内の REST API だけを使います。添付ファイルの取得（GET /k/v1/file）、フィールド・レイアウトの把握、一覧の ZIP 出力と［添付の容量］でのレコードの読み取り（GET /k/v1/records・カーソル）、編集できるかの判定（GET /k/v1/records/acl/evaluate）は、利用者本人の権限で読み取るだけです。書き込むのは、画像の圧縮（POST /k/v1/file・PUT /k/v1/record）と、PDF の書き込みの保存（POST /k/v1/file・PUT /k/v1/record・revision 付き）だけで、レコードを編集できる方の操作に限ります。画像の一括圧縮は、設定でオンにしたときだけ実行できます。ファイルの内容は、ブラウザの中で処理し、外部へは送信しません。',
       },
     ],
   },
@@ -709,7 +709,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
         label: '印刷レイアウトの保管・PDF の添付保存・保管アプリの作成（自ドメイン内）',
         scope: 'internal',
         detail:
-          'ご利用中の kintone ドメイン内の REST API だけを使います。フォームの並びと項目の型の把握、まとめ印刷でのレコードの読み取り、印刷レイアウトの保管アプリの読み書き、PDF の添付保存（POST /k/v1/file・PUT /k/v1/record）を行います。設定画面の［保管アプリを新しく作る］を押したときだけ、このアプリと同じスペースに保管アプリを作成します（アプリ管理権限が必要です）。印刷の内容や PDF は外部へ送信しません。',
+          'ご利用中の Kintone ドメイン内の REST API だけを使います。フォームの並びと項目の型の把握、まとめ印刷でのレコードの読み取り、印刷レイアウトの保管アプリの読み書き、PDF の添付保存（POST /k/v1/file・PUT /k/v1/record）を行います。設定画面の［保管アプリを新しく作る］を押したときだけ、このアプリと同じスペースに保管アプリを作成します（アプリ管理権限が必要です）。印刷の内容や PDF は外部へ送信しません。',
       },
     ],
   },
@@ -725,7 +725,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
         label: '画面の設定・利用ログ・レコードの読み書き（自ドメイン内）',
         scope: 'internal',
         detail:
-          'ご利用中の kintone ドメイン内の REST API だけを使います。ポータルの画面は設定アプリのレコードとして保管し、利用者の権限でアプリ一覧（/k/v1/apps.json）とデータ系ウィジェットのレコードを読み取ります（API トークンは使いません）。ポータルを開いた人ごとの利用回数・ピン留め・お知らせの確認は「ポータル利用ログ」アプリに、その人自身が書き込みます。クイック入力を押したときだけ、設定したアプリへレコードを 1 件登録します（POST /k/v1/record）。設定アプリとポータル利用ログアプリの作成は、kintone システム管理者が［設定アプリを準備する］などを押したときだけ行います。外部へは送信しません。',
+          'ご利用中の Kintone ドメイン内の REST API だけを使います。ポータルの画面は設定アプリのレコードとして保管し、利用者の権限でアプリ一覧（/k/v1/apps.json）とデータ系ウィジェットのレコードを読み取ります（API トークンは使いません）。ポータルを開いた人ごとの利用回数・ピン留め・お知らせの確認は「ポータル利用ログ」アプリに、その人自身が書き込みます。クイック入力を押したときだけ、設定したアプリへレコードを 1 件登録します（POST /k/v1/record）。設定アプリとポータル利用ログアプリの作成は、Kintone システム管理者が［設定アプリを準備する］などを押したときだけ行います。外部へは送信しません。',
       },
       {
         label: '埋め込み・URL 指定の画像（管理者が許可したサイトへの接続）',
@@ -750,7 +750,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
         label: 'レコードの読み書き・取り込み先と履歴のアプリ・ユーザーの照合（自ドメイン内）',
         scope: 'internal',
         detail:
-          'ご利用中の kintone ドメイン内の REST API だけを使います。シートの保存・置換・行の追加と削除・Excel の取り込み（100 件ずつ）で、レコードの取得・追加・更新・削除を行います。取り込み先や履歴を残すアプリにほかのアプリを選んだときは、そのアプリにも書き込みます。ユーザー・組織・グループの照合や削除権限の判定にも、自ドメインの API を使います（ゲストスペースにも対応）。',
+          'ご利用中の Kintone ドメイン内の REST API だけを使います。シートの保存・置換・行の追加と削除・Excel の取り込み（100 件ずつ）で、レコードの取得・追加・更新・削除を行います。取り込み先や履歴を残すアプリにほかのアプリを選んだときは、そのアプリにも書き込みます。ユーザー・組織・グループの照合や削除権限の判定にも、自ドメインの API を使います（ゲストスペースにも対応）。',
       },
     ],
   },
@@ -760,7 +760,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
         label: 'レコードの読み取り（自ドメイン内）',
         scope: 'internal',
         detail:
-          'ご利用中の kintone ドメイン内の REST API だけを使います。入力サジェストの候補、重複チェック、あいまい照合、よく使う選択肢の使用回数のために、対象のフィールドだけを読み取ります（GET /k/v1/records・カーソル）。レコードの値を書き換える処理はありません。数えた結果は、お使いのブラウザの中（sessionStorage）に、設定した時間だけ保存します。',
+          'ご利用中の Kintone ドメイン内の REST API だけを使います。入力サジェストの候補、重複チェック、あいまい照合、よく使う選択肢の使用回数のために、対象のフィールドだけを読み取ります（GET /k/v1/records・カーソル）。レコードの値を書き換える処理はありません。数えた結果は、お使いのブラウザの中（sessionStorage）に、設定した時間だけ保存します。',
       },
       {
         label: 'フォームの定義と参照先アプリの読み取り（自ドメイン内）',
@@ -772,7 +772,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
         label: '注釈に貼った画像の保管（自ドメイン内）',
         scope: 'internal',
         detail:
-          '注釈に画像を貼ると、その画像を保管するためのアプリ（「注釈アシスト管理」）をご利用中の kintone ドメイン内に作成し、そこへ添付します（/k/v1/file.json・/k/v1/record.json・/k/v1/preview/app ほか）。作成は画像を初めて使うときだけで、画像を使わなければ作成しません。保管アプリはお客様のものなので、中身の確認も削除もお客様の操作で行えます。いずれも自ドメイン内で完結し、外部へは送信しません。',
+          '注釈に画像を貼ると、その画像を保管するためのアプリ（「注釈アシスト管理」）をご利用中の Kintone ドメイン内に作成し、そこへ添付します（/k/v1/file.json・/k/v1/record.json・/k/v1/preview/app ほか）。作成は画像を初めて使うときだけで、画像を使わなければ作成しません。保管アプリはお客様のものなので、中身の確認も削除もお客様の操作で行えます。いずれも自ドメイン内で完結し、外部へは送信しません。',
       },
       {
         label: 'ユーザー・組織・グループの確認（自ドメイン内）',
@@ -795,20 +795,20 @@ export const securityProfiles: Record<string, SecurityProfile> = {
         label: '組織の一覧・ルール表アプリ・記録用アプリ・レコードの更新（自ドメイン内）',
         scope: 'internal',
         detail:
-          'ご利用中の kintone ドメイン内の API だけを使います。見せる相手の計算のため、組織の一覧と親子関係（/v1/organizations.json）、ルール表アプリの対応表（GET /k/v1/records）を取得します。今あるレコードへの反映では、レコードを検索（GET /k/v1/records・カーソル）し、見せる相手のフィールドだけを更新（PUT /k/v1/records）します。設定画面では、ルール表アプリと変更の記録用アプリの作成（POST /k/v1/preview/app・アイコンの設定を含む）、フィールドの一覧、ユーザー・グループの一覧（/v1/users.json・/v1/groups.json）、アクセス権のルールの読み取り（GET /k/v1/preview/record/acl）も行います。いずれも外部へは送信しません。',
+          'ご利用中の Kintone ドメイン内の API だけを使います。見せる相手の計算のため、組織の一覧と親子関係（/v1/organizations.json）、ルール表アプリの対応表（GET /k/v1/records）を取得します。今あるレコードへの反映では、レコードを検索（GET /k/v1/records・カーソル）し、見せる相手のフィールドだけを更新（PUT /k/v1/records）します。設定画面では、ルール表アプリと変更の記録用アプリの作成（POST /k/v1/preview/app・アイコンの設定を含む）、フィールドの一覧、ユーザー・グループの一覧（/v1/users.json・/v1/groups.json）、アクセス権のルールの読み取り（GET /k/v1/preview/record/acl）も行います。いずれも外部へは送信しません。',
       },
     ],
   },
 
-  // Google と通信するが、向きは「外 → kintone」の一方向。レコードの値は一切
+  // Google と通信するが、向きは「外 → Kintone」の一方向。レコードの値は一切
   // 出て行かないので outbound ではなく inbound で宣言する。
   'kw-form-connect': {
     configScript:
       '設定画面で Google に接続し、回答シートを選ぶときだけ、Google 公式のスクリプト（apis.google.com）を読み込みます。レコード画面では読み込みません。',
     inbound: {
-      title: 'Google から取り込むだけで、kintone の値を Google へ送りません',
+      title: 'Google から取り込むだけで、Kintone の値を Google へ送りません',
       detail:
-        'このプラグインは「Google フォームの回答スプレッドシートを読んで kintone のレコードにする」ことが目的です。データの向きは外 → kintone の一方向で、レコードやフィールドの値が Google や当社へ送られることはありません。Google へ出るのは、アプリ管理者ご自身が選んだ回答シートの ID と読み取り範囲（例：フォームの回答 1!A1:Z1000）だけです。回答シートへの書き込みも行いません。',
+        'このプラグインは「Google フォームの回答スプレッドシートを読んで Kintone のレコードにする」ことが目的です。データの向きは外 → Kintone の一方向で、レコードやフィールドの値が Google や当社へ送られることはありません。Google へ出るのは、アプリ管理者ご自身が選んだ回答シートの ID と読み取り範囲（例：フォームの回答 1!A1:Z1000）だけです。回答シートへの書き込みも行いません。',
     },
     extraComm: [
       {
@@ -827,17 +827,17 @@ export const securityProfiles: Record<string, SecurityProfile> = {
         label: 'Google の認可（OAuth 2.0）',
         scope: 'external',
         detail:
-          'アプリ管理者が接続するときだけ、Google の認可画面（accounts.google.com）と当社の静的な受け取りページ（kizuna-works.jp/form-connect/callback.html）を使います。受け取りページは認可コードをブラウザ内で受け渡すだけで、認可情報がサーバーに保存されることはありません。取り込みのたびに使う更新用トークン（リフレッシュトークン）は kintone のプロキシ設定（setProxyConfig）に保管され、レコード画面の JavaScript からは読み出せません。取り込みに使うアクセストークンは設定画面のセッション（sessionStorage）にだけ置き、閉じると消えます。',
+          'アプリ管理者が接続するときだけ、Google の認可画面（accounts.google.com）と当社の静的な受け取りページ（kizuna-works.jp/form-connect/callback.html）を使います。受け取りページは認可コードをブラウザ内で受け渡すだけで、認可情報がサーバーに保存されることはありません。取り込みのたびに使う更新用トークン（リフレッシュトークン）は Kintone のプロキシ設定（setProxyConfig）に保管され、レコード画面の JavaScript からは読み出せません。取り込みに使うアクセストークンは設定画面のセッション（sessionStorage）にだけ置き、閉じると消えます。',
       },
       {
         label: 'レコードの作成と必要なフィールドの用意（自ドメイン内）',
         detail:
-          '取り込んだ回答をレコードにするため kintone REST API（/k/v1/records.json）を、二重登録を防ぐフィールド（回答ID など）の作成・確認のため /k/v1/preview/app/form/fields.json・/k/v1/preview/app/deploy.json などを呼びます。いずれも自ドメイン内で完結し、外部へは送信しません。',
+          '取り込んだ回答をレコードにするため Kintone REST API（/k/v1/records.json）を、二重登録を防ぐフィールド（回答ID など）の作成・確認のため /k/v1/preview/app/form/fields.json・/k/v1/preview/app/deploy.json などを呼びます。いずれも自ドメイン内で完結し、外部へは送信しません。',
       },
       {
         label: '取り込みログの記録と失敗時の通知（自ドメイン内）',
         detail:
-          '取り込みの結果を保管アプリへ記録し、失敗したときは指定のユーザーへ kintone の通知を出します（/k/v1/record.json ほか）。いずれもご利用中の kintone ドメイン内で完結します。',
+          '取り込みの結果を保管アプリへ記録し、失敗したときは指定のユーザーへ Kintone の通知を出します（/k/v1/record.json ほか）。いずれもご利用中の Kintone ドメイン内で完結します。',
       },
     ],
   },
@@ -849,9 +849,9 @@ export const securityProfiles: Record<string, SecurityProfile> = {
     outbound: {
       title: '対応づけた列の値を、選んだ Google スプレッドシートへ書き込みます',
       detail:
-        'このプラグインは「Google スプレッドシートと kintone アプリを双方向に同期する」ことが目的のため、kintone の値がシートへ出ます。送信先は、アプリ管理者ご自身が Google の選択画面で選んだスプレッドシートだけです。送られるのは、設定画面で列と対応づけたフィールドの値と、行とレコードを結ぶレコード番号・同期状態だけで、対応づけていないフィールドの値は送信しません。通信は利用者のブラウザから Google へ直接行い、当社のサーバーは経路に入りません（中継サーバーはありません）。',
+        'このプラグインは「Google スプレッドシートと Kintone アプリを双方向に同期する」ことが目的のため、Kintone の値がシートへ出ます。送信先は、アプリ管理者ご自身が Google の選択画面で選んだスプレッドシートだけです。送られるのは、設定画面で列と対応づけたフィールドの値と、行とレコードを結ぶレコード番号・同期状態だけで、対応づけていないフィールドの値は送信しません。通信は利用者のブラウザから Google へ直接行い、当社のサーバーは経路に入りません（中継サーバーはありません）。',
       control:
-        '何を送るかは列の対応づけで、どの列を kintone から書き出すかは列ごとの持ち主で管理者が決められます。「（同期しない）」にした列は読み書きしません。kintone で作ったレコードをシートへ追加するかどうかも設定で切り替えられます。設定画面の「接続を解除」で、保管している接続情報を削除できます。',
+        '何を送るかは列の対応づけで、どの列を Kintone から書き出すかは列ごとの持ち主で管理者が決められます。「（同期しない）」にした列は読み書きしません。Kintone で作ったレコードをシートへ追加するかどうかも設定で切り替えられます。設定画面の「接続を解除」で、保管している接続情報を削除できます。',
     },
     extraComm: [
       {
@@ -870,29 +870,29 @@ export const securityProfiles: Record<string, SecurityProfile> = {
         label: 'Google の認可（OAuth 2.0）',
         scope: 'external',
         detail:
-          'アプリ管理者が接続するときだけ、Google の認可画面（accounts.google.com）と当社の静的な受け取りページ（kizuna-works.jp/sheets-sync/callback.html）を使います。受け取りページは認可コードをブラウザ内で受け渡すだけで、認可情報がサーバーに保存されることはありません。更新用トークン（リフレッシュトークン）は kintone のプロキシ設定（setProxyConfig）に保管され、レコード画面の JavaScript からは読み出せません。同期に使うアクセストークンはブラウザのセッション（sessionStorage）にだけ置き、タブを閉じると消えます。',
+          'アプリ管理者が接続するときだけ、Google の認可画面（accounts.google.com）と当社の静的な受け取りページ（kizuna-works.jp/sheets-sync/callback.html）を使います。受け取りページは認可コードをブラウザ内で受け渡すだけで、認可情報がサーバーに保存されることはありません。更新用トークン（リフレッシュトークン）は Kintone のプロキシ設定（setProxyConfig）に保管され、レコード画面の JavaScript からは読み出せません。同期に使うアクセストークンはブラウザのセッション（sessionStorage）にだけ置き、タブを閉じると消えます。',
       },
       {
         label: 'レコードの作成・更新と専用フィールドの用意（自ドメイン内）',
         detail:
-          'シートの行をレコードにし、シートで変わった値を反映するため kintone REST API（/k/v1/records.json・/k/v1/record.json）を、同期に使う専用フィールドと一覧の作成のため /k/v1/preview/app/form/fields.json・/k/v1/preview/app/views.json・/k/v1/preview/app/deploy.json などを呼びます。いずれも自ドメイン内で完結します。',
+          'シートの行をレコードにし、シートで変わった値を反映するため Kintone REST API（/k/v1/records.json・/k/v1/record.json）を、同期に使う専用フィールドと一覧の作成のため /k/v1/preview/app/form/fields.json・/k/v1/preview/app/views.json・/k/v1/preview/app/deploy.json などを呼びます。いずれも自ドメイン内で完結します。',
       },
       {
         label: '同期ログの記録と失敗時の通知（自ドメイン内）',
         detail:
-          '同期ログを有効にしたときだけ、結果を保管アプリ「スプレッドシート連携ログ」へ記録し、失敗したときは指定のユーザーへ kintone の通知を出します（/k/v1/record.json ほか）。いずれもご利用中の kintone ドメイン内で完結します。',
+          '同期ログを有効にしたときだけ、結果を保管アプリ「スプレッドシート連携ログ」へ記録し、失敗したときは指定のユーザーへ Kintone の通知を出します（/k/v1/record.json ほか）。いずれもご利用中の Kintone ドメイン内で完結します。',
       },
     ],
   },
 
-  // 注釈に画像を貼ったときだけ、同じ kintone ドメイン内の保管アプリへ置く。
+  // 注釈に画像を貼ったときだけ、同じ Kintone ドメイン内の保管アプリへ置く。
   // 外部通信ではないので scope は internal（既定）。
   'kw-annotation': {
     extraComm: [
       {
         label: '注釈に貼った画像の保管（自ドメイン内）',
         detail:
-          '注釈に画像を貼ると、その画像を保管するためのアプリ（「注釈アシスト管理」）をご利用中の kintone ドメイン内に作成し、そこへ添付します（/k/v1/file.json・/k/v1/record.json・/k/v1/preview/app ほか）。作成は設定画面で画像を初めてアップロードしたときだけで、画像を使わなければ作成しません。保管アプリはお客様のものなので、中身の確認も削除もお客様の操作で行えます。いずれも自ドメイン内で完結し、外部へは送信しません。',
+          '注釈に画像を貼ると、その画像を保管するためのアプリ（「注釈アシスト管理」）をご利用中の Kintone ドメイン内に作成し、そこへ添付します（/k/v1/file.json・/k/v1/record.json・/k/v1/preview/app ほか）。作成は設定画面で画像を初めてアップロードしたときだけで、画像を使わなければ作成しません。保管アプリはお客様のものなので、中身の確認も削除もお客様の操作で行えます。いずれも自ドメイン内で完結し、外部へは送信しません。',
       },
       {
         label: '閲覧者の所属組織の確認（自ドメイン内）',
@@ -902,7 +902,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       {
         label: '表示する条件の判定（自ドメイン内）',
         detail:
-          '「表示する条件」でレコードの値を使う注釈は、開いている画面のレコードの値を、kintone が画面の表示のために読み込んだデータから参照して判定します。そのための API 呼び出しはなく、値をどこかへ送ることもありません。「見ている人がアプリ管理者」「このレコードを編集できる」の条件を使う注釈がある画面でだけ、閲覧している方の権限を確認します（/k/v1/app/acl.json・/k/v1/records/acl/evaluate.json）。返ってくるのは権限の有無だけです。条件を使わない注釈しか無い画面では、これらの確認は行いません。',
+          '「表示する条件」でレコードの値を使う注釈は、開いている画面のレコードの値を、Kintone が画面の表示のために読み込んだデータから参照して判定します。そのための API 呼び出しはなく、値をどこかへ送ることもありません。「見ている人がアプリ管理者」「このレコードを編集できる」の条件を使う注釈がある画面でだけ、閲覧している方の権限を確認します（/k/v1/app/acl.json・/k/v1/records/acl/evaluate.json）。返ってくるのは権限の有無だけです。条件を使わない注釈しか無い画面では、これらの確認は行いません。',
       },
       {
         label: 'ヘルプボタンの状態の記憶（お使いのブラウザ内）',
@@ -923,7 +923,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
         label: '候補の取得とブラウザ内への保存（自ドメイン内）',
         scope: 'internal',
         detail:
-          'ご利用中の kintone ドメイン内の REST API だけを使います。窓の候補を作るため、一覧のアプリ（ルックアップ先・関連レコード先の窓を設定した場合はその別アプリ）のレコードを、窓に使うフィールドだけに限って、利用者の権限の範囲で読み取ります（GET /k/v1/records）。［＋ 絞り込みを追加］を押したときだけ、フィールド情報（GET /k/v1/app/form/fields・/k/v1/app/status）を読み取ります。レコードの書き込みやアプリの設定変更は行わず、変えるのは一覧の表示条件だけです。集めた候補はお使いのブラウザの中（IndexedDB・ログインユーザーごと・30 日間）にだけ保存し、外部へは送信しません。候補の集計と絞り込み条件の組み立てはすべてブラウザの中で行います。',
+          'ご利用中の Kintone ドメイン内の REST API だけを使います。窓の候補を作るため、一覧のアプリ（ルックアップ先・関連レコード先の窓を設定した場合はその別アプリ）のレコードを、窓に使うフィールドだけに限って、利用者の権限の範囲で読み取ります（GET /k/v1/records）。［＋ 絞り込みを追加］を押したときだけ、フィールド情報（GET /k/v1/app/form/fields・/k/v1/app/status）を読み取ります。レコードの書き込みやアプリの設定変更は行わず、変えるのは一覧の表示条件だけです。集めた候補はお使いのブラウザの中（IndexedDB・ログインユーザーごと・30 日間）にだけ保存し、外部へは送信しません。候補の集計と絞り込み条件の組み立てはすべてブラウザの中で行います。',
       },
     ],
   },
@@ -934,7 +934,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
         label: '参照先のレコードの読み取り（自ドメイン内）',
         scope: 'internal',
         detail:
-          'ご利用中の kintone ドメイン内の REST API だけを使います。［取得］を押したときに、設定した参照先のアプリ（このアプリ自身も可）のレコードを、探すフィールドとルックアップの選択時に表示するフィールドに限って読み取ります（/k/v1/records.json）。読み取りは利用者本人の権限の範囲で、閲覧できないレコードは候補に出ません。読んだ候補はブラウザのメモリの中だけで扱い、ブラウザの保存領域には残しません。レコードの内容を外部のサービスへ送ることはありません。',
+          'ご利用中の Kintone ドメイン内の REST API だけを使います。［取得］を押したときに、設定した参照先のアプリ（このアプリ自身も可）のレコードを、探すフィールドとルックアップの選択時に表示するフィールドに限って読み取ります（/k/v1/records.json）。読み取りは利用者本人の権限の範囲で、閲覧できないレコードは候補に出ません。読んだ候補はブラウザのメモリの中だけで扱い、ブラウザの保存領域には残しません。レコードの内容を外部のサービスへ送ることはありません。',
       },
       {
         label: 'フォーム定義と設定画面の読み取り（自ドメイン内）',
@@ -952,7 +952,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
   },
 
   // KIZUNA Pro. Search / filter / summary / CSV on the record list. Only the customer's own
-  // kintone REST API is used (reads). The one write is the CSV attachment that KIZUNA Bridge
+  // Kintone REST API is used (reads). The one write is the CSV attachment that KIZUNA Bridge
   // asks for. Nothing leaves the domain except the license check and versions.json.
   'kw-search-pro': {
     libs: [
@@ -968,13 +968,13 @@ export const securityProfiles: Record<string, SecurityProfile> = {
         label: '一覧・フォーム定義の読み取り（自ドメイン内）',
         scope: 'internal',
         detail:
-          'ご利用中の kintone ドメイン内の REST API だけを使います。検索の確認・絞り込みの窓の候補と件数・集計・CSV の元データ・条件の帯の件数のためにレコードを読み取り（/k/v1/records.json）、フィールド・レイアウト・ステータス・一覧の定義を読み取ります。レコードは、その利用者がもともと閲覧できる範囲だけです。一覧の検索・絞り込み・カード・CSV出力の操作では、レコードを書き換えません。',
+          'ご利用中の Kintone ドメイン内の REST API だけを使います。検索の確認・絞り込みの窓の候補と件数・集計・CSV の元データ・条件の帯の件数のためにレコードを読み取り（/k/v1/records.json）、フィールド・レイアウト・ステータス・一覧の定義を読み取ります。レコードは、その利用者がもともと閲覧できる範囲だけです。一覧の検索・絞り込み・カード・CSV出力の操作では、レコードを書き換えません。',
       },
       {
         label: 'CSV の添付（KIZUNAブリッジから頼まれたときだけ・自ドメイン内）',
         scope: 'internal',
         detail:
-          'KIZUNAブリッジ for Kintone のルールから頼まれたときだけ、作った CSV をファイルとして kintone に預け（/k/v1/file.json）、指定されたレコードの添付ファイル欄に入れます（/k/v1/record.json）。操作した利用者の権限で行い、権限が足りないときは kintone 本体が拒否します。',
+          'KIZUNAブリッジ for Kintone のルールから頼まれたときだけ、作った CSV をファイルとして Kintone に預け（/k/v1/file.json）、指定されたレコードの添付ファイル欄に入れます（/k/v1/record.json）。操作した利用者の権限で行い、権限が足りないときは Kintone 本体が拒否します。',
       },
     ],
   },
@@ -984,13 +984,13 @@ export const securityProfiles: Record<string, SecurityProfile> = {
         label: 'レコードの件数・一覧の取得（自ドメイン内）',
         scope: 'internal',
         detail:
-          'ご利用中の kintone ドメイン内の REST API だけを使います。一覧を開いたときの段階ごとの件数と、期限タブの「自分の期限アラート」で、期限・担当・条件の判定に使うフィールドだけを取得します（ゲストスペースにも対応）。レコードの書き換えはしません。',
+          'ご利用中の Kintone ドメイン内の REST API だけを使います。一覧を開いたときの段階ごとの件数と、期限タブの「自分の期限アラート」で、期限・担当・条件の判定に使うフィールドだけを取得します（ゲストスペースにも対応）。レコードの書き換えはしません。',
       },
       {
         label: 'パソコンの時計のずれの補正（同じ画面の URL）',
         scope: 'internal',
         detail:
-          '一覧を開いたとき1回、同じ kintone の URL へ HEAD を送り、応答の日時だけを読みます。レコードや本文は扱いません。',
+          '一覧を開いたとき1回、同じ Kintone の URL へ HEAD を送り、応答の日時だけを読みます。レコードや本文は扱いません。',
       },
       {
         label: 'ステータスの変更日時の記録先フィールドの作成（設定画面）',
@@ -1006,7 +1006,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
         label: 'アクセス権・ユーザー・組織・グループ・アプリの設定・レコードの取得（自ドメイン内）',
         scope: 'internal',
         detail:
-          'ご利用中の kintone ドメイン内の REST API だけを使います。確認する人の見え方を計算するため、アプリ・レコード・フィールドのアクセス権、ユーザー・組織・グループとその所属、スペースのメンバー、プロセス管理の設定、アプリのフォーム・一覧の設定とレコードを取得します。他のプラグインや JavaScript があるときに注意を出すため、アプリに入っているプラグインとカスタマイズの一覧も読み取ります（いずれも読み取りのみ・ゲストスペースにも対応）。確認中は、保存・削除・アクションの実行などの書き込みを止めます。',
+          'ご利用中の Kintone ドメイン内の REST API だけを使います。確認する人の見え方を計算するため、アプリ・レコード・フィールドのアクセス権、ユーザー・組織・グループとその所属、スペースのメンバー、プロセス管理の設定、アプリのフォーム・一覧の設定とレコードを取得します。他のプラグインや JavaScript があるときに注意を出すため、アプリに入っているプラグインとカスタマイズの一覧も読み取ります（いずれも読み取りのみ・ゲストスペースにも対応）。確認中は、保存・削除・アクションの実行などの書き込みを止めます。',
       },
       {
         label: '表示言語の切り替え（任意・自ドメイン内）',
@@ -1022,13 +1022,13 @@ export const securityProfiles: Record<string, SecurityProfile> = {
         label: '組織・ユーザー・グループ・アプリ・プロセス管理の設定の取得（自ドメイン内）',
         scope: 'internal',
         detail:
-          'ご利用中の kintone ドメイン内の REST API だけを使います。組織図、作業者の設定チェック、アプリ一覧、つながり図のために、組織・所属ユーザー・グループ・アプリの一覧、各アプリのプロセス管理とフィールドの設定を読み取ります。組織・ユーザー・プロセス管理の設定は書き換えません。',
+          'ご利用中の Kintone ドメイン内の REST API だけを使います。組織図、作業者の設定チェック、アプリ一覧、つながり図のために、組織・所属ユーザー・グループ・アプリの一覧、各アプリのプロセス管理とフィールドの設定を読み取ります。組織・ユーザー・プロセス管理の設定は書き換えません。',
       },
       {
         label: '記録の保存・読み込み（自ドメイン内の記録アプリ）',
         scope: 'internal',
         detail:
-          '画面を開いたときに、組織とプロセス管理の状態を、このプラグインを入れた記録アプリのレコードと添付ファイルとして保存し、あとで読み込みます。保存先はご利用中の kintone だけで、外部には送りません。',
+          '画面を開いたときに、組織とプロセス管理の状態を、このプラグインを入れた記録アプリのレコードと添付ファイルとして保存し、あとで読み込みます。保存先はご利用中の Kintone だけで、外部には送りません。',
       },
       {
         label: '記録アプリの準備（設定画面）',
@@ -1046,7 +1046,7 @@ export const securityProfiles: Record<string, SecurityProfile> = {
         label: '当社プラグインの最新版の確認（当社サイトからの取得のみ）',
         scope: 'external',
         detail:
-          '「プラグイン」のタブを開いたときに、当社サイト（kizuna-works.jp）の versions.json から当社プラグインの最新版を調べます（kintone のプロキシ経由・6 時間に 1 回まで）。取得するだけで、レコードの値や設定を送信することはありません。',
+          '「プラグイン」のタブを開いたときに、当社サイト（kizuna-works.jp）の versions.json から当社プラグインの最新版を調べます（Kintone のプロキシ経由・6 時間に 1 回まで）。取得するだけで、レコードの値や設定を送信することはありません。',
       },
     ],
   },

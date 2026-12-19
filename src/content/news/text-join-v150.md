@@ -7,7 +7,7 @@ supersededBy: "/plugins/text-join/"
 ogImage: "/images/text-join-banner.png"
 ---
 
-kintone プラグイン **[文字列結合 for Kintone](/plugins/text-join/)** を **v1.5.0** にアップデートしました。
+Kintone プラグイン **[文字列結合 for Kintone](/plugins/text-join/)** を **v1.5.0** にアップデートしました。
 
 ## 日付を「年だけ」「月だけ」で結合できます
 
@@ -23,6 +23,6 @@ kintone プラグイン **[文字列結合 for Kintone](/plugins/text-join/)** �
 
 ## 更新の手順
 
-最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。**保存済みの設定はそのまま引き継がれます。**
+最新版を Kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。**保存済みの設定はそのまま引き継がれます。**
 
 [文字列結合 プラグインページを見る →](/plugins/text-join/)

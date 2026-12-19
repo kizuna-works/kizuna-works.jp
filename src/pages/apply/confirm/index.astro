@@ -35,8 +35,8 @@ const ENDPOINT = LICENSE_GAS_URL;
         <div class="ac-domain">
           <div>入力されたドメイン：<code id="ac-dom-input"></code></div>
           <div>登録するドメイン：<strong id="ac-dom"></strong><span id="ac-dom-note" class="ac-note" hidden>（.cybozu.com などを補いました）</span></div>
-          <div id="ac-dom-warn" class="ac-warn" hidden>kintone のアドレスの形になっていません。「ドメインを直す」から直してください。</div>
-          <div><a id="ac-open" href="#" target="_blank" rel="noopener noreferrer"></a>（自社の kintone のログイン画面が開けば正しいです）</div>
+          <div id="ac-dom-warn" class="ac-warn" hidden>Kintone のアドレスの形になっていません。「ドメインを直す」から直してください。</div>
+          <div><a id="ac-open" href="#" target="_blank" rel="noopener noreferrer"></a>（自社の Kintone のログイン画面が開けば正しいです）</div>
           <div id="ac-fix" class="ac-fix" hidden>
             <input id="ac-newdom" type="text" inputmode="url" autocomplete="off" placeholder="例：acme.cybozu.com">
             <button id="ac-fixok" type="button" class="ac-btn ac-btn-sub">このドメインにする</button>
@@ -51,7 +51,7 @@ const ENDPOINT = LICENSE_GAS_URL;
       </div>
       <p id="ac-result" class="ac-msg" hidden></p>
       <div id="ac-after" class="ac-after" hidden>
-        <a id="ac-kintone" class="ac-btn ac-btn-sub ac-link-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>kintone を開く</a>
+        <a id="ac-kintone" class="ac-btn ac-btn-sub ac-link-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>Kintone を開く</a>
         <button id="ac-close" type="button" class="ac-btn">閉じる</button>
       </div>
       <p class="ac-help">お困りの場合は <a href="/contact/">お問い合わせ</a> からご連絡ください。</p>
@@ -152,7 +152,7 @@ const ENDPOINT = LICENSE_GAS_URL;
       h = h.split('/')[0].split('?')[0].split('#')[0].split('@').pop().split(':')[0].replace(/\.+$/, '');
       var completed = false;
       if (h && h.indexOf('.') === -1) { h += '.cybozu.com'; completed = true; }
-      else if (/^[a-z0-9][a-z0-9-]*(\.s)?\.(cybozu|kintone|cybozu-dev)$/.test(h)) { h += '.com'; completed = true; }
+      else if (/^[a-z0-9][a-z0-9-]*(\.s)?\.(cybozu|Kintone|cybozu-dev)$/.test(h)) { h += '.com'; completed = true; }
       var valid = BASES.some(function (b) {
         return new RegExp('^[a-z0-9][a-z0-9-]*(\\.s)?\\.' + b.replace(/\./g, '\\.') + '$').test(h);
       });
@@ -237,7 +237,7 @@ const ENDPOINT = LICENSE_GAS_URL;
       showResult('処理しています…', false);
       call({ formType: 'application-confirm', t: token, domain: domain }).then(function (r) {
         showResult(r.message, r.ok);
-        // A trial can come back ok with eligible === false (not eligible): done, but no kintone link.
+        // A trial can come back ok with eligible === false (not eligible): done, but no Kintone link.
         if (r.ok) showAfter(r.eligible === false ? '' : domain);
         else q('ac-confirm').disabled = false;
       }).catch(function () {

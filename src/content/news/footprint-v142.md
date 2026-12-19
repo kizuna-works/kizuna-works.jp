@@ -29,6 +29,6 @@ ogImage: "/images/footprint-banner.png"
 
 ## アップデートのしかた
 
-製品ページから `kw-footprint-v1.4.2.zip` をダウンロードし、kintone システム管理の「プラグイン」から上書きで読み込みます（アプリごとの設定は保持されます）。
+製品ページから `kw-footprint-v1.4.2.zip` をダウンロードし、Kintone システム管理の「プラグイン」から上書きで読み込みます（アプリごとの設定は保持されます）。
 
 [足あと for Kintone のページを見る →](/plugins/footprint/)

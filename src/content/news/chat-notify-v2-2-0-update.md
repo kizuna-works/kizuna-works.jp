@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/chat-notify-banner.png"
 ---
 
-kintone プラグイン **[チャット通知 for Kintone](/plugins/chat-notify/)** を **v2.2.0** にアップデートしました。
+Kintone プラグイン **[チャット通知 for Kintone](/plugins/chat-notify/)** を **v2.2.0** にアップデートしました。
 
 ## Chatwork に対応しました
 
@@ -26,6 +26,6 @@ kintone プラグイン **[チャット通知 for Kintone](/plugins/chat-notify/
 
 ## 更新の手順
 
-最新バージョン（v2.2.0）を製品ページからダウンロードし、kintone のシステム管理 → プラグインから上書きアップロードしてください。保存済みの設定はそのまま引き継がれます。
+最新バージョン（v2.2.0）を製品ページからダウンロードし、Kintone のシステム管理 → プラグインから上書きアップロードしてください。保存済みの設定はそのまま引き継がれます。
 
 [チャット通知 for Kintone の製品ページを見る →](/plugins/chat-notify/)

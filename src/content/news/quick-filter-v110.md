@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/quick-filter-banner.png"
 ---
 
-kintone プラグイン **[クイックフィルター for Kintone](/plugins/quick-filter/)** を **v1.1.0** にアップデートしました。
+Kintone プラグイン **[クイックフィルター for Kintone](/plugins/quick-filter/)** を **v1.1.0** にアップデートしました。
 
 ## メモ欄のような長い文字列でも絞り込めるように改善しました
 

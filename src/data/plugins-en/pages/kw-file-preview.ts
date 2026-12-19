@@ -1,15 +1,15 @@
 import type { PluginEnPage } from '../../plugins-en';
 
 const page: PluginEnPage = {
-  metaTitle: 'File Preview - Free kintone Attachment Preview | KIZUNA Works',
+  metaTitle: 'File Preview - Free Kintone Attachment Preview | KIZUNA Works',
   metaDescription:
-    'File Preview is a free kintone plugin that previews attached images, PDF, Excel, Word, PowerPoint and text files in place, with zoom and print. No download.',
+    'File Preview is a free Kintone plugin that previews attached images, PDF, Excel, Word, PowerPoint and text files in place, with zoom and print. No download.',
   definition:
-    'File Preview is a free kintone plugin that opens attached images, PDF, Excel, Word, PowerPoint and text files in a preview window when you click the file name, with no download and no page change.',
+    'File Preview is a free Kintone plugin that opens attached images, PDF, Excel, Word, PowerPoint and text files in a preview window when you click the file name, with no download and no page change.',
   highlights: [
     'Click a file name on the record list or record details screen to preview it',
     'Excel formatting and charts, Word page layout and PowerPoint slides are rendered',
-    'File contents stay in your browser and are never sent outside kintone',
+    'File contents stay in your browser and are never sent outside Kintone',
   ],
   problems: [
     {
@@ -82,14 +82,14 @@ const page: PluginEnPage = {
   screenshots: [
     {
       src: '/images/file-preview-after.png',
-      alt: 'kintone record list where clicking an attachment file name opens a PDF contract in a full-screen preview',
+      alt: 'Kintone record list where clicking an attachment file name opens a PDF contract in a full-screen preview',
       width: 1909,
       height: 873,
       caption: 'Click a file name on the record list to preview the PDF',
     },
     {
       src: '/images/file-preview-action-02.png',
-      alt: 'Excel invoice previewed in kintone with merged cells, background colors, borders and number formats kept',
+      alt: 'Excel invoice previewed in Kintone with merged cells, background colors, borders and number formats kept',
       width: 1106,
       height: 780,
       caption: 'Excel formatting is reproduced',
@@ -103,8 +103,8 @@ const page: PluginEnPage = {
     },
   ],
   notes: [
-    'Works on the record list and record details screen (desktop). Not supported in calendar views, custom views or kintone mobile.',
-    'The preview opens from the file name link. Clicking an image thumbnail opens kintone\'s standard preview; to use this plugin for images too, turn off thumbnail display under App Settings > Advanced Settings.',
+    'Works on the record list and record details screen (desktop). Not supported in calendar views, custom views or Kintone mobile.',
+    'The preview opens from the file name link. Clicking an image thumbnail opens Kintone\'s standard preview; to use this plugin for images too, turn off thumbnail display under App Settings > Advanced Settings.',
     'Supported formats: images (jpg, jpeg, png, gif, webp, svg, bmp), PDF, Excel (xlsx), Word (docx), PowerPoint (pptx) and text (txt, csv, json, md, log). Older formats (xls, doc, ppt), zip and others download as usual.',
     'Office files are shown as an approximation for quick checks. Fonts, layout and some elements (decorative shapes, embedded objects, photos and other images) may look different or not appear.',
     'Excel charts are redrawn from the sheet data, so colors and details may differ. Images, shapes and conditional formatting in Excel are not reproduced.',
@@ -119,8 +119,8 @@ const page: PluginEnPage = {
       a: 'Images (jpg, jpeg, png, gif, webp, svg, bmp), PDF, Excel (xlsx), Word (docx), PowerPoint (pptx) and text (txt, csv, json, md, log). Excel keeps column widths, merged cells, colors, fonts, borders, alignment and charts, Word keeps the page layout, and PowerPoint shows each slide. Older formats (xls, doc, ppt) and zip are not supported and download as usual when clicked.',
     },
     {
-      q: 'Are attachment contents sent outside kintone?',
-      a: 'No. Files are fetched from kintone and shown only in your browser. Only the viewer libraries needed for PDF, Excel and Word are loaded from our server (kizuna-works.jp) with SRI, the first time that format is opened. No third-party CDN is used. Images and text need no library.',
+      q: 'Are attachment contents sent outside Kintone?',
+      a: 'No. Files are fetched from Kintone and shown only in your browser. Only the viewer libraries needed for PDF, Excel and Word are loaded from our server (kizuna-works.jp) with SRI, the first time that format is opened. No third-party CDN is used. Images and text need no library.',
     },
     {
       q: 'Can I open large files?',
@@ -140,7 +140,7 @@ const page: PluginEnPage = {
     },
     {
       q: 'Does it work on mobile or in calendar views?',
-      a: 'It works on the record list and record details screen (desktop). It does not work on kintone mobile or in calendar and custom views. Attachments inside subtables can be previewed on the record details screen, and on the record list once you expand the table with the Show button (v2.12.0).',
+      a: 'It works on the record list and record details screen (desktop). It does not work on Kintone mobile or in calendar and custom views. Attachments inside subtables can be previewed on the record details screen, and on the record list once you expand the table with the Show button (v2.12.0).',
     },
   ],
   dateModified: '2026-11-23',

@@ -1,11 +1,11 @@
 ---
-title: "kintone 2026 年 5 月アップデートの要点をまとめました"
-description: "2026 年 5 月 10 日適用の kintone アップデートをまとめました。通知画面の刷新（リスト表示・検索・一括既読）、kintone／Garoon／Microsoft 365 をつなぐ連携コネクタ、iOS の画像編集、ファイル書き出し権限制限など主要な新機能を紹介します。"
+title: "Kintone 2026 年 5 月アップデートの要点をまとめました"
+description: "2026 年 5 月 10 日適用の Kintone アップデートをまとめました。通知画面の刷新（リスト表示・検索・一括既読）、Kintone／Garoon／Microsoft 365 をつなぐ連携コネクタ、iOS の画像編集、ファイル書き出し権限制限など主要な新機能を紹介します。"
 pubDate: 2026-05-27
 category: notice
 ---
 
-サイボウズより **2026 年 5 月 10 日適用**の kintone アップデートが公開されました。今回は**通知画面の大幅刷新**と、kintone・Garoon・Microsoft 365 をノーコードでつなぐ**連携コネクタサービス**が目玉です。主な変更点を以下にまとめます。
+サイボウズより **2026 年 5 月 10 日適用**の Kintone アップデートが公開されました。今回は**通知画面の大幅刷新**と、Kintone・Garoon・Microsoft 365 をノーコードでつなぐ**連携コネクタサービス**が目玉です。主な変更点を以下にまとめます。
 
 ## 通知画面の刷新（新しい通知画面）
 
@@ -18,7 +18,7 @@ category: notice
 
 ## 連携コネクタサービス（2026 年 5 月 20 日リリース・ライトコース除く）
 
-- kintone / Garoon / Microsoft 365 間でノーコードのデータ連携が可能に
+- Kintone / Garoon / Microsoft 365 間でノーコードのデータ連携が可能に
 - 対応サービス: **Teams・Outlook・Excel for the web・OneDrive・SharePoint**
 
 ## モバイルアプリの画像編集（iOS）
@@ -34,4 +34,4 @@ category: notice
 
 通知画面の刷新は秋に統一されるため、現場での運用ルールやマニュアルの見直しを早めに進めておくことをおすすめします。各機能の詳細・対象コース・正確な提供条件は、サイボウズ公式のアップデート情報をご確認ください。
 
-[kintone 2026 年 5 月版 公式アップデート情報を見る →](https://jp.kintone.help/k/ja/update/main/2026-05)
+[Kintone 2026 年 5 月版 公式アップデート情報を見る →](https://jp.kintone.help/k/ja/update/main/2026-05)

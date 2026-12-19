@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/bridge-banner.png"
 ---
 
-kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** を **v2.8.0** にアップデートしました。
+Kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** を **v2.8.0** にアップデートしました。
 
 ## 他のアプリのテーブルの列を、行を指定して変えられるように改善しました
 
@@ -22,6 +22,6 @@ kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** �
 
 ## アップデート方法
 
-[製品ページ](/plugins/bridge/)から v2.8.0 の zip をダウンロードし、kintone の［kintone システム管理］→［プラグイン］で上書きして読み込んでください。アプリに保存済みのルールはそのまま引き継がれます。設定の形は追加のみで、v2.7.0 の設定がそのまま使えます。
+[製品ページ](/plugins/bridge/)から v2.8.0 の zip をダウンロードし、Kintone の［Kintone システム管理］→［プラグイン］で上書きして読み込んでください。アプリに保存済みのルールはそのまま引き継がれます。設定の形は追加のみで、v2.7.0 の設定がそのまま使えます。
 
 [KIZUNAブリッジの製品ページを見る →](/plugins/bridge/)

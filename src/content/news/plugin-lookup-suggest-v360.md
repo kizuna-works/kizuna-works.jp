@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/lookup-suggest-banner.png"
 ---
 
-kintone プラグイン **[ルックアップサジェスト for Kintone](/plugins/lookup-suggest/)** を **v3.6.0** にアップデートしました。
+Kintone プラグイン **[ルックアップサジェスト for Kintone](/plugins/lookup-suggest/)** を **v3.6.0** にアップデートしました。
 
 ## 最大表示件数を 500 件まで設定できるように改善しました
 
@@ -23,6 +23,6 @@ kintone プラグイン **[ルックアップサジェスト for Kintone](/plugi
 
 ## アップデート方法
 
-[製品ページ](/plugins/lookup-suggest/)から最新版（v3.6.0）をダウンロードし、kintone のシステム管理 → プラグインから上書きアップロードしてください。設定はそのまま引き継がれます。
+[製品ページ](/plugins/lookup-suggest/)から最新版（v3.6.0）をダウンロードし、Kintone のシステム管理 → プラグインから上書きアップロードしてください。設定はそのまま引き継がれます。
 
 [ルックアップサジェスト for Kintone のページを見る →](/plugins/lookup-suggest/)

@@ -27,7 +27,7 @@ export type Reseller = {
 export const resellers: Reseller[] = [
   {
     name: '合同会社フロー',
-    title: 'kintone認定資格保有',
+    title: 'Kintone認定資格保有',
     siteUrl: 'https://t-t-flow.com/',
     // The reseller may change this form later; they will let us know
     contactUrl: 'https://app.jibun-apps.jp/form/cbce3656-16be-486f-8bed-a4781234b47c/new',
@@ -36,7 +36,7 @@ export const resellers: Reseller[] = [
     logoHeight: 210,
     // Wording confirmed by the reseller on 2026-12-18
     points: [
-      { title: '現場で育つkintoneを伴走', text: '現場の業務から一緒に組み立て、自分たちで育てられるkintoneに。' },
+      { title: '現場で育つKintoneを伴走', text: '現場の業務から一緒に組み立て、自分たちで育てられるKintoneに。' },
       { title: 'プラグインの選定から設定まで', text: '標準機能で難しいところは、最適なプラグインを選んで実装します。' },
       { title: '法人とのお取引', text: '見積書・請求書の発行やお支払条件も、ご相談いただけます。' },
     ],

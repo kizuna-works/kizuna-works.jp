@@ -1,12 +1,12 @@
 ---
-title: "kintone プラグイン「添付ファイル Pro」v1.0.0 を公開しました"
+title: "Kintone プラグイン「添付ファイル Pro」v1.0.0 を公開しました"
 description: "添付ファイルのプレビュー・アイコン表示・ZIP出力・画像圧縮・PDFへの書き込みを1つにまとめた KIZUNA Pro プラグインです。レコードの添付の一覧表示、添付の検索、PDF へのまとめ、ファイル名の統一、添付のきまりにも対応します。"
 pubDate: 2026-10-27T10:00:00+09:00
 category: release
 ogImage: "/images/file-pro-banner.png"
 ---
 
-kintone プラグイン「**添付ファイル Pro for Kintone**」**v1.0.0** を公開しました。KIZUNA Pro プラグインです。
+Kintone プラグイン「**添付ファイル Pro for Kintone**」**v1.0.0** を公開しました。KIZUNA Pro プラグインです。
 
 ## 添付ファイルの操作を、1つのプラグインで
 

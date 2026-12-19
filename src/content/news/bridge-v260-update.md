@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/bridge-banner.png"
 ---
 
-kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** を **v2.6.0** にアップデートしました。
+Kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** を **v2.6.0** にアップデートしました。
 
 ## 「操作している人」の条件で、［のどれでもない］を選べます
 
@@ -21,6 +21,6 @@ kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** �
 
 ## アップデート方法
 
-[製品ページ](/plugins/bridge/)から v2.6.0 の zip をダウンロードし、kintone の［kintone システム管理］→［プラグイン］で上書きして読み込んでください。アプリに保存済みのルールはそのまま引き継がれます。設定の形は変わりません。
+[製品ページ](/plugins/bridge/)から v2.6.0 の zip をダウンロードし、Kintone の［Kintone システム管理］→［プラグイン］で上書きして読み込んでください。アプリに保存済みのルールはそのまま引き継がれます。設定の形は変わりません。
 
 [KIZUNAブリッジの製品ページを見る →](/plugins/bridge/)

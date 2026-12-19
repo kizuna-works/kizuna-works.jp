@@ -1,5 +1,5 @@
 ---
-title: "kintone プラグイン「足あと for Kintone」v1.0.0 を公開しました"
+title: "Kintone プラグイン「足あと for Kintone」v1.0.0 を公開しました"
 description: "レコードを誰が見て、誰がどのフィールドを直したかを、一覧の足あと列と詳細画面のフィールド横のマークで見せる新プラグイン「足あと for Kintone」v1.0.0 を無料で公開しました。新しさは4段階の濃さで分かり、値の中身は記録しません。"
 pubDate: 2026-10-01
 category: release

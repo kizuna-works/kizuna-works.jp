@@ -2,8 +2,8 @@ import type { PluginEnPage } from '../../plugins-en';
 
 const page: PluginEnPage = {
   metaTitle: 'Quick Side View for Kintone - Free Side Panel | KIZUNA Works',
-  metaDescription: 'Free kintone plugin: click a row in the record list to open the record in a side panel. View and edit up to 5 records side by side without leaving the list.',
-  definition: 'Quick Side View is a free kintone plugin that opens a record in a side panel when you click its row in the record list, so you can view, compare and edit up to 5 records without leaving the list.',
+  metaDescription: 'Free Kintone plugin: click a row in the record list to open the record in a side panel. View and edit up to 5 records side by side without leaving the list.',
+  definition: 'Quick Side View is a free Kintone plugin that opens a record in a side panel when you click its row in the record list, so you can view, compare and edit up to 5 records without leaving the list.',
   highlights: [
     'Click a row to open the record beside the list',
     'Up to 5 records side by side or stacked',
@@ -72,7 +72,7 @@ const page: PluginEnPage = {
   screenshots: [
     {
       src: '/images/quick-side-view-action-01.png',
-      alt: 'kintone record list with a side panel open on the right showing the clicked record\'s fields',
+      alt: 'Kintone record list with a side panel open on the right showing the clicked record\'s fields',
       width: 1888,
       height: 812,
       caption: 'Click a row to open the record beside the list.',
@@ -92,7 +92,7 @@ const page: PluginEnPage = {
     },
   ],
   notes: [
-    'Works only on record list views in table format. It does not work on calendar views, custom views or kintone mobile.',
+    'Works only on record list views in table format. It does not work on calendar views, custom views or Kintone mobile.',
     'Attachment, subtable, related records, category and status cannot be edited. User, department and group selection and date and time fields are shown read-only.',
     'We recommend the latest version of Google Chrome.',
     'This plugin is developed independently by KIZUNA Works and is not provided or guaranteed by Cybozu, Inc. Kintone is a registered trademark of Cybozu, Inc.',
@@ -103,8 +103,8 @@ const page: PluginEnPage = {
       a: 'Up to 5 records can be open side by side at the same time. This helps when you want to compare several records or edit them in parallel.',
     },
     {
-      q: 'Are edits made in the side panel saved to kintone?',
-      a: 'Yes. Edit in the side panel and click Save, and the record is updated through the kintone API just like a normal edit, without opening the record details screen. If someone else updated the record after you opened it, saving stops and you are told, so their changes are not overwritten.',
+      q: 'Are edits made in the side panel saved to Kintone?',
+      a: 'Yes. Edit in the side panel and click Save, and the record is updated through the Kintone API just like a normal edit, without opening the record details screen. If someone else updated the record after you opened it, saving stops and you are told, so their changes are not overwritten.',
     },
   ],
   dateModified: '2026-11-23',

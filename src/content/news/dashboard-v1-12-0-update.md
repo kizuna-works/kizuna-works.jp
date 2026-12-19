@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/dashboard-banner.png"
 ---
 
-kintone プラグイン **[ダッシュボード for Kintone](/plugins/dashboard/)** を **v1.12.0** にアップデートしました。
+Kintone プラグイン **[ダッシュボード for Kintone](/plugins/dashboard/)** を **v1.12.0** にアップデートしました。
 
 ## 合計の「件数も表示する」で、0 円の行を数えないようにしました
 
@@ -30,6 +30,6 @@ kintone プラグイン **[ダッシュボード for Kintone](/plugins/dashboard
 
 ## 更新の手順
 
-最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
+最新版を Kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
 - 製品ページ：[ダッシュボード for Kintone](/plugins/dashboard/)

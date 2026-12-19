@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/chat-notify-banner.png"
 ---
 
-kintone プラグイン「**チャット通知 for Kintone**」を **v2.0.0** にアップデートしました。
+Kintone プラグイン「**チャット通知 for Kintone**」を **v2.0.0** にアップデートしました。
 
 ## LINE WORKS に対応しました
 
@@ -29,6 +29,6 @@ LINE WORKS では通知が「見出し＋本文」のカード形式で表示さ
 
 ## アップデート方法
 
-kintone の **システム管理 → プラグイン** から、v2.0.0 の zip を**上書きアップロード**してください。既存の設定はそのまま引き継がれます。
+Kintone の **システム管理 → プラグイン** から、v2.0.0 の zip を**上書きアップロード**してください。既存の設定はそのまま引き継がれます。
 
 [チャット通知 for Kintone の製品ページを見る →](/plugins/chat-notify/)

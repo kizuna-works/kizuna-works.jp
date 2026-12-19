@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/conditional-form-banner.png"
 ---
 
-kintone プラグイン **[条件分岐フォーム for Kintone](/plugins/conditional-form/)** を **v3.1.0** にアップデートしました。
+Kintone プラグイン **[条件分岐フォーム for Kintone](/plugins/conditional-form/)** を **v3.1.0** にアップデートしました。
 
 ## 実行時チェックの条件に、テーブル内の項目を使えます
 
@@ -25,6 +25,6 @@ kintone プラグイン **[条件分岐フォーム for Kintone](/plugins/condit
 
 ## 更新の手順
 
-最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。**保存済みの設定はそのまま引き継がれます。**
+最新版を Kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。**保存済みの設定はそのまま引き継がれます。**
 
 [条件分岐フォーム プラグインページを見る →](/plugins/conditional-form/)

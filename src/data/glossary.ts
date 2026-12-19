@@ -1,4 +1,4 @@
-// Single source of truth for the kintone glossary page.
+// Single source of truth for the Kintone glossary page.
 // Add an entry here and the page, search, filter, and DefinedTermSet JSON-LD
 // all pick it up automatically.
 
@@ -16,7 +16,7 @@ export interface Term {
   definition: string;
   /**
    * Optional per-term SEO <title> for the dedicated page. Overrides the default
-   * "kintoneの<term>とは？意味・使い方をわかりやすく解説" template so high-demand
+   * "Kintoneの<term>とは？意味・使い方をわかりやすく解説" template so high-demand
    * pages can differentiate their SERP snippet. 30–60 chars, front-load the query.
    */
   seoTitle?: string;
@@ -30,7 +30,7 @@ export interface Term {
   relatedBlog?: string[];
   /**
    * When true, a dedicated long-tail landing page is generated at
-   * /glossary/<id>/ targeting "kintone <term>とは". Only set on terms with
+   * /glossary/<id>/ targeting "Kintone <term>とは". Only set on terms with
    * enough demand and substantive content (longDescription/useCases/faq) to
    * avoid thin pages.
    */
@@ -68,7 +68,7 @@ export const glossary: Term[] = [
     term: 'アプリ',
     reading: 'あぷり',
     category: 'basic',
-    definition: 'kintone でデータを管理する単位。レコードとフィールドで構成され、業務（顧客管理・案件管理・問い合わせ管理など）ごとに作成する。スペース内に配置することも、独立して持つこともできる。',
+    definition: 'Kintone でデータを管理する単位。レコードとフィールドで構成され、業務（顧客管理・案件管理・問い合わせ管理など）ごとに作成する。スペース内に配置することも、独立して持つこともできる。',
     relatedTerms: ['record', 'field', 'space'],
     relatedBlog: ['kintone-excel-iko-steps'],
   },
@@ -86,8 +86,8 @@ export const glossary: Term[] = [
     reading: 'いちらんがめん',
     category: 'feature',
     definition: 'レコードを表形式で一覧表示する画面。アプリを開いたときの起点になる画面で、フィルター・ソート・絞り込みを行ってから個別レコードを開いていく。表示するフィールドや並び順は「ビュー」で制御する。',
-    seoTitle: 'kintoneの一覧画面とは？ビューの設定と見やすくする方法',
-    seoDescription: 'kintoneの一覧画面とは、レコードを表形式で表示する起点となる画面のこと。ビューによる絞り込み・並び替えの設定方法と、検索窓の追加や列固定など一覧を見やすく改善するコツまでわかりやすく解説します。',
+    seoTitle: 'Kintoneの一覧画面とは？ビューの設定と見やすくする方法',
+    seoDescription: 'Kintoneの一覧画面とは、レコードを表形式で表示する起点となる画面のこと。ビューによる絞り込み・並び替えの設定方法と、検索窓の追加や列固定など一覧を見やすく改善するコツまでわかりやすく解説します。',
     relatedTerms: ['detail-view', 'view'],
     relatedPlugins: ['quick-search', 'quick-side-view', 'list-styler', 'file-icon-marker', 'summary-bar', 'csv-export'],
     relatedBlog: ['kintone-kensaku-plugin-hikaku', 'kintone-quick-side-view-plugin-hikaku', 'kintone-list-styler-plugin-hikaku'],
@@ -112,12 +112,12 @@ export const glossary: Term[] = [
     term: 'Webhook',
     reading: 'うぇぶふっく',
     category: 'api',
-    definition: 'レコード追加・編集・削除・ステータス変更・コメント書き込みなどのイベントを、指定した URL に HTTP POST で通知する kintone の機能。Slack 通知・他システム連携の起点として使われる。',
+    definition: 'レコード追加・編集・削除・ステータス変更・コメント書き込みなどのイベントを、指定した URL に HTTP POST で通知する Kintone の機能。Slack 通知・他システム連携の起点として使われる。',
     relatedTerms: ['rest-api'],
   },
   {
     id: 'category',
-    supersededBy: { path: '/blog/kintone-category/', label: 'kintoneのカテゴリー機能の使い方' },
+    supersededBy: { path: '/blog/kintone-category/', label: 'Kintoneのカテゴリー機能の使い方' },
     term: 'カテゴリー',
     reading: 'かてごりー',
     category: 'feature',
@@ -138,7 +138,7 @@ export const glossary: Term[] = [
     ],
     faq: [
       {
-        q: 'kintoneのカテゴリー機能とは何ですか？',
+        q: 'Kintoneのカテゴリー機能とは何ですか？',
         a: 'レコードを「営業部 > 一課」のように階層で分類し、一覧左のツリーから絞り込めるようにする機能です。通常フィールドとは別に、アプリ設定で有効化して使います。',
       },
       {
@@ -157,13 +157,13 @@ export const glossary: Term[] = [
   },
   {
     id: 'custom-view',
-    supersededBy: { path: '/blog/kintone-custom-view/', label: 'kintoneのカスタマイズビューの作り方と制約' },
+    supersededBy: { path: '/blog/kintone-custom-view/', label: 'Kintoneのカスタマイズビューの作り方と制約' },
     term: 'カスタマイズビュー',
     reading: 'かすたまいずびゅー',
     category: 'feature',
     definition: 'HTML と JavaScript で自由に作れる一覧形式のビュー。カンバン・独自集計・ガントチャートなど標準ビューでは作れない表示を実装できるが、開発リソースが必要。',
-    seoTitle: 'kintoneのカスタマイズビューとは？できること・限界とノーコード代替',
-    seoDescription: 'kintoneのカスタマイズビューとは、HTMLとJavaScriptで一覧表示を自作できるビューのこと。カンバンやガントチャートを作れる反面の開発コストと、プラグインで代替できるケースを解説します。',
+    seoTitle: 'Kintoneのカスタマイズビューとは？できること・限界とノーコード代替',
+    seoDescription: 'Kintoneのカスタマイズビューとは、HTMLとJavaScriptで一覧表示を自作できるビューのこと。カンバンやガントチャートを作れる反面の開発コストと、プラグインで代替できるケースを解説します。',
     relatedTerms: ['view'],
     relatedPlugins: ['sheet-edit', 'dashboard'],
     relatedBlog: ['kintone-custom-view', 'kintone-list-styler-plugin-hikaku'],
@@ -185,13 +185,13 @@ export const glossary: Term[] = [
   },
   {
     id: 'related-records',
-    supersededBy: { path: '/blog/kintone-related-record-list/', label: 'kintoneの関連レコード一覧の使い方と集計' },
+    supersededBy: { path: '/blog/kintone-related-record-list/', label: 'Kintoneの関連レコード一覧の使い方と集計' },
     term: '関連レコード一覧',
     reading: 'かんれんれこーどいちらん',
     category: 'field',
     definition: '別アプリのレコードを条件指定で参照表示するフィールド。1 対多の関連表示に使う（例：顧客アプリに「過去の問い合わせ一覧」を表示）。値はコピーされず参照のみのため、参照先が更新されると表示も自動で追随する。',
-    seoTitle: 'kintoneの関連レコード一覧とは？ルックアップとの違いと使い分け',
-    seoDescription: 'kintoneの関連レコード一覧とは、別アプリのレコードを条件で参照表示するフィールド機能。1対多の履歴表示に向く一方、絞り込み・集計はできません。ルックアップとの違いと使い分けを解説します。',
+    seoTitle: 'Kintoneの関連レコード一覧とは？ルックアップとの違いと使い分け',
+    seoDescription: 'Kintoneの関連レコード一覧とは、別アプリのレコードを条件で参照表示するフィールド機能。1対多の履歴表示に向く一方、絞り込み・集計はできません。ルックアップとの違いと使い分けを解説します。',
     relatedTerms: ['lookup', 'subtable'],
     relatedPlugins: ['related-record-popup'],
     relatedBlog: ['kintone-related-record-list'],
@@ -213,13 +213,13 @@ export const glossary: Term[] = [
   },
   {
     id: 'calc',
-    supersededBy: { path: '/blog/kintone-keisan-field/', label: 'kintoneの計算フィールドの使い方' },
+    supersededBy: { path: '/blog/kintone-keisan-field/', label: 'Kintoneの計算フィールドの使い方' },
     term: '計算フィールド',
     reading: 'けいさん',
     category: 'field',
     definition: '他のフィールドの値から自動計算される読み取り専用フィールド。数式（例：`単価 * 数量`）を設定し、レコード保存時に再計算される。ユーザーが直接編集することはできない。',
-    seoTitle: 'kintoneの計算フィールドとは？数式の書き方と集計の限界',
-    seoDescription: 'kintoneの計算フィールドとは、他フィールドの値から数式で自動計算する読み取り専用フィールド。単価×数量やIF条件分岐の書き方と、一覧での合計・レコード横断集計ができない場合の対処法まで解説します。',
+    seoTitle: 'Kintoneの計算フィールドとは？数式の書き方と集計の限界',
+    seoDescription: 'Kintoneの計算フィールドとは、他フィールドの値から数式で自動計算する読み取り専用フィールド。単価×数量やIF条件分岐の書き方と、一覧での合計・レコード横断集計ができない場合の対処法まで解説します。',
     relatedTerms: ['number'],
     relatedPlugins: ['summary-bar'],
     hasPage: true,
@@ -251,7 +251,7 @@ export const glossary: Term[] = [
     term: 'cybozu.com',
     reading: 'さいぼうずどっとこむ',
     category: 'basic',
-    definition: 'サイボウズが提供するクラウドサービス共通基盤。kintone・Garoon・サイボウズ Office などが cybozu.com 上で動作する。kintone の URL は `https://<サブドメイン>.cybozu.com/k/` の形式。',
+    definition: 'サイボウズが提供するクラウドサービス共通基盤。Kintone・Garoon・サイボウズ Office などが cybozu.com 上で動作する。Kintone の URL は `https://<サブドメイン>.cybozu.com/k/` の形式。',
     relatedTerms: ['app'],
   },
   {
@@ -260,8 +260,8 @@ export const glossary: Term[] = [
     reading: 'さぶてーぶる',
     category: 'field',
     definition: '1 つのレコードの中に複数行のデータを持てるフィールド。見積書の明細・タスクのチェックリストなど「子要素のリスト」を表現する。サブテーブル内のフィールドは一覧の絞り込み条件にも使えるが、同じ行で複数条件を組み合わせて判定するような検索や集計には制約がある。',
-    seoTitle: 'kintoneのサブテーブルとは？明細行の使い方と検索・集計の注意点',
-    seoDescription: 'kintoneのサブテーブルとは、1レコード内に複数行のデータを持てるフィールド。見積明細やチェックリストに便利ですが検索・集計には制約があります。関連レコード一覧との使い分けも解説します。',
+    seoTitle: 'Kintoneのサブテーブルとは？明細行の使い方と検索・集計の注意点',
+    seoDescription: 'Kintoneのサブテーブルとは、1レコード内に複数行のデータを持てるフィールド。見積明細やチェックリストに便利ですが検索・集計には制約があります。関連レコード一覧との使い分けも解説します。',
     relatedTerms: ['related-records'],
     relatedPlugins: ['quick-toc'],
     hasPage: true,
@@ -285,7 +285,7 @@ export const glossary: Term[] = [
     term: 'JavaScript API',
     reading: 'じゃばすくりぷとえーぴーあい',
     category: 'api',
-    definition: 'kintone 画面に独自のロジック・UI を組み込むためのクライアントサイド API。`kintone.events.on()` でフォーム保存前イベントに処理を挟んだり、`kintone.api()` から REST API を呼んだりできる。プラグインや JS カスタマイズの土台。',
+    definition: 'Kintone 画面に独自のロジック・UI を組み込むためのクライアントサイド API。`kintone.events.on()` でフォーム保存前イベントに処理を挟んだり、`kintone.api()` から REST API を呼んだりできる。プラグインや JS カスタマイズの土台。',
     relatedTerms: ['rest-api', 'plugin'],
   },
   {
@@ -315,18 +315,18 @@ export const glossary: Term[] = [
   },
   {
     id: 'process-management',
-    supersededBy: { path: '/blog/kintone-process-management/', label: 'kintoneのプロセス管理の設定と運用' },
+    supersededBy: { path: '/blog/kintone-process-management/', label: 'Kintoneのプロセス管理の設定と運用' },
     term: 'プロセス管理',
     reading: 'ぷろせすかんり',
     category: 'feature',
-    definition: 'kintone 標準のワークフロー機能。ステータスを使った承認フローや作業フロー（未対応→対応中→完了 など）を、コーディングなしで設定できる。各ステータスに作業者・アクションボタンを定義する。',
-    seoTitle: 'kintoneのプロセス管理とは？ワークフロー設定とステータス活用の基本',
-    seoDescription: 'kintoneのプロセス管理とは、ステータスで承認・作業フローをノーコード構築できる標準機能。未対応→対応中→完了の設定手順と、作業者・アクションの決め方、一覧からの一括処理まで実務目線で解説します。',
+    definition: 'Kintone 標準のワークフロー機能。ステータスを使った承認フローや作業フロー（未対応→対応中→完了 など）を、コーディングなしで設定できる。各ステータスに作業者・アクションボタンを定義する。',
+    seoTitle: 'Kintoneのプロセス管理とは？ワークフロー設定とステータス活用の基本',
+    seoDescription: 'Kintoneのプロセス管理とは、ステータスで承認・作業フローをノーコード構築できる標準機能。未対応→対応中→完了の設定手順と、作業者・アクションの決め方、一覧からの一括処理まで実務目線で解説します。',
     relatedTerms: ['status'],
     relatedPlugins: ['quick-toc', 'record-lock'],
     hasPage: true,
     longDescription: [
-      'プロセス管理は、レコードを「未対応 → 対応中 → 完了」のような状態（ステータス）に沿って進める、kintone 標準のワークフロー機能です。各ステータスに「次に進めるアクション（ボタン）」と「次の作業者」を定義することで、申請・承認や対応フローをノーコードで構築できます。誰のボールなのかが可視化され、対応漏れを防げます。',
+      'プロセス管理は、レコードを「未対応 → 対応中 → 完了」のような状態（ステータス）に沿って進める、Kintone 標準のワークフロー機能です。各ステータスに「次に進めるアクション（ボタン）」と「次の作業者」を定義することで、申請・承認や対応フローをノーコードで構築できます。誰のボールなのかが可視化され、対応漏れを防げます。',
       'ステータスや作業者はシステムフィールドとして自動で追加され、一覧の絞り込みや通知の条件にも使えます。運用では、ステータスが特定段階のレコードを誤って編集されないようロックしたい、長いフォームの中で今のステータスを見失わないようにしたい、といったニーズが出てきます。これらはプラグインで補えます。',
     ],
     useCases: [
@@ -368,17 +368,17 @@ export const glossary: Term[] = [
   },
   {
     id: 'plugin',
-    supersededBy: { path: '/plugins/', label: '無料のkintoneプラグイン一覧' },
+    supersededBy: { path: '/plugins/', label: '無料のKintoneプラグイン一覧' },
     term: 'プラグイン',
     reading: 'ぷらぐいん',
     category: 'api',
-    definition: 'kintone アプリに機能を追加するパッケージ。zip ファイル形式で配布され、システム管理画面からインストール後、各アプリに追加して使う。設定画面で動作をノーコードで調整できるのが特徴。',
+    definition: 'Kintone アプリに機能を追加するパッケージ。zip ファイル形式で配布され、システム管理画面からインストール後、各アプリに追加して使う。設定画面で動作をノーコードで調整できるのが特徴。',
     relatedTerms: ['plugin-id', 'kizuna-chokotto'],
     relatedPlugins: ['field-styler', 'lookup-suggest', 'quick-search'],
     relatedBlog: ['kintone-design-plugin-osusume', 'kintone-tsukainikunai-genin'],
     hasPage: true,
     longDescription: [
-      'プラグインは、kintone アプリに機能を後付けできるパッケージです。zip ファイルとして配布され、システム管理画面から読み込んだあと、各アプリに追加して使います。最大の利点は、JavaScript を書かなくても設定画面の操作だけで動作を調整できること。標準機能では届かない「あと一歩」をノーコードで補えます。',
+      'プラグインは、Kintone アプリに機能を後付けできるパッケージです。zip ファイルとして配布され、システム管理画面から読み込んだあと、各アプリに追加して使います。最大の利点は、JavaScript を書かなくても設定画面の操作だけで動作を調整できること。標準機能では届かない「あと一歩」をノーコードで補えます。',
       '導入は「①zipをシステム管理に読み込む → ②対象アプリの設定でプラグインを追加 → ③設定画面で動作を指定 → ④アプリを更新」の流れが基本です。検索・一覧の見やすさ・入力補助・帳票・デザインなど、用途ごとに多くのプラグインが提供されています。まずは無料のプラグインで効果を試し、必要に応じて有料製品を検討するのが失敗の少ない進め方です。',
     ],
     useCases: [
@@ -405,7 +405,7 @@ export const glossary: Term[] = [
     term: 'ちょこっとプラグイン',
     reading: 'ちょこっとぷらぐいん',
     category: 'community',
-    definition: 'KIZUNA Works が提供する無料 kintone プラグインシリーズ。フィールドスタイラー・条件分岐自動採番・クイックサイドビューなど「ちょっと便利」な機能を完全無料で配布。年間サポーターライセンスに加入すると広告エリアが非表示になり、改善のご要望を開発に反映できる。',
+    definition: 'KIZUNA Works が提供する無料 Kintone プラグインシリーズ。フィールドスタイラー・条件分岐自動採番・クイックサイドビューなど「ちょっと便利」な機能を完全無料で配布。年間サポーターライセンスに加入すると広告エリアが非表示になり、改善のご要望を開発に反映できる。',
     relatedTerms: ['plugin'],
     relatedPlugins: ['field-styler', 'quick-side-view'],
   },
@@ -422,7 +422,7 @@ export const glossary: Term[] = [
     term: 'ノーコード／ローコード',
     reading: 'のーこーどろーこーど',
     category: 'community',
-    definition: 'プログラミングなしで業務システムを構築する開発手法。kintone は代表的なノーコード／ローコードプラットフォームで、ドラッグ＆ドロップでアプリを作成できる。本格的なカスタマイズは JavaScript／プラグインで補完する。',
+    definition: 'プログラミングなしで業務システムを構築する開発手法。Kintone は代表的なノーコード／ローコードプラットフォームで、ドラッグ＆ドロップでアプリを作成できる。本格的なカスタマイズは JavaScript／プラグインで補完する。',
     relatedTerms: ['plugin'],
     relatedBlog: ['kintone-teichaku-shinai-riyu'],
   },
@@ -444,13 +444,13 @@ export const glossary: Term[] = [
   },
   {
     id: 'field',
-    supersededBy: { path: '/blog/kintone-field-shurui/', label: 'kintoneのフィールドの種類一覧' },
+    supersededBy: { path: '/blog/kintone-field-shurui/', label: 'Kintoneのフィールドの種類一覧' },
     term: 'フィールド',
     reading: 'ふぃーるど',
     category: 'basic',
     definition: 'レコードの 1 項目。文字列・数値・日付・ルックアップなど 20 種類以上の型があり、用途に応じて選択する。フォーム編集画面でドラッグ＆ドロップ配置する。',
-    seoTitle: 'kintoneのフィールドとは？20種類以上の型と失敗しない選び方',
-    seoDescription: 'kintoneのフィールドとは、レコードを構成する入力項目のこと。文字列・数値・日付・ルックアップなど20種類以上ある型の違いと、後の検索・集計まで見据えた選び方を実務目線でわかりやすく解説します。',
+    seoTitle: 'Kintoneのフィールドとは？20種類以上の型と失敗しない選び方',
+    seoDescription: 'Kintoneのフィールドとは、レコードを構成する入力項目のこと。文字列・数値・日付・ルックアップなど20種類以上ある型の違いと、後の検索・集計まで見据えた選び方を実務目線でわかりやすく解説します。',
     relatedTerms: ['lookup', 'subtable', 'calc'],
     relatedPlugins: ['field-styler'],
     relatedBlog: ['kintone-field-shurui', 'kintone-field-styler-plugin-guide'],
@@ -475,7 +475,7 @@ export const glossary: Term[] = [
     term: 'ポータル',
     reading: 'ぽーたる',
     category: 'basic',
-    definition: 'kintone にログイン後、最初に表示される画面。お知らせ・通知・アプリ一覧などを集約表示する。組織のトップページ的な役割を持つ。',
+    definition: 'Kintone にログイン後、最初に表示される画面。お知らせ・通知・アプリ一覧などを集約表示する。組織のトップページ的な役割を持つ。',
     relatedTerms: ['space', 'app'],
   },
   {
@@ -515,13 +515,13 @@ export const glossary: Term[] = [
   },
   {
     id: 'lookup',
-    supersededBy: { path: '/blog/kintone-lookup-kaisetsu/', label: 'kintoneのルックアップ徹底解説' },
+    supersededBy: { path: '/blog/kintone-lookup-kaisetsu/', label: 'Kintoneのルックアップ徹底解説' },
     term: 'ルックアップ',
     reading: 'るっくあっぷ',
     category: 'field',
     definition: '別のアプリのレコードを参照して値をコピーするフィールド機能。マスタアプリから商品名・顧客情報を引っ張ってきて入力の手間を減らし、データの一貫性を保つ。form/fields API では type が `SINGLE_LINE_TEXT` などとして返るが `lookup` プロパティの有無で判定できる。',
-    seoTitle: 'ルックアップとは？kintoneでの意味と関連レコード一覧との違い',
-    seoDescription: 'ルックアップとは、kintoneで別アプリのマスタから値をコピーして入力を省力化するフィールド機能のこと。取得した値が自動追随しない仕組みと、関連レコード一覧との違いを最短で理解できるようまとめました。',
+    seoTitle: 'ルックアップとは？Kintoneでの意味と関連レコード一覧との違い',
+    seoDescription: 'ルックアップとは、Kintoneで別アプリのマスタから値をコピーして入力を省力化するフィールド機能のこと。取得した値が自動追随しない仕組みと、関連レコード一覧との違いを最短で理解できるようまとめました。',
     relatedTerms: ['related-records', 'field'],
     relatedPlugins: ['lookup-suggest', 'lookup-sync'],
     relatedBlog: ['kintone-lookup-kaisetsu', 'kintone-2026-04-update'],
@@ -529,7 +529,7 @@ export const glossary: Term[] = [
     longDescription: [
       'ルックアップを使うと、商品マスタや顧客マスタといった「正となるアプリ」から、商品名・単価・住所などの値を取得して現在のレコードにコピーできます。毎回同じ情報を手入力する必要がなくなり、表記ゆれや入力ミスを防げるのが最大のメリットです。',
       'コピー元のキー（商品コードなど）を入力して取得すると、関連づけた複数フィールドへ一度に値が転記されます。コピーされた値は取得した時点のスナップショットで、後からマスタ側を変更しても自動では追随しません。最新化したい場合は取得をやり直します。この点が、常に参照先を映す「関連レコード一覧」との大きな違いです。',
-      'フィールドの作り方・コピー元の指定・絞り込み条件・テーブル内での使い方といった設定手順は、ブログ記事「kintoneのルックアップの使い方と設定方法」で画面に沿って解説しています。このページは用語の意味と考え方に絞ってまとめています。',
+      'フィールドの作り方・コピー元の指定・絞り込み条件・テーブル内での使い方といった設定手順は、ブログ記事「Kintoneのルックアップの使い方と設定方法」で画面に沿って解説しています。このページは用語の意味と考え方に絞ってまとめています。',
     ],
     useCases: [
       '受注アプリで商品コードを入力し、商品名・単価・税区分をマスタから自動取得する',
@@ -547,7 +547,7 @@ export const glossary: Term[] = [
     term: 'REST API',
     reading: 'れすとえーぴーあい',
     category: 'api',
-    definition: 'kintone が提供する HTTP ベースの API。`GET /k/v1/records` でレコード取得、`POST /k/v1/record` で追加など。外部システム連携や一括処理の起点になる。API トークン認証または BASIC 認証で利用する。',
+    definition: 'Kintone が提供する HTTP ベースの API。`GET /k/v1/records` でレコード取得、`POST /k/v1/record` で追加など。外部システム連携や一括処理の起点になる。API トークン認証または BASIC 認証で利用する。',
     relatedTerms: ['javascript-api', 'webhook'],
   },
   // ----- 選択肢系フィールド -----
@@ -599,7 +599,7 @@ export const glossary: Term[] = [
   // ----- ファイル・リンク系 -----
   {
     id: 'file',
-    supersededBy: { path: '/blog/kintone-tempu-file/', label: 'kintoneの添付ファイルの仕様と運用' },
+    supersededBy: { path: '/blog/kintone-tempu-file/', label: 'Kintoneの添付ファイルの仕様と運用' },
     term: '添付ファイル',
     reading: 'てんぷふぁいる',
     category: 'field',
@@ -659,13 +659,13 @@ export const glossary: Term[] = [
   // ----- システムフィールド -----
   {
     id: 'record-number',
-    supersededBy: { path: '/blog/kintone-record-bangou/', label: 'kintoneのレコード番号はリセットできる？' },
+    supersededBy: { path: '/blog/kintone-record-bangou/', label: 'Kintoneのレコード番号はリセットできる？' },
     term: 'レコード番号',
     reading: 'れこーどばんごう',
     category: 'field',
     definition: 'レコードに自動採番される一意の番号。アプリ作成時に自動的に追加されるシステムフィールドで、ユーザーが値を変更することはできない。アプリコードを設定すると「TOI-8」のように接頭辞が付くが、開始番号の指定やリセットはできない。',
-    seoTitle: 'kintoneのレコード番号とは？リセット・変更の可否と年度別連番の作り方',
-    seoDescription: 'kintoneのレコード番号はリセットも変更もできません。削除したレコードの番号は欠番のまま戻りません。その仕様と理由、アプリコードで接頭辞を付けられる範囲を整理したうえで、年度・月でリセットする連番や区分ごとの独立連番を実現する方法まで解説します。',
+    seoTitle: 'Kintoneのレコード番号とは？リセット・変更の可否と年度別連番の作り方',
+    seoDescription: 'Kintoneのレコード番号はリセットも変更もできません。削除したレコードの番号は欠番のまま戻りません。その仕様と理由、アプリコードで接頭辞を付けられる範囲を整理したうえで、年度・月でリセットする連番や区分ごとの独立連番を実現する方法まで解説します。',
     relatedTerms: ['record'],
     relatedPlugins: ['kw-conditional-numbering', 'record-recovery'],
     relatedBlog: ['kintone-record-bangou', 'kintone-jido-saiban'],
@@ -680,9 +680,9 @@ export const glossary: Term[] = [
       'アプリコードを設定して、接頭辞付き（例：`REQ-1`）の番号として表示する',
     ],
     faq: [
-      { q: 'レコード番号を1から振り直す（リセットする）ことはできますか？', a: '既存レコードの番号を振り直すことはできません。レコード番号はシステムが自動採番する読み取り専用の値で、全件削除しても続きの番号から振られます。1から振り直したいときは、アプリを再利用して作り直し、CSV でレコードを読み込み直す方法になります（手順は「[kintoneのレコード番号はリセットできる？](/blog/kintone-record-bangou/)」）。年度や月で番号をリセットしたい場合は、レコード番号そのものではなく、採番プラグインで別のフィールドに採番コードを持たせる方法が現実的です。' },
+      { q: 'レコード番号を1から振り直す（リセットする）ことはできますか？', a: '既存レコードの番号を振り直すことはできません。レコード番号はシステムが自動採番する読み取り専用の値で、全件削除しても続きの番号から振られます。1から振り直したいときは、アプリを再利用して作り直し、CSV でレコードを読み込み直す方法になります（手順は「[Kintoneのレコード番号はリセットできる？](/blog/kintone-record-bangou/)」）。年度や月で番号をリセットしたい場合は、レコード番号そのものではなく、採番プラグインで別のフィールドに採番コードを持たせる方法が現実的です。' },
       { q: 'レコード番号は後から変更できますか？', a: 'できません。レコード番号はシステムが自動採番する読み取り専用の値で、手動での変更はできません。' },
-      { q: '「区分ごとに連番を分ける」ことはできますか？', a: '標準のレコード番号ではできません。区分ごとの独立連番や日付＋接頭辞＋連番の組み立ては、条件分岐自動採番 for Kintone のような採番プラグインで実現できます。詳しくは「[kintoneで自動採番する方法](/blog/kintone-jido-saiban/)」をご覧ください。' },
+      { q: '「区分ごとに連番を分ける」ことはできますか？', a: '標準のレコード番号ではできません。区分ごとの独立連番や日付＋接頭辞＋連番の組み立ては、条件分岐自動採番 for Kintone のような採番プラグインで実現できます。詳しくは「[Kintoneで自動採番する方法](/blog/kintone-jido-saiban/)」をご覧ください。' },
       { q: '年度や月でリセットできますか？', a: '標準機能ではできません。リセット周期（年・月・日）を指定した採番は採番プラグインが必要です。' },
       { q: 'レコードを削除すると、レコード番号はどうなりますか？', a: '削除したレコードの番号は欠番になり、以降のレコードに振り直されることはありません。番号を詰めたいという理由でレコードを削除しても連番は戻らないため、番号は「一意の識別子」と割り切るのが安全です。誤って削除したレコード自体を元に戻したい場合は「[削除したレコードを復元する](/plugins/record-recovery/)」で、削除の直前に添付ファイルごとバックアップして履歴から復元できます。' },
     ],
@@ -768,10 +768,10 @@ export const glossary: Term[] = [
   },
   {
     id: 'kintone-hive',
-    term: 'kintone hive',
+    term: 'Kintone hive',
     reading: 'きんとーんはいぶ',
     category: 'community',
-    definition: 'サイボウズ主催のユーザー事例発表イベント。各地区での予選を勝ち抜いたユーザー企業が日本各地で事例を発表し、年に一度のファイナルで頂点が決まる。グランプリ受賞者は kintone AWARD として表彰され、kintone コミュニティの一大イベントとなっている。',
+    definition: 'サイボウズ主催のユーザー事例発表イベント。各地区での予選を勝ち抜いたユーザー企業が日本各地で事例を発表し、年に一度のファイナルで頂点が決まる。グランプリ受賞者は Kintone AWARD として表彰され、Kintone コミュニティの一大イベントとなっている。',
     relatedTerms: [],
   },
 ];

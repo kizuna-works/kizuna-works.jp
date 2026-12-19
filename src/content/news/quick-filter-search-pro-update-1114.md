@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/quick-filter-banner.png"
 ---
 
-次の 2 つの kintone プラグインをアップデートしました。
+次の 2 つの Kintone プラグインをアップデートしました。
 
 - [クイックフィルター for Kintone](/plugins/quick-filter/) v1.5.0
 - [サーチ Pro for Kintone](/plugins/search-pro/) v1.9.0（クイックフィルター v1.5.0 を取り込み）
@@ -24,7 +24,7 @@ ogImage: "/images/quick-filter-banner.png"
 
 ## 更新方法
 
-最新バージョンを各製品ページからダウンロードし、kintone のシステム管理 → プラグインから上書きアップロードしてください。設定はそのまま引き継がれます。
+最新バージョンを各製品ページからダウンロードし、Kintone のシステム管理 → プラグインから上書きアップロードしてください。設定はそのまま引き継がれます。
 
 - [クイックフィルターの製品ページを見る →](/plugins/quick-filter/)
 - [サーチ Pro の製品ページを見る →](/plugins/search-pro/)

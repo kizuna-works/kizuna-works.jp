@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/address-assist-banner.png"
 ---
 
-kintone プラグイン「**[住所アシスト for Kintone](/plugins/address-assist/)**」を **v1.5.0** にアップデートしました。
+Kintone プラグイン「**[住所アシスト for Kintone](/plugins/address-assist/)**」を **v1.5.0** にアップデートしました。
 
 ## 住所から地域を自動で分類できるようになりました
 
@@ -31,6 +31,6 @@ kintone プラグイン「**[住所アシスト for Kintone](/plugins/address-as
 
 ## 既存ユーザーの方へ
 
-最新版（v1.5.0）をダウンロードして、kintone の**システム管理 → プラグイン**から上書きアップロードするだけで適用できます。これまでの設定はそのまま引き継がれ、地域の分類を設定するまで、動きは変わりません。
+最新版（v1.5.0）をダウンロードして、Kintone の**システム管理 → プラグイン**から上書きアップロードするだけで適用できます。これまでの設定はそのまま引き継がれ、地域の分類を設定するまで、動きは変わりません。
 
 [住所アシスト for Kintone の製品ページを見る →](/plugins/address-assist/)

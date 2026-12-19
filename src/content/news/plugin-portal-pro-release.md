@@ -1,12 +1,12 @@
 ---
-title: "kintone プラグイン「ポータル Pro」v1.0.0 を公開しました"
-description: "kintone のポータルに、アプリ一覧・お知らせ・グラフ・クイック入力などのウィジェットをドラッグ＆ドロップで並べる KIZUNA Pro プラグインです。開いた人ごとに中身が変わり、スタイル10種で見た目も整えられます。"
+title: "Kintone プラグイン「ポータル Pro」v1.0.0 を公開しました"
+description: "Kintone のポータルに、アプリ一覧・お知らせ・グラフ・クイック入力などのウィジェットをドラッグ＆ドロップで並べる KIZUNA Pro プラグインです。開いた人ごとに中身が変わり、スタイル10種で見た目も整えられます。"
 pubDate: 2026-11-16T21:00:00+09:00
 category: release
 ogImage: "/images/portal-pro-banner.png"
 ---
 
-kintone プラグイン「**ポータル Pro for Kintone**」**v1.0.0** を公開しました。KIZUNA Pro プラグインです。
+Kintone プラグイン「**ポータル Pro for Kintone**」**v1.0.0** を公開しました。KIZUNA Pro プラグインです。
 
 ## 開いた人の今日が並ぶポータルを、ドラッグ＆ドロップで
 
@@ -22,7 +22,7 @@ kintone プラグイン「**ポータル Pro for Kintone**」**v1.0.0** を公�
 
 ## 導入について
 
-設定画面のボタンで保管用のアプリを整えたあと、ポータル用の JavaScript を kintone の全体のカスタマイズに登録します。この登録は、kintone システム管理者の作業です。
+設定画面のボタンで保管用のアプリを整えたあと、ポータル用の JavaScript を Kintone の全体のカスタマイズに登録します。この登録は、Kintone システム管理者の作業です。
 
 ## ご利用について
 

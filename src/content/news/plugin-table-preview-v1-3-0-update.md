@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/table-preview-banner.png"
 ---
 
-kintone プラグイン **[テーブルプレビュー for Kintone](/plugins/table-preview/)** を **v1.3.0** にアップデートしました。
+Kintone プラグイン **[テーブルプレビュー for Kintone](/plugins/table-preview/)** を **v1.3.0** にアップデートしました。
 
 ## 列ごとに、見せる人を決められます
 
@@ -25,6 +25,6 @@ kintone プラグイン **[テーブルプレビュー for Kintone](/plugins/tab
 
 ## 更新の手順
 
-最新バージョン（v1.3.0）を製品ページからダウンロードし、kintone のシステム管理 → プラグインから上書きアップロードしてください。保存済みの設定はそのまま引き継がれます。
+最新バージョン（v1.3.0）を製品ページからダウンロードし、Kintone のシステム管理 → プラグインから上書きアップロードしてください。保存済みの設定はそのまま引き継がれます。
 
 [テーブルプレビューの製品ページを見る →](/plugins/table-preview/)

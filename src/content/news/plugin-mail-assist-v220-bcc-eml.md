@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/mail-assist-banner.png"
 ---
 
-kintone プラグイン **[メールアシスト for Kintone](/plugins/mail-assist/)** を **v2.2.0** にアップデートしました。
+Kintone プラグイン **[メールアシスト for Kintone](/plugins/mail-assist/)** を **v2.2.0** にアップデートしました。
 
 ## 一覧の一斉送信を、下書きファイルで作れるようにしました
 
@@ -29,4 +29,4 @@ kintone プラグイン **[メールアシスト for Kintone](/plugins/mail-assi
 
 ## 更新の手順
 
-最新バージョン（v2.2.0）を製品ページからダウンロードし、kintone のシステム管理 → プラグインから上書きアップロードしてください。保存済みの設定・テンプレート・履歴はそのまま引き継がれます。
+最新バージョン（v2.2.0）を製品ページからダウンロードし、Kintone のシステム管理 → プラグインから上書きアップロードしてください。保存済みの設定・テンプレート・履歴はそのまま引き継がれます。

@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/my-shortcut-banner.png"
 ---
 
-kintone プラグイン **[マイショートカット for Kintone](/plugins/my-shortcut/)** を **v1.2.0** にアップデートしました。
+Kintone プラグイン **[マイショートカット for Kintone](/plugins/my-shortcut/)** を **v1.2.0** にアップデートしました。
 
 ## 登録のないフィールドにも印を出せるようにしました
 

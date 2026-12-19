@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/input-template-banner.png"
 ---
 
-kintone プラグイン **[入力テンプレート for Kintone](/plugins/input-template/)** を **v1.7.0** にアップデートしました。
+Kintone プラグイン **[入力テンプレート for Kintone](/plugins/input-template/)** を **v1.7.0** にアップデートしました。
 
 ## 適用するだけで、ルックアップの取得まで終わるよう改善しました
 
@@ -22,6 +22,6 @@ kintone プラグイン **[入力テンプレート for Kintone](/plugins/input-
 
 ## 更新の手順
 
-最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。**保存済みの設定はそのまま引き継がれます。**
+最新版を Kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。**保存済みの設定はそのまま引き継がれます。**
 
 [入力テンプレート プラグインページを見る →](/plugins/input-template/)

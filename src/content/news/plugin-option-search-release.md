@@ -1,12 +1,12 @@
 ---
-title: "kintone プラグイン「選択肢サーチ for Kintone」v1.0.0 を公開しました"
+title: "Kintone プラグイン「選択肢サーチ for Kintone」v1.0.0 を公開しました"
 description: "ドロップダウン・複数選択・チェックボックスの選択肢を、文字を打って絞り込み、キーボードだけで選べる無料プラグイン「選択肢サーチ」を公開しました。読みやコードなどの別名でも探せます。"
 pubDate: 2026-12-12
 category: release
 ogImage: "/images/option-search-banner.png"
 ---
 
-kintone プラグイン「**選択肢サーチ for Kintone**」v1.0.0 を公開しました。選択肢の多い欄で、文字を打って目的の値を探せる無料のプラグインです。
+Kintone プラグイン「**選択肢サーチ for Kintone**」v1.0.0 を公開しました。選択肢の多い欄で、文字を打って目的の値を探せる無料のプラグインです。
 
 選択肢が多くても、打てばすぐ見つかります。
 

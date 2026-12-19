@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/lookup-suggest-banner.png"
 ---
 
-kintone プラグイン **[ルックアップサジェスト for Kintone](/plugins/lookup-suggest/)** を **v3.5.0** にアップデートしました。
+Kintone プラグイン **[ルックアップサジェスト for Kintone](/plugins/lookup-suggest/)** を **v3.5.0** にアップデートしました。
 
 ## 候補に出る数値と日時を、参照先アプリの設定どおりに表示します
 
@@ -18,10 +18,10 @@ kintone プラグイン **[ルックアップサジェスト for Kintone](/plugi
 
 ## 入力中の候補を、キーボードだけで選べます
 
-↓↑ キーで候補を移り、Enter キーで確定できます。Esc キーで選択を外します。通常のルックアップ欄と、テーブル内の欄のどちらでも使えます。候補を選んでいないときの Enter は、これまでどおり kintone 標準の動きです。
+↓↑ キーで候補を移り、Enter キーで確定できます。Esc キーで選択を外します。通常のルックアップ欄と、テーブル内の欄のどちらでも使えます。候補を選んでいないときの Enter は、これまでどおり Kintone 標準の動きです。
 
 ## アップデート方法
 
-[製品ページ](/plugins/lookup-suggest/)から最新版（v3.5.0）をダウンロードし、kintone のシステム管理 → プラグインから上書きアップロードしてください。設定はそのまま引き継がれます。
+[製品ページ](/plugins/lookup-suggest/)から最新版（v3.5.0）をダウンロードし、Kintone のシステム管理 → プラグインから上書きアップロードしてください。設定はそのまま引き継がれます。
 
 [ルックアップサジェスト for Kintone のページを見る →](/plugins/lookup-suggest/)

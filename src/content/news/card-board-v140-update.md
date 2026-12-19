@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/card-board-banner.png"
 ---
 
-kintone プレミアムプラグイン **[カードボード for Kintone](/plugins/card-board/)** を **v1.4.0** にアップデートしました。
+Kintone プレミアムプラグイン **[カードボード for Kintone](/plugins/card-board/)** を **v1.4.0** にアップデートしました。
 
 カードの添付ファイルを、レコードを開かずに確認できるように改善しました。
 
@@ -26,6 +26,6 @@ kintone プレミアムプラグイン **[カードボード for Kintone](/plugi
 
 ## 更新の手順
 
-最新バージョンを kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
+最新バージョンを Kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
 - 製品ページ：[カードボード for Kintone](/plugins/card-board/)

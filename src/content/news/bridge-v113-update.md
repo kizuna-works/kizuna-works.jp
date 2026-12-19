@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/bridge-banner.png"
 ---
 
-kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** を **v1.1.3** にアップデートしました。
+Kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** を **v1.1.3** にアップデートしました。
 
 ## 日時フィールドの「変更前の値」の判定を改善しました
 
@@ -19,4 +19,4 @@ kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** �
 
 ## アップデート方法
 
-[製品ページ](/plugins/bridge/)から v1.1.3 の zip をダウンロードし、kintone の［kintone システム管理］→［プラグイン］で上書きして読み込んでください。アプリに保存済みのルールはそのまま引き継がれます。
+[製品ページ](/plugins/bridge/)から v1.1.3 の zip をダウンロードし、Kintone の［Kintone システム管理］→［プラグイン］で上書きして読み込んでください。アプリに保存済みのルールはそのまま引き継がれます。

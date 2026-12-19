@@ -17,7 +17,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: 'KIZUNA Works お知らせ',
     description:
-      'KIZUNA Worksの新着リリース・サイトアップデート・kintone関連の障害情報など、最新のお知らせ。',
+      'KIZUNA Worksの新着リリース・サイトアップデート・Kintone関連の障害情報など、最新のお知らせ。',
     site: context.site ?? 'https://kizuna-works.jp',
     items: items.map((item) => ({
       title: item.data.title,

@@ -1,4 +1,4 @@
-// English names and copy for the kintone plugins (the /en/ site).
+// English names and copy for the Kintone plugins (the /en/ site).
 //
 // Keyed by the plugin `id` in plugins.ts, which stays the single source for slugs,
 // images, tiers and status. Every published plugin needs an entry here (the English
@@ -6,8 +6,8 @@
 // page under /en/plugins/<slug>/ — the others link to the Japanese page.
 //
 // Product pages are kept in ./plugins-en/pages/<id>.ts so each can be written and
-// reviewed on its own. Write for readers who use kintone in English: plain words,
-// kintone's own English UI terms (record list, record details, field, subtable,
+// reviewed on its own. Write for readers who use Kintone in English: plain words,
+// Kintone's own English UI terms (record list, record details, field, subtable,
 // process management, lookup, related records, space field), no Japanese-only idioms.
 
 import fieldStyler from './plugins-en/pages/kw-field-styler';
@@ -35,7 +35,7 @@ export interface PluginEnPage {
   metaTitle: string;
   /** meta description, 120-160 characters. */
   metaDescription: string;
-  /** Hero definition sentence: "<Name> is a free kintone plugin that ...". 25-45 words. */
+  /** Hero definition sentence: "<Name> is a free Kintone plugin that ...". 25-45 words. */
   definition: string;
   /** Three short benefit bullets shown under the hero. */
   highlights: [string, string, string];
@@ -231,7 +231,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-after-save': {
     name: 'After-Save Navigation for Kintone',
-    summary: 'Choose where kintone goes after saving: the record, a new record form, a list view, another app or a URL. Separate settings for create and edit, and per user or value.',
+    summary: 'Choose where Kintone goes after saving: the record, a new record form, a list view, another app or a URL. Separate settings for create and edit, and per user or value.',
   },
   'kw-lottery-roulette': {
     name: 'Lottery Roulette for Kintone',
@@ -301,7 +301,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-portal-pro': {
     name: 'Portal Pro for Kintone',
-    summary: 'Build the kintone portal and space portals from widgets by drag and drop: app lists, notices, record lists, charts, cards, calendars, embedded list views and quick entry forms. Content changes per viewer, with 20 styles, a hero band and a left menu. On screens where the administrator allows it, users can rearrange their own portal on a PC: move, resize, hide and add widgets (locked ones stay put), choose where the app menu sits, and build their own widgets from apps they can view. The left menu hides links to spaces and apps the viewer cannot open, with your own hover and group colors, and "My tasks" can open a chosen list view such as "Assigned to me".',
+    summary: 'Build the Kintone portal and space portals from widgets by drag and drop: app lists, notices, record lists, charts, cards, calendars, embedded list views and quick entry forms. Content changes per viewer, with 20 styles, a hero band and a left menu. On screens where the administrator allows it, users can rearrange their own portal on a PC: move, resize, hide and add widgets (locked ones stay put), choose where the app menu sits, and build their own widgets from apps they can view. The left menu hides links to spaces and apps the viewer cannot open, with your own hover and group colors, and "My tasks" can open a chosen list view such as "Assigned to me".',
   },
   'kw-sheet-pro': {
     name: 'Sheet Pro for Kintone',
@@ -312,7 +312,7 @@ export const pluginsEn: Record<string, PluginEn> = {
     summary: 'Build the record screen layout in one settings screen: left and right panes, tabs, accordions and the table of contents. Step-by-step input, a list of unfilled required fields, and section links. Includes Quick TOC, Quick Tab, Accordion Tab, Split View and Sidebar Enhancer.',
   },
   'kw-input-guide-pro': {
-    name: 'Input Guide Pro for kintone',
+    name: 'Input Guide Pro for Kintone',
     summary: 'Set up input help in one settings screen: input assist, date input, field comments, annotations, option search and fuzzy matching. Check everything before saving, unify spelling variants, show field descriptions automatically and see a progress bar. Settings of the single plugins can be imported.',
   },
 
@@ -367,7 +367,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-drive-connect': {
     name: 'Google Drive Connect for Kintone',
-    summary: 'Move attachments to Google Drive and keep only the link in kintone. Per-record folders, no double transfers, and optional deletion to save storage.',
+    summary: 'Move attachments to Google Drive and keep only the link in Kintone. Per-record folders, no double transfers, and optional deletion to save storage.',
   },
   'kw-lookup-filter': {
     name: 'Lookup Filter for Kintone',
@@ -375,7 +375,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-form-connect': {
     name: 'Google Forms Connect for Kintone',
-    summary: 'Import Google Forms responses into a kintone app through the response spreadsheet. Map columns to fields in a table, with no script and no duplicates.',
+    summary: 'Import Google Forms responses into a Kintone app through the response spreadsheet. Map columns to fields in a table, with no script and no duplicates.',
   },
   'kw-lookup-add': {
     name: 'Lookup Add for Kintone',
@@ -383,11 +383,11 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-annotation': {
     name: 'Annotation Assist for Kintone',
-    summary: 'Pin notes where kintone cannot place a label, such as next to a button or at the top of the screen. Place them by dragging, and show them by status or viewer.',
+    summary: 'Pin notes where Kintone cannot place a label, such as next to a button or at the top of the screen. Place them by dragging, and show them by status or viewer.',
   },
   'kw-sheets-sync': {
     name: 'Spreadsheet Sync for Kintone',
-    summary: 'Two-way sync between Google Sheets and kintone. Rows entered in the sheet become records, and kintone edits are written back to the same row.',
+    summary: 'Two-way sync between Google Sheets and Kintone. Rows entered in the sheet become records, and Kintone edits are written back to the same row.',
   },
   'kw-quick-filter': {
     name: 'Quick Filter for Kintone',
@@ -403,7 +403,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-box-connect': {
     name: 'Box Connect for Kintone',
-    summary: 'Move attachments to Box and keep only the link in kintone. Per-record folders, shared links, bulk transfer from the list and adding files to Box directly.',
+    summary: 'Move attachments to Box and keep only the link in Kintone. Per-record folders, shared links, bulk transfer from the list and adding files to Box directly.',
   },
   'kw-record-acl-assist': {
     name: 'Record Permission Assist for Kintone',

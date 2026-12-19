@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/free-lookup-banner.png"
 ---
 
-kintone プラグイン **[フリールックアップ for Kintone](/plugins/free-lookup/)** を **v1.2.0** にアップデートしました。
+Kintone プラグイン **[フリールックアップ for Kintone](/plugins/free-lookup/)** を **v1.2.0** にアップデートしました。
 
 ## すべての関連付けるアプリから、まとめて探せます
 
@@ -32,6 +32,6 @@ kintone プラグイン **[フリールックアップ for Kintone](/plugins/fre
 
 ## 更新の手順
 
-最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。**保存済みの設定はそのまま引き継がれます。**
+最新版を Kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。**保存済みの設定はそのまま引き継がれます。**
 
 [フリールックアップ プラグインページを見る →](/plugins/free-lookup/)

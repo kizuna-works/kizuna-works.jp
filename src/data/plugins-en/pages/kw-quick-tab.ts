@@ -2,8 +2,8 @@ import type { PluginEnPage } from '../../plugins-en';
 
 const page: PluginEnPage = {
   metaTitle: 'Quick Tab for Kintone - Free Form Tabs Plugin | KIZUNA Works',
-  metaDescription: 'Free kintone plugin that splits long record forms into tabs using space fields as boundaries. All tab, sticky tab bar, conditional tabs and 20 tab styles.',
-  definition: 'Quick Tab is a free kintone plugin that splits long record forms into tabs automatically, using space fields as boundaries, so users see one section at a time instead of scrolling through every field.',
+  metaDescription: 'Free Kintone plugin that splits long record forms into tabs using space fields as boundaries. All tab, sticky tab bar, conditional tabs and 20 tab styles.',
+  definition: 'Quick Tab is a free Kintone plugin that splits long record forms into tabs automatically, using space fields as boundaries, so users see one section at a time instead of scrolling through every field.',
   highlights: [
     'Tabs from space fields, no field-by-field setup',
     'All tab, sticky tab bar and required-field error jump',
@@ -38,7 +38,7 @@ const page: PluginEnPage = {
     },
     {
       title: 'Jumps to required-field errors',
-      desc: 'If a required field on a hidden tab is empty when saving, that tab opens automatically. kintone\'s standard required check still works because hidden fields stay on the page.',
+      desc: 'If a required field on a hidden tab is empty when saving, that tab opens automatically. Kintone\'s standard required check still works because hidden fields stay on the page.',
     },
     {
       title: 'Initial tab and keeping your tab',
@@ -69,14 +69,14 @@ const page: PluginEnPage = {
       desc: 'Make the tab bar full width or fit to the tabs, align it left, center or right, and keep it fixed at the top while scrolling, adjusted so it does not cover the comments and history panel.',
     },
     {
-      title: 'Works inside kintone',
+      title: 'Works inside Kintone',
       desc: 'No GAS, database or external service. Just upload the plugin.',
     },
   ],
   screenshots: [
     {
       src: '/images/quick-tab-action-01.png',
-      alt: 'kintone record details screen with a tab bar at the top: All, Basic info, Work info and more',
+      alt: 'Kintone record details screen with a tab bar at the top: All, Basic info, Work info and more',
       width: 658,
       height: 684,
       caption: 'A long form split into tabs.',
@@ -96,7 +96,7 @@ const page: PluginEnPage = {
     },
   ],
   notes: [
-    'Works only on the record details, create and edit screens (desktop). It does not work on record lists, calendar views, custom views or kintone mobile.',
+    'Works only on the record details, create and edit screens (desktop). It does not work on record lists, calendar views, custom views or Kintone mobile.',
     'Space fields used for the tab bar and boundaries need an element ID in the form settings. Space fields without an element ID are not listed in the settings.',
     'The tab bar uses the width of its space field. If the space is narrow, tabs wrap and stack; allow about 100px per tab (for 4-character tab names at 14px).',
     'Fields above the first boundary are always shown (common area) and are not put into tabs.',
@@ -120,7 +120,7 @@ const page: PluginEnPage = {
     },
     {
       q: 'Will I save a record with an empty required field on a hidden tab?',
-      a: 'If a required field on a hidden tab is empty when saving, that tab opens automatically to let you know. Fields hidden by tabs still exist on the page, so kintone\'s standard required check keeps working.',
+      a: 'If a required field on a hidden tab is empty when saving, that tab opens automatically to let you know. Fields hidden by tabs still exist on the page, so Kintone\'s standard required check keeps working.',
     },
     {
       q: 'The tabs stack vertically instead of lining up. Why?',
@@ -128,7 +128,7 @@ const page: PluginEnPage = {
     },
     {
       q: 'Does the tab bar disappear when I scroll?',
-      a: 'Turn on the option to keep the tab bar fixed at the top. The tab bar then stays just below the kintone header while you scroll down the record, and its width is adjusted automatically so it does not cover the comments and history panel.',
+      a: 'Turn on the option to keep the tab bar fixed at the top. The tab bar then stays just below the Kintone header while you scroll down the record, and its width is adjusted automatically so it does not cover the comments and history panel.',
     },
   ],
   dateModified: '2026-11-23',

@@ -51,7 +51,7 @@ const p = isPro ? 'tfp' : 'tf';
 
         <div class="tf-group">
           <label for={`${p}-domain`} class="tf-label">
-            kintone ドメイン（フルドメイン）<span class="tf-required">必須</span>
+            Kintone ドメイン（フルドメイン）<span class="tf-required">必須</span>
           </label>
           <input
             type="text"
@@ -62,7 +62,7 @@ const p = isPro ? 'tfp' : 'tf';
             autocomplete="off"
           />
           <p class="tf-help">
-            kintone にログインしたときの URL を、そのまま貼り付けてください。<code>https://</code> や <code>/k/</code> は自動で取り除かれます。<br />
+            Kintone にログインしたときの URL を、そのまま貼り付けてください。<code>https://</code> や <code>/k/</code> は自動で取り除かれます。<br />
             ・サブドメインだけでは受け付けられません（例：<code>abc</code> ではなく <code>abc.cybozu.com</code>）<br />
             {isPro ? '・プレミアム年間サポーターをご契約中のドメインを入力してください' : '・体験ライセンスはこのドメインに対して発行されます'}
           </p>
@@ -106,7 +106,7 @@ const p = isPro ? 'tfp' : 'tf';
         <div class="tf-review-domain">
           <div>入力されたドメイン：<code id={`${p}-review-dom-input`}></code></div>
           <div>体験を始めるドメイン：<strong id={`${p}-review-dom`}></strong><span id={`${p}-review-dom-note`} class="tf-review-note" hidden>（.cybozu.com などを補いました）</span></div>
-          <div><a id={`${p}-review-open`} href="#" target="_blank" rel="noopener noreferrer"></a>（自社の kintone のログイン画面が開けば正しいです）</div>
+          <div><a id={`${p}-review-open`} href="#" target="_blank" rel="noopener noreferrer"></a>（自社の Kintone のログイン画面が開けば正しいです）</div>
         </div>
         <div class="tf-review-btns">
           <button type="button" id={`${p}-review-back`} class="tf-review-back">戻って直す</button>
@@ -423,7 +423,7 @@ const p = isPro ? 'tfp' : 'tf';
       } catch (e) { return ''; }
     };
 
-    // ---- kintone domain field -------------------------------------------
+    // ---- Kintone domain field -------------------------------------------
     // Applicants often type only the subdomain, paste the whole URL, or use
     // full-width characters. Normalize on blur and echo the resolved value so
     // they can confirm it before submitting. Submission is never blocked here.
@@ -448,7 +448,7 @@ const p = isPro ? 'tfp' : 'tf';
       domainConfirm.setAttribute('data-state', valid ? 'ok' : 'warn');
       domainConfirm.textContent = valid
         ? '✓ このドメインで体験ライセンスを発行します： ' + host + (nd.completed ? '（.cybozu.com などを補いました）' : '')
-        : '⚠ kintone のアドレスの形になっていません（現在の入力： ' + host +
+        : '⚠ Kintone のアドレスの形になっていません（現在の入力： ' + host +
           '）。abc.cybozu.com のようにご入力ください。';
     };
 
@@ -482,10 +482,10 @@ const p = isPro ? 'tfp' : 'tf';
         ok = false;
       }
       if (!data.domain.trim()) {
-        setError('domain', 'kintone ドメインを入力してください');
+        setError('domain', 'Kintone ドメインを入力してください');
         ok = false;
       } else if (!normalizeKintoneDomain(data.domain).valid) {
-        setError('domain', 'kintone のアドレス（abc.cybozu.com など）を入力してください');
+        setError('domain', 'Kintone のアドレス（abc.cybozu.com など）を入力してください');
         ok = false;
       }
       if (!agreed) {

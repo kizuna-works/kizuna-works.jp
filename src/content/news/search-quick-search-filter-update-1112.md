@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/quick-search-banner.png"
 ---
 
-次の 3 つの kintone プラグインをアップデートしました。
+次の 3 つの Kintone プラグインをアップデートしました。
 
 - [サーチ Pro for Kintone](/plugins/search-pro/) v1.8.2
 - [クイックサーチ for Kintone](/plugins/quick-search/) v1.9.2
@@ -30,7 +30,7 @@ ogImage: "/images/quick-search-banner.png"
 
 ## 更新方法
 
-最新バージョンを各製品ページからダウンロードし、kintone のシステム管理 → プラグインから上書きアップロードしてください。設定はそのまま引き継がれます。
+最新バージョンを各製品ページからダウンロードし、Kintone のシステム管理 → プラグインから上書きアップロードしてください。設定はそのまま引き継がれます。
 
 - [サーチ Pro の製品ページを見る →](/plugins/search-pro/)
 - [クイックサーチの製品ページを見る →](/plugins/quick-search/)

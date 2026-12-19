@@ -7,7 +7,7 @@ supersededBy: "/plugins/box-connect/"
 ogImage: "/images/box-connect-banner.png"
 ---
 
-kintone プラグイン「**Box連携 for Kintone**」を **v1.1.1** にアップデートしました。
+Kintone プラグイン「**Box連携 for Kintone**」を **v1.1.1** にアップデートしました。
 
 ## 今回のアップデート内容
 
@@ -19,6 +19,6 @@ kintone プラグイン「**Box連携 for Kintone**」を **v1.1.1** にアッ�
 
 ## 既存ユーザーの方へ
 
-これまでの設定はそのまま引き継がれます。最新版（v1.1.1）をダウンロードして、kintone の**システム管理 → プラグイン**から上書きアップロードしてください。
+これまでの設定はそのまま引き継がれます。最新版（v1.1.1）をダウンロードして、Kintone の**システム管理 → プラグイン**から上書きアップロードしてください。
 
 [Box連携 for Kintone の製品ページを見る →](/plugins/box-connect/)

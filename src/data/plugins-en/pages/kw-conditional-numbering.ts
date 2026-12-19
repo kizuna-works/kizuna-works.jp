@@ -1,11 +1,11 @@
 import type { PluginEnPage } from '../../plugins-en';
 
 const page: PluginEnPage = {
-  metaTitle: 'Conditional Auto Numbering - Free kintone Plugin | KIZUNA Works',
+  metaTitle: 'Conditional Auto Numbering - Free Kintone Plugin | KIZUNA Works',
   metaDescription:
-    'Conditional Auto Numbering is a free kintone plugin that assigns numbers by rules: prefixes per department, sub-numbers per product, date resets and more.',
+    'Conditional Auto Numbering is a free Kintone plugin that assigns numbers by rules: prefixes per department, sub-numbers per product, date resets and more.',
   definition:
-    'Conditional Auto Numbering is a free kintone plugin that assigns sequential numbers such as AD-00001 automatically, switching the format by field values, with sub-numbers per product ID, date-based resets and bulk numbering after CSV import.',
+    'Conditional Auto Numbering is a free Kintone plugin that assigns sequential numbers such as AD-00001 automatically, switching the format by field values, with sub-numbers per product ID, date-based resets and bulk numbering after CSV import.',
   highlights: [
     '18 formats built from date, text and sequence parts',
     'Different prefixes and counters per department, category or other field value',
@@ -14,7 +14,7 @@ const page: PluginEnPage = {
   problems: [
     {
       title: 'The record number is not the number you need',
-      desc: 'kintone\'s record number is a plain sequence. Business numbers often need a prefix, a date or separate counters per department.',
+      desc: 'Kintone\'s record number is a plain sequence. Business numbers often need a prefix, a date or separate counters per department.',
     },
     {
       title: 'Manual numbering causes gaps and duplicates',
@@ -100,8 +100,8 @@ const page: PluginEnPage = {
   ],
   faqs: [
     {
-      q: 'How is it different from kintone\'s record number?',
-      a: 'kintone\'s record number is a plain sequence and cannot switch numbering by conditions. This plugin switches numbering rules by field values such as department, person or status, and lets you set the format in detail, including text parts, digits and dates.',
+      q: 'How is it different from Kintone\'s record number?',
+      a: 'Kintone\'s record number is a plain sequence and cannot switch numbering by conditions. This plugin switches numbering rules by field values such as department, person or status, and lets you set the format in detail, including text parts, digits and dates.',
     },
     {
       q: 'Can it number records after a CSV import?',

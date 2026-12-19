@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/address-assist-banner.png"
 ---
 
-kintone プラグイン **[住所アシスト for Kintone](/plugins/address-assist/)** を **v1.3.0** にアップデートしました。
+Kintone プラグイン **[住所アシスト for Kintone](/plugins/address-assist/)** を **v1.3.0** にアップデートしました。
 
 ## 入力済みの住所を残せるようになりました
 
@@ -29,6 +29,6 @@ kintone プラグイン **[住所アシスト for Kintone](/plugins/address-assi
 
 ## 更新の手順
 
-最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。**保存済みの設定はそのまま引き継がれ**、「住所が入っているとき」は「常に上書きする」になります。
+最新版を Kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。**保存済みの設定はそのまま引き継がれ**、「住所が入っているとき」は「常に上書きする」になります。
 
 [住所アシスト プラグインページを見る →](/plugins/address-assist/)

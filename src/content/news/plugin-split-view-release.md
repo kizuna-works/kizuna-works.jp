@@ -1,5 +1,5 @@
 ---
-title: "kintone プラグイン「分割ビュー」v1.0.0 を公開しました"
+title: "Kintone プラグイン「分割ビュー」v1.0.0 を公開しました"
 description: "縦に長いレコード画面を、フォーム上のスペース要素2個を境界にして左右2ペインへ分割するプラグインです。左右はそれぞれ独立してスクロールするので、離れた項目を1画面に並べたまま入力できます。フォームのレイアウトを作り直す必要はありません。"
 pubDate: 2026-09-01
 category: release
@@ -7,7 +7,7 @@ supersededBy: "/plugins/split-view/"
 ogImage: "/images/split-view-banner.png"
 ---
 
-kintone プラグイン「**分割ビュー for Kintone**」**v1.0.0** を公開しました。
+Kintone プラグイン「**分割ビュー for Kintone**」**v1.0.0** を公開しました。
 
 ## 上下に長いフォームを、左右に並べて
 

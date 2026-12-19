@@ -1,15 +1,15 @@
 import type { PluginEnPage } from '../../plugins-en';
 
 const page: PluginEnPage = {
-  metaTitle: 'Conditional Form - Free kintone Form Rules Plugin | KIZUNA Works',
+  metaTitle: 'Conditional Form - Free Kintone Form Rules Plugin | KIZUNA Works',
   metaDescription:
-    'Conditional Form is a free kintone plugin to show, hide, require, lock and auto-fill fields by conditions, and stop or confirm saves, actions and deletes.',
+    'Conditional Form is a free Kintone plugin to show, hide, require, lock and auto-fill fields by conditions, and stop or confirm saves, actions and deletes.',
   definition:
-    'Conditional Form is a free kintone plugin that shows, hides, requires, locks or fills fields by conditions on values, status or user, and can stop or confirm saving, process management actions and deleting.',
+    'Conditional Form is a free Kintone plugin that shows, hides, requires, locks or fills fields by conditions on values, status or user, and can stop or confirm saving, process management actions and deleting.',
   highlights: [
     'Form rules: show/hide, required, read-only, set values and filter choices',
     'Checks on save, action and delete: stop, confirm or ask for input',
-    'Same settings work on desktop and kintone mobile, with no JavaScript',
+    'Same settings work on desktop and Kintone mobile, with no JavaScript',
   ],
   problems: [
     {
@@ -18,7 +18,7 @@ const page: PluginEnPage = {
     },
     {
       title: 'Required fields depend on the situation',
-      desc: 'kintone\'s required setting is all or nothing. Make a field required only when another value calls for it.',
+      desc: 'Kintone\'s required setting is all or nothing. Make a field required only when another value calls for it.',
     },
     {
       title: 'Records move on before they are complete',
@@ -68,7 +68,7 @@ const page: PluginEnPage = {
     },
     {
       title: 'Print screen and groups',
-      desc: 'Apply show/hide to kintone\'s print screen, also per user who prints. Open or close groups when a condition is met.',
+      desc: 'Apply show/hide to Kintone\'s print screen, also per user who prints. Open or close groups when a condition is met.',
     },
     {
       title: 'Safe and easy to manage',
@@ -78,14 +78,14 @@ const page: PluginEnPage = {
   screenshots: [
     {
       src: '/images/conditional-form-require-02.png',
-      alt: 'kintone edit screen where the expected order date shows a red Required badge because the probability is 100%',
+      alt: 'Kintone edit screen where the expected order date shows a red Required badge because the probability is 100%',
       width: 861,
       height: 462,
       caption: 'A field becomes required when the condition is met',
     },
     {
       src: '/images/conditional-form-filter-02.png',
-      alt: 'kintone edit screen where the deal phase drop-down is limited to three options because the probability is 80%',
+      alt: 'Kintone edit screen where the deal phase drop-down is limited to three options because the probability is 80%',
       width: 853,
       height: 675,
       caption: 'Drop-down options filtered by another field',
@@ -101,13 +101,13 @@ const page: PluginEnPage = {
   notes: [
     'Works on the record create, edit and details screens (desktop and mobile) and on the print screen (desktop only). Required, read-only, set values and filter choices work on the create and edit screens only; on the details and print screens only show/hide applies.',
     'Not supported in calendar views or custom views.',
-    'On mobile, blocking deletes from the record list is not available, because kintone mobile has no matching mechanism. When a delete or action is stopped on the details screen, the reason is shown in a dialog.',
+    'On mobile, blocking deletes from the record list is not available, because Kintone mobile has no matching mechanism. When a delete or action is stopped on the details screen, the reason is shown in a dialog.',
     'Fields inside subtables can be used as conditions only in checks on save, action and delete, not in form rules. Setting values and filtering choices cannot target fields inside subtables. Hiding the add and remove row buttons only hides the buttons on the screen; rows added or removed by lookups or other plugins are not blocked.',
     'Hiding a field only hides it; its value is kept and saved, and still appears in CSV exports.',
-    'Fields that are required in kintone\'s own settings cannot be made optional by a condition.',
+    'Fields that are required in Kintone\'s own settings cannot be made optional by a condition.',
     'Process management status conditions use the status at the time the screen is opened.',
     'Checks on save, action and delete apply to operations on screen. They do not apply to REST API calls, CSV import or bulk processing by other plugins.',
-    'The print screen setting affects kintone\'s standard record print screen only, not external reporting services or report plugins.',
+    'The print screen setting affects Kintone\'s standard record print screen only, not external reporting services or report plugins.',
     'Labels, borders and spaces can be targeted only if they have an element ID in the form settings.',
     'Tested on the latest version of Google Chrome, which is recommended.',
     'This plugin is developed independently by KIZUNA Works and is not provided or guaranteed by Cybozu, Inc. Kintone is a registered trademark of Cybozu, Inc.',
@@ -123,7 +123,7 @@ const page: PluginEnPage = {
     },
     {
       q: 'Can checks stop operations from the REST API or CSV import?',
-      a: 'No. Checks guard operations on screen. They do not apply to saves, status changes or deletes made through the REST API, CSV import or bulk processing by other plugins. To control permissions themselves, use kintone\'s access settings as well.',
+      a: 'No. Checks guard operations on screen. They do not apply to saves, status changes or deletes made through the REST API, CSV import or bulk processing by other plugins. To control permissions themselves, use Kintone\'s access settings as well.',
     },
     {
       q: 'A field set to "show" is visible before the condition is met. Why?',
@@ -134,8 +134,8 @@ const page: PluginEnPage = {
       a: 'They are resolved by a safety order: hidden, then read-only, then required, then set value and filter choices. A hidden field, for example, is released from required and read-only so the record can still be saved. Between the same kind of action, the rule higher in the list wins, and rules can be reordered by dragging.',
     },
     {
-      q: 'Can I make a field that is required in kintone optional by a condition?',
-      a: 'No. The plugin only adds required status to optional fields when a condition is met. Fields set as required in kintone stay required, because kintone\'s own validation takes priority.',
+      q: 'Can I make a field that is required in Kintone optional by a condition?',
+      a: 'No. The plugin only adds required status to optional fields when a condition is met. Fields set as required in Kintone stay required, because Kintone\'s own validation takes priority.',
     },
   ],
   dateModified: '2026-11-23',

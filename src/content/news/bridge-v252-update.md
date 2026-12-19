@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/bridge-banner.png"
 ---
 
-kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** を **v2.5.2** にアップデートしました。
+Kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** を **v2.5.2** にアップデートしました。
 
 > **追記（v2.5.3）**：相手のアクションが［作業者以外でも実行できる］で、実行できるユーザーを指定していないとき（レコードを閲覧できる人全員が実行できる設定）も、作業者でない人の操作でステータスを進めるよう v2.5.3 で修正しました。v2.5.2 ではこの場合も止めていました。製品ページから v2.5.3 をダウンロードしてください。
 
@@ -27,6 +27,6 @@ kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** �
 
 ## アップデート方法
 
-[製品ページ](/plugins/bridge/)から最新版の zip をダウンロードし、kintone の［kintone システム管理］→［プラグイン］で上書きして読み込んでください。アプリに保存済みのルールはそのまま引き継がれます。設定の形は変わりません。
+[製品ページ](/plugins/bridge/)から最新版の zip をダウンロードし、Kintone の［Kintone システム管理］→［プラグイン］で上書きして読み込んでください。アプリに保存済みのルールはそのまま引き継がれます。設定の形は変わりません。
 
 [KIZUNAブリッジの製品ページを見る →](/plugins/bridge/)

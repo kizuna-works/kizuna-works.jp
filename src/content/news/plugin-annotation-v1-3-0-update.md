@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/annotation-banner.png"
 ---
 
-kintone プラグイン **[注釈アシスト for Kintone](/plugins/annotation/)** を **v1.3.0** にアップデートしました。
+Kintone プラグイン **[注釈アシスト for Kintone](/plugins/annotation/)** を **v1.3.0** にアップデートしました。
 
 ## フォームのラベルを目印にできます
 
@@ -28,6 +28,6 @@ kintone プラグイン **[注釈アシスト for Kintone](/plugins/annotation/)
 
 ## 更新の手順
 
-最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
+最新版を Kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。プラグインIDは変わらないため、**各アプリに保存済みの設定はそのまま引き継がれます**。
 
 - 製品ページ：[注釈アシスト for Kintone](/plugins/annotation/)

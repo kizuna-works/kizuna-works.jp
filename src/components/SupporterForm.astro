@@ -56,7 +56,7 @@ if (pluginId && !fixedPlugin) {
               KIZUNA Pro 拡張パックを追加：ご契約中のプレミアム年間サポーターに追加するプラン・年額{yen(PRO_ADDON.priceInTax)}（税込）／ KIZUNA Pro 年間サポーター：プレミアム年間サポーター＋KIZUNA Pro 拡張パックのセット・年額{yen(PRO_SET_PLAN.priceInTax)}（税込）。
             </p>
             <p class="sf-pro-note" id="sf-pro-add-note" hidden>
-              <strong>KIZUNA Pro 拡張パックは、すでにプレミアム年間サポーターをご契約中の kintone ドメインにだけ追加できます。</strong>
+              <strong>KIZUNA Pro 拡張パックは、すでにプレミアム年間サポーターをご契約中の Kintone ドメインにだけ追加できます。</strong>
               お申し込みのドメインにご契約が見つからない場合は、受け付けずにご案内します（年間サポーターには追加できません）。
               ご契約の残りの期間が 9 か月以下なら月割り（1 か月あたり税込 ¥1,100）、10 か月以上なら 1 年分（税込 {yen(PRO_ADDON.priceInTax)}）になります。どちらの場合も、終了日はご契約中のプレミアム年間サポーターの終了日にそろえます。
               まだプレミアム年間サポーターをご契約でない場合は、「KIZUNA Pro 年間サポーター」（セット）でお申し込みください。
@@ -93,7 +93,7 @@ if (pluginId && !fixedPlugin) {
 
         <div class="sf-group">
           <label for="sf-domain" class="sf-label">
-            kintone ドメイン（フルドメイン）<span class="sf-required">必須</span>
+            Kintone ドメイン（フルドメイン）<span class="sf-required">必須</span>
           </label>
           <input
             type="text"
@@ -104,7 +104,7 @@ if (pluginId && !fixedPlugin) {
             autocomplete="off"
           />
           <p class="sf-help">
-            kintone にログインしたときの URL を、そのまま貼り付けてください。<code>https://</code> や <code>/k/</code> は自動で取り除かれます。<br />
+            Kintone にログインしたときの URL を、そのまま貼り付けてください。<code>https://</code> や <code>/k/</code> は自動で取り除かれます。<br />
             ・サブドメインだけでは受け付けられません（例：<code>abc</code> ではなく <code>abc.cybozu.com</code>）
           </p>
           <p class="sf-domain-confirm" id="sf-domain-confirm" hidden></p>
@@ -187,7 +187,7 @@ if (pluginId && !fixedPlugin) {
         <div class="sf-review-domain">
           <div>入力されたドメイン：<code id="sf-review-dom-input"></code></div>
           <div>登録するドメイン：<strong id="sf-review-dom"></strong><span id="sf-review-dom-note" class="sf-review-note" hidden>（.cybozu.com などを補いました）</span></div>
-          <div><a id="sf-review-open" href="#" target="_blank" rel="noopener noreferrer"></a>（自社の kintone のログイン画面が開けば正しいです）</div>
+          <div><a id="sf-review-open" href="#" target="_blank" rel="noopener noreferrer"></a>（自社の Kintone のログイン画面が開けば正しいです）</div>
         </div>
         <div class="sf-review-btns">
           <button type="button" id="sf-review-back" class="sf-review-back">戻って直す</button>
@@ -574,7 +574,7 @@ if (pluginId && !fixedPlugin) {
     const supporterPlan = form.dataset.supporterPlan || 'individual';
     const needsPlugin = (planType) => planType === 'individual';
 
-    // ---- kintone domain field -------------------------------------------
+    // ---- Kintone domain field -------------------------------------------
     // Applicants often type only the subdomain, paste the whole URL, or use
     // full-width characters. Normalize on blur and echo the resolved value so
     // they can confirm it before submitting. Submission is never blocked here.
@@ -599,7 +599,7 @@ if (pluginId && !fixedPlugin) {
       domainConfirm.setAttribute('data-state', valid ? 'ok' : 'warn');
       domainConfirm.textContent = valid
         ? '✓ このドメインで登録します： ' + host + (nd.completed ? '（.cybozu.com などを補いました）' : '')
-        : '⚠ kintone のアドレスの形になっていません（現在の入力： ' + host +
+        : '⚠ Kintone のアドレスの形になっていません（現在の入力： ' + host +
           '）。abc.cybozu.com のようにご入力ください。';
     };
 
@@ -728,7 +728,7 @@ if (pluginId && !fixedPlugin) {
         setError('domain', 'ドメインを入力してください');
         ok = false;
       } else if (!normalizeKintoneDomain(data.domain).valid) {
-        setError('domain', 'kintone のアドレス（abc.cybozu.com など）を入力してください');
+        setError('domain', 'Kintone のアドレス（abc.cybozu.com など）を入力してください');
         ok = false;
       }
       if (!data.email.trim()) {

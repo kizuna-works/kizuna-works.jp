@@ -1,16 +1,16 @@
 ---
-title: "kintone プラグイン「シート Pro」v1.0.0 を公開しました"
-description: "kintone の一覧を Excel と同じ操作で使え、Excel ファイルの取り込み・書き出し・集計表もできる KIZUNA Pro プラグインです。シート編集など 4 つのプラグインも 1 つにまとまります。"
+title: "Kintone プラグイン「シート Pro」v1.0.0 を公開しました"
+description: "Kintone の一覧を Excel と同じ操作で使え、Excel ファイルの取り込み・書き出し・集計表もできる KIZUNA Pro プラグインです。シート編集など 4 つのプラグインも 1 つにまとまります。"
 pubDate: 2026-11-25T12:00:00+09:00
 category: release
 ogImage: "/images/sheet-pro-banner.png"
 ---
 
-kintone プラグイン「**シート Pro for Kintone**」**v1.0.0** を公開しました。KIZUNA Pro プラグインです。
+Kintone プラグイン「**シート Pro for Kintone**」**v1.0.0** を公開しました。KIZUNA Pro プラグインです。
 
-## Excel で行っていた表の作業を、kintone の一覧で
+## Excel で行っていた表の作業を、Kintone の一覧で
 
-kintone の一覧を、Excel と同じ操作で使える表にします。範囲の選択・コピーと貼り付け・打ち始めで上書き・検索と置換・集計行などに対応します。
+Kintone の一覧を、Excel と同じ操作で使える表にします。範囲の選択・コピーと貼り付け・打ち始めで上書き・検索と置換・集計行などに対応します。
 
 ## シート Pro の特長
 

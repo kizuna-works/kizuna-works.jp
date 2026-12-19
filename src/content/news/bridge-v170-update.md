@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/bridge-banner.png"
 ---
 
-kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** を **v1.7.0** にアップデートしました。
+Kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** を **v1.7.0** にアップデートしました。
 
 ## 書き込まれたレコードを、チャット通知で送れるようにしました
 
@@ -17,6 +17,6 @@ kintone プラグイン **[KIZUNAブリッジ for Kintone](/plugins/bridge/)** �
 
 ## アップデート方法
 
-[製品ページ](/plugins/bridge/)から v1.7.0 の zip をダウンロードし、kintone の［kintone システム管理］→［プラグイン］で上書きして読み込んでください。アプリに保存済みのルールはそのまま引き継がれます。
+[製品ページ](/plugins/bridge/)から v1.7.0 の zip をダウンロードし、Kintone の［Kintone システム管理］→［プラグイン］で上書きして読み込んでください。アプリに保存済みのルールはそのまま引き継がれます。
 
 [KIZUNAブリッジの製品ページを見る →](/plugins/bridge/)

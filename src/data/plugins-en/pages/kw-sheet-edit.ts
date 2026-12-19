@@ -2,8 +2,8 @@ import type { PluginEnPage } from '../../plugins-en';
 
 const page: PluginEnPage = {
   metaTitle: 'Sheet Edit for Kintone - Free Spreadsheet Plugin | KIZUNA Works',
-  metaDescription: 'Free kintone plugin that turns a custom view into a spreadsheet grid. Edit cells in place, copy and paste, autofill, filter all records and export to Excel.',
-  definition: 'Sheet Edit is a free kintone plugin that turns a record list custom view into a spreadsheet-like grid, so you can edit many records in place with copy and paste, range editing and autofill, then save them together.',
+  metaDescription: 'Free Kintone plugin that turns a custom view into a spreadsheet grid. Edit cells in place, copy and paste, autofill, filter all records and export to Excel.',
+  definition: 'Sheet Edit is a free Kintone plugin that turns a record list custom view into a spreadsheet-like grid, so you can edit many records in place with copy and paste, range editing and autofill, then save them together.',
   highlights: [
     'Edit records in a spreadsheet grid, no record screens',
     'Copy and paste, range edit, autofill, undo and redo',
@@ -16,7 +16,7 @@ const page: PluginEnPage = {
     },
     {
       title: 'Exporting to a spreadsheet and importing back',
-      desc: 'Bulk changes often mean exporting a CSV, editing it in a spreadsheet and importing it again. Sheet Edit gives you spreadsheet editing inside kintone.',
+      desc: 'Bulk changes often mean exporting a CSV, editing it in a spreadsheet and importing it again. Sheet Edit gives you spreadsheet editing inside Kintone.',
     },
     {
       title: 'Overwriting changes made by others',
@@ -76,7 +76,7 @@ const page: PluginEnPage = {
   screenshots: [
     {
       src: '/images/sheet-edit-after-01.png',
-      alt: 'kintone record list custom view shown as a spreadsheet-like grid with row numbers, a sticky header and sheet tabs',
+      alt: 'Kintone record list custom view shown as a spreadsheet-like grid with row numbers, a sticky header and sheet tabs',
       width: 1925,
       height: 682,
       caption: 'A custom view becomes a spreadsheet grid.',
@@ -96,9 +96,9 @@ const page: PluginEnPage = {
     },
   ],
   notes: [
-    'Works only on record list views in custom view format (desktop). Paste <div class="kw-sheet-edit-root"></div> into the HTML of the target view. It does not work on table or calendar views, record screens or kintone mobile.',
+    'Works only on record list views in custom view format (desktop). Paste <div class="kw-sheet-edit-root"></div> into the HTML of the target view. It does not work on table or calendar views, record screens or Kintone mobile.',
     'Some fields can be shown but not edited: record number, Created by, Updated by, Created datetime, Updated datetime, status, calculated, lookup, related records, user/department/group selection, attachment, rich text and fields set to prohibit duplicate values. The same applies inside subtables.',
-    'One subtable per view can be expanded. Subtable columns cannot be sorted from the header. Adding or deleting subtable rows and copying and pasting a multi-cell range are not supported; use kintone\'s standard screens to add or delete rows.',
+    'One subtable per view can be expanded. Subtable columns cannot be sorted from the header. Adding or deleting subtable rows and copying and pasting a multi-cell range are not supported; use Kintone\'s standard screens to add or delete rows.',
     'Excel export uses the SheetJS xlsx library (Apache-2.0), bundled in the plugin. Nothing is loaded from an external CDN or sent to an external service.',
     'Some display details such as the sticky header and borders may look slightly different depending on browser zoom and high-DPI settings.',
     'We recommend the latest version of Google Chrome.',
@@ -106,7 +106,7 @@ const page: PluginEnPage = {
   ],
   faqs: [
     {
-      q: 'Can I edit the kintone record list directly, like in Excel?',
+      q: 'Can I edit the Kintone record list directly, like in Excel?',
       a: 'Yes. Sheet Edit for Kintone replaces a record list custom view with an Excel-like grid where you can edit and save the shown fields in place. Without opening each record, you can update many records with copy and paste, range editing and autofill, and export the result to Excel (xlsx).',
     },
     {

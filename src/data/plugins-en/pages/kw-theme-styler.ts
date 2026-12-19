@@ -2,8 +2,8 @@ import type { PluginEnPage } from '../../plugins-en';
 
 const page: PluginEnPage = {
   metaTitle: 'Theme Styler for Kintone - Free App Theme Plugin | KIZUNA Works',
-  metaDescription: 'Free kintone plugin to color a whole app from one theme color and add a title band with up to 5 link buttons to related apps, your portal and external sites.',
-  definition: 'Theme Styler is a free kintone plugin that colors a whole app from one theme color and adds a title band with text and up to 5 link buttons to related kintone apps, internal portals, manuals and external sites.',
+  metaDescription: 'Free Kintone plugin to color a whole app from one theme color and add a title band with up to 5 link buttons to related apps, your portal and external sites.',
+  definition: 'Theme Styler is a free Kintone plugin that colors a whole app from one theme color and adds a title band with text and up to 5 link buttons to related Kintone apps, internal portals, manuals and external sites.',
   highlights: [
     'One theme color for header, rows, borders and forms',
     'Up to 5 link buttons in the title band, 50 styles',
@@ -38,11 +38,11 @@ const page: PluginEnPage = {
     },
     {
       title: 'Screen, print or both',
-      desc: 'Choose whether the theme and title band apply to the screen and print, the screen only or print only. kintone\'s print screen is supported.',
+      desc: 'Choose whether the theme and title band apply to the screen and print, the screen only or print only. Kintone\'s print screen is supported.',
     },
     {
       title: 'Title band with text and links',
-      desc: 'Add text and buttons that link to kintone apps, internal portals, manuals or external sites. Open each link in the same tab or a new tab.',
+      desc: 'Add text and buttons that link to Kintone apps, internal portals, manuals or external sites. Open each link in the same tab or a new tab.',
     },
     {
       title: 'Up to 5 custom buttons, 50 styles',
@@ -58,17 +58,17 @@ const page: PluginEnPage = {
     },
     {
       title: 'Live preview with highlight',
-      desc: 'A mini kintone preview of the record list and record details stays fixed on the left of the settings. Hover a setting and the area it changes is outlined.',
+      desc: 'A mini Kintone preview of the record list and record details stays fixed on the left of the settings. Hover a setting and the area it changes is outlined.',
     },
     {
       title: 'Color palette and languages',
-      desc: 'Every color field has a palette with color code input, My Colors and recent colors, shared with other KIZUNA Works plugins. The settings screen follows the user\'s kintone language: Japanese, English or Simplified Chinese.',
+      desc: 'Every color field has a palette with color code input, My Colors and recent colors, shared with other KIZUNA Works plugins. The settings screen follows the user\'s Kintone language: Japanese, English or Simplified Chinese.',
     },
   ],
   screenshots: [
     {
       src: '/images/theme-styler-after.png',
-      alt: 'kintone app with a cyan theme color and link buttons for related apps added to the title band',
+      alt: 'Kintone app with a cyan theme color and link buttons for related apps added to the title band',
       width: 1894,
       height: 715,
       caption: 'Theme color and link buttons in the title band.',
@@ -88,15 +88,15 @@ const page: PluginEnPage = {
     },
   ],
   notes: [
-    'kintone mobile is not supported.',
-    'If kintone updates change its screen structure, the title band customization may not apply correctly. Update to the latest version in that case.',
+    'Kintone mobile is not supported.',
+    'If Kintone updates change its screen structure, the title band customization may not apply correctly. Update to the latest version in that case.',
     'We recommend the latest version of Google Chrome.',
     'This plugin is developed independently by KIZUNA Works and is not provided or guaranteed by Cybozu, Inc. Kintone is a registered trademark of Cybozu, Inc.',
   ],
   faqs: [
     {
-      q: 'How is this different from other plugins that change kintone theme colors?',
-      a: 'Besides coloring the whole app at once, it can gather text and up to 5 link buttons (50 styles) in the title band. Quick links to related kintone apps, internal portals, manuals and external websites sit in one app, so the app works as a hub for the job.',
+      q: 'How is this different from other plugins that change Kintone theme colors?',
+      a: 'Besides coloring the whole app at once, it can gather text and up to 5 link buttons (50 styles) in the title band. Quick links to related Kintone apps, internal portals, manuals and external websites sit in one app, so the app works as a hub for the job.',
     },
     {
       q: 'Can I change the font?',

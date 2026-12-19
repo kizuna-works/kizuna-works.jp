@@ -1,11 +1,11 @@
 import type { PluginEnPage } from '../../plugins-en';
 
 const page: PluginEnPage = {
-  metaTitle: 'Field Styler - Free kintone Field Styling Plugin | KIZUNA Works',
+  metaTitle: 'Field Styler - Free Kintone Field Styling Plugin | KIZUNA Works',
   metaDescription:
-    'Field Styler is a free kintone plugin to style fields without code: colors, fonts, sizes, label colors, conditional styles by date or value, input limits and auto-fill of readings (furigana).',
+    'Field Styler is a free Kintone plugin to style fields without code: colors, fonts, sizes, label colors, conditional styles by date or value, input limits and auto-fill of readings (furigana).',
   definition:
-    'Field Styler is a free kintone plugin that styles fields without code: background and text colors, fonts, sizes and bold, field label colors, conditional styles based on values or dates, plus input limits, placeholders and auto-fill of readings (furigana).',
+    'Field Styler is a free Kintone plugin that styles fields without code: background and text colors, fonts, sizes and bold, field label colors, conditional styles based on values or dates, plus input limits, placeholders and auto-fill of readings (furigana).',
   highlights: [
     '14 styling and input features, all set up without JavaScript',
     'Conditional colors with TODAY+N, "this month" and up to 10 conditions',
@@ -76,13 +76,13 @@ const page: PluginEnPage = {
     },
     {
       title: 'Screen and print, with live preview',
-      desc: 'Apply each setting to the screen, to print, or both, including kintone\'s print screen. The settings page previews the record details and create/edit screens as you work.',
+      desc: 'Apply each setting to the screen, to print, or both, including Kintone\'s print screen. The settings page previews the record details and create/edit screens as you work.',
     },
   ],
   screenshots: [
     {
       src: '/images/field-styler-after.png',
-      alt: 'kintone record list after installing Field Styler, with fields shown in different background and text colors',
+      alt: 'Kintone record list after installing Field Styler, with fields shown in different background and text colors',
       width: 1920,
       height: 960,
       caption: 'Fields colored by Field Styler on the record list',
@@ -96,7 +96,7 @@ const page: PluginEnPage = {
     },
   ],
   notes: [
-    'Not supported on kintone mobile.',
+    'Not supported on Kintone mobile.',
     'Tested on the latest version of Google Chrome, which is recommended.',
     'Label styling changes background color, text color and bold only; the font and font size of labels do not change. Labels are not shown on the record list, so label styling does not apply there.',
     'Rich text, calculated, attachment, user/organization/group selection, related records, record number, group and table fields support label styling only. Link fields also support value styling (since v2.9.0) and, since v2.12.0, placeholders (outside tables only) and character type limits (inside and outside tables); link columns inside tables support label styling and character type limits.',
@@ -106,10 +106,10 @@ const page: PluginEnPage = {
   faqs: [
     {
       q: 'What are the 14 features of Field Styler?',
-      a: 'Background color, font (15 fonts), text color, character limit, maximum lines, bold, conditional styles, font size, copy button, character type limit (8 types), placeholder, field label styling, copying settings to other fields and auto-fill of readings (furigana). All are set up without code on standard kintone fields. Character limits, character type limits and maximum lines also work on subtable columns.',
+      a: 'Background color, font (15 fonts), text color, character limit, maximum lines, bold, conditional styles, font size, copy button, character type limit (8 types), placeholder, field label styling, copying settings to other fields and auto-fill of readings (furigana). All are set up without code on standard Kintone fields. Character limits, character type limits and maximum lines also work on subtable columns.',
     },
     {
-      q: 'How is it different from kintone\'s built-in conditional formatting?',
+      q: 'How is it different from Kintone\'s built-in conditional formatting?',
       a: 'Built-in conditional formatting mainly colors rows on the record list. Field Styler styles individual fields on the record details and edit screens, including background color, text color, font and size. Conditions can use TODAY+N and {field code}+N, so one setting can color records against different deadlines.',
     },
     {

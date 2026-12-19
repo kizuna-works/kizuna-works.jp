@@ -2,8 +2,8 @@ import type { PluginEnPage } from '../../plugins-en';
 
 const page: PluginEnPage = {
   metaTitle: 'Quick Search for Kintone - Free Search Bar Plugin | KIZUNA Works',
-  metaDescription: 'Free kintone plugin that adds a search bar to the record list. AND/OR keywords across fields, exact phrases, date ranges, users, related records and file names.',
-  definition: 'Quick Search is a free kintone plugin that adds a search bar next to the filter and sort icons of the record list, so you can filter the list by keywords across many fields at once without leaving it.',
+  metaDescription: 'Free Kintone plugin that adds a search bar to the record list. AND/OR keywords across fields, exact phrases, date ranges, users, related records and file names.',
+  definition: 'Quick Search is a free Kintone plugin that adds a search bar next to the filter and sort icons of the record list, so you can filter the list by keywords across many fields at once without leaving it.',
   highlights: [
     'One search bar right on the record list',
     'AND/OR keywords across text, choice, user and file fields',
@@ -16,7 +16,7 @@ const page: PluginEnPage = {
     },
     {
       title: 'The standard keyword search leaves the list',
-      desc: "kintone's app search covers text fields only and shows results on a separate search results screen. Quick Search filters the record list in place and also searches choice fields.",
+      desc: "Kintone's app search covers text fields only and shows results on a separate search results screen. Quick Search filters the record list in place and also searches choice fields.",
     },
     {
       title: 'You know a name, not the field it is in',
@@ -70,13 +70,13 @@ const page: PluginEnPage = {
     },
     {
       title: 'Views, size, colors and languages',
-      desc: "Choose which views show the search bar, the box width and height (small, medium, large) and the button colors. The bar and settings follow the user's kintone language: Japanese, English or Simplified Chinese.",
+      desc: "Choose which views show the search bar, the box width and height (small, medium, large) and the button colors. The bar and settings follow the user's Kintone language: Japanese, English or Simplified Chinese.",
     },
   ],
   screenshots: [
     {
       src: '/images/quick-search-action-01.png',
-      alt: 'kintone record list with the Quick Search bar next to the filter and sort icons: AND/OR toggle, keyword box and search buttons',
+      alt: 'Kintone record list with the Quick Search bar next to the filter and sort icons: AND/OR toggle, keyword box and search buttons',
       width: 1310,
       height: 525,
       caption: 'The search bar sits right on the record list.',
@@ -103,8 +103,8 @@ const page: PluginEnPage = {
   ],
   faqs: [
     {
-      q: "How is this different from kintone's standard filter?",
-      a: "kintone's keyword search (app search) also covers several fields, but only text fields such as single-line text, multi-line text, rich text and link, and it shows results on a search results screen rather than the record list. To filter the list itself you must set conditions field by field. Quick Search puts a search bar next to the list toolbar and filters the list in place with one keyword, across text fields and choice fields such as drop-downs and check boxes.",
+      q: "How is this different from Kintone's standard filter?",
+      a: "Kintone's keyword search (app search) also covers several fields, but only text fields such as single-line text, multi-line text, rich text and link, and it shows results on a search results screen rather than the record list. To filter the list itself you must set conditions field by field. Quick Search puts a search bar next to the list toolbar and filters the list in place with one keyword, across text fields and choice fields such as drop-downs and check boxes.",
     },
     {
       q: 'Can I switch between AND and OR search?',

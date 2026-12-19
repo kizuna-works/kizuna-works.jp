@@ -1,15 +1,15 @@
 import type { PluginEnPage } from '../../plugins-en';
 
 const page: PluginEnPage = {
-  metaTitle: 'Lookup Suggest - Free kintone Lookup Autocomplete | KIZUNA Works',
+  metaTitle: 'Lookup Suggest - Free Kintone Lookup Autocomplete | KIZUNA Works',
   metaDescription:
-    'Lookup Suggest is a free kintone plugin that shows lookup candidates as you type. Pick one with a click or the arrow and Enter keys, in subtables and on mobile.',
+    'Lookup Suggest is a free Kintone plugin that shows lookup candidates as you type. Pick one with a click or the arrow and Enter keys, in subtables and on mobile.',
   definition:
-    'Lookup Suggest is a free kintone plugin that shows matching lookup candidates as you type, so you can pick one with a click or the keyboard and fetch the values without opening the lookup dialog.',
+    'Lookup Suggest is a free Kintone plugin that shows matching lookup candidates as you type, so you can pick one with a click or the keyboard and fetch the values without opening the lookup dialog.',
   highlights: [
     'Candidates appear under the lookup field as you type',
     'Choose with a click, or with the arrow keys and Enter',
-    'Works in subtables (desktop) and on the kintone mobile create and edit screens',
+    'Works in subtables (desktop) and on the Kintone mobile create and edit screens',
   ],
   problems: [
     {
@@ -32,7 +32,7 @@ const page: PluginEnPage = {
     },
     {
       title: 'Fetch without leaving the record',
-      desc: 'Click a candidate to set the value and fetch the copied fields, using kintone\'s own lookup in the background.',
+      desc: 'Click a candidate to set the value and fetch the copied fields, using Kintone\'s own lookup in the background.',
     },
     {
       title: 'Keyboard selection',
@@ -48,7 +48,7 @@ const page: PluginEnPage = {
     },
     {
       title: 'Extra fields in the list',
-      desc: 'Show any source app fields next to each candidate, such as phone, address or customer number. By default the list follows the fields and order set in kintone\'s lookup settings.',
+      desc: 'Show any source app fields next to each candidate, such as phone, address or customer number. By default the list follows the fields and order set in Kintone\'s lookup settings.',
     },
     {
       title: 'Subtable lookups',
@@ -56,7 +56,7 @@ const page: PluginEnPage = {
     },
     {
       title: 'Mobile support',
-      desc: 'Works on the kintone mobile create and edit screens with large rows. Tap a candidate to fetch it, and the keyboard closes automatically (regular lookup fields).',
+      desc: 'Works on the Kintone mobile create and edit screens with large rows. Tap a candidate to fetch it, and the keyboard closes automatically (regular lookup fields).',
     },
     {
       title: 'Two display modes',
@@ -72,13 +72,13 @@ const page: PluginEnPage = {
     },
     {
       title: 'Help when nothing is fetched',
-      desc: 'When several source records contain the chosen value in their name and kintone cannot fetch one, a message under the field explains why.',
+      desc: 'When several source records contain the chosen value in their name and Kintone cannot fetch one, a message under the field explains why.',
     },
   ],
   screenshots: [
     {
       src: '/images/lookup-suggest-display-floating.png',
-      alt: 'kintone record create screen where typing in the customer lookup shows a list of candidates floating right under the field',
+      alt: 'Kintone record create screen where typing in the customer lookup shows a list of candidates floating right under the field',
       width: 1260,
       height: 1090,
       caption: 'Candidates appear under the lookup field as you type',
@@ -92,14 +92,14 @@ const page: PluginEnPage = {
     },
     {
       src: '/images/lookup-suggest-mobile-01.png',
-      alt: 'kintone mobile record create screen with lookup candidates showing company name, address and industry',
+      alt: 'Kintone mobile record create screen with lookup candidates showing company name, address and industry',
       width: 780,
       height: 1400,
-      caption: 'On kintone mobile',
+      caption: 'On Kintone mobile',
     },
   ],
   notes: [
-    'Candidates are searched from 2 characters, because kintone\'s keyword search does not match a single character.',
+    'Candidates are searched from 2 characters, because Kintone\'s keyword search does not match a single character.',
     'Time, datetime and attachment fields can be shown in the list but cannot be searched.',
     'User, organization and group fields match up to 50 people or organizations per field. In environments with more than 5,000 users, later users cannot be found by name. In guest spaces, only space members are searched.',
     'Suggestions inside subtables work on desktop only.',
@@ -109,16 +109,16 @@ const page: PluginEnPage = {
   ],
   faqs: [
     {
-      q: 'How is it different from a standard kintone lookup?',
+      q: 'How is it different from a standard Kintone lookup?',
       a: 'With a standard lookup you click Lookup and pick a record on a separate screen. This plugin shows candidates under the field while you type, and clicking one completes the lookup without leaving the record.',
     },
     {
       q: 'How many characters do I need to type?',
-      a: 'At least 2. kintone\'s keyword search does not match a single character, so candidates appear from the second character.',
+      a: 'At least 2. Kintone\'s keyword search does not match a single character, so candidates appear from the second character.',
     },
     {
-      q: 'Can the candidates follow the order set in kintone\'s lookup settings?',
-      a: 'Yes. With "Follow kintone\'s lookup settings" (the default), candidates show the same fields in the same order as the lookup\'s "Fields shown in the lookup picker" setting, with the first field in bold. Changes in kintone apply when the record screen is reopened. You can also choose the fields and order yourself.',
+      q: 'Can the candidates follow the order set in Kintone\'s lookup settings?',
+      a: 'Yes. With "Follow Kintone\'s lookup settings" (the default), candidates show the same fields in the same order as the lookup\'s "Fields shown in the lookup picker" setting, with the first field in bold. Changes in Kintone apply when the record screen is reopened. You can also choose the fields and order yourself.',
     },
     {
       q: 'Can I search choice, user or organization fields?',
@@ -126,7 +126,7 @@ const page: PluginEnPage = {
     },
     {
       q: 'Can I choose candidates with the keyboard only?',
-      a: 'Yes. Use the up and down arrow keys to move and Enter to confirm. Esc clears the selection. This works in regular lookup fields and inside subtables. When no candidate is selected, Enter behaves as usual in kintone, and keys used during IME composition go to the IME.',
+      a: 'Yes. Use the up and down arrow keys to move and Enter to confirm. Esc clears the selection. This works in regular lookup fields and inside subtables. When no candidate is selected, Enter behaves as usual in Kintone, and keys used during IME composition go to the IME.',
     },
   ],
   dateModified: '2026-11-23',

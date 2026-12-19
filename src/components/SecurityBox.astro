@@ -12,7 +12,7 @@ interface Props {
 
 const { pluginId } = Astro.props;
 const profile = getSecurityProfile(pluginId);
-// A plugin whose purpose is to push data out of kintone (kw-chat-notify) cannot
+// A plugin whose purpose is to push data out of Kintone (kw-chat-notify) cannot
 // claim "業務データを外部に送信しません". When `outbound` is declared we print
 // the honest version instead of the two shared claims.
 const outbound = profile.outbound;
@@ -30,7 +30,7 @@ const runtimeLibs = profile.runtimeLibs ?? [];
 // Split the declared communications by where they actually go. Listing them
 // together under "外部通信はライセンス認証のみ" contradicted that heading for the
 // few plugins that do reach a third party, and misrepresented the many whose
-// calls never leave the customer's own kintone domain.
+// calls never leave the customer's own Kintone domain.
 const externalComm = extraComm.filter((c) => c.scope === 'external');
 const internalComm = extraComm.filter((c) => c.scope !== 'external');
 const hasExternal = externalComm.length > 0;
@@ -95,7 +95,7 @@ const hasExternal = externalComm.length > 0;
               ? '外部への通信は、ライセンス認証と下記の機能だけ'
               : '外部通信はライセンス認証のみ'}</strong>
           <p>
-            ライセンスの確認のため、<strong>プラグイン ID と利用ドメイン名だけ</strong>を当社サーバー（Google Apps Script）へ送信します。通信は kintone のプロキシ経由で行われます。{outbound ? '通知の本文が当社サーバーを通ることはありません。' : ''}
+            ライセンスの確認のため、<strong>プラグイン ID と利用ドメイン名だけ</strong>を当社サーバー（Google Apps Script）へ送信します。通信は Kintone のプロキシ経由で行われます。{outbound ? '通知の本文が当社サーバーを通ることはありません。' : ''}
           </p>
           {externalComm.length > 0 && (
             <ul class="sb-sublist">
@@ -113,9 +113,9 @@ const hasExternal = externalComm.length > 0;
         <li class="sb-item">
           <span class="sb-icon" aria-hidden="true">🏢</span>
           <div class="sb-body">
-            <strong>下記の処理は、お客様の kintone ドメイン内で完結します</strong>
+            <strong>下記の処理は、お客様の Kintone ドメイン内で完結します</strong>
             <p>
-              いずれもご利用中の kintone ドメイン内の API 呼び出しだけで動作し、<strong>外部の第三者へは送信しません</strong>。
+              いずれもご利用中の Kintone ドメイン内の API 呼び出しだけで動作し、<strong>外部の第三者へは送信しません</strong>。
             </p>
             <ul class="sb-sublist">
               {internalComm.map((c) => (
@@ -170,8 +170,8 @@ const hasExternal = externalComm.length > 0;
       <li class="sb-item">
         <span class="sb-icon" aria-hidden="true">🔒</span>
         <div class="sb-body">
-          <strong>設定情報は kintone の暗号化領域に保存</strong>
-          <p>API キー等の秘匿情報をコードに直書きせず、設定は kintone 標準の暗号化された設定領域に保存します。</p>
+          <strong>設定情報は Kintone の暗号化領域に保存</strong>
+          <p>API キー等の秘匿情報をコードに直書きせず、設定は Kintone 標準の暗号化された設定領域に保存します。</p>
         </div>
       </li>
     </ul>

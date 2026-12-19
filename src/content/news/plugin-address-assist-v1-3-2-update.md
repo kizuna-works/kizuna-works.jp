@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/address-assist-banner.png"
 ---
 
-kintone プラグイン「**住所アシスト for Kintone**」を **v1.3.2** にアップデートしました。
+Kintone プラグイン「**住所アシスト for Kintone**」を **v1.3.2** にアップデートしました。
 
 ## 今回のアップデート内容
 
@@ -19,6 +19,6 @@ kintone プラグイン「**住所アシスト for Kintone**」を **v1.3.2** �
 
 ## 既存ユーザーの方へ
 
-最新版（v1.3.2）をダウンロードして、kintone の**システム管理 → プラグイン**から上書きアップロードするだけで適用できます。設定はそのまま引き継がれます。
+最新版（v1.3.2）をダウンロードして、Kintone の**システム管理 → プラグイン**から上書きアップロードするだけで適用できます。設定はそのまま引き継がれます。
 
 [住所アシスト for Kintone の製品ページを見る →](/plugins/address-assist/)

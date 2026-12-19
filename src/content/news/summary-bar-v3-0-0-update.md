@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/summary-bar-banner.png"
 ---
 
-kintone プラグイン「**集計サマリーバー for Kintone**」を **v3.0.0** にアップデートしました。
+Kintone プラグイン「**集計サマリーバー for Kintone**」を **v3.0.0** にアップデートしました。
 
 ## 今回のアップデート内容
 
@@ -18,7 +18,7 @@ kintone プラグイン「**集計サマリーバー for Kintone**」を **v3.0.
 
 ## 既存ユーザーの方へ
 
-保存済みの設定は、そのまま使えます。最新版（v3.0.0）をダウンロードして、kintone の**システム管理 → プラグイン**から上書きアップロードするだけで適用できます。
+保存済みの設定は、そのまま使えます。最新版（v3.0.0）をダウンロードして、Kintone の**システム管理 → プラグイン**から上書きアップロードするだけで適用できます。
 
 [集計サマリーバー for Kintone の製品ページを見る →](/plugins/summary-bar/)
 [サーチ Pro for Kintone の製品ページを見る →](/plugins/search-pro/)

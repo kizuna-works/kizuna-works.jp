@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/dashboard-banner.png"
 ---
 
-kintone プラグイン **[ダッシュボード for Kintone](/plugins/dashboard/)** を **v1.14.0** にアップデートしました。
+Kintone プラグイン **[ダッシュボード for Kintone](/plugins/dashboard/)** を **v1.14.0** にアップデートしました。
 
 ## 日付を週ごとに集計できるようにしました
 

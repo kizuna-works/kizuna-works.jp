@@ -6,7 +6,7 @@ category: update
 ogImage: /images/sticky-board-banner.png
 ---
 
-kintone プラグイン **[付箋ボード](/plugins/sticky-board/)** を **v1.4.0** にアップデートしました。
+Kintone プラグイン **[付箋ボード](/plugins/sticky-board/)** を **v1.4.0** にアップデートしました。
 
 ## 付箋の中で返信し合えるようになりました
 
@@ -22,7 +22,7 @@ kintone プラグイン **[付箋ボード](/plugins/sticky-board/)** を **v1.4
 
 ## アップデート方法
 
-[製品ページ](/plugins/sticky-board/)から v1.4.0 の zip をダウンロードし、kintone の［kintone システム管理］→［プラグイン］で上書きして読み込んでください。設定と既存の付箋はそのまま引き継がれます。
+[製品ページ](/plugins/sticky-board/)から v1.4.0 の zip をダウンロードし、Kintone の［Kintone システム管理］→［プラグイン］で上書きして読み込んでください。設定と既存の付箋はそのまま引き継がれます。
 
 返信を使うには、プラグインの設定画面で［保管アプリを最新にする］を一度押してください（アプリ管理者の操作です）。
 

@@ -6,7 +6,7 @@ category: update
 ogImage: "/images/conditional-form-banner.png"
 ---
 
-kintone プラグイン **[条件分岐フォーム for Kintone](/plugins/conditional-form/)** を **v2.9.0** にアップデートしました。
+Kintone プラグイン **[条件分岐フォーム for Kintone](/plugins/conditional-form/)** を **v2.9.0** にアップデートしました。
 
 ## コピー元の変更に追従できます
 
@@ -16,7 +16,7 @@ kintone プラグイン **[条件分岐フォーム for Kintone](/plugins/condit
 
 - 既定はオフです。既存のルールの動きは変わりません。
 - コピー先を手で直したあとでも、コピー元を変えると上書きされます。
-- 文字列（複数行）・リッチエディター・リンクは、kintone が値の変更を知らせないため対象外です。
+- 文字列（複数行）・リッチエディター・リンクは、Kintone が値の変更を知らせないため対象外です。
 
 ## 住所アシストと組み合わせられます
 
@@ -28,6 +28,6 @@ kintone プラグイン **[条件分岐フォーム for Kintone](/plugins/condit
 
 ## 更新の手順
 
-最新版を kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。**保存済みの設定はそのまま引き継がれます。**
+最新版を Kintone システム管理 →「プラグイン」→「読み込む」から上書きアップロードしてください。**保存済みの設定はそのまま引き継がれます。**
 
 [条件分岐フォーム プラグインページを見る →](/plugins/conditional-form/)

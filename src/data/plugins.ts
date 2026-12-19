@@ -9,10 +9,10 @@ export interface Plugin {
   /** Plugin ID matching GAS license master (e.g., 'field-styler'). */
   id: string;
   /**
-   * The 32-char plugin ID kintone assigns, derived deterministically from the
+   * The 32-char plugin ID Kintone assigns, derived deterministically from the
    * plugin's `private.ppk` and fixed for the life of the plugin. Emitted into
    * `versions.json` so the KW Plugin Updater browser extension can match the
-   * plugins installed in a kintone environment against our catalogue.
+   * plugins installed in a Kintone environment against our catalogue.
    *
    * Held here as static data on purpose: the ppk files live in the untracked
    * `SECRET/` directory, so deriving this at build time would fail in CI.
@@ -117,7 +117,7 @@ export interface Plugin {
   bridge?: string;
   /**
    * Set only when the PUBLISHED version shows its screens in Japanese, English and
-   * Simplified Chinese (switching on the kintone user's language). Renders the
+   * Simplified Chinese (switching on the Kintone user's language). Renders the
    * 「多言語対応」 badge on the grid card and the product page hero.
    */
   multilingual?: true;
@@ -137,16 +137,16 @@ export const plugins: Plugin[] = [
     pluginId: 'ipchbdojeajjialmgeebicbdnbfecljh',
     name: 'フィールドスタイラー for Kintone',
     formName: 'フィールドスタイラー for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'field-styler',
     multilingual: true,
     categories: ['装飾・配色', '表示・編集制御', '自動入力'],
     description:
-      '背景色・文字色・フォントサイズ・条件付きスタイル・入力制御など全14機能をノーコードで設定できるプラグイン。フィールド名（見出し）にも背景色・文字色・太字を付けられ、入力担当者が区分けをひと目で見分けられます。チェックボックス・複数選択・リンク欄の値の装飾・プレースホルダー・入力文字種制限、設定のまとめコピー、漢字の読みの自動入力にも対応。条件付きスタイルは「今月・先月・来月」でも判定できます。設定画面のプレビューで、詳細画面と追加・編集画面の見え方を確かめながら設定できます。設定ごとに「画面と印刷」の出し分けができ、kintone の印刷画面にも適用。色の指定欄にはカラーパレットが付き、日本語・英語・中国語（簡体字）の表示に対応。文字数制限・入力文字種制限はサブテーブル内の列にも設定可。',
+      '背景色・文字色・フォントサイズ・条件付きスタイル・入力制御など全14機能をノーコードで設定できるプラグイン。フィールド名（見出し）にも背景色・文字色・太字を付けられ、入力担当者が区分けをひと目で見分けられます。チェックボックス・複数選択・リンク欄の値の装飾・プレースホルダー・入力文字種制限、設定のまとめコピー、漢字の読みの自動入力にも対応。条件付きスタイルは「今月・先月・来月」でも判定できます。設定画面のプレビューで、詳細画面と追加・編集画面の見え方を確かめながら設定できます。設定ごとに「画面と印刷」の出し分けができ、Kintone の印刷画面にも適用。色の指定欄にはカラーパレットが付き、日本語・英語・中国語（簡体字）の表示に対応。文字数制限・入力文字種制限はサブテーブル内の列にも設定可。',
     image: '/images/field-styler-banner.png',
     imageWebp: '/images/field-styler-banner.webp',
     imageAlt:
-      'フィールドスタイラー for Kintone バナー — kintoneのフィールドを見やすく、わかりやすく',
+      'フィールドスタイラー for Kintone バナー — Kintoneのフィールドを見やすく、わかりやすく',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -164,7 +164,7 @@ export const plugins: Plugin[] = [
     pluginId: 'fjahacomgeimpbmoaophfgmhielmfblp',
     name: '条件分岐自動採番 for Kintone',
     formName: '条件分岐自動採番 for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'kw-conditional-numbering',
     multilingual: true,
     bridge: 'ブリッジが他のアプリに作った・変えたレコードにも、保存したときと同じように採番します。',
@@ -190,7 +190,7 @@ export const plugins: Plugin[] = [
     pluginId: 'mjilkibkkpekdmdoebgbnailkkphaaeo',
     name: 'FormDeco for Kintone',
     formName: 'FormDeco for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'form-deco',
     multilingual: true,
     categories: ['装飾・配色'],
@@ -215,12 +215,12 @@ export const plugins: Plugin[] = [
     pluginId: 'lepnkidknipkkicliackimcjphfnicaj',
     name: 'ルックアップサジェスト for Kintone',
     formName: 'ルックアップサジェスト for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'lookup-suggest',
     multilingual: true,
     categories: ['自動入力'],
     description:
-      'ルックアップに、入力中の候補をその場で表示するライブサジェスト機能を追加するプラグイン。別画面に切り替える手間がなくなり、候補は ↓↑ と Enter キーだけで選べ、複数フィールドの横断検索で同名顧客の取り違えも防げます。候補の項目と並びは kintone のルックアップの設定どおりで、選択肢・数値・ユーザーなど文字列以外でも探せます。品番や区切りの無い英数字のコードを途中まで入れても絞り込め、ルックアップ絞り込みと併用すれば候補をレコードの値で限定できます。候補に出る数値や日時は、参照先のフィールドの設定どおりに表示します。最大表示件数は 1〜500 件まで設定できます。参照先に名前が重なるレコードがあって値を取得できなかったときは、kintone の選択画面を自動で開きます。サブテーブル内・スマホ対応。',
+      'ルックアップに、入力中の候補をその場で表示するライブサジェスト機能を追加するプラグイン。別画面に切り替える手間がなくなり、候補は ↓↑ と Enter キーだけで選べ、複数フィールドの横断検索で同名顧客の取り違えも防げます。候補の項目と並びは Kintone のルックアップの設定どおりで、選択肢・数値・ユーザーなど文字列以外でも探せます。品番や区切りの無い英数字のコードを途中まで入れても絞り込め、ルックアップ絞り込みと併用すれば候補をレコードの値で限定できます。候補に出る数値や日時は、参照先のフィールドの設定どおりに表示します。最大表示件数は 1〜500 件まで設定できます。参照先に名前が重なるレコードがあって値を取得できなかったときは、Kintone の選択画面を自動で開きます。サブテーブル内・スマホ対応。',
     image: '/images/lookup-suggest-banner.png',
     imageAlt:
       'ルックアップサジェストプラグイン — 入力中に候補リストを表示し、画面遷移なしで取得完結',
@@ -229,7 +229,7 @@ export const plugins: Plugin[] = [
     status: 'available',
     price: 0,
     cardDescription:
-      'ルックアップへの入力中に候補を表示。↓↑・Enter キーだけで選べて、画面遷移なしで取得まで完結。候補の項目と並びは kintone の設定どおりで、選択肢・数値・ユーザーなども検索可。ルックアップ絞り込みと併用で候補をレコードの値で限定。値を取得できなかったときは案内を表示。サブテーブル内・スマホ対応。',
+      'ルックアップへの入力中に候補を表示。↓↑・Enter キーだけで選べて、画面遷移なしで取得まで完結。候補の項目と並びは Kintone の設定どおりで、選択肢・数値・ユーザーなども検索可。ルックアップ絞り込みと併用で候補をレコードの値で限定。値を取得できなかったときは案内を表示。サブテーブル内・スマホ対応。',
     problemTitle: 'ルックアップ入力を高速化',
     problemDesc: '入力中に候補表示でクリック数を減らしたい',
     problemFeatured: true,
@@ -241,7 +241,7 @@ export const plugins: Plugin[] = [
     pluginId: 'pijepbcgdjdeaidfoompdabcfnpcapnl',
     name: 'クイックサーチ for Kintone',
     formName: 'クイックサーチ for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'quick-search',
     multilingual: true,
     categories: ['検索・閲覧'],
@@ -266,7 +266,7 @@ export const plugins: Plugin[] = [
     pluginId: 'klagkokfidjdnmkigkflfimijfjnfhja',
     name: '添付ファイルアイコン表示 for Kintone',
     formName: '添付ファイルアイコン表示 for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'file-icon-marker',
     categories: ['検索・閲覧', '一覧表示'],
     description:
@@ -291,7 +291,7 @@ export const plugins: Plugin[] = [
     pluginId: 'bjbbhhmdogglkcijefmglmkdjmajlglb',
     name: 'クイックサイドビュー for Kintone',
     formName: 'クイックサイドビュー for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'quick-side-view',
     categories: ['検索・閲覧', '一覧表示'],
     description:
@@ -316,7 +316,7 @@ export const plugins: Plugin[] = [
     pluginId: 'maeelgojcoehjhfflbghhfkfbgkaljmb',
     name: 'レコードロック for Kintone',
     formName: 'レコードロック for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'record-lock',
     multilingual: true,
     bridge: 'ブリッジが他のアプリのレコードを変える前に、ロックを確かめます。ロック中のレコード・欄は書きません。',
@@ -325,7 +325,7 @@ export const plugins: Plugin[] = [
       'ステータス・日付・フィールド値などの条件を満たすレコードを自動でロック。ロック設定を複数作れ、ステータスごとに入力できる人と欄を変えられます。範囲はレコード全体・選んだ欄だけ・選んだ欄以外すべて。本人捺印のロック、ロックアイコンの選択、除外ユーザー（除外された人にもロック中を表示できる）、ロック中は変更履歴から戻せない、スマホにも対応。',
     image: '/images/record-lock-banner.png',
     imageAlt:
-      'レコードロックプラグイン — 条件を満たすkintoneレコードを自動ロックして編集を制限',
+      'レコードロックプラグイン — 条件を満たすKintoneレコードを自動ロックして編集を制限',
     imageWidth: 1200,
     imageHeight: 675,
     status: 'available',
@@ -342,7 +342,7 @@ export const plugins: Plugin[] = [
     pluginId: 'oenlpfgidpcoicjkfpoehcamkdoijjkc',
     name: 'フィールドコメント for Kintone',
     formName: 'フィールドコメント for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'field-comment',
     multilingual: true,
     categories: ['入力チェック', '画面レイアウト'],
@@ -350,7 +350,7 @@ export const plugins: Plugin[] = [
       'フィールド名やグループの見出し、フォームのラベルの横にヘルプアイコンや常時表示のコメントを追加するプラグイン。ホバー／クリック／常時表示の3モードで、編集・新規作成画面にも表示。見出しに1つ付ければ、まとまった項目の説明も1か所で伝えられます。テーブルの名前や列見出しにも付けられます。色の欄はマイカラーを登録できるカラーパレット付きで、画面表示は日本語・英語・中国語（簡体字）に対応。',
     image: '/images/field-comment-banner.png',
     imageAlt:
-      'フィールドコメントプラグイン — kintoneのフィールド名横にヘルプアイコンや常時表示コメントを追加。ホバー・クリック・常時表示の3モード対応',
+      'フィールドコメントプラグイン — Kintoneのフィールド名横にヘルプアイコンや常時表示コメントを追加。ホバー・クリック・常時表示の3モード対応',
     imageWidth: 1200,
     imageHeight: 675,
     status: 'available',
@@ -367,7 +367,7 @@ export const plugins: Plugin[] = [
     pluginId: 'plgngjmfdelienlgcbmmhblipieglacn',
     name: 'テーマスタイラー for Kintone',
     formName: 'テーマスタイラー for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'theme-styler',
     multilingual: true,
     categories: ['装飾・配色', '一覧表示'],
@@ -375,7 +375,7 @@ export const plugins: Plugin[] = [
       'アプリのテーマカラーをヘッダー・行・罫線・フォーム背景まで一括で着色。色はアプリ名／レコード詳細画面／明細ヘッダーと場所ごとに指定でき、変わる場所は設定画面のプレビューで確認できます。グループの枠やテーブル名の帯も同じ色に揃い、画面と印刷のどちらに出すかも選べます。タイトル帯には関連アプリ・社内ポータル・外部サイトへのリンクを集約。色の欄にはカラーパレット（マイカラー登録）が付き、設定画面は日本語・英語・中国語（簡体字）に対応。',
     image: '/images/theme-styler-banner.png',
     imageAlt:
-      'テーマスタイラープラグイン — kintone アプリにテーマカラーと、関連アプリ・社内ポータル・外部サイトへのクイックリンクをまとめて配置',
+      'テーマスタイラープラグイン — Kintone アプリにテーマカラーと、関連アプリ・社内ポータル・外部サイトへのクイックリンクをまとめて配置',
     imageWidth: 1200,
     imageHeight: 675,
     status: 'available',
@@ -392,7 +392,7 @@ export const plugins: Plugin[] = [
     pluginId: 'lipbgmdjanokobonljglfahpfgfodcop',
     name: '住所アシスト for Kintone',
     formName: '住所アシスト for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'address-assist',
     bridge: 'ブリッジが他のアプリに書いたレコードでも、地図のリンクを作り直します。',
     categories: ['自動入力'],
@@ -418,7 +418,7 @@ export const plugins: Plugin[] = [
     pluginId: 'dpafdongccmbjebcdndfhdeeejhhiodg',
     name: 'クイック履歴ビュー for Kintone',
     formName: 'クイック履歴ビュー for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'quick-history-view',
     categories: ['履歴・復元'],
     description:
@@ -443,7 +443,7 @@ export const plugins: Plugin[] = [
     pluginId: 'dailocfmjmnjmobgchjpefnjeaalkmdh',
     name: '関連レコードポップアップ表示 for Kintone',
     formName: '関連レコードポップアップ表示 for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'related-record-popup',
     categories: ['検索・閲覧', '一覧表示'],
     description:
@@ -468,7 +468,7 @@ export const plugins: Plugin[] = [
     pluginId: 'hinppcebblkimejognfkibmkgpgnfkdc',
     name: '集計サマリーバー for Kintone',
     formName: '集計サマリーバー for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'summary-bar',
     multilingual: true,
     categories: ['集計・計算', '一覧表示'],
@@ -494,7 +494,7 @@ export const plugins: Plugin[] = [
     pluginId: 'gpaobgkbgmcminhdgobmkbagigjaniac',
     name: 'かんたんCSV出力 for Kintone',
     formName: 'かんたんCSV出力 for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'csv-export',
     categories: ['出力・帳票'],
     description:
@@ -520,7 +520,7 @@ export const plugins: Plugin[] = [
     pluginId: 'igbhhoaagcgmedbjefcofckpgdgdjiac',
     name: 'クイックタブ for Kintone',
     formName: 'クイックタブ for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'quick-tab',
     categories: ['画面レイアウト'],
     description:
@@ -545,7 +545,7 @@ export const plugins: Plugin[] = [
     pluginId: 'bdlbnngfgnimdkemgabmlnngplbcegoa',
     name: '添付ファイルプレビュー for Kintone',
     formName: '添付ファイルプレビュー for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'file-preview',
     multilingual: true,
     categories: ['検索・閲覧'],
@@ -570,7 +570,7 @@ export const plugins: Plugin[] = [
     pluginId: 'geilcniligalcmgbobkjebffkdgjcjmh',
     name: 'クイック目次 for Kintone',
     formName: 'クイック目次 for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'quick-toc',
     categories: ['画面レイアウト'],
     description:
@@ -595,7 +595,7 @@ export const plugins: Plugin[] = [
     pluginId: 'mlcnodejgponlkpfmmgpkfiagpkfhgij',
     name: '一覧スタイラー for Kintone',
     formName: '一覧スタイラー for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'list-styler',
     categories: ['一覧表示'],
     description:
@@ -621,7 +621,7 @@ export const plugins: Plugin[] = [
     pluginId: 'gpchcdgbjjbonekcognaeieeabfndeon',
     name: '入力アシスト for Kintone',
     formName: '入力アシスト for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'input-assist',
     multilingual: true,
     categories: ['自動入力', '入力チェック'],
@@ -646,7 +646,7 @@ export const plugins: Plugin[] = [
     pluginId: 'njedbadpjojklmcimokndljdeilbpepg',
     name: '条件分岐フォーム for Kintone',
     formName: '条件分岐フォーム for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     multilingual: true,
     slug: 'conditional-form',
     categories: ['表示・編集制御', '自動入力'],
@@ -671,7 +671,7 @@ export const plugins: Plugin[] = [
     pluginId: 'knamdadkimkldneeklpabmlgeehmgpde',
     name: 'シート編集 for Kintone',
     formName: 'シート編集 for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'sheet-edit',
     multilingual: true,
     categories: ['一括処理', '一覧表示', '出力・帳票'],
@@ -697,7 +697,7 @@ export const plugins: Plugin[] = [
     pluginId: 'cmbgkloakciopfbbgnbelnkcphhbibbb',
     name: '付箋ボード for Kintone',
     formName: '付箋ボード for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'sticky-board',
     categories: ['情報共有', '一覧表示'],
     description:
@@ -723,7 +723,7 @@ export const plugins: Plugin[] = [
     pluginId: 'fkdedmcmckedbglcibhckofcmkfgjfnn',
     name: 'メールアシスト for Kintone',
     formName: 'メールアシスト for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'mail-assist',
     categories: ['通知・メール'],
     description:
@@ -748,7 +748,7 @@ export const plugins: Plugin[] = [
     pluginId: 'lhgfciapegnoldcgglceadhllljckbmp',
     name: 'コメントコントロール for Kintone',
     formName: 'コメントコントロール for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'comment-control',
     categories: ['情報共有', '一覧表示'],
     description:
@@ -773,7 +773,7 @@ export const plugins: Plugin[] = [
     pluginId: 'hbehnimgcahjolboiddemedifnkhmnla',
     name: 'ユーザーオートフィル for Kintone',
     formName: 'ユーザーオートフィル for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'user-autofill',
     multilingual: true,
     categories: ['自動入力'],
@@ -798,7 +798,7 @@ export const plugins: Plugin[] = [
     pluginId: 'fbinihdnlbcjllmcpbbgapompicbjenc',
     name: 'かんたん一括更新 for Kintone',
     formName: 'かんたん一括更新 for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'bulk-update',
     multilingual: true,
     bridge: 'ブリッジのルールから一括更新を実行できます。一括更新したレコードにもブリッジのルールが動きます。',
@@ -825,7 +825,7 @@ export const plugins: Plugin[] = [
     pluginId: 'ceoonbcoilajpkghgpimcjhfdpljldbg',
     name: 'エクセル一括貼り付け for Kintone',
     formName: 'エクセル一括貼り付け for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'excel-paste',
     multilingual: true,
     bornFrom: 'supporter-request',
@@ -841,8 +841,8 @@ export const plugins: Plugin[] = [
     price: 0,
     cardDescription:
       'Excel の表を貼り付けるだけで一括入力。サブテーブルへ複数行、一覧から複数レコードを作成できます。¥・円・▲付きの金額もそのまま数値に。プレビューで値を確かめられ、取り込まない列には初期値が入ります。',
-    problemTitle: 'Excelの表をkintoneに1行ずつ手入力している',
-    problemDesc: '見積・注文などの明細をExcelで先に作ってからkintoneへ転記していて、サブテーブルや複数レコードの入力や、金額の円マーク・桁区切りの手直しに毎回手間がかかる',
+    problemTitle: 'Excelの表をKintoneに1行ずつ手入力している',
+    problemDesc: '見積・注文などの明細をExcelで先に作ってからKintoneへ転記していて、サブテーブルや複数レコードの入力や、金額の円マーク・桁区切りの手直しに毎回手間がかかる',
     releaseDate: '2026-07-05',
     summaryVersion: '1.3.0',
   },
@@ -851,7 +851,7 @@ export const plugins: Plugin[] = [
     pluginId: 'cibfmffpmecmpcfhijdcbngejhgohgfn',
     name: 'あいまい照合 for Kintone',
     formName: 'あいまい照合 for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'ambiguous-match',
     categories: ['入力チェック'],
     description:
@@ -876,7 +876,7 @@ export const plugins: Plugin[] = [
     pluginId: 'blbeilamoocikkaogkjkmiodgbfejooh',
     name: 'ステータス一括実行 for Kintone',
     formName: 'ステータス一括実行 for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'status-bulk-action',
     bridge: 'ブリッジのルールからステータスの一括実行を呼び出せます。一括で進めたレコードにもブリッジのルールが動きます。',
     multilingual: true,
@@ -902,7 +902,7 @@ export const plugins: Plugin[] = [
     pluginId: 'edjjkigdcdchnodnfpepngiacodgpkea',
     name: 'アコーディオンタブ for Kintone',
     formName: 'アコーディオンタブ for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'accordion-tab',
     categories: ['画面レイアウト', '表示・編集制御'],
     description:
@@ -928,7 +928,7 @@ export const plugins: Plugin[] = [
     pluginId: 'bdgmcdbdcnapokflohnhnkonchflogam',
     name: '経過計算アシスト for Kintone',
     formName: '経過計算アシスト for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'elapsed-assist',
     bridge: 'ブリッジが他のアプリに書いたレコードでも、経過日数を計算し直します。',
     categories: ['集計・計算', '自動入力'],
@@ -954,11 +954,11 @@ export const plugins: Plugin[] = [
     pluginId: 'kkceikbkapbhdldeeabdnjejenelmdig',
     name: 'レコード再利用コントロール for Kintone',
     formName: 'レコード再利用コントロール for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'reuse-control',
     categories: ['自動入力', '表示・編集制御'],
     description:
-      'kintone の「レコードを再利用する」で、フィールドごと・サブテーブルの列ごとに『残す（コピーする）』項目を選べるプラグイン。設定した項目だけを引き継ぎ、それ以外は再利用画面を開くと同時に自動で空欄化。ユーザー・組織・グループごとに残す項目のパターンを使い分けられます。ルックアップの入れ替えや、空にした表の初期値クリアにも対応します。',
+      'Kintone の「レコードを再利用する」で、フィールドごと・サブテーブルの列ごとに『残す（コピーする）』項目を選べるプラグイン。設定した項目だけを引き継ぎ、それ以外は再利用画面を開くと同時に自動で空欄化。ユーザー・組織・グループごとに残す項目のパターンを使い分けられます。ルックアップの入れ替えや、空にした表の初期値クリアにも対応します。',
     image: '/images/reuse-control-banner.png',
     imageWebp: '/images/reuse-control-banner.webp',
     imageAlt:
@@ -980,11 +980,11 @@ export const plugins: Plugin[] = [
     pluginId: 'lmlcjppmjnjmedhohmldoaffiknahokl',
     name: '削除レコード復元 for Kintone',
     formName: '削除レコード復元 for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'record-recovery',
     categories: ['履歴・復元'],
     description:
-      '削除したレコードを内容ごと元に戻せる kintone プラグイン。削除の直前に添付ファイルまで保管アプリへ自動バックアップし、一覧画面や設定画面の履歴からワンクリックで復元できます。削除の成否に連動する二段階コミットで、バックアップだけが残る不整合を防ぎます。',
+      '削除したレコードを内容ごと元に戻せる Kintone プラグイン。削除の直前に添付ファイルまで保管アプリへ自動バックアップし、一覧画面や設定画面の履歴からワンクリックで復元できます。削除の成否に連動する二段階コミットで、バックアップだけが残る不整合を防ぎます。',
     image: '/images/record-recovery-banner.png',
     imageWebp: '/images/record-recovery-banner.webp',
     imageAlt:
@@ -996,7 +996,7 @@ export const plugins: Plugin[] = [
     cardDescription:
       'うっかり削除したレコードを元に戻せます。削除の直前に添付ファイルまで保管アプリへ自動でバックアップし、一覧画面や設定画面の履歴からワンクリックで復元。バックアップだけが残る不整合も防ぎます。',
     problemTitle: '誤って削除したレコードが元に戻せない',
-    problemDesc: 'kintone には削除レコードを復元する標準機能がなく、うっかり消すと内容も添付ファイルも失われてしまう',
+    problemDesc: 'Kintone には削除レコードを復元する標準機能がなく、うっかり消すと内容も添付ファイルも失われてしまう',
     problemFeatured: true,
     releaseDate: '2026-07-24',
     summaryVersion: '1.1.0',
@@ -1007,12 +1007,12 @@ export const plugins: Plugin[] = [
     pluginId: 'khnleckinnefnkeadfpdncnnahpdapkn',
     name: '既読チェック for Kintone',
     formName: '既読チェック for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'read-check',
     bridge: 'ブリッジが他のアプリのレコードを変えたときも、画面で保存したときと同じように編集の記録に残します。',
     categories: ['情報共有'],
     description:
-      'レコードを開いた人を自動で記録できる kintone プラグイン。詳細画面を開くだけでログインユーザーを既読記録し、右サイドバーの「既読」タブ（コメント・変更履歴の並び）から誰が・いつ・何回読んだかを一覧表示。編集回数も別集計。レコード本体は汚さず保管アプリに分離。',
+      'レコードを開いた人を自動で記録できる Kintone プラグイン。詳細画面を開くだけでログインユーザーを既読記録し、右サイドバーの「既読」タブ（コメント・変更履歴の並び）から誰が・いつ・何回読んだかを一覧表示。編集回数も別集計。レコード本体は汚さず保管アプリに分離。',
     image: '/images/read-check-banner.png',
     imageWebp: '/images/read-check-banner.webp',
     imageAlt:
@@ -1034,7 +1034,7 @@ export const plugins: Plugin[] = [
     pluginId: 'kepofamplmoaicbelfanckelbdbobeck',
     name: '文字列結合 for Kintone',
     formName: '文字列結合 for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'text-join',
     multilingual: true,
     bridge: 'ブリッジが他のアプリに書いたレコードでも、結合した値を作り直します。',
@@ -1061,7 +1061,7 @@ export const plugins: Plugin[] = [
     pluginId: 'jdmigbhjdejldnieeagmdeibjkamkjfe',
     name: '一覧コントロール for Kintone',
     formName: '一覧コントロール for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'view-control',
     categories: ['一覧表示', '表示・編集制御'],
     description:
@@ -1077,7 +1077,7 @@ export const plugins: Plugin[] = [
       'レコード一覧・グラフを、ユーザー・組織・グループ単位で出し分け。増えすぎた一覧の切り替えから関係のない一覧を隠し、最初に開く一覧も対象者ごとに指定できます。直リンクのガード、モバイルにも対応。',
     problemTitle: '一覧が増えすぎて目的の一覧が探せない',
     problemDesc:
-      '部署別・担当別に一覧を作った結果、切替ドロップダウンが20件超。kintone では一覧にアクセス権を設定できず、既定の一覧もアプリに1つしか決められない',
+      '部署別・担当別に一覧を作った結果、切替ドロップダウンが20件超。Kintone では一覧にアクセス権を設定できず、既定の一覧もアプリに1つしか決められない',
     releaseDate: '2026-08-04',
     summaryVersion: '1.1.0',
     multilingual: true,
@@ -1103,7 +1103,7 @@ export const plugins: Plugin[] = [
       '明細の行を並べ替え・複製・まとめて操作。チェックした行だけの合計・平均・件数（時間は〇時間〇分）を数値フィールドへ自動入力します。行の並びどおりの番号の保存、行の左の［＋］、折りたたみとページ送り、ボタンでの絞り込み表示、列見出しソートにも対応。',
     problemTitle: '「選んだ行だけ」の合計が出せない',
     problemDesc:
-      'kintone に SUMIF はなく、回避策は作業用の計算列を1本足して IF(CONTAINS(…)) を合計すること。その列は非表示にできず CSV にも出る。行の並べ替えもできず、明細が増えると画面が縦に伸びる一方で、新しい行は必ず下にしか足せない',
+      'Kintone に SUMIF はなく、回避策は作業用の計算列を1本足して IF(CONTAINS(…)) を合計すること。その列は非表示にできず CSV にも出る。行の並べ替えもできず、明細が増えると画面が縦に伸びる一方で、新しい行は必ず下にしか足せない',
     releaseDate: '2026-08-06',
     summaryVersion: '1.6.0',
   },
@@ -1126,7 +1126,7 @@ export const plugins: Plugin[] = [
       '添付ファイルを、取引先別・月別などのフォルダに分けた ZIP で一括ダウンロード。ファイル名も指定でき、解いたらそのまま使えます。詳細画面では添付を縮小画像で並べ、必要な分だけ選べて、出力のたびにテンプレートも選べます。自動分割にも対応。',
     problemTitle: '添付ファイルを、必要な分だけ取り出せない',
     problemDesc:
-      'kintone に一括ダウンロードの機能はなく、レコードを開いて 1 件ずつ落とすしかない。まとめて ZIP に固める方法では、解いたあとの振り分けが残り、1 レコードに 10 点ある写真から報告書用の数枚だけを選ぶこともできない',
+      'Kintone に一括ダウンロードの機能はなく、レコードを開いて 1 件ずつ落とすしかない。まとめて ZIP に固める方法では、解いたあとの振り分けが残り、1 レコードに 10 点ある写真から報告書用の数枚だけを選ぶこともできない',
     releaseDate: '2026-08-08',
     summaryVersion: '1.3.0',
     multilingual: true,
@@ -1173,7 +1173,7 @@ export const plugins: Plugin[] = [
     imageHeight: 630,
     status: 'available',
     cardDescription:
-      'kintone に、遊び心を。担当・当番・区分を、ランダム・順番・件数平準化・重み付きの4方式で公平に自動決定。抱えている件数が少ない人へ配り、9種類の演出で決定の瞬間を見せられます。一覧からまとめて配布も可能。',
+      'Kintone に、遊び心を。担当・当番・区分を、ランダム・順番・件数平準化・重み付きの4方式で公平に自動決定。抱えている件数が少ない人へ配り、9種類の演出で決定の瞬間を見せられます。一覧からまとめて配布も可能。',
     problemTitle: '担当者や当番を決めるのに毎回気を遣う',
     problemDesc:
       '手が空いている人に頼むつもりが結局いつも同じ人に偏る。順番も誰が最後だったか台帳を見ないと分からず、決め方が不透明だと納得も得にくい',
@@ -1331,7 +1331,7 @@ export const plugins: Plugin[] = [
       '保存した直後に添付画像を自動で圧縮して差し替えます。強さは軽量・標準・高画質から選ぶほか、長辺と品質、1枚あたりの容量でも指定可能。サブテーブル内の写真も対象で、登録済みのレコードはまとめて圧縮できます。',
     problemTitle: 'スマホで撮った写真がそのまま溜まって、ディスク容量が足りない',
     problemDesc:
-      '4MB の写真が何百枚と積み上がるのに、PC 版の kintone には画像を小さくする機能がない。モバイルアプリの縮小は利用者が毎回選ぶ形で、管理者から一律に決められない',
+      '4MB の写真が何百枚と積み上がるのに、PC 版の Kintone には画像を小さくする機能がない。モバイルアプリの縮小は利用者が毎回選ぶ形で、管理者から一律に決められない',
     releaseDate: '2026-09-05',
     summaryVersion: '1.1.0',
   },
@@ -1340,7 +1340,7 @@ export const plugins: Plugin[] = [
     pluginId: 'hflicpcacdoblelkcbkbiglcoabljfen',
     name: '足あと for Kintone',
     formName: '足あと for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'footprint',
     bridge: 'ブリッジが他のアプリに作った・変えたレコードも、変更の履歴に残します。',
     categories: ['情報共有', '履歴・復元', '一覧表示'],
@@ -1368,13 +1368,13 @@ export const plugins: Plugin[] = [
     pluginId: 'fmigofnchnfflpjlkblohkmmlljojdca',
     name: '日付入力アシスト for Kintone',
     formName: '日付入力アシスト for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'date-assist',
     multilingual: true,
     bornFrom: 'supporter-request',
     categories: ['自動入力'],
     description:
-      '日付・日時・時刻フィールドの入力を速くする kintone プラグイン。欄ごとに表示月を選べる（請求日なら先月から開く）カレンダー、「先月末」「翌月第3営業日」などをワンクリックで入れる候補ボタン（欄の右に5個まで）と▼メニュー、1108・R8.11.8・+3 のような略記入力に対応します。時刻は、現在時刻・9:00・現在時刻から30分後などの候補（開始・終了・刻みを決めた範囲でまとめて作ることも可）と、930・午後3時・+1h のような略記で入力できます。候補は基準・月（前後50年まで）・日・営業日・休日の調整を組み合わせて作り、別の日付フィールドを基準にもできます。契約開始日の N 年後の前日（満了日）も入れられます。日付の欄ごとに、マスタのアプリに登録した日だけを選べるように限定でき、カレンダーの［クリア］で日付を消せます。カレンダーの見出しの年・月はプルダウンで選べ、年をまたぐ日付へ1回で移れます。選んだ日付・日時の欄は、詳細・一覧・印刷で和暦（令和8年11月8日など）に表示でき、編集・新規では入力欄の下に和暦を添えます。設定は JSON に書き出して別のアプリに読み込め、フィールドは自動で対応づけます。会社の休日・出勤日・祝日、カレンダービューの非稼働日マスタを営業日の計算に反映。テーブル内の欄にも対応し、モバイルでは「よく使う日付」「よく使う時刻」メニューから入力できます。',
+      '日付・日時・時刻フィールドの入力を速くする Kintone プラグイン。欄ごとに表示月を選べる（請求日なら先月から開く）カレンダー、「先月末」「翌月第3営業日」などをワンクリックで入れる候補ボタン（欄の右に5個まで）と▼メニュー、1108・R8.11.8・+3 のような略記入力に対応します。時刻は、現在時刻・9:00・現在時刻から30分後などの候補（開始・終了・刻みを決めた範囲でまとめて作ることも可）と、930・午後3時・+1h のような略記で入力できます。候補は基準・月（前後50年まで）・日・営業日・休日の調整を組み合わせて作り、別の日付フィールドを基準にもできます。契約開始日の N 年後の前日（満了日）も入れられます。日付の欄ごとに、マスタのアプリに登録した日だけを選べるように限定でき、カレンダーの［クリア］で日付を消せます。カレンダーの見出しの年・月はプルダウンで選べ、年をまたぐ日付へ1回で移れます。選んだ日付・日時の欄は、詳細・一覧・印刷で和暦（令和8年11月8日など）に表示でき、編集・新規では入力欄の下に和暦を添えます。設定は JSON に書き出して別のアプリに読み込め、フィールドは自動で対応づけます。会社の休日・出勤日・祝日、カレンダービューの非稼働日マスタを営業日の計算に反映。テーブル内の欄にも対応し、モバイルでは「よく使う日付」「よく使う時刻」メニューから入力できます。',
     image: '/images/date-assist-banner.png',
     imageAlt:
       '日付入力アシスト for Kintone プラグイン — 先月から開けるカレンダーと、先月末・翌月第3営業日などをワンクリックで入れる候補ボタン、1108 や R8.11.8 のような略記入力に対応する',
@@ -1395,12 +1395,12 @@ export const plugins: Plugin[] = [
     pluginId: 'bgmjillbibnhfneaioinfikoaigidicj',
     name: 'マイショートカット for Kintone',
     formName: 'マイショートカット for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'my-shortcut',
     multilingual: true,
     categories: ['自動入力'],
     description:
-      'よく使う値（あいさつ文・住所・定型文など）を自分のショートカットキーに登録し、フィールドでキーを押すだけで入力できる kintone プラグイン。登録は Ctrl+I、一覧は Ctrl+P（設定で変更可）。画面にボタンは置かず、フィールドにカーソルを入れたときだけ印が出ます（登録の無いフィールドにも出せます）。キーを決めずに登録し、一覧から選んで入力することもできます。本人だけが見える個人の登録と、設定で指定した管理者が作る全員共通の登録があり、1件の値は最大 5,000 字。文字列・複数行・リッチエディター（カーソル位置に差し込み）・数値などと、テーブル内のフィールドに対応。除外するフィールドも設定できます。印の位置・マーク・色・大きさは設定で変えられます。登録は保管アプリに保存（ゲストスペースではそのスペース内に作成）。多言語対応。',
+      'よく使う値（あいさつ文・住所・定型文など）を自分のショートカットキーに登録し、フィールドでキーを押すだけで入力できる Kintone プラグイン。登録は Ctrl+I、一覧は Ctrl+P（設定で変更可）。画面にボタンは置かず、フィールドにカーソルを入れたときだけ印が出ます（登録の無いフィールドにも出せます）。キーを決めずに登録し、一覧から選んで入力することもできます。本人だけが見える個人の登録と、設定で指定した管理者が作る全員共通の登録があり、1件の値は最大 5,000 字。文字列・複数行・リッチエディター（カーソル位置に差し込み）・数値などと、テーブル内のフィールドに対応。除外するフィールドも設定できます。印の位置・マーク・色・大きさは設定で変えられます。登録は保管アプリに保存（ゲストスペースではそのスペース内に作成）。多言語対応。',
     image: '/images/my-shortcut-banner.png',
     imageAlt:
       'マイショートカット for Kintone プラグイン — よく使う値を自分のショートカットキーに登録し、フィールドでキーを押すだけで入力できる',
@@ -1421,12 +1421,12 @@ export const plugins: Plugin[] = [
     pluginId: 'kklaiopkggcpmljkbhpiapcjghiidndg',
     name: '選択肢サーチ for Kintone',
     formName: '選択肢サーチ for kintone',
-    subtitle: 'kintone プラグイン',
+    subtitle: 'Kintone プラグイン',
     slug: 'option-search',
     multilingual: true,
     categories: ['自動入力'],
     description:
-      'ドロップダウン・複数選択・チェックボックスの選択肢を、文字を打って絞り込み、キーボードだけで選べる kintone プラグイン。全角・半角、大文字・小文字、ひらがな・カタカナの違いは区別せず、スペースで区切ると「関 支店」のようにすべての語を含む選択肢だけに絞れます。「東京都」に「とうきょう」「tokyo」「13」のような読み・コードなどの別名を登録すると、どれを打っても見つかります。複数選択・チェックボックスは選んだ値をチップで表示し、縦に長いチェックボックスも1行にまとまります。検索欄が空のときは最近使った選択肢を最大5件上に表示。表示方式は、標準の入力部分を検索欄に置き換える方式と、虫めがねボタンで検索パネルを開く方式から欄ごとに選べます。テーブル内の欄にも対応し、スマートフォンでは全画面の検索パネルで選べます。多言語対応。',
+      'ドロップダウン・複数選択・チェックボックスの選択肢を、文字を打って絞り込み、キーボードだけで選べる Kintone プラグイン。全角・半角、大文字・小文字、ひらがな・カタカナの違いは区別せず、スペースで区切ると「関 支店」のようにすべての語を含む選択肢だけに絞れます。「東京都」に「とうきょう」「tokyo」「13」のような読み・コードなどの別名を登録すると、どれを打っても見つかります。複数選択・チェックボックスは選んだ値をチップで表示し、縦に長いチェックボックスも1行にまとまります。検索欄が空のときは最近使った選択肢を最大5件上に表示。表示方式は、標準の入力部分を検索欄に置き換える方式と、虫めがねボタンで検索パネルを開く方式から欄ごとに選べます。テーブル内の欄にも対応し、スマートフォンでは全画面の検索パネルで選べます。多言語対応。',
     image: '/images/option-search-banner.png',
     imageAlt:
       '選択肢サーチ for Kintone プラグイン — ドロップダウン・複数選択・チェックボックスの選択肢を、文字を打って絞り込み、読みやコードなどの別名でも探せる',
@@ -1521,7 +1521,7 @@ export const premiumPlugins: Plugin[] = [
     multilingual: true,
     categories: ['自動入力', '検索・閲覧', '入力チェック'],
     description:
-      '入力中の候補表示・候補の絞り込み・マスターのその場登録・フリールックアップ・マスター更新の自動反映の5機能を1つの設定画面で使えます。欄ごとの一覧で設定を確認し、まとめて設定で候補表示とその場登録を一括作成。絞り込みの条件をその場登録に引き継ぎ、フリールックアップの取得元が更新されたら詳細画面で知らせます。ルックアップで取得したとき、取得元のテーブルの行をこのアプリのテーブルへまとめて写す「テーブルのコピー」と、追加画面を開いたときに値の入ったルックアップを自動で取得する「自動取得」にも対応。新規登録のパネルでは漢字の欄に入力した読みを読みの欄へ自動入力でき、絞り込みの条件には作業者（プロセス管理）も指定できます。参照先に名前が重なるレコードがあって値を取得できなかったときは、kintone の選択画面を自動で開きます。機能ごとに「使う」を選べ、表示は日本語・英語・中国語（簡体字）に対応します。',
+      '入力中の候補表示・候補の絞り込み・マスターのその場登録・フリールックアップ・マスター更新の自動反映の5機能を1つの設定画面で使えます。欄ごとの一覧で設定を確認し、まとめて設定で候補表示とその場登録を一括作成。絞り込みの条件をその場登録に引き継ぎ、フリールックアップの取得元が更新されたら詳細画面で知らせます。ルックアップで取得したとき、取得元のテーブルの行をこのアプリのテーブルへまとめて写す「テーブルのコピー」と、追加画面を開いたときに値の入ったルックアップを自動で取得する「自動取得」にも対応。新規登録のパネルでは漢字の欄に入力した読みを読みの欄へ自動入力でき、絞り込みの条件には作業者（プロセス管理）も指定できます。参照先に名前が重なるレコードがあって値を取得できなかったときは、Kintone の選択画面を自動で開きます。機能ごとに「使う」を選べ、表示は日本語・英語・中国語（簡体字）に対応します。',
     image: '/images/lookup-pro-banner.png',
     imageWebp: '/images/lookup-pro-banner.webp',
     imageAlt:
@@ -1556,7 +1556,7 @@ export const premiumPlugins: Plugin[] = [
     multilingual: true,
     categories: ['検索・閲覧', '出力・帳票', '一括処理'],
     description:
-      '添付ファイルのプレビュー・一覧のアイコン表示・ZIP出力・画像圧縮・PDFへの書き込みを1つの設定画面で使えます。ZIP出力は、詳細画面で出力のたびにテンプレートを選べます。詳細画面の［このレコードの添付］でテーブル内も含む全添付を並べ、一覧の［添付の容量］で合計と大きいレコード、圧縮でおよそ減る量を確認できます（画像の一括圧縮は、設定でオンにしたときだけ）。ZIP に入れる画像だけを縮める、一覧の［添付を検索］でファイル名と中の語（kintone の添付ファイルの検索で当たる範囲）から探す、PDF・画像を1つの PDF にまとめる、保存したとき新しく添付したファイルの名前をそろえる、形式・大きさ・点数のきまりで添付を確かめる、許可した人のほかは添付を保存できなくする「ダウンロードの制限」、にも対応します。使う機能は機能ごとに選べ、使わない機能は何も出しません。プレビューは拡大・縮小でき、PDF は中の語の検索・リンク・文字の選択とコピーもでき、見ている箇所（ファイル・PDF のページ・検索語、選んだ文字の箇所）のリンクをコピーして共有でき、画面の右に並べる・別ウインドウで開くこともでき、ファイル名をクリックしたときの開き方（プレビュー・別タブ・別ウインドウ）も選べ、設定でオンにすると、スマートフォン・タブレット（kintone モバイル）のレコード詳細画面でもタップしてプレビューを開き、そのレコードの添付を前後に切り替えて見られます。表示は日本語・英語・中国語（簡体字）に対応します。',
+      '添付ファイルのプレビュー・一覧のアイコン表示・ZIP出力・画像圧縮・PDFへの書き込みを1つの設定画面で使えます。ZIP出力は、詳細画面で出力のたびにテンプレートを選べます。詳細画面の［このレコードの添付］でテーブル内も含む全添付を並べ、一覧の［添付の容量］で合計と大きいレコード、圧縮でおよそ減る量を確認できます（画像の一括圧縮は、設定でオンにしたときだけ）。ZIP に入れる画像だけを縮める、一覧の［添付を検索］でファイル名と中の語（Kintone の添付ファイルの検索で当たる範囲）から探す、PDF・画像を1つの PDF にまとめる、保存したとき新しく添付したファイルの名前をそろえる、形式・大きさ・点数のきまりで添付を確かめる、許可した人のほかは添付を保存できなくする「ダウンロードの制限」、にも対応します。使う機能は機能ごとに選べ、使わない機能は何も出しません。プレビューは拡大・縮小でき、PDF は中の語の検索・リンク・文字の選択とコピーもでき、見ている箇所（ファイル・PDF のページ・検索語、選んだ文字の箇所）のリンクをコピーして共有でき、画面の右に並べる・別ウインドウで開くこともでき、ファイル名をクリックしたときの開き方（プレビュー・別タブ・別ウインドウ）も選べ、設定でオンにすると、スマートフォン・タブレット（Kintone モバイル）のレコード詳細画面でもタップしてプレビューを開き、そのレコードの添付を前後に切り替えて見られます。表示は日本語・英語・中国語（簡体字）に対応します。',
     image: '/images/file-pro-banner.png',
     imageWebp: '/images/file-pro-banner.webp',
     imageAlt:
@@ -1566,7 +1566,7 @@ export const premiumPlugins: Plugin[] = [
     status: 'available',
     tier: 'pro',
     cardDescription:
-      '添付ファイルのプレビュー・アイコン表示・ZIP出力・画像圧縮・PDFへの書き込みを1つにまとめた上位版。ZIP出力は詳細画面で出力のたびにテンプレートを選べます。添付の検索と容量の確認、ファイル名の統一、添付のきまり、許可した人だけに絞るダウンロードの制限にも対応。プレビューは PDF の中の検索や文字・段落の選択、見ている箇所・選んだ文字の箇所のリンクのコピー（一覧画面からも）もでき、別タブ・別ウインドウでも開け、クリック時の開き方も選べます。スマホ・タブレット（kintone モバイル）の詳細画面でも、設定でオンにするとタップでプレビューを開けます。',
+      '添付ファイルのプレビュー・アイコン表示・ZIP出力・画像圧縮・PDFへの書き込みを1つにまとめた上位版。ZIP出力は詳細画面で出力のたびにテンプレートを選べます。添付の検索と容量の確認、ファイル名の統一、添付のきまり、許可した人だけに絞るダウンロードの制限にも対応。プレビューは PDF の中の検索や文字・段落の選択、見ている箇所・選んだ文字の箇所のリンクのコピー（一覧画面からも）もでき、別タブ・別ウインドウでも開け、クリック時の開き方も選べます。スマホ・タブレット（Kintone モバイル）の詳細画面でも、設定でオンにするとタップでプレビューを開けます。',
     problemTitle: '添付ファイルの扱いが、機能ごとにばらばらで把握できない',
     problemDesc:
       '見る・保存する・軽くする・PDFに書き込むを別々のプラグインで設定していて、どの欄に何が効いているか分からない。レコードに添付が散らばり、全部を見るのに手間がかかる。容量が増えても、どのレコードが大きいのか分からない。添付の名前や形式が人によってばらばらで、探すのも、1つの PDF にまとめるのも手作業になる。見せてよいが持ち出されたくない添付も、だれでも保存できてしまう',
@@ -1627,7 +1627,7 @@ export const premiumPlugins: Plugin[] = [
     multilingual: true,
     categories: ['情報共有', '集計・計算', '装飾・配色'],
     description:
-      'メインのポータルとスペースのポータルに、ウィジェットを並べた画面をドラッグ＆ドロップで組み立てます。アプリ一覧・お知らせ・ショートカット・画像・埋め込みのほか、レコード一覧・数値カード・グラフ・ゲージ・ランキング・カレンダー・カウントダウン・新着の流れ・一覧の表示・自分の担当といったデータのウィジェットを置けます。開いた人ごとに「自分」「自分の組織」「今日」の条件で中身が変わり、ポータルからレコードを登録するクイック入力、［確認しました］で読んだ人を記録するお知らせ、よく使う順に並ぶアプリ一覧（スペースのアプリだけの表示と、分類に入れたアプリだけの表示にも対応。タイルは編集画面でドラッグして並べ替え、押したときに開く一覧は利用者ごとに選べます）と Ctrl+K のランチャーも備えます。期限アラートの設定を貼り付けて、期限の件数と期限が近いレコード、自分の期限のアプリ横断も出せます。画面作成ウィザードのひな形14種とスタイル20種、上のヒーロー帯・左メニュー（見出し・スペースのアプリ・よく使うアプリ・まとめて追加）・最大幅で、見た目まですぐに整えられます。表示する場所は名前の一覧から選べ、右の設定欄はタブで整理されています。スマホ用の画面も別に組め、ウィジェットごとに PC だけ・モバイルだけの出し分けもできます。管理者が許可した画面では、利用者が自分用にウィジェットの移動・大きさの変更・非表示・追加ができ（管理者が固定したウィジェットは動かせません）、アプリの区画を左・右・上から選べ、kintone 標準の部品の表示・非表示も選べます（PC のみ）。文字の大きさは特大まで選べ、画像にはタイトルの見出しを出せ、レコード一覧では添付ファイルを押して詳細画面やファイルを開けます。左メニューは、見る人に権限の無いスペース・アプリへのリンクを出さず、ポイントしたときの背景色とグループ・見出しの文字色も選べます。「自分の担当」の［すべて見る］は、選んだ一覧で開けます。表示は日本語・英語・中国語（簡体字）に対応します。',
+      'メインのポータルとスペースのポータルに、ウィジェットを並べた画面をドラッグ＆ドロップで組み立てます。アプリ一覧・お知らせ・ショートカット・画像・埋め込みのほか、レコード一覧・数値カード・グラフ・ゲージ・ランキング・カレンダー・カウントダウン・新着の流れ・一覧の表示・自分の担当といったデータのウィジェットを置けます。開いた人ごとに「自分」「自分の組織」「今日」の条件で中身が変わり、ポータルからレコードを登録するクイック入力、［確認しました］で読んだ人を記録するお知らせ、よく使う順に並ぶアプリ一覧（スペースのアプリだけの表示と、分類に入れたアプリだけの表示にも対応。タイルは編集画面でドラッグして並べ替え、押したときに開く一覧は利用者ごとに選べます）と Ctrl+K のランチャーも備えます。期限アラートの設定を貼り付けて、期限の件数と期限が近いレコード、自分の期限のアプリ横断も出せます。画面作成ウィザードのひな形14種とスタイル20種、上のヒーロー帯・左メニュー（見出し・スペースのアプリ・よく使うアプリ・まとめて追加）・最大幅で、見た目まですぐに整えられます。表示する場所は名前の一覧から選べ、右の設定欄はタブで整理されています。スマホ用の画面も別に組め、ウィジェットごとに PC だけ・モバイルだけの出し分けもできます。管理者が許可した画面では、利用者が自分用にウィジェットの移動・大きさの変更・非表示・追加ができ（管理者が固定したウィジェットは動かせません）、アプリの区画を左・右・上から選べ、Kintone 標準の部品の表示・非表示も選べます（PC のみ）。文字の大きさは特大まで選べ、画像にはタイトルの見出しを出せ、レコード一覧では添付ファイルを押して詳細画面やファイルを開けます。左メニューは、見る人に権限の無いスペース・アプリへのリンクを出さず、ポイントしたときの背景色とグループ・見出しの文字色も選べます。「自分の担当」の［すべて見る］は、選んだ一覧で開けます。表示は日本語・英語・中国語（簡体字）に対応します。',
     image: '/images/portal-pro-banner.png',
     imageWebp: '/images/portal-pro-banner.webp',
     imageAlt:
@@ -1654,20 +1654,20 @@ export const premiumPlugins: Plugin[] = [
     multilingual: true,
     categories: ['一覧表示', '一括処理', '集計・計算'],
     description:
-      'kintone の一覧を Excel と同じ操作で使える表にします。範囲の選択・コピーと貼り付け・打ち始めで上書き・ユーザー・組織・グループ選択のセルの編集・フィル・行の追加と削除・検索と置換・集計行・計算列・テーブルの一致した行だけの表示・テーブルの欄を条件にした色付けに対応し、Excel ファイル（xlsx）の取り込み（一覧形式・見出し 2 段・テーブル付き・注文書などの定型の Excel）と、Excel で直して戻す機能、書き出しのひな形、集計表もこれ 1 つで。シート編集・エクセル一括貼り付け・コピーアシスト・横並びシート（絞り込み・区切り線・見出しの色分け）の 4 つを 1 つの設定画面にまとめ、ポータル Pro の「一覧の埋め込み」にも表示できます。日本語・英語・中国語（簡体字）に対応します。',
+      'Kintone の一覧を Excel と同じ操作で使える表にします。範囲の選択・コピーと貼り付け・打ち始めで上書き・ユーザー・組織・グループ選択のセルの編集・フィル・行の追加と削除・検索と置換・集計行・計算列・テーブルの一致した行だけの表示・テーブルの欄を条件にした色付けに対応し、Excel ファイル（xlsx）の取り込み（一覧形式・見出し 2 段・テーブル付き・注文書などの定型の Excel）と、Excel で直して戻す機能、書き出しのひな形、集計表もこれ 1 つで。シート編集・エクセル一括貼り付け・コピーアシスト・横並びシート（絞り込み・区切り線・見出しの色分け）の 4 つを 1 つの設定画面にまとめ、ポータル Pro の「一覧の埋め込み」にも表示できます。日本語・英語・中国語（簡体字）に対応します。',
     image: '/images/sheet-pro-banner.png',
     imageWebp: '/images/sheet-pro-banner.webp',
     imageAlt:
-      'シート Pro for Kintone バナー — Excel の操作で、kintone の一覧を編集・取り込み・書き出し・集計。KIZUNA Pro プラグイン',
+      'シート Pro for Kintone バナー — Excel の操作で、Kintone の一覧を編集・取り込み・書き出し・集計。KIZUNA Pro プラグイン',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
     tier: 'pro',
     cardDescription:
-      'kintone の一覧を Excel と同じ操作で使える上位版。範囲選択・コピー貼り付け・検索置換・集計行・ユーザー選択などのセルの編集、テーブルの行の絞り込みと条件による色付けに加え、Excel ファイルの取り込み（注文書などの定型も可）と、Excel で直して戻す機能、書き出しのひな形、集計表に対応。シート編集など 4 つのプラグインも 1 つにまとまります。',
-    problemTitle: 'Excel でやっている表の入力・取り込み・集計を、kintone でも同じ操作でしたい',
+      'Kintone の一覧を Excel と同じ操作で使える上位版。範囲選択・コピー貼り付け・検索置換・集計行・ユーザー選択などのセルの編集、テーブルの行の絞り込みと条件による色付けに加え、Excel ファイルの取り込み（注文書などの定型も可）と、Excel で直して戻す機能、書き出しのひな形、集計表に対応。シート編集など 4 つのプラグインも 1 つにまとまります。',
+    problemTitle: 'Excel でやっている表の入力・取り込み・集計を、Kintone でも同じ操作でしたい',
     problemDesc:
-      '取引先から届く Excel の注文書を、レコードに手で写している。Excel で直したものを kintone に戻すのに手間がかかり、書き出す Excel の体裁も毎回整え直している。一覧は見るだけで、範囲のコピーや検索・置換、クロス集計のために別の Excel を作っている',
+      '取引先から届く Excel の注文書を、レコードに手で写している。Excel で直したものを Kintone に戻すのに手間がかかり、書き出す Excel の体裁も毎回整え直している。一覧は見るだけで、範囲のコピーや検索・置換、クロス集計のために別の Excel を作っている',
     releaseDate: '2026-11-25',
     summaryVersion: '1.4.0',
     bridge: 'シートで一括編集したことをきっかけに、ブリッジのルールを動かせます。',
@@ -1715,7 +1715,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-input-guide-pro',
     pluginId: 'igjbbdnhepopgmgofabboiidpceiompn',
-    name: '入力ガイド Pro for kintone',
+    name: '入力ガイド Pro for Kintone',
     formName: '入力ガイド Pro for kintone',
     subtitle: 'KIZUNA Pro プラグイン',
     slug: 'input-guide-pro',
@@ -1727,7 +1727,7 @@ export const premiumPlugins: Plugin[] = [
     image: '/images/input-guide-pro-banner.png',
     imageWebp: '/images/input-guide-pro-banner.webp',
     imageAlt:
-      '入力ガイド Pro for kintone バナー — 入力の手助けを、1 か所で組み立てる。KIZUNA Pro プラグイン',
+      '入力ガイド Pro for Kintone バナー — 入力の手助けを、1 か所で組み立てる。KIZUNA Pro プラグイン',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
@@ -1760,14 +1760,14 @@ export const premiumPlugins: Plugin[] = [
       'お手持ちのPDFや白紙の用紙にレコード値・明細をドラッグ配置して帳票化。図形・チェック欄・表（マスの結合可）・罫線と塗りを直接描け、選択肢は☑☐や○囲みで出せます。長い文字は枠で切る・縮めて収められ、決裁欄の印影は1クリック配置。保管アプリを共用するときは、テンプレートを見られる人をユーザー・組織・グループで限定できます。印刷画面を開かず PDF の添付保存だけで終える設定も選べます。一覧帳票の縞模様は、テーブルを展開した明細でレコードごとに色を変えることもできます。関連レコード一覧（顧客に紐づく案件など）も、明細の表として出せます。',
     image: '/images/report-designer-banner.png',
     imageAlt:
-      '帳票デザイナー for Kintone プラグイン — 手持ちの PDF を背景に kintone のデータをドラッグ配置して請求書・見積書などの帳票を印刷・PDF 保存',
+      '帳票デザイナー for Kintone プラグイン — 手持ちの PDF を背景に Kintone のデータをドラッグ配置して請求書・見積書などの帳票を印刷・PDF 保存',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
     tier: 'premium',
     cardDescription:
       '手持ちの PDF や白紙にレコードの値・明細をドラッグ配置して帳票化。図形・チェック欄・表・罫線を直接描け、選択肢は ☑☐ や ○ 囲みで出せます。決裁欄の印影は 1 クリック、PDF の添付保存にも対応。関連レコード一覧も明細の表として出せ、一覧帳票の縞模様はレコードごとにも。',
-    problemTitle: '既存の PDF 帳票に kintone のデータを流し込みたい／紙の様式の枠・表・チェック欄をそのまま再現したい',
+    problemTitle: '既存の PDF 帳票に Kintone のデータを流し込みたい／紙の様式の枠・表・チェック欄をそのまま再現したい',
     problemDesc: '請求書・見積書・稟議書を作り直さず 1 件ずつ印刷したい。申込書や点検表のように、枠・表・チェック欄（☑☐）が並ぶ紙の様式を、PDF を作り直さず再現したい。見積を修正して出し直すと添付が同じファイル名で並び、どちらが修正版か開かないと分からない。商品明細と作業明細のように表が 2 つある帳票を 1 枚に収めたい。別のアプリで作った様式を作り直さず使い回したい。申請書の押印欄に承認者の印影と押印日を入れたい。人によって出せる帳票を変えたい。絞り込んだ一覧を 1 枚の表にして印刷したい。テーブルを展開した一覧で、同じレコードの行を同じ色にして見分けやすくしたい。顧客に紐づく案件のような関連レコード一覧を、帳票の明細の表として出したい。備考が長いと下の要素に重なる、明細が少ないと備考との間が空く、表の見出しを複数列にまたがせたい。保管アプリを複数のアプリで共用していて、関係のないテンプレートを他の人に見せたくない。PDF を添付に残すだけなのに、印刷のたびに印刷画面が開いて閉じる手間がかかる',
     releaseDate: '2026-06-20',
     summaryVersion: '1.11.0',
@@ -1921,7 +1921,7 @@ export const premiumPlugins: Plugin[] = [
     tier: 'premium',
     cardDescription:
       'レコードの追加・更新・削除・ステータス変更・手動送信・一括通知をきっかけに、Slack / Teams / Google Chat / LINE WORKS / Chatwork へ自動通知。条件と変更検知で絞り込み、差し込みテンプレートで本文を組み立て、数値・日時はフィールドの設定どおりの書式で差し込めます。',
-    problemTitle: 'kintone を開くまで、更新に気づけない',
+    problemTitle: 'Kintone を開くまで、更新に気づけない',
     problemDesc: '大事なレコードが登録されても担当者が気づかず対応が遅れる。かといって全部通知すると誰も読まなくなる',
     releaseDate: '2026-07-29',
     summaryVersion: '2.3.0',
@@ -2025,7 +2025,7 @@ export const premiumPlugins: Plugin[] = [
     tier: 'premium',
     cardDescription:
       '添付PDFに押印・手書き・テキスト・図形をその場で書き加えて保存。スマホで書くサインは、署名欄（最大10か所）ごとの案内つきで、複数の項目を順番に書いてもらえます。白塗りでは残る情報を焼き直して消す墨消しつき。',
-    problemTitle: '添付PDFへの押印や現場でのサインのたび、kintoneの外へ出ている',
+    problemTitle: '添付PDFへの押印や現場でのサインのたび、Kintoneの外へ出ている',
     problemDesc: '押印のために印刷してスキャンし直している。現場でお客様の署名をもらうのに確認書を紙で持ち出している。お客様欄と自社欄の2か所に署名する帳票で、2人目のサインを毎回動かしている。会社名・氏名・日付など書いてほしい項目が複数あり、何を書くかを口頭で説明している。金額や個人情報を白く塗って隠したつもりでも、元の文字はファイルに残っている',
     releaseDate: '2026-08-21',
     summaryVersion: '1.5.0',
@@ -2042,7 +2042,7 @@ export const premiumPlugins: Plugin[] = [
     bridge: 'ブリッジの不在カレンダーを、人ごとの予定表（タイムライン）や月のカレンダーで見られます。カレンダー上で予定を動かした・追加したときも、ブリッジのルールが動きます。ブリッジで作成・更新したレコードにも、［時間帯で日時を決める］の設定を当てられます。',
     categories: ['一覧表示', '検索・閲覧', '入力チェック'],
     description:
-      'レコードの開始・終了を、カレンダー（年/月/週/日/リスト）と担当者・会議室ごとのタイムラインに切り替えて表示。予定のない担当者も空白の行で常に表示。予定のバーに表示する項目も選べ、タイトルとの2段表示もできます。ドラッグで日程変更、空いている時間の検索、項目ごとに判定してどの操作でも効く重複警告、繰り返し予定、祝日同梱。サブテーブルの行も予定にでき、行ごとに色分けできます。予定の追加方法も選べ、追加モーダルから必須項目やルックアップも入力できます。日本語・英語・中国語（簡体字）で表示できます。日付と時間帯を選ぶだけで開始・終了が決まる使い方や、タイムラインの3か月・6か月・1年表示にも対応。予定の複製と、削除の取り消しもできます。月・週・日・リストごとに、バーへ出す項目も選べ、並べ替えもできます。週・日の時刻間隔は利用者ごとに切り替えられます。編集モーダルで添付ファイルの受け取りとコメントの確認もでき、タイムラインの行は開始が早い順にも並べられます。リストでは、コメントがある予定に印を付けたり、列の幅を変えたりできます。重複警告は他のアプリの予定とも判定でき、ログインユーザーの予定を目立たせたり、担当者ごとに自動で色分けしたりできます。追加モーダルから入力値ごと標準の追加画面へ移ることもできます。テーブルの行を予定にしている設定では、カレンダーから既存のレコードへ行の追加・削除・複製ができ、新しいレコードも作れます。重ねるレイヤーの予定は選択肢の値ごとに色分けでき、モーダルに出す欄は選択肢の値に応じて切り替えられ、フィールドの初期値も入ります。標準の追加画面で保存したあとは、カレンダーに戻せます。終日の予定の扱いも選べ、表示や保存のときの通信の回数も減らしました。削除は標準の詳細画面で行うこともでき、カレンダー上で削除したときは指定のURLへ削除の通知も送れます。1つの設定を複数の一覧で使え、設定の複製もできます。日時は kintone のユーザー設定のタイムゾーンで表示し、表示中のタイムゾーンをツールバーに常に出して、日本など19都市とUTCへその場で切り替えられます。予定のドラッグ中は画面の端で自動スクロールします。ビューのHTMLはボタン1つで作成します。文字列（1行）の欄には、別のアプリのレコードを複数選んで区切り文字つきで入力でき、候補の並びはソート順で決められます。タイムラインは、3か月・6か月を日ごとの目盛りで見られ、左端に項目を列で並べて固定でき、文字の大きさも選べます。',
+      'レコードの開始・終了を、カレンダー（年/月/週/日/リスト）と担当者・会議室ごとのタイムラインに切り替えて表示。予定のない担当者も空白の行で常に表示。予定のバーに表示する項目も選べ、タイトルとの2段表示もできます。ドラッグで日程変更、空いている時間の検索、項目ごとに判定してどの操作でも効く重複警告、繰り返し予定、祝日同梱。サブテーブルの行も予定にでき、行ごとに色分けできます。予定の追加方法も選べ、追加モーダルから必須項目やルックアップも入力できます。日本語・英語・中国語（簡体字）で表示できます。日付と時間帯を選ぶだけで開始・終了が決まる使い方や、タイムラインの3か月・6か月・1年表示にも対応。予定の複製と、削除の取り消しもできます。月・週・日・リストごとに、バーへ出す項目も選べ、並べ替えもできます。週・日の時刻間隔は利用者ごとに切り替えられます。編集モーダルで添付ファイルの受け取りとコメントの確認もでき、タイムラインの行は開始が早い順にも並べられます。リストでは、コメントがある予定に印を付けたり、列の幅を変えたりできます。重複警告は他のアプリの予定とも判定でき、ログインユーザーの予定を目立たせたり、担当者ごとに自動で色分けしたりできます。追加モーダルから入力値ごと標準の追加画面へ移ることもできます。テーブルの行を予定にしている設定では、カレンダーから既存のレコードへ行の追加・削除・複製ができ、新しいレコードも作れます。重ねるレイヤーの予定は選択肢の値ごとに色分けでき、モーダルに出す欄は選択肢の値に応じて切り替えられ、フィールドの初期値も入ります。標準の追加画面で保存したあとは、カレンダーに戻せます。終日の予定の扱いも選べ、表示や保存のときの通信の回数も減らしました。削除は標準の詳細画面で行うこともでき、カレンダー上で削除したときは指定のURLへ削除の通知も送れます。1つの設定を複数の一覧で使え、設定の複製もできます。日時は Kintone のユーザー設定のタイムゾーンで表示し、表示中のタイムゾーンをツールバーに常に出して、日本など19都市とUTCへその場で切り替えられます。予定のドラッグ中は画面の端で自動スクロールします。ビューのHTMLはボタン1つで作成します。文字列（1行）の欄には、別のアプリのレコードを複数選んで区切り文字つきで入力でき、候補の並びはソート順で決められます。タイムラインは、3か月・6か月を日ごとの目盛りで見られ、左端に項目を列で並べて固定でき、文字の大きさも選べます。',
     image: '/images/calendar-view-banner.png',
     imageWebp: '/images/calendar-view-banner.webp',
     imageAlt:
@@ -2053,9 +2053,9 @@ export const premiumPlugins: Plugin[] = [
     tier: 'premium',
     cardDescription:
       '予定をカレンダーと、担当者・会議室ごとのタイムラインで表示。ドラッグで日程変更、空き時間の検索、どの操作でも効く重複警告つき。テーブルの行も予定にでき、カレンダーから行の追加や新しいレコードの作成もできます。繰り返し予定と祝日にも対応。削除の通知も送れます。1つの設定を複数の一覧でも使えます。表示中のタイムゾーンをツールバーに出し、その場で切り替えられます。ポータル Pro の「一覧の表示」に置くと、月表示が枠の高さに収まります。文字列の欄には、別のアプリのレコードを複数選んで入れられます。タイムラインは6か月まで見られ、日ごとの目盛りと左端の列にも対応します。',
-    problemTitle: '予定は kintone にあるのに、予定表は別の場所にある',
+    problemTitle: '予定は Kintone にあるのに、予定表は別の場所にある',
     problemDesc:
-      '一覧では予定の前後関係が読めず、誰がいつ空いているかも分からない。ホワイトボードやExcelの予定表に同じことを書き写し、会議室を二重に予約してしまう。レコードのテーブルに持つ相談や作業の行も、予定表では見るだけで、追加はレコードの画面を開き直している。該当するレコードがまだ無い予約は、先に別の画面でレコードを作ってから入れている。kintone の Webhook で外部と連携しているのに、カレンダーから消した予定は連携先に残る。同じ設定で絞り込みだけ変えた一覧がほしいのに、設定をコピーできず、一から作り直している。海外の参加者と同じ予定を見るとき、いま何時基準で表示されているのか画面から分からない。別のアプリのマスタから複数のレコードを選んで1つの文字列の欄に入れたいが、手で打ち込んでいる。担当者・会議室ごとの予定を半年先まで日ごとに見たいが、タイムラインは週ごとの目盛りまでで、行の横に部署や用途の項目も並べられない',
+      '一覧では予定の前後関係が読めず、誰がいつ空いているかも分からない。ホワイトボードやExcelの予定表に同じことを書き写し、会議室を二重に予約してしまう。レコードのテーブルに持つ相談や作業の行も、予定表では見るだけで、追加はレコードの画面を開き直している。該当するレコードがまだ無い予約は、先に別の画面でレコードを作ってから入れている。Kintone の Webhook で外部と連携しているのに、カレンダーから消した予定は連携先に残る。同じ設定で絞り込みだけ変えた一覧がほしいのに、設定をコピーできず、一から作り直している。海外の参加者と同じ予定を見るとき、いま何時基準で表示されているのか画面から分からない。別のアプリのマスタから複数のレコードを選んで1つの文字列の欄に入れたいが、手で打ち込んでいる。担当者・会議室ごとの予定を半年先まで日ごとに見たいが、タイムラインは週ごとの目盛りまでで、行の横に部署や用途の項目も並べられない',
     releaseDate: '2026-08-22',
     summaryVersion: '2.15.0',
   },
@@ -2068,18 +2068,18 @@ export const premiumPlugins: Plugin[] = [
     slug: 'drive-connect',
     categories: ['一括処理', '自動入力', '情報共有'],
     description:
-      'レコードの添付ファイルを Google ドライブへ転送し、kintone にはリンクだけを残します。レコード単位のフォルダを命名ルールごと自動生成し、差分検知で二重転送を防止。転送後に kintone 側を削除して容量を節約でき、一覧からの一括転送にも対応。手動ボタンの形と色も設定できます。フォルダ名に使う値が変わったときは、フォルダ名を合わせることもできます。',
+      'レコードの添付ファイルを Google ドライブへ転送し、Kintone にはリンクだけを残します。レコード単位のフォルダを命名ルールごと自動生成し、差分検知で二重転送を防止。転送後に Kintone 側を削除して容量を節約でき、一覧からの一括転送にも対応。手動ボタンの形と色も設定できます。フォルダ名に使う値が変わったときは、フォルダ名を合わせることもできます。',
     image: '/images/drive-connect-banner.png',
     imageWebp: '/images/drive-connect-banner.webp',
     imageAlt:
-      'ドライブ連携 for Kintone バナー — 添付は、ドライブへ。kintone にはリンクだけ。レコード単位のフォルダ自動生成と差分検知つき',
+      'ドライブ連携 for Kintone バナー — 添付は、ドライブへ。Kintone にはリンクだけ。レコード単位のフォルダ自動生成と差分検知つき',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
     tier: 'premium',
     cardDescription:
-      '添付ファイルを Google ドライブへ転送し、kintone にはリンクだけを残します。レコード単位のフォルダを自動で作り、差分検知で二重転送を防止。転送後に kintone 側を消して容量を節約でき、一覧からの一括転送にも対応。',
-    problemTitle: '添付ファイルが増え続けて、kintone の容量が足りない',
+      '添付ファイルを Google ドライブへ転送し、Kintone にはリンクだけを残します。レコード単位のフォルダを自動で作り、差分検知で二重転送を防止。転送後に Kintone 側を消して容量を節約でき、一覧からの一括転送にも対応。',
+    problemTitle: '添付ファイルが増え続けて、Kintone の容量が足りない',
     problemDesc:
       '容量を買い増すか、古いレコードから手で消すかの二択。ドライブへ手で上げて共有URLを貼る運用も、件数が増えるとフォルダの命名がばらついて追えなくなる',
     releaseDate: '2026-08-30',
@@ -2096,7 +2096,7 @@ export const premiumPlugins: Plugin[] = [
     multilingual: true,
     categories: ['検索・閲覧', '表示・編集制御', '入力チェック'],
     description:
-      'ルックアップの［取得］で開く選択画面を、打つたびに絞れる探しやすい検索画面にし、候補を入力中のレコードの値で絞り込みます。表示項目と並びは kintone のルックアップの設定どおりで、数値は単位・桁区切りどおり、添付ファイルの画像はサムネイルで表示。選択肢・数値・ユーザーなど文字列以外や、数万件のマスタも探せます。選んだ値を kintone が取得できなかったとき（参照先に名前が重なるレコードがあるとき）は、kintone の選択画面を自動で開きます。',
+      'ルックアップの［取得］で開く選択画面を、打つたびに絞れる探しやすい検索画面にし、候補を入力中のレコードの値で絞り込みます。表示項目と並びは Kintone のルックアップの設定どおりで、数値は単位・桁区切りどおり、添付ファイルの画像はサムネイルで表示。選択肢・数値・ユーザーなど文字列以外や、数万件のマスタも探せます。選んだ値を Kintone が取得できなかったとき（参照先に名前が重なるレコードがあるとき）は、Kintone の選択画面を自動で開きます。',
     image: '/images/lookup-filter-banner.png',
     imageWebp: '/images/lookup-filter-banner.webp',
     imageAlt:
@@ -2106,10 +2106,10 @@ export const premiumPlugins: Plugin[] = [
     status: 'available',
     tier: 'premium',
     cardDescription:
-      'ルックアップの選択画面を探しやすくし、候補を入力中のレコードの値で絞り込みます。表示は kintone の設定どおりで、数値の書式や添付画像のサムネイルにも対応。選択肢・数値・ユーザーなども探せ、数万件のマスタも全件から探せます。',
+      'ルックアップの選択画面を探しやすくし、候補を入力中のレコードの値で絞り込みます。表示は Kintone の設定どおりで、数値の書式や添付画像のサムネイルにも対応。選択肢・数値・ユーザーなども探せ、数万件のマスタも全件から探せます。',
     problemTitle: 'ルックアップの選択画面が探しにくく、候補が多すぎる',
     problemDesc:
-      '取引先を選ぶ画面に何百件も並び、目的の1件を探すのに時間がかかる。標準の選択画面は打ちながら絞れず、選択肢やユーザーの項目では探せない。絞り込みの初期設定は入力中のレコードの値を見られないので、案件の担当営業所や区分に応じて候補を変えられない。絞り込んだあとの画面も、kintone のルックアップで決めた表示項目と並びのまま、選択肢やユーザーでも探したい',
+      '取引先を選ぶ画面に何百件も並び、目的の1件を探すのに時間がかかる。標準の選択画面は打ちながら絞れず、選択肢やユーザーの項目では探せない。絞り込みの初期設定は入力中のレコードの値を見られないので、案件の担当営業所や区分に応じて候補を変えられない。絞り込んだあとの画面も、Kintone のルックアップで決めた表示項目と並びのまま、選択肢やユーザーでも探したい',
     releaseDate: '2026-09-03',
     summaryVersion: '1.8.0',
   },
@@ -2122,7 +2122,7 @@ export const premiumPlugins: Plugin[] = [
     slug: 'form-connect',
     categories: ['自動入力', '一括処理'],
     description:
-      'Google フォームの回答を、回答スプレッドシート経由で kintone アプリへ取り込みます。列とフィールドの対応づけは設定画面の表だけで完結し、見出しとフィールド名が一致する列は自動で対応づけ。回答IDで二重登録を防ぎ、複数のフォームを1つのアプリへ集約できます。',
+      'Google フォームの回答を、回答スプレッドシート経由で Kintone アプリへ取り込みます。列とフィールドの対応づけは設定画面の表だけで完結し、見出しとフィールド名が一致する列は自動で対応づけ。回答IDで二重登録を防ぎ、複数のフォームを1つのアプリへ集約できます。',
     image: '/images/form-connect-banner.png',
     imageWebp: '/images/form-connect-banner.webp',
     imageAlt:
@@ -2132,10 +2132,10 @@ export const premiumPlugins: Plugin[] = [
     status: 'available',
     tier: 'premium',
     cardDescription:
-      'Google フォームの回答を、回答スプレッドシート経由で kintone のレコードに取り込みます。列とフィールドの対応づけは設定画面の表だけで完結し、見出しが一致する列は自動で対応。回答IDで二重登録も防ぎます。',
-    problemTitle: '社外から集めた回答を、kintone へ手で打ち直している',
+      'Google フォームの回答を、回答スプレッドシート経由で Kintone のレコードに取り込みます。列とフィールドの対応づけは設定画面の表だけで完結し、見出しが一致する列は自動で対応。回答IDで二重登録も防ぎます。',
+    problemTitle: '社外から集めた回答を、Kintone へ手で打ち直している',
     problemDesc:
-      'Google フォームで申込や問い合わせを受けているが、kintone へ載せるには CSV を書き出して貼り付けるか、1件ずつ入力するしかない。GAS を書く手もあるが、作った人しか直せないものを業務に挟みたくない',
+      'Google フォームで申込や問い合わせを受けているが、Kintone へ載せるには CSV を書き出して貼り付けるか、1件ずつ入力するしかない。GAS を書く手もあるが、作った人しか直せないものを業務に挟みたくない',
     releaseDate: '2026-09-11',
     summaryVersion: '1.1.0',
     multilingual: true,
@@ -2179,7 +2179,7 @@ export const premiumPlugins: Plugin[] = [
     bornFrom: 'supporter-request',
     categories: ['情報共有', '入力チェック'],
     description:
-      'ボタンの隣や画面の上部など、kintone がラベルを置けない場所へ説明を貼れます。実際の画面でドラッグして位置を決め（グリッド線とガイド線でそろえられ、ラベルも目印にでき、隠れた項目の横にも置けます）、見せ方は常時・ホバー・クリック・見出しを出して開け閉めから選択。ステータスや見ている人などの条件で出し分け、［申請する］を押したら消える注釈や、入力に合わせて出し入れする注釈も作れます。ヘルプボタンで利用者が自分で出し入れもでき、一覧画面・グラフ画面にも置けます。色の欄はマイカラーを登録できるカラーパレット付きで、画面表示は日本語・英語・中国語（簡体字）に対応します。',
+      'ボタンの隣や画面の上部など、Kintone がラベルを置けない場所へ説明を貼れます。実際の画面でドラッグして位置を決め（グリッド線とガイド線でそろえられ、ラベルも目印にでき、隠れた項目の横にも置けます）、見せ方は常時・ホバー・クリック・見出しを出して開け閉めから選択。ステータスや見ている人などの条件で出し分け、［申請する］を押したら消える注釈や、入力に合わせて出し入れする注釈も作れます。ヘルプボタンで利用者が自分で出し入れもでき、一覧画面・グラフ画面にも置けます。色の欄はマイカラーを登録できるカラーパレット付きで、画面表示は日本語・英語・中国語（簡体字）に対応します。',
     image: '/images/annotation-banner.png',
     imageWebp: '/images/annotation-banner.webp',
     imageAlt:
@@ -2189,10 +2189,10 @@ export const premiumPlugins: Plugin[] = [
     status: 'available',
     tier: 'premium',
     cardDescription:
-      'kintone がラベルを置けない場所（標準ボタンの隣・画面上部・一覧のツールバー・グラフ画面）へ説明や注意書きを貼れます。位置は実際の画面でドラッグして決め、ステータスや見ている人などの条件で出し分けできます。長い説明は見出しだけ見せて開け閉めできます。',
+      'Kintone がラベルを置けない場所（標準ボタンの隣・画面上部・一覧のツールバー・グラフ画面）へ説明や注意書きを貼れます。位置は実際の画面でドラッグして決め、ステータスや見ている人などの条件で出し分けできます。長い説明は見出しだけ見せて開け閉めできます。',
     problemTitle: '操作の注意を書いておく場所が、画面に無い',
     problemDesc:
-      '「この欄は空欄のまま保存しないで」「回答したらステータスを進めて」と一言書きたいのに、kintone のラベルはフォームの中にしか置けない。ボタンの隣にも画面の上部にも置けないので、結局マニュアルに書いて、読まれないまま同じ間違いが繰り返される',
+      '「この欄は空欄のまま保存しないで」「回答したらステータスを進めて」と一言書きたいのに、Kintone のラベルはフォームの中にしか置けない。ボタンの隣にも画面の上部にも置けないので、結局マニュアルに書いて、読まれないまま同じ間違いが繰り返される',
     releaseDate: '2026-09-25',
     summaryVersion: '1.9.0',
   },
@@ -2205,20 +2205,20 @@ export const premiumPlugins: Plugin[] = [
     slug: 'sheets-sync',
     categories: ['情報共有', '自動入力'],
     description:
-      'Google スプレッドシートと kintone を双方向に同期。社外の方がシートに入れた行はレコードに、kintone で変えた値はシートの同じ行へ書き戻します。列ごとに入力する側を決め、両方で変わった列は競合ルールでそろえます。',
+      'Google スプレッドシートと Kintone を双方向に同期。社外の方がシートに入れた行はレコードに、Kintone で変えた値はシートの同じ行へ書き戻します。列ごとに入力する側を決め、両方で変わった列は競合ルールでそろえます。',
     image: '/images/sheets-sync-banner.png',
     imageWebp: '/images/sheets-sync-banner.webp',
     imageAlt:
-      'スプレッドシート連携 for Kintone バナー — スプレッドシートと kintone を、双方向に。社外の方は Google スプレッドシートで入力、入力された行を kintone のレコードへ自動取り込み、kintone での変更をシートへ書き戻し',
+      'スプレッドシート連携 for Kintone バナー — スプレッドシートと Kintone を、双方向に。社外の方は Google スプレッドシートで入力、入力された行を Kintone のレコードへ自動取り込み、Kintone での変更をシートへ書き戻し',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
     tier: 'premium',
     cardDescription:
-      'Google スプレッドシートと kintone を双方向に同期。社外の方がシートに入れた行はレコードになり、kintone で変えた値はシートの同じ行へ書き戻します。列ごとに入力する側を決め、両方で変わった列は競合ルールでそろえます。',
-    problemTitle: '社外とはスプレッドシート、社内は kintone で二重に入力している',
+      'Google スプレッドシートと Kintone を双方向に同期。社外の方がシートに入れた行はレコードになり、Kintone で変えた値はシートの同じ行へ書き戻します。列ごとに入力する側を決め、両方で変わった列は競合ルールでそろえます。',
+    problemTitle: '社外とはスプレッドシート、社内は Kintone で二重に入力している',
     problemDesc:
-      '協力会社や取引先とは Google スプレッドシートで進捗を共有しているが、社内は kintone で管理している。同じ内容を両方に打ち、どちらが新しいか分からなくなる。CSV を往復させると、相手が同時に直した値を上書きして消してしまう',
+      '協力会社や取引先とは Google スプレッドシートで進捗を共有しているが、社内は Kintone で管理している。同じ内容を両方に打ち、どちらが新しいか分からなくなる。CSV を往復させると、相手が同時に直した値を上書きして消してしまう',
     releaseDate: '2026-09-29',
     summaryVersion: '1.1.0',
     multilingual: true,
@@ -2246,7 +2246,7 @@ export const premiumPlugins: Plugin[] = [
       '一覧の上に並んだ窓から、件数つきの候補を選ぶだけで絞り込めます。複数の窓は同時に効き、長いメモ欄はキーワードでも、日付は期間ボタンでも絞れます。窓ごとの初期値で、開いたときから絞り込んだ状態にもできます。テーブル内や別アプリの値にも対応し、選択は一覧ごとに記憶。',
     problemTitle: '一覧を絞るたびに、フィールド・条件・値を選び直している',
     problemDesc:
-      '担当者やステータスで絞りたいだけなのに、kintone 標準の絞り込みでは毎回フィールドと条件と値を組み立てる。そのフィールドにどんな値があるのか分からないまま入力して、表記の違いで 0 件になることもある',
+      '担当者やステータスで絞りたいだけなのに、Kintone 標準の絞り込みでは毎回フィールドと条件と値を組み立てる。そのフィールドにどんな値があるのか分からないまま入力して、表記の違いで 0 件になることもある',
     releaseDate: '2026-10-11',
     summaryVersion: '1.5.0',
   },
@@ -2272,7 +2272,7 @@ export const premiumPlugins: Plugin[] = [
       'レコードを1列ずつ横に並べ、店舗別・月別の数字を大・中・小の3段の分類見出しでまとめて比べられます。表の上でそのまま編集でき、▼から見たい年度・部門の列だけに絞り込め、区切り線と色分けで分類の切れ目も一目で分かります。分類ごとの集計列や条件付き書式も使えます。',
     problemTitle: '店舗別・月別の数字を横に並べて比べられず、Excel に書き出している',
     problemDesc:
-      'kintone の一覧は1レコード1行なので、店舗別・月別・業者別のレコードを横に並べて見比べられない。標準のクロス集計表は見るだけで、値の編集ができない。結局 Excel に書き出して表を作り直し、数字を直すたびに kintone と二重に管理することになる。年度や部門が増えて表が横に長くなると、見たい列を探すだけで手間がかかる',
+      'Kintone の一覧は1レコード1行なので、店舗別・月別・業者別のレコードを横に並べて見比べられない。標準のクロス集計表は見るだけで、値の編集ができない。結局 Excel に書き出して表を作り直し、数字を直すたびに Kintone と二重に管理することになる。年度や部門が増えて表が横に長くなると、見たい列を探すだけで手間がかかる',
     releaseDate: '2026-10-16',
     summaryVersion: '1.4.0',
     multilingual: true,
@@ -2315,18 +2315,18 @@ export const premiumPlugins: Plugin[] = [
     slug: 'box-connect',
     categories: ['一括処理', '自動入力', '情報共有'],
     description:
-      'レコードの添付ファイルを Box へ転送し、kintone にはリンクだけを残します。レコード単位のフォルダを命名ルールごと自動生成し、差分検知で二重転送を防止。転送後に kintone 側を削除して容量を節約でき、共有リンクの作成や一覧からの一括転送にも対応。添付ファイルが無いレコードでも、フォルダだけ先に作れ、添付ファイルのフィールドが無いアプリでもレコードごとのフォルダを作れます。フォルダ名に使う値が変わったときは、フォルダ名を合わせることもできます。詳細画面のボタンで、Box にあると確かめた添付だけをレコードごとに確認して削除できます。フォルダの中身の表示から、Box へ直接ファイルを追加することもできます。',
+      'レコードの添付ファイルを Box へ転送し、Kintone にはリンクだけを残します。レコード単位のフォルダを命名ルールごと自動生成し、差分検知で二重転送を防止。転送後に Kintone 側を削除して容量を節約でき、共有リンクの作成や一覧からの一括転送にも対応。添付ファイルが無いレコードでも、フォルダだけ先に作れ、添付ファイルのフィールドが無いアプリでもレコードごとのフォルダを作れます。フォルダ名に使う値が変わったときは、フォルダ名を合わせることもできます。詳細画面のボタンで、Box にあると確かめた添付だけをレコードごとに確認して削除できます。フォルダの中身の表示から、Box へ直接ファイルを追加することもできます。',
     image: '/images/box-connect-banner.png',
     imageWebp: '/images/box-connect-banner.webp',
     imageAlt:
-      'Box連携 for Kintone バナー — 添付は、Box へ。kintone にはリンクだけ。レコードごとのフォルダを自動作成・差分検知で二重転送なし・転送後の削除で容量を節約',
+      'Box連携 for Kintone バナー — 添付は、Box へ。Kintone にはリンクだけ。レコードごとのフォルダを自動作成・差分検知で二重転送なし・転送後の削除で容量を節約',
     imageWidth: 1200,
     imageHeight: 630,
     status: 'available',
     tier: 'premium',
     cardDescription:
-      '添付ファイルを Box へ転送し、kintone にはリンクだけを残します。フォルダの自動生成と差分検知つきで、共有リンクの作成や詳細画面でのフォルダの中身の表示にも対応。添付ファイルのフィールドが無いアプリでもレコードごとのフォルダを作れ、Box にあると確かめた添付だけを詳細画面から削除することもできます。フォルダの中身の表示から Box へ直接ファイルを追加することもできます。',
-    problemTitle: '添付ファイルが Box にも kintone にもあって、容量が足りない',
+      '添付ファイルを Box へ転送し、Kintone にはリンクだけを残します。フォルダの自動生成と差分検知つきで、共有リンクの作成や詳細画面でのフォルダの中身の表示にも対応。添付ファイルのフィールドが無いアプリでもレコードごとのフォルダを作れ、Box にあると確かめた添付だけを詳細画面から削除することもできます。フォルダの中身の表示から Box へ直接ファイルを追加することもできます。',
+    problemTitle: '添付ファイルが Box にも Kintone にもあって、容量が足りない',
     problemDesc:
       '容量を買い増すか、古いレコードから手で消すかの二択。Box へ手で上げて共有URLを貼る運用も、件数が増えるとフォルダの命名がばらついて追えなくなる',
     releaseDate: '2026-10-23',
@@ -2358,7 +2358,7 @@ export const premiumPlugins: Plugin[] = [
       '組織・ユーザー・グループ選択や選択肢の値から、見せる相手を自動で入れます。組織・グループ・ユーザーの入れ先を1つの設定で使え、関わる組織が複数あっても、アクセス権のルール1本で全員が見られます。',
     problemTitle: '複数の組織が関わるレコードで、アクセス権のルールが最初の1本しか使われず、片方の組織しか見られない',
     problemDesc:
-      'kintone のレコードのアクセス権は、上から順に最初に当たったルールだけを使う。組織ごとにルールを並べると、複数の組織が関わるレコードでは片方の組織しか見られない。ルールを増やして調整しても、組織やレコードが増えるたびに見直しが要る',
+      'Kintone のレコードのアクセス権は、上から順に最初に当たったルールだけを使う。組織ごとにルールを並べると、複数の組織が関わるレコードでは片方の組織しか見られない。ルールを増やして調整しても、組織やレコードが増えるたびに見直しが要る',
     releaseDate: '2026-10-24',
     summaryVersion: '1.3.1',
     multilingual: true,
@@ -2427,7 +2427,7 @@ export const premiumPlugins: Plugin[] = [
     multilingual: true,
     categories: ['履歴・復元', '検索・閲覧', '出力・帳票'],
     description:
-      '組織変更や異動のあと、各アプリのプロセス管理で作業者が外れていないか、いない人が残っていないかを、記録した過去と今を比べて見つける管理者向けのプラグインです。kintone は組織の削除やユーザーの停止で、プロセス管理の作業者から黙って外します。組織図（向き・拡大縮小・ミニマップで見渡せ、配下を含めた人数も分かる）、プロセスのフロー図（矢印・向き・手動配置・ステータスを避ける線）、アプリ一覧（列ごとに絞り込める）、アプリどうしのつながり図（アイコン・スペースの色・矢印・重ならない配置・ノードの移動・スペースごとの表示切り替え）を1つの画面で見られ、画面を開くと組織とプロセス管理、各アプリのプラグインとカスタマイズの状態を1日1回まで自動で記録します。ユーザーや組織を選んで、作業者に設定されているアプリを探すこともできます。記録する人は、ユーザーのほか組織・グループでも指定できます。アプリに入れたプラグインと JavaScript・CSS のカスタマイズを一覧にし、未使用・無効のまま・更新ありなど見直しが必要なものを見つけて、Excel・CSV・HTML などで書き出す機能と、1つのアプリの設定書を書き出す機能も付いています。記録日の比較、作業者の設定チェックの一覧と CSV 出力、アプリ点検（長期間更新されていない・レコードが 0 件のまま・アプリ名に指定の文字列が残っているアプリなど）はプレミアムです。無料でも、組織図・プロセスのフロー図（5アプリまで）・自動記録・アプリ一覧・プラグインの見直しと書き出し・設定書の書き出しを使えます。名前は見る人の言語で表示し、選択欄はクリックで全候補が開いて入力で絞り込めます。日本語・英語・中国語（簡体字）に対応します。',
+      '組織変更や異動のあと、各アプリのプロセス管理で作業者が外れていないか、いない人が残っていないかを、記録した過去と今を比べて見つける管理者向けのプラグインです。Kintone は組織の削除やユーザーの停止で、プロセス管理の作業者から黙って外します。組織図（向き・拡大縮小・ミニマップで見渡せ、配下を含めた人数も分かる）、プロセスのフロー図（矢印・向き・手動配置・ステータスを避ける線）、アプリ一覧（列ごとに絞り込める）、アプリどうしのつながり図（アイコン・スペースの色・矢印・重ならない配置・ノードの移動・スペースごとの表示切り替え）を1つの画面で見られ、画面を開くと組織とプロセス管理、各アプリのプラグインとカスタマイズの状態を1日1回まで自動で記録します。ユーザーや組織を選んで、作業者に設定されているアプリを探すこともできます。記録する人は、ユーザーのほか組織・グループでも指定できます。アプリに入れたプラグインと JavaScript・CSS のカスタマイズを一覧にし、未使用・無効のまま・更新ありなど見直しが必要なものを見つけて、Excel・CSV・HTML などで書き出す機能と、1つのアプリの設定書を書き出す機能も付いています。記録日の比較、作業者の設定チェックの一覧と CSV 出力、アプリ点検（長期間更新されていない・レコードが 0 件のまま・アプリ名に指定の文字列が残っているアプリなど）はプレミアムです。無料でも、組織図・プロセスのフロー図（5アプリまで）・自動記録・アプリ一覧・プラグインの見直しと書き出し・設定書の書き出しを使えます。名前は見る人の言語で表示し、選択欄はクリックで全候補が開いて入力で絞り込めます。日本語・英語・中国語（簡体字）に対応します。',
     image: '/images/admin-assist-banner.png',
     imageAlt:
       '管理者アシスト for Kintone バナー — 組織変更のあとの、作業者の外れを見つける。組織図とプロセスのフロー図を1画面で、作業者の設定チェックで外れを洗い出し、記録した過去と今を比べる。プレミアムプラグイン',
@@ -2439,7 +2439,7 @@ export const premiumPlugins: Plugin[] = [
       '組織変更や異動のあと、プロセス管理の作業者が外れていないかを、記録した過去と今を比べて見つけます。組織図・プロセスのフロー図・アプリ一覧を1画面で見られ、状態は自動で記録します。入れたプラグインの見直しや、アプリの設定書の書き出しもできます。',
     problemTitle: '組織変更や異動のあと、どのアプリのプロセス管理で作業者が外れたのか分からない',
     problemDesc:
-      'kintone は、組織を削除したりユーザーを停止したりすると、プロセス管理の作業者から黙って外す。承認が止まってから気づき、数百のアプリの設定を1つずつ開いて確かめることになる。組織図は共通管理でしか見られず、変更前の姿も残っていない。どのアプリにどのプラグインやカスタマイズが入っているかも、アプリを1つずつ開かないと分からない',
+      'Kintone は、組織を削除したりユーザーを停止したりすると、プロセス管理の作業者から黙って外す。承認が止まってから気づき、数百のアプリの設定を1つずつ開いて確かめることになる。組織図は共通管理でしか見られず、変更前の姿も残っていない。どのアプリにどのプラグインやカスタマイズが入っているかも、アプリを1つずつ開かないと分からない',
     releaseDate: '2026-12-07',
     summaryVersion: '1.2.0',
   },
