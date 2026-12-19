@@ -11,6 +11,7 @@ import { allPlugins as plugins } from '../data/plugins';
 import { pluginCategories } from '../data/pluginCategories';
 import { extensions } from '../data/extensions';
 import { tools } from '../data/tools';
+import { resellers } from '../data/resellers';
 
 // 年間サポーターの料金改定のお知らせ（キャンペーンの帯の下）。予告せず、切り替えた当日に公開する
 // （予告すると改定前の 1 製品 3,300 円に駆け込みが出るため。2026-10-05 ユーザー判断）。スイッチは src/data/pricing.ts の PRICE_REVISION_LIVE
@@ -618,6 +619,19 @@ const pluginPosts = allPosts
     .home-price-notice-cta:hover {
       background-color: #2E8B2E;
       transition: background-color 0.3s;
+    }
+
+    /* Reseller band reuses the notice card with a green accent */
+    .home-price-notice + .home-reseller-notice {
+      margin-top: -24px;
+    }
+
+    .home-reseller-notice .home-price-notice-inner {
+      border-left-color: #2E8B2E;
+    }
+
+    .home-reseller-notice .home-price-notice-badge {
+      background-color: #2E8B2E;
     }
 
     @media (max-width: 768px) {
@@ -2201,6 +2215,21 @@ const pluginPosts = allPosts
           </p>
         </div>
         <a href="/plugins/supporter/" class="home-price-notice-cta">新しい年間サポーターを見る →</a>
+      </div>
+    </section>
+  )}
+
+  {resellers.length > 0 && (
+    <section class="home-price-notice home-reseller-notice" aria-labelledby="home-reseller-notice-title">
+      <div class="home-price-notice-inner">
+        <div class="home-price-notice-text">
+          <span class="home-price-notice-badge">販売代理店</span>
+          <h2 id="home-reseller-notice-title" class="home-price-notice-title">販売代理店からも、プラグインをご購入いただけます</h2>
+          <p class="home-price-notice-desc">
+            プレミアムプラグイン・KIZUNA Pro・拡張パックは、販売代理店を通してもご購入いただけます。見積書・請求書の発行やお支払条件も、販売代理店にご相談ください。
+          </p>
+        </div>
+        <a href="/plugins/resellers/" class="home-price-notice-cta">販売代理店を見る →</a>
       </div>
     </section>
   )}

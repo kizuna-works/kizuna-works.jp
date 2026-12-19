@@ -76,7 +76,7 @@ c:\kizuna-works.jp\
 │   │   ├── pluginCategories.ts # プラグインの目的カテゴリ14種の定義（名称・URLスラッグ・一言説明・チップ列のグループ分け）。/plugins/ の絞り込みバーとカード上のタグ、/plugins/problems/ の課題索引が参照。カテゴリを増減するときは index.astro と problems/index.astro のチップ色（--cat-bg/--cat-fg）も追加する
 │   │   ├── glossary.ts         # kintone 用語集の単一情報源（/glossary/ 一覧と DefinedTermSet JSON-LD を生成）。hasPage/longDescription/useCases/faq を持つ語は /glossary/<id>/ の個別ページも生成。`supersededBy` を持つ語は個別ページを noindex＋sitemap 除外にし、同じ検索意図で上位のブログ記事へ誘導する（自社2ページで表示回数を食い合うのを防ぐ。付与は GSC で順位を確認してから）
 │   │   ├── plugin-security.ts  # プラグインごとのセキュリティ事実（外部通信・同梱ライブラリ）の単一情報源。SecurityBox が参照
-│   │   ├── resellers.ts        # 販売代理店マスタ（ResellerCard と /plugins/resellers/ が参照）。社名・表記・サイト・問い合わせ先・ロゴ（public/images/resellers/）・紹介の枠。**掲載は販売代理店契約の締結後、掲載内容を先方に確認してから**（契約書 第9条第4項）。2026-12-19 時点で合同会社フローの1社
+│   │   ├── resellers.ts        # 販売代理店マスタ（ResellerCard と /plugins/resellers/ が参照。トップページの「販売代理店」の帯は登録が1件以上あるときだけ出る）。社名・表記・サイト・問い合わせ先・ロゴ（public/images/resellers/）・紹介の枠。**掲載は販売代理店契約の締結後、掲載内容を先方に確認してから**（契約書 第9条第4項）。2026-12-19 時点で合同会社フローの1社
 │   │   ├── licenseEndpoint.ts  # ライセンス GAS の /exec の URL（申込フォーム・/apply/ のページが使う）。環境変数 PUBLIC_LICENSE_GAS_URL があればそちら（試験用の GAS につなぐときだけ）
 │   │   ├── bridge-recipes.ts   # KIZUNAブリッジの使い方の例の単一情報源（場面・今の作業・ルール・結果・組み合わせるプラグイン）。featured の例は製品ページにも出る。**USAGE で確かめた、実在の機能だけで組めるルールしか書かない**（2026-11-06：各例に setup「設定のしかた」を持てる。日付を指定・ドロップダウンの空のレシピ3件を追加）
 │   │   ├── bridge-recipe-guides.ts # 使い方の例の個別ページ（/plugins/bridge/recipes/<id>/）の本文（説明文・アプリ構成・手順と画面・結果・ポイント・FAQ・関連の例）と recipeHref()。ここに無い例は一覧の #id のまま。中身の薄いページを増やさないため、実機スクショがそろった例だけ足す
