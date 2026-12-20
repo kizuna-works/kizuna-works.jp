@@ -310,7 +310,7 @@ c:\kizuna-works.jp\
 │   │   │   ├── admin-assist/
 │   │   │   │   └── index.astro # 【プレミアムプラグイン】管理者アシスト for kintone 製品ページ（/plugins/admin-assist/）v1.2.0（2026-12-10・選択欄の絞り込み・組織図の起点・つながり図の配置と間隔・ノードの移動・フロー図の線とホバー強調・名前の表示言語・一覧の操作の統一を反映。v1.1.0 は 2026-12-09・記録する人を組織・グループでも指定・点検の帯・共通管理の項目名とカスタマイズ項目・アプリ名の文字列点検・組織図の見え方〔向き・拡大縮小・ミニマップ・人数と色〕・作業者を探すの整理と速さ・利用者の言語での名前・つながり図とフロー図の見え方・一覧の絞り込みを反映。初版 v1.0.0 は 2026-12-06・第26弾）。組織変更や異動のあと、プロセス管理の作業者が外れていないかを、記録した過去と今を比べて見つける。組織図・プロセスのフロー図・アプリ一覧・つながり図・作業者を探す・記録日の比較・作業者の設定チェック・アプリ点検・過去の組織の CSV 取り込み・詳しく記録。無料の範囲とプレミアムの範囲の比較表・FAQ（premium-faqs.ts）・SecurityBox。画面写真は未撮影（ページ内のコメントに予定のファイル名）
 │   │   │   ├── ai-card-assist/
-│   │   │   │   └── index.astro # 【プレミアムプラグイン】AI名刺アシスト for Kintone 製品ページ（/plugins/ai-card-assist/）v1.1.0（第27弾・2026-12-19 公開）。名刺を撮影すると、お客様が契約している生成 AI（Gemini・OpenAI・Claude・Azure OpenAI）が読み取り、確認してから名刺アプリへ登録する。3 ステップ・主な機能・「データの取り扱い」の節（画像の送り先・API キーの保管・各社の入力の扱いと規約リンク・Gemini 無料枠は使用不可・Azure OpenAI の案内）・「AI の利用料の目安」の節（幅で掲載・各社料金表リンク）・設定 6 タブ・スマホの連絡先に追加（iPhone／Android／PC）・無料/プレミアム比較表・手順・注意・FAQ・SecurityBox・ShareButtons。UPDATE ボックスなし（v1.1.0 はお知らせのみ）。スクショは public/images/ai-card-assist-shot-01〜07.png。配布 zip は public/downloads/kw-ai-card-assist-v1.1.0.zip
+│   │   │   │   └── index.astro # 【プレミアムプラグイン】AI名刺アシスト for Kintone 製品ページ（/plugins/ai-card-assist/）v1.2.0（第27弾・2026-12-19 公開・2026-12-20 に v1.2.0）。名刺を撮影すると、お客様が契約している生成 AI（Gemini・OpenAI・Claude・Azure OpenAI）が読み取り、確認してから名刺アプリへ登録する。3 ステップ・主な機能・「データの取り扱い」の節（画像の送り先・API キーの保管・各社の入力の扱いと規約リンク・Gemini 無料枠は使用不可・Azure OpenAI の案内）・「AI の利用料の目安」の節（幅で掲載・各社料金表リンク）・設定 6 タブ・スマホの連絡先に追加（iPhone／Android／PC）・無料/プレミアム比較表・手順・注意・FAQ・SecurityBox・ShareButtons。UPDATE ボックスは v1.2.0 の 1 つ（スクショ ai-card-assist-v120-01・02）。スクショは public/images/ai-card-assist-shot-01〜07.png。配布 zip は public/downloads/kw-ai-card-assist-v1.2.0.zip
 │   │   │   ├── sheet-pro/
 │   │   │   │   └── index.astro # 【KIZUNA Pro プラグイン】シート Pro for kintone 製品ページ（/plugins/sheet-pro/）v1.5.0（2026-12-19・第7弾）。シート編集・エクセル一括貼り付け・コピーアシスト・横並びシートの統合＋Excel の操作・xlsx の取り込みと往復・書き出しのひな形・集計表・ポータル Pro のウィジェット表示。UPDATE ボックスは v1.5.0 のみ（条件ルールに別の欄の条件を最大 10 個まで付け「すべて満たす／いずれかを満たす」で判定・横並びシートの色分けも条件ごとに判定する欄を選べる。v1.2.0 のテーブルの一致した行だけ表示・条件ルールにテーブルの欄・v1.1.0 のユーザー・組織・グループ選択のセルの編集は主な機能に残す）
 │   │   │   ├── layout-pro/
@@ -459,7 +459,7 @@ c:\kizuna-works.jp\
 │   │   │   ├── plugin-acl-checker-release.md    # アクセス権チェッカー v1.0.0 公開のお知らせ（2026-12-03・プレミアム第25弾）
 │   │   │   ├── plugin-admin-assist-release.md   # 管理者アシスト v1.0.0 公開のお知らせ（2026-12-06・プレミアム第26弾・新規）
 │   │   │   ├── plugin-ai-card-assist-release.md # AI名刺アシスト v1.0.0 公開のお知らせ（プレミアム第27弾・2026-12-19 公開）
-│   │   │   ├── plugin-ai-card-assist-v110-update.md # AI名刺アシスト v1.1.0 アップデートのお知らせ（2026-12-20）
+│   │   │   ├── plugin-ai-card-assist-v120-update.md # AI名刺アシスト v1.2.0 アップデートのお知らせ（2026-12-20・同日の v1.1.0 の内容も統合）
 │   │   │   ├── bridge-v240-update.md        # KIZUNAブリッジ v2.4.0 アップデートのお知らせ（2026-11-26・ユーザー・組織・グループの欄に氏名で入れてもログイン名を案内して置き換えられる・ログイン名に空白がある人も1名として入る）
 │   │   │   ├── footprint-v150.md        # 足あと v1.5.0 のお知らせ（2026-12-18・編集中のお知らせ）
 │   │   │   ├── portal-pro-v200-update.md        # ポータル Pro v2.0.0 アップデートのお知らせ（2026-12-14・利用者が自分用に画面を編集・アプリの区画を左／右／上・標準の部品の表示を利用者が選ぶ）
@@ -1415,6 +1415,7 @@ c:\kizuna-works.jp\
 │   │   ├── ai-card-assist-icon.png              # AI名刺アシスト for Kintone アイコン（200×200・製品ページヒーロー・ランキング用）
 │   │   ├── ai-card-assist-banner.png            # AI名刺アシスト for Kintone 見出しバナー（1200×630）
 │   │   ├── ai-card-assist-shot-01.png / -02 / -03 / -04 / -05 / -06 / -07.png  # AI名刺アシストの画面写真（01 確認画面／02 登録後の詳細画面／03 スマホの撮影と確認／04 設定の AI 接続／05 両面の読み取り／06 まとめて読み取る／07 人脈マップ）
+│   │   ├── ai-card-assist-v120-01.png / -02.png  # AI名刺アシスト v1.2.0 の UPDATE ボックス（01 まとめて読み取りの表示する項目と取引先の列／02 URL の形式の誤りで止めた行）
 │   │   ├── sheet-pro-icon.png                   # シート Pro アイコン（200×200・製品ページヒーロー）
 │   │   ├── sheet-pro-v110-people.png            # シート Pro v1.1.0 スクショ — 担当者（ユーザー選択）のセルを候補の一覧から選んでいる画面（UPDATE ボックス）
 │   │   ├── sheet-pro-v120-rows / -rule .png/.webp  # シート Pro v1.2.0 UPDATE スクショ（rows＝業種で絞り込み一致した行だけ表示／rule＝テーブルの支払期限の条件ルールで行を色付け）。撮影アプリ 2060

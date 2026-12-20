@@ -54,10 +54,10 @@ import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
           "name": "AI名刺アシスト for Kintone",
           "applicationCategory": "BusinessApplication",
           "operatingSystem": "Kintone",
-          "softwareVersion": "1.1.0",
+          "softwareVersion": "1.2.0",
           "dateModified": "2026-12-20",
           "url": "https://kizuna-works.jp/plugins/ai-card-assist/",
-          "downloadUrl": "https://kizuna-works.jp/downloads/kw-ai-card-assist-v1.1.0.zip",
+          "downloadUrl": "https://kizuna-works.jp/downloads/kw-ai-card-assist-v1.2.0.zip",
           "image": "https://kizuna-works.jp/images/ai-card-assist-banner.png",
           "offers": [
             {
@@ -84,13 +84,13 @@ import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
             "確認画面で、画像と読み取り結果を並べて直してから名刺アプリへ登録（自動では保存しない）",
             "スマホのカメラからその場で登録",
             "名刺アプリと取引先マスタをプラグインから自動で作成",
-            "取引先マスタへの紐づけ（社名で判定）と、同じ人が登録済みのときのお知らせ",
+            "取引先マスタへの紐づけ（社名で判定）と、一致した理由つきの同じ人のお知らせ（メールだけが同じ別の人は同じ人にしない）",
             "登録後の名刺を、詳細画面から取引先に紐づける（新規登録も可）。一致する会社が無いときの初めの選択を設定で決められる",
             "ふりがなと英字氏名の、書かれていないほうを AI が補う（補った欄は黄色で表示）",
             "詳細画面から vCard を書き出し、スマホの連絡先へ追加",
             "名刺の画像は Kintone のプロキシを経由して、選んだ AI 事業者へだけ送信（KIZUNA Works には送らない）",
             "Gemini の無料枠は入力が Google の改善に使われるため使用不可（有料枠の確認が必須）",
-            "表と裏の両面の読み取り、最大 50 枚のまとめて読み取り（プレミアム）",
+            "表と裏の両面の読み取り、最大 50 枚のまとめて読み取り（表示項目の選択・登録前の形式の確認・取引先の新規登録つき）（プレミアム）",
             "同じ人の異動履歴、社内の知り合いの表示、人脈マップ（プレミアム）",
             "CSV・vCard の取り込みと、一覧の絞り込み結果の一括エクスポート（プレミアム）",
             "住所の整形、読み取り項目の追加、部署・役職の分類（プレミアム）",
@@ -367,16 +367,41 @@ import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
       <img class="afp-hero-icon" src="/images/ai-card-assist-icon.png" alt="AI名刺アシスト for Kintone アイコン" width="200" height="200" loading="eager" />
       <div class="afp-hero-badges">
         <span class="afp-badge-premium"><span class="crown" aria-hidden="true">👑</span><span class="label">PREMIUM PLUGIN</span></span>
-        <span class="afp-hero-version">v1.1.0</span>
+        <span class="afp-hero-version">v1.2.0</span>
       </div>
       <HeroSubBadges pluginId="kw-ai-card-assist" />
       <h1>AI名刺アシスト for Kintone</h1>
       <p class="afp-tagline">名刺を撮るだけで、AI が読み取って顧客台帳に。</p>
-      <p class="afp-sub">名刺を撮影すると、お客様が契約している生成 AI（Gemini・OpenAI・Claude・Azure OpenAI）が内容を読み取ります。読み取った結果を確認画面で確かめてから、Kintone の名刺アプリに登録できます。スマホならその場で登録でき、取引先マスタへの紐づけ（登録のあとからでも可能）や、同じ人がすでに登録されているときのお知らせにも対応しています。名刺の画像は、お客様が選んだ AI 事業者にだけ送られ、KIZUNA Works には送られません。両面の読み取り、まとめての読み取り、異動履歴、社内の知り合いの表示などは、プレミアムでお使いいただけます。日本語・英語・中国語（簡体字）に対応しています。</p>
-      <HeroDownload href="/downloads/kw-ai-card-assist-v1.1.0.zip" premium />
+      <p class="afp-sub">名刺を撮影すると、お客様が契約している生成 AI（Gemini・OpenAI・Claude・Azure OpenAI）が内容を読み取ります。読み取った結果を確認画面で確かめてから、Kintone の名刺アプリに登録できます。スマホならその場で登録でき、取引先マスタへの紐づけ（登録のあとからでも可能）や、同じ人がすでに登録されているときのお知らせ（一致した理由つき）にも対応しています。名刺の画像は、お客様が選んだ AI 事業者にだけ送られ、KIZUNA Works には送られません。両面の読み取り、まとめての読み取り（表示する項目の選択・登録前の形式の確認・取引先の新規登録）、異動履歴、社内の知り合いの表示などは、プレミアムでお使いいただけます。日本語・英語・中国語（簡体字）に対応しています。</p>
+      <HeroDownload href="/downloads/kw-ai-card-assist-v1.2.0.zip" premium />
     </section>
     <div class="afp-hero-gradient-line"></div>
     <RequestOriginBadge as="note" />
+
+    <!-- Update Info (v1.2.0) -->
+    <section class="afp-section">
+      <div class="afp-wrap">
+        <div class="update-box">
+          <div class="update-head">
+            <span class="update-tag">UPDATE</span>
+            <h2 class="update-title">v1.2.0：まとめて読み取りの一覧と、同じ人の判定を改善しました</h2>
+          </div>
+          <p class="update-desc">AI名刺アシスト for Kintone を v1.2.0 にアップデートしました（2026年12月20日）。</p>
+          <p class="update-desc"><strong>まとめて読み取りの一覧が使いやすくなりました（プレミアム）。</strong>［表示する項目］で、URL・携帯・住所などを一覧に足して直せます。取引先マスタに無い会社は、一覧の「取引先」で新規登録して紐づけられます。同じ会社の名刺が複数あっても、取引先は 1 件だけ作られます。各行の番号とサムネイルの拡大で、束の中の何枚目かも分かります。</p>
+          <div class="update-shot">
+            <Picture class="zoomable" src="/images/ai-card-assist-v120-01.png" alt="まとめて読み取る画面。［表示する項目］で会社名・氏名・メール・携帯・URL を選び、一覧の左の「取引先」で、一致した会社か「新規登録して紐づける」を選んでいる。各行に 1 枚目〜5 枚目の番号と名刺のサムネイルがある" width="1280" height="940" />
+            <p class="zoom-hint">画像をクリックすると拡大表示します</p>
+          </div>
+          <p class="update-desc">URL などが Kintone の項目の形式に合わないときは、登録する前にその行を黄色で知らせ、該当の項目へ移ります。その場で直すか［空にする］で解消でき、ほかの名刺はそのまま登録されます。</p>
+          <div class="update-shot">
+            <Picture class="zoomable" src="/images/ai-card-assist-v120-02.png" alt="まとめて読み取りで登録したあとの一覧。2 件は「済」になり、URL の形式が合わない 1 行だけが黄色で残って「URL の形式を確認してください」と表示され、URL の欄の横に［空にする］がある" width="1280" height="940" />
+            <p class="zoom-hint">画像をクリックすると拡大表示します</p>
+          </div>
+          <p class="update-desc"><strong>同じ人の判定に、一致した理由が出ます（無料）。</strong>メールアドレスだけが同じ別の人（共有アドレスなど）は、同じ人として扱いません。氏名が異なるときは「同じメールアドレスの名刺があります（氏名は異なります）」と知らせ、そのまま登録できます。</p>
+          <p class="update-note">設定はそのまま引き継がれます。既存ユーザーの方は、最新バージョン（v1.2.0）をダウンロードして Kintone のシステム管理 → プラグインから上書きアップロードするだけで適用できます。</p>
+        </div>
+      </div>
+    </section>
 
     <!-- 定義（結論ファースト） -->
     <section class="afp-section">
@@ -426,7 +451,7 @@ import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
           </div>
           <div class="afp-feat-card">
             <h3>取引先への紐づけと、重複のお知らせ</h3>
-            <p>社名で取引先マスタに紐づけます。同じ人が登録済みなら、確認画面で知らせます（無料）。メールドメインや日英の別名での判定は、プレミアムです。</p>
+            <p>社名で取引先マスタに紐づけます。同じ人が登録済みなら、一致した理由（メールアドレス・氏名と会社名など）と一緒に確認画面で知らせます（無料）。メールだけが同じで氏名が異なる別の人は、同じ人として扱いません。メールドメインや日英の別名での判定は、プレミアムです。</p>
           </div>
           <div class="afp-feat-card">
             <h3>あとから取引先に紐づける</h3>
@@ -454,7 +479,7 @@ import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
           </div>
           <div class="afp-feat-card">
             <h3>まとめて読み取る（プレミアム）</h3>
-            <p>一覧から最大 50 枚を選ぶと、同時に 2 件ずつ読み取ります。一覧の形で内容を確かめ、直して、まとめて登録できます。展示会のあとの入力に向いています。</p>
+            <p>一覧から最大 50 枚を選ぶと、同時に 2 件ずつ読み取ります。一覧の形で内容を確かめ、直して、まとめて登録できます。一覧に出す項目は選べます。形式の誤りは登録前に知らせ、その場で直せます。取引先マスタに無い会社も、一緒に新規登録できます。展示会のあとの入力に向いています。</p>
           </div>
           <div class="afp-feat-card">
             <h3>異動履歴（プレミアム）</h3>
@@ -647,7 +672,7 @@ import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
               <li>✅ 詳細画面からの vCard の書き出し</li>
               <li>✅ 利用期限なし（レコード一覧画面に控えめな広告あり）</li>
             </ul>
-            <a href="/downloads/kw-ai-card-assist-v1.1.0.zip" download class="afp-plan-cta" id="btn-download">無料でダウンロード</a>
+            <a href="/downloads/kw-ai-card-assist-v1.2.0.zip" download class="afp-plan-cta" id="btn-download">無料でダウンロード</a>
           </div>
 
           <div class="afp-plan-card recommended">
@@ -792,10 +817,10 @@ import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
       if (dl && typeof gtag === 'function') {
         dl.addEventListener('click', function () {
           gtag('event', 'file_download', {
-            file_name: 'kw-ai-card-assist-v1.1.0.zip',
+            file_name: 'kw-ai-card-assist-v1.2.0.zip',
             file_extension: 'zip',
             link_text: '無料でダウンロード',
-            link_url: '/downloads/kw-ai-card-assist-v1.1.0.zip'
+            link_url: '/downloads/kw-ai-card-assist-v1.2.0.zip'
           });
         });
       }
