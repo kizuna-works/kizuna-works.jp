@@ -135,6 +135,23 @@ export const voiceCompanies: VoiceCompany[] = [
       },
     ],
   },
+  {
+    // V-20261221-094810-IOE（日付入力アシスト）。確認不要（お任せ）。表示名は本人の指定（名前は出さない）
+    id: 'tominaga',
+    name: '富永物産株式会社',
+    kana: 'とみながぶっさん',
+    industry: '卸売業',
+    logo: '/images/supporter-voices/tominaga.webp',
+    url: 'https://www.tomco.co.jp/',
+    people: [
+      {
+        id: 'p1',
+        label: 'エンジン事業部 アフターサービス部　ご担当者 様',
+        message:
+          'いつもさまざまな要望に迅速に対応していただき、的確なアドバイスもいただけるので、何かあったときにとても心強く感じています。今後ともよろしくお願いいたします。',
+      },
+    ],
+  },
 ];
 
 export const supporterVoices: SupporterVoice[] = [
@@ -161,5 +178,13 @@ export const supporterVoices: SupporterVoice[] = [
     body:
       '導入前は、進み具合の確認や更新に手間がかかっていました。導入してからは状況がひと目で分かり、ドラッグ＆ドロップで簡単に更新できるので、業務の効率が大きく上がりました。',
     date: '2026-12-12',
+  },
+  {
+    companyId: 'tominaga',
+    personId: 'p1',
+    pluginId: 'kw-date-assist',
+    body:
+      '日報を入力するとき、Kintone の標準機能では時刻を30分単位でしか選べませんでしたが、このプラグインを導入してからは、時刻を個別に設定できるようになりました。\n\n現場での操作性が大きく向上し、とても便利になりました。',
+    date: '2026-12-21',
   },
 ];
