@@ -30,11 +30,11 @@ const page: PluginEnPage = {
     },
     {
       title: 'Edit cells by field type',
-      desc: 'Edit text, numbers, date, time and date-time pickers, drop-downs, radio buttons, multi-choice and check boxes right in the cell. Press Tab to confirm and move down the same column.',
+      desc: 'Edit text, numbers, date, time and date-time pickers, drop-downs, radio buttons, multi-choice and check boxes right in the cell. Press Tab to confirm and move down the same column. When you move with the arrow keys, Tab or Enter, the grid scrolls so the selected cell stays in view, never hidden under frozen columns or the header.',
     },
     {
       title: 'Three ways to save',
-      desc: 'Save automatically when you move to another row, with the Save button, or with Ctrl+S. Records are saved one by one, so only the rows that fail are left to fix.',
+      desc: 'Save automatically when you move to another row, with the Save button, or with Ctrl+S (even while a cell is being edited). Records are saved one by one, so only the rows that fail are left to fix.',
     },
     {
       title: 'Range edit, copy and paste, autofill',
@@ -54,7 +54,7 @@ const page: PluginEnPage = {
     },
     {
       title: 'Filter and sort all records',
-      desc: 'Column menus filter all records, not just the loaded block: keyword search for text, multiple choices including blank, number ranges, and date ranges with Today, This week, This month and more. Filter by subtable columns and by the logged-in user, including the process management assignee.',
+      desc: 'Column menus filter all records, not just the loaded block: keyword search for text, multiple choices including blank, number ranges, and date ranges with Today, This week, This month and more. Filter by subtable columns and by the logged-in user, including the process management assignee. Set an initial sort of up to 3 fields; records with the same value in the first field are ordered by the next.',
     },
     {
       title: 'Opens where you left off',
