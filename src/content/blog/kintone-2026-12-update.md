@@ -1,7 +1,7 @@
 ---
 title: "Kintone 2026年12月アップデート｜外部公開フォーム・Kintone Touch・新ロゴと表記変更"
 description: "2026年12月13日適用のKintoneアップデートを解説。ログイン不要の外部公開フォーム、iPadアプリKintone Touch、ワイドコースのカスタマイズ申請&適用、テーブルAPIの延期に加え、12月17日発表の新ロゴと英字表記「Kintone」への統一で何が変わるかをまとめます。"
-pubDate: 2026-12-21
+pubDate: 2026-12-21T15:00:00+09:00
 author: "KIZUNA Works"
 tags: ["Kintone", "アップデート", "外部公開フォーム", "Kintone Touch", "ロゴ"]
 ogImage: "/images/blog/kintone-2026-12-update.png"

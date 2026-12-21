@@ -1,7 +1,7 @@
 ---
 title: "Kintone 外部公開フォームを実機で検証｜設定手順・置けるフィールド・注意点【2026年12月】"
 description: "Kintone 標準の外部公開フォームを検証環境で有効化し、作成から公開、ログインなしの回答、レコード登録まで試しました。設定の2段階、置ける10種類のフィールド、メール欄や添付が置けない制約、送信できなくなる落とし穴をスクリーンショット付きで解説します。"
-pubDate: 2026-12-21
+pubDate: 2026-12-21T15:10:00+09:00
 author: "KIZUNA Works"
 tags: ["Kintone", "外部公開フォーム", "フォーム", "アップデート"]
 ogImage: "/images/blog/kintone-gaibu-koukai-form.png"
