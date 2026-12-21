@@ -593,6 +593,7 @@ c:\kizuna-works.jp\
 │   │   │   ├── sidebar-enhancer-v1-3-1-update.md # サイドバー拡張 v1.3.1 アップデートのお知らせ（Box の共有リンクの埋め込み変換・ゲストスペースのログインユーザー）
 │   │   │   ├── plugin-layout-pro-release.md      # レイアウト Pro v1.0.1 公開のお知らせ（2026-11-30・KIZUNA Pro プラグイン第8弾・同日の v1.0.0 から1本に統合）
 │   │   │   ├── plugin-input-guide-pro-release.md # 入力ガイド Pro v1.0.0 公開のお知らせ（2026-12-19・KIZUNA Pro プラグイン第9弾）
+│   │   │   ├── input-guide-pro-v1-1-0-update.md # 入力ガイド Pro v1.1.0 アップデートのお知らせ（2026-12-21・進み具合バーをスクロールしても画面の上部に表示）
 │   │   │   ├── layout-pro-v1-0-2-update.md      # レイアウト Pro v1.0.2 アップデートのお知らせ（2026-12-01・ほかのプラグインの表示を待たせない・単品が優先される機能の注記・サイドバー拡張 v1.3.1／クイック目次 v1.6.1 を取り込み）
 │   │   │   ├── layout-pro-v1-1-0-update.md      # レイアウト Pro v1.1.0 アップデートのお知らせ（2026-12-02・単品が残っていても Pro の設定で動く・タブの見出し用のスペースが無くてもタブが出る・ほかのプラグインの表示を待たせない。同日の v1.0.2 のお知らせから1本に統合）
 │   │   │   ├── quick-tab-v1-5-1-update.md      # クイックタブ v1.5.1 アップデートのお知らせ（人ごとの初期表示タブ・まとめたタブ・クイック目次との併用。v1.5.0 のお知らせを同日のため統合）
@@ -1431,6 +1432,8 @@ c:\kizuna-works.jp\
 │   │   ├── layout-pro-icon.png                  # レイアウト Pro アイコン（200×200・製品ページヒーロー）
 │   │   ├── input-guide-pro-icon.png             # 入力ガイド Pro アイコン（200×200・製品ページヒーロー）
 │   │   ├── input-guide-pro-banner.png           # 入力ガイド Pro for Kintone 見出しバナー（1200×630・OGP/Pro枠/製品ページ共用・Gemini で作って配置）
+│   │   ├── input-guide-pro-sticky-01.png        # 製品ページ UPDATE ボックス（v1.1.0）：編集画面で下へスクロールしても進み具合バーが画面の上部に残っている
+│   │   ├── input-guide-pro-config-sticky-01.png # 製品ページ UPDATE ボックス（v1.1.0）：設定画面「入力の進み具合バー」の「スクロールしても画面の上部に表示する」
 │   │   ├── layout-pro-{config-01,config-02,steps-01,missing-01,link-01,tocpos-01,tocpos-02,tocpos-03,layout-01,import-01}.png  # レイアウト Pro 製品ページの機能ごとのスクリーンショット（各 .webp 派生あり）
 │   │   ├── sheet-pro-sheet / -import / -export / -pivot / -config .png # 製品ページのスクショ5枚（kw-tester が全段テスト合格後に撮影・撮影までは参照のみ）
 │   │   ├── search-pro-config-csvallow-01.png/.webp  # サーチ Pro v1.3.0 製品ページ「CSV出力のテンプレート」節のスクショ — ［出力できる人を限定する］オンの設定画面（ダミー名・2026-10-29）
