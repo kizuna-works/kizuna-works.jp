@@ -301,7 +301,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-portal-pro': {
     name: 'Portal Pro for Kintone',
-    summary: 'Build the Kintone portal and space portals from widgets by drag and drop: app lists, notices, record lists, charts, cards, calendars, embedded list views and quick entry forms. Content changes per viewer, with 20 styles, a hero band and a left menu. On screens where the administrator allows it, users can rearrange their own portal on a PC: move, resize, hide and add widgets (locked ones stay put), choose where the app menu sits, and build their own widgets from apps they can view. The left menu hides links to spaces and apps the viewer cannot open, with your own hover and group colors, and "My tasks" can open a chosen list view such as "Assigned to me".',
+    summary: 'Build the Kintone portal and space portals from widgets by drag and drop: app lists, notices, record lists, charts, cards, calendars, embedded list views and quick entry forms. Content changes per viewer, with 20 styles, a hero band and a left menu. On screens where the administrator allows it, users can rearrange their own portal on a PC: move, resize, hide and add widgets (locked ones stay put), choose where the app menu sits, and build their own widgets from apps they can view. The left menu hides links to spaces and apps the viewer cannot open, with your own hover and group colors, and "My tasks" can open a chosen list view such as "Assigned to me". The calendar can lay a week out with the days side by side and color events by the value of a field.',
   },
   'kw-sheet-pro': {
     name: 'Sheet Pro for Kintone',

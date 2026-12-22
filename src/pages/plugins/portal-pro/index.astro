@@ -9,10 +9,10 @@ import ResellerCard from '../../../components/ResellerCard.astro';
 import { PREMIUM_PLAN, PRO_SET_PLAN, PRO_ADDON, yen } from '../../../data/pricing';
 import HeroSubBadges from '../../../components/HeroSubBadges.astro';
 
-const VERSION = '2.1.0';
+const VERSION = '2.2.0';
 const ZIP = `/downloads/kw-portal-pro-v${VERSION}.zip`;
 const PAGE_URL = 'https://kizuna-works.jp/plugins/portal-pro/';
-const DATE_MODIFIED = '2026-12-19';
+const DATE_MODIFIED = '2026-12-22';
 
 // Screenshots are added later. A figure is drawn only when its file exists in public/images,
 // so the page never shows a broken image while the shots are still being taken.
@@ -132,13 +132,13 @@ const SHOTS: Record<string, { file: string; alt: string; width: number; height: 
     caption: 'ポータル用JS。ダウンロードして、Kintone の全体のカスタマイズに登録します。',
   },
 };
-// v2.1.0 UPDATE box shots. Each figure is drawn only when its file exists (shots are taken after the test passes).
-const SHOTS210: Record<string, { file: string; alt: string; width: number; height: number }> = {
-  tasks: { file: '/images/portal-pro-v210-tasks.png', alt: 'ウィジェット「自分の担当」の設定。行ごとの「［すべて見る］で開く一覧」で、アプリの一覧から「（作業者が自分）」を選んでいる', width: 1440, height: 900 },
-  color: { file: '/images/portal-pro-v210-color.png', alt: '左メニューの設定。［ポイントしたときの背景色］と、グループ名・見出しの［文字色］を共通のカラーパレットから選んでいる', width: 1440, height: 900 },
-  side: { file: '/images/portal-pro-v210-side.png', alt: 'グループ名と見出しに色を付けた左メニュー。ポイントした項目の背景に選んだ色が付いている', width: 1440, height: 900 },
+// v2.2.0 UPDATE box shots. Each figure is drawn only when its file exists (shots are taken after the test passes).
+const SHOTS220: Record<string, { file: string; alt: string; width: number; height: number }> = {
+  grid: { file: '/images/portal-pro-v220-grid.png', alt: 'ポータルのカレンダーの週表示。日曜から土曜が横に並び、時刻付きの予定が日ごとに並んでいる', width: 1440, height: 900 },
+  color: { file: '/images/portal-pro-v220-color.png', alt: '週表示のカレンダー。予定の区分ごとに色が変わり、会議は青、外出は緑、来客はオレンジで表示されている', width: 1440, height: 900 },
+  allday: { file: '/images/portal-pro-v220-allday.png', alt: '週表示のカレンダー。展示会や休暇などの終日の予定が時刻なしで各日の先頭に並び、そのあとに時刻順の予定が続いている', width: 1440, height: 900 },
 };
-const shotOk210 = (k: string) => fs.existsSync(path.join(process.cwd(), 'public', SHOTS210[k].file));
+const shotOk220 = (k: string) => fs.existsSync(path.join(process.cwd(), 'public', SHOTS220[k].file));
 const shotOk = (k: string) => fs.existsSync(path.join(process.cwd(), 'public', 'images', SHOTS[k].file));
 const shotClass = (k: string, extra = '') => `kbp-feature ${extra}${shotOk(k) ? '' : ' noshot'}`.trim();
 
@@ -165,7 +165,7 @@ const WIDGET_GROUPS: { label: string; items: { name: string; desc: string }[] }[
       { name: 'ゲージ', desc: '目標に対する現在値を半円で見せる' },
       { name: '進捗バー', desc: '複数の目標の達成率を並べる' },
       { name: 'ランキング・クロス集計', desc: '上位 N 件の順位表と、行×列の集計表' },
-      { name: 'カレンダー', desc: '複数のアプリの予定を色分けして重ねる' },
+      { name: 'カレンダー', desc: '複数のアプリの予定を色分けして重ねる。週表示は曜日を横に並べられ、予定の色を欄の値ごとに変えられる' },
       { name: 'カウントダウン', desc: '期日までの日数。固定の日付でもレコードの日付でも' },
       { name: '新着の流れ', desc: 'お知らせと、最大5つのアプリの更新を、新しい順に1本の流れで', alt: 'アプリの更新を時間順に並べた新着の流れ、今月のカレンダー、自分の担当が並ぶ（Kintone なじみスタイル）。', isNew: true },
       { name: '一覧の表示', desc: 'アプリと一覧を選ぶと、Kintone の一覧画面をそのままポータルに置く。カレンダービュー・ダッシュボードも' },
@@ -392,7 +392,7 @@ const faqJsonLd = {
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'Kintone',
           // Literal on purpose: scripts/check-plugin-summaries.mjs reads it as text. Keep equal to VERSION.
-          "softwareVersion": "2.1.0",
+          "softwareVersion": "2.2.0",
           dateModified: DATE_MODIFIED,
           url: PAGE_URL,
           downloadUrl: `https://kizuna-works.jp${ZIP}`,
@@ -436,6 +436,7 @@ const faqJsonLd = {
             'ページの部品：上のヒーロー帯（あいさつ・アプリ検索・重要なお知らせ）・左メニュー（見出し・区切り線・スペースのアプリ・よく使う・最近使った・まとめて追加・見た目3種）・全体の最大幅',
             '左メニューの権限と色：リンク先の Kintone のスペース・アプリに閲覧権限が無い人には、そのリンクを出さない（外部サイトは常に出す）。ポイントしたときの背景色、グループ名・見出しの文字色を選べる',
             '自分の担当：［すべて見る］で開く一覧を、行ごとにアプリの一覧から選べる（例：「（作業者が自分）」）',
+            'カレンダー：週表示と今後 7 日で曜日を横に並べる（スマホは縦）・予定の色をドロップダウン／ラジオボタン／チェックボックス／複数選択の欄の値ごとに変える・終日の欄（チェックボックス）で時刻を出さない',
             '画面作成ウィザード：ひな形14種とスタイルを、仕上がりのサムネイルで選ぶ',
             '表示する人の限定、〇〇さんから見た画面のプレビュー、スペースごとの画面、ウィジェットごとの PC だけ・モバイルだけの出し分け',
             '見る人の権限でデータを取得し、アクセス権をそのまま反映。API のリクエスト数を抑えるしくみ',
@@ -809,38 +810,38 @@ const faqJsonLd = {
       <p class="kbp-hero-note">ご利用には、プレミアム年間サポーターと KIZUNA Pro 拡張パックのご契約が必要です。ご契約が確認できるまで、設定画面にはご契約の案内だけが表示されます。<strong>30日間無料で試せます</strong>（未契約の方はプレミアムの無料体験に含まれます。プレミアム契約中の方は拡張パックだけを試せます）。</p>
     </section>
 
-    <!-- Update Info (v2.1.0) -->
+    <!-- Update Info (v2.2.0) -->
     <section class="kbp-section">
       <div class="kbp-wrap">
         <div class="update-box">
           <div class="update-head">
             <span class="update-tag">UPDATE</span>
-            <h2 class="update-title">v2.1.0：「自分の担当」の一覧と、左メニューを改善しました</h2>
+            <h2 class="update-title">v2.2.0：カレンダーを、週ごとに見やすく・区分ごとに色分けできるようにしました</h2>
           </div>
-          <p class="update-desc">ポータル Pro for Kintone を v2.1.0 にアップデートしました。</p>
+          <p class="update-desc">ポータル Pro for Kintone を v2.2.0 にアップデートしました。</p>
           <ul class="update-list">
-            <li><strong>「自分の担当」の［すべて見る］を改善しました。</strong>行ごとに、［すべて見る］で開く一覧を、アプリの一覧から選べます（例：「（作業者が自分）」）。選ばないときは、今までどおり、その行の条件で絞り込んだ一覧を開きます。</li>
-            <li><strong>左メニューのリンクを改善しました。</strong>リンクが Kintone のスペース・アプリを指していて、見る人に閲覧権限が無いときは、そのリンクを出しません（Kintone 標準と同じです）。外部サイトのリンクは、常に出します。項目がすべて見えないグループは、名前も出しません。</li>
-            <li><strong>左メニューのデザインを改善しました。</strong>ポイントしたときの背景色と、グループ名・見出しの文字色を選べます。上の帯のボタンにも反映されます。</li>
+            <li><strong>カレンダーの週表示を改善しました。</strong>週表示と［今後 7 日］で、曜日を横に並べる形を選べます。1 週間の予定を、ひと目で見渡せます。スマートフォンでは、これまでどおり縦に並べます。</li>
+            <li><strong>予定の色分けを改善しました。</strong>ドロップダウン・ラジオボタン・チェックボックス・複数選択の欄を選ぶと、その欄の値ごとに予定の色を変えられます。他のスケジュール管理のアプリの予定も、区分ごとの色で表示できます。色を決めていない値は、アプリの行の色で表示します。</li>
+            <li><strong>終日の予定の表示を改善しました。</strong>終日の欄（チェックボックス）を選ぶと、終日の予定には時刻を出さず、1 日の先頭に並べます。翌日 0:00 に終わる予定も、1 日多く出ません。</li>
           </ul>
-          {shotOk210('tasks') && (
+          {shotOk220('grid') && (
             <div class="update-shot">
-              <Picture class="zoomable" src={SHOTS210.tasks.file} alt={SHOTS210.tasks.alt} width={SHOTS210.tasks.width} height={SHOTS210.tasks.height} />
+              <Picture class="zoomable" src={SHOTS220.grid.file} alt={SHOTS220.grid.alt} width={SHOTS220.grid.width} height={SHOTS220.grid.height} />
             </div>
           )}
-          {shotOk210('color') && (
+          {shotOk220('color') && (
             <div class="update-shot">
-              <Picture class="zoomable" src={SHOTS210.color.file} alt={SHOTS210.color.alt} width={SHOTS210.color.width} height={SHOTS210.color.height} />
+              <Picture class="zoomable" src={SHOTS220.color.file} alt={SHOTS220.color.alt} width={SHOTS220.color.width} height={SHOTS220.color.height} />
             </div>
           )}
-          {shotOk210('side') && (
+          {shotOk220('allday') && (
             <div class="update-shot">
-              <Picture class="zoomable" src={SHOTS210.side.file} alt={SHOTS210.side.alt} width={SHOTS210.side.width} height={SHOTS210.side.height} />
+              <Picture class="zoomable" src={SHOTS220.allday.file} alt={SHOTS220.allday.alt} width={SHOTS220.allday.width} height={SHOTS220.allday.height} />
             </div>
           )}
-          {(shotOk210('tasks') || shotOk210('color') || shotOk210('side')) && <p class="update-desc">画像をクリックすると拡大表示します。</p>}
-          <p class="update-note">権限の確認は、設定なしで有効です。確かめた結果は、人ごとに 60 分、ブラウザに控えます。編集画面では、すべての項目を表示します。</p>
-          <p class="update-note">既存ユーザーの方は、最新バージョン（v2.1.0）をダウンロードして Kintone のシステム管理 → プラグインから上書きアップロードしてください。そのあと、<strong>設定画面の［ポータル用JS］から PC 用・スマホ用の JS をダウンロードし直し、Kintone システム管理の［JavaScript / CSS でカスタマイズ］に登録し直してください。</strong>ポータルの表示はポータル用 JS に入っているため、登録し直すまでは変わりません。保存済みの画面は、そのまま引き継がれます。</p>
+          {(shotOk220('grid') || shotOk220('color') || shotOk220('allday')) && <p class="update-desc">画像をクリックすると拡大表示します。</p>}
+          <p class="update-note">この設定は、カレンダーのウィジェットの設定で選びます。選ばなければ、これまでと同じ表示です。あわせて、編集画面を改善しました。確認の表示中は自動保存されず、アプリを選ぶ欄は、アプリの多い環境でもすぐに出ます。また、アプリ一覧のアプリをドラッグして並べ替えるとき、Chrome でアプリを横に並べて開く表示が出ることがある不具合を修正しました。</p>
+          <p class="update-note">既存ユーザーの方は、最新バージョン（v2.2.0）をダウンロードして Kintone のシステム管理 → プラグインから上書きアップロードしてください。そのあと、<strong>設定画面の［ポータル用JS］から PC 用・スマホ用の JS をダウンロードし直し、Kintone システム管理の［JavaScript / CSS でカスタマイズ］に登録し直してください。</strong>ポータルの表示はポータル用 JS に入っているため、登録し直すまでは変わりません。保存済みの画面は、そのまま引き継がれます。</p>
         </div>
       </div>
     </section>
