@@ -403,7 +403,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-box-connect': {
     name: 'Box Connect for Kintone',
-    summary: 'Move attachments to Box and keep only the link in Kintone. Per-record folders, shared links, bulk transfer from the list and adding files to Box directly.',
+    summary: 'Move attachments to Box and keep only the link in Kintone. Per-record folders, shared links, bulk transfer from the list, several attachment fields in one rule and adding files to Box directly.',
   },
   'kw-record-acl-assist': {
     name: 'Record Permission Assist for Kintone',
