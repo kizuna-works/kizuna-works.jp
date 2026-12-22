@@ -2,7 +2,9 @@
 /**
  * Homepage band that introduces /plugins/supporter/voices/.
  * Quotes come straight from src/data/supporter-voices.ts (first paragraph of
- * each voice, newest first, up to 3), so the band follows the page.
+ * each voice). Every voice is rendered; the newest voice of the 3 newest
+ * companies is visible in the HTML, and a small inline script picks 3 random
+ * companies (one random voice each) on every page view.
  * Hidden while the voices are still the fictional sample set.
  */
 import { allPlugins } from '../data/plugins';
@@ -25,14 +27,22 @@ const quotes = supporterVoices
     const plugin = pluginById.get(v.pluginId);
     if (!company || !plugin) return null;
     return {
+      companyId: company.id,
       company: company.name,
       person: person?.label ?? '',
       plugin: plugin.name,
       text: v.body.split(/\n\n+/)[0],
     };
   })
-  .filter((q): q is NonNullable<typeof q> => q !== null)
-  .slice(0, MAX);
+  .filter((q): q is NonNullable<typeof q> => q !== null);
+// Default (no-JS) view: the newest voice of each of the 3 newest companies.
+const seen = new Set<string>();
+const visible = new Set<number>();
+quotes.forEach((q, i) => {
+  if (seen.has(q.companyId) || seen.size >= MAX) return;
+  seen.add(q.companyId);
+  visible.add(i);
+});
 
 const show = !VOICES_ARE_SAMPLE && quotes.length > 0;
 ---
@@ -48,8 +58,8 @@ const show = !VOICES_ARE_SAMPLE && quotes.length > 0;
         </p>
       </div>
       <ul class="home-voices-list">
-        {quotes.map((q) => (
-          <li class="home-voices-card">
+        {quotes.map((q, i) => (
+          <li class="home-voices-card" data-company={q.companyId} hidden={!visible.has(i)}>
             <p class="home-voices-plugin">{q.plugin}</p>
             <p class="home-voices-text">{q.text}</p>
             <p class="home-voices-who">
@@ -59,6 +69,30 @@ const show = !VOICES_ARE_SAMPLE && quotes.length > 0;
           </li>
         ))}
       </ul>
+      <script is:inline>
+      (function () {
+        var list = document.currentScript.previousElementSibling;
+        if (!list) return;
+        var items = Array.prototype.slice.call(list.children);
+        var byCompany = {};
+        items.forEach(function (li) {
+          var c = li.getAttribute('data-company');
+          (byCompany[c] = byCompany[c] || []).push(li);
+        });
+        var companies = Object.keys(byCompany);
+        var pick = function (arr) { return arr[Math.floor(Math.random() * arr.length)]; };
+        for (var i = companies.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = companies[i]; companies[i] = companies[j]; companies[j] = t;
+        }
+        items.forEach(function (li) { li.hidden = true; });
+        companies.slice(0, 3).forEach(function (c) {
+          var li = pick(byCompany[c]);
+          li.hidden = false;
+          list.appendChild(li);
+        });
+      })();
+    </script>
       <div class="home-voices-foot">
         <a href="/plugins/supporter/voices/" class="home-voices-cta">サポーターの声をすべて見る →</a>
       </div>
@@ -108,6 +142,9 @@ const show = !VOICES_ARE_SAMPLE && quotes.length > 0;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 20px;
+  }
+  .home-voices-card[hidden] {
+    display: none !important;
   }
   .home-voices-card {
     min-width: 0;

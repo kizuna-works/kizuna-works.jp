@@ -2,8 +2,9 @@
 /**
  * Supporter page (/plugins/supporter/) block: "KIZUNA Works へのひとこと" from
  * supporter companies, one per company, shown as speech-bubble quotes.
- * Data comes from src/data/supporter-voices.ts. Companies with the newest
- * voice come first, up to 3. Hidden while the voices are the sample set.
+ * Data comes from src/data/supporter-voices.ts. Every company is rendered;
+ * the 3 with the newest voice are visible in the HTML, and a small inline
+ * script picks 3 random companies on every page view. Hidden while the voices are the sample set.
  * Rendered as a .content-section so it inherits the supporter page layout.
  */
 import {
@@ -25,6 +26,7 @@ const quotes = voiceCompanies
     if (!person?.message) return null;
     return {
       i,
+      companyId: c.id,
       date: latestDate(c.id),
       company: c.name,
       person: person.label,
@@ -32,8 +34,7 @@ const quotes = voiceCompanies
     };
   })
   .filter((q): q is NonNullable<typeof q> => q !== null)
-  .sort((a, b) => (a.date === b.date ? a.i - b.i : a.date < b.date ? 1 : -1))
-  .slice(0, MAX);
+  .sort((a, b) => (a.date === b.date ? a.i - b.i : a.date < b.date ? 1 : -1));
 
 const show = !VOICES_ARE_SAMPLE && quotes.length > 0;
 ---
@@ -43,8 +44,8 @@ const show = !VOICES_ARE_SAMPLE && quotes.length > 0;
     <h2 id="sv-quotes-title">サポーター企業の声</h2>
     <p class="sv-quotes-lead">年間サポーターをご契約いただいている企業の方から、KIZUNA Works へのひとことをお寄せいただきました。</p>
     <ul class="sv-quotes-list">
-      {quotes.map((q) => (
-        <li class="sv-quotes-item">
+      {quotes.map((q, i) => (
+        <li class="sv-quotes-item" data-company={q.companyId} hidden={i >= MAX}>
           <blockquote class="sv-quotes-bubble">
             <p>{q.text}</p>
           </blockquote>
@@ -55,6 +56,30 @@ const show = !VOICES_ARE_SAMPLE && quotes.length > 0;
         </li>
       ))}
     </ul>
+    <script is:inline>
+      (function () {
+        var list = document.currentScript.previousElementSibling;
+        if (!list) return;
+        var items = Array.prototype.slice.call(list.children);
+        var byCompany = {};
+        items.forEach(function (li) {
+          var c = li.getAttribute('data-company');
+          (byCompany[c] = byCompany[c] || []).push(li);
+        });
+        var companies = Object.keys(byCompany);
+        var pick = function (arr) { return arr[Math.floor(Math.random() * arr.length)]; };
+        for (var i = companies.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = companies[i]; companies[i] = companies[j]; companies[j] = t;
+        }
+        items.forEach(function (li) { li.hidden = true; });
+        companies.slice(0, 3).forEach(function (c) {
+          var li = pick(byCompany[c]);
+          li.hidden = false;
+          list.appendChild(li);
+        });
+      })();
+    </script>
     <p class="sv-quotes-more">
       <a href="/plugins/supporter/voices/">おすすめのプラグインも含めて、サポーターの声をすべて見る →</a>
     </p>
@@ -62,6 +87,9 @@ const show = !VOICES_ARE_SAMPLE && quotes.length > 0;
 )}
 
 <style>
+  .sv-quotes-item[hidden] {
+    display: none !important;
+  }
   .sv-quotes-lead {
     color: #64748b;
     line-height: 1.8;

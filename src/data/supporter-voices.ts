@@ -152,6 +152,23 @@ export const voiceCompanies: VoiceCompany[] = [
       },
     ],
   },
+  {
+    // V-20261222-101648-Y8M（関連レコード拡張）。確認不要（お任せ）。表示名は本人の指定（名前は出さない）
+    id: 'arg',
+    name: '株式会社エー・アール・ジー',
+    kana: 'えーあーるじー',
+    industry: '建築設計事務所',
+    logo: '/images/supporter-voices/arg.webp',
+    url: 'https://arg2000.co.jp/',
+    people: [
+      {
+        id: 'p1',
+        label: '総務　ご担当者 様',
+        message:
+          'まさに「かゆいところに手が届く」プラグインを開発してくださっています。「こうできたらいいなぁ」というちょっとした要望にも迅速に応えていただき、その対応の早さにはいつも驚かされます！\n\nKintone の運用を担当する私にとって、とても頼もしく、心強い存在です。今後ともどうぞよろしくお願いいたします。',
+      },
+    ],
+  },
 ];
 
 export const supporterVoices: SupporterVoice[] = [
@@ -186,5 +203,13 @@ export const supporterVoices: SupporterVoice[] = [
     body:
       '日報を入力するとき、Kintone の標準機能では時刻を30分単位でしか選べませんでしたが、このプラグインを導入してからは、時刻を個別に設定できるようになりました。\n\n現場での操作性が大きく向上し、とても便利になりました。',
     date: '2026-12-21',
+  },
+  {
+    companyId: 'arg',
+    personId: 'p1',
+    pluginId: 'kw-related-enhancer',
+    body:
+      '他のアプリのデータを1つのアプリにまとめて、集計までできるので便利です。\n\n有給休暇の申請と実際の取得状況を比べたり、日報のデータから原価を集計したりと、さまざまな場面で役立っています。',
+    date: '2026-12-22',
   },
 ];
