@@ -3,9 +3,9 @@ import type { PluginEnPage } from '../../plugins-en';
 const page: PluginEnPage = {
   metaTitle: 'Field Styler - Free Kintone Field Styling Plugin | KIZUNA Works',
   metaDescription:
-    'Field Styler is a free Kintone plugin to style fields without code: colors, fonts, sizes, label colors, conditional styles by date or value, input limits and auto-fill of readings (furigana).',
+    'Field Styler is a free Kintone plugin to style fields without code: colors, fonts, sizes, field name colors, conditional styles by date or value, input limits and auto-fill of readings (furigana).',
   definition:
-    'Field Styler is a free Kintone plugin that styles fields without code: background and text colors, fonts, sizes and bold, field label colors, conditional styles based on values or dates, plus input limits, placeholders and auto-fill of readings (furigana).',
+    'Field Styler is a free Kintone plugin that styles fields without code: background and text colors, fonts, sizes and bold, field name colors, conditional styles based on values or dates, plus input limits, placeholders and auto-fill of readings (furigana).',
   highlights: [
     '14 styling and input features, all set up without JavaScript',
     'Conditional colors with TODAY+N, "this month" and up to 10 conditions',
@@ -39,12 +39,20 @@ const page: PluginEnPage = {
       desc: 'Change background color, text color and bold by value, with up to 10 conditions per field. Works with check box and multi-choice values too.',
     },
     {
+      title: 'Label display',
+      desc: 'Show the value of a matching condition as a label instead of filling the cell. Choose a pill, a rounded box, an outline or a dot with text, and set the size, corner radius, border color and equal width. Shown on the record list and details.',
+    },
+    {
+      title: 'Pick comparison values from the choices',
+      desc: 'When the field is a drop-down, radio button, check box, multi-choice or process management status, type to narrow down the choices and pick one. Process management status can also be styled on the record list.',
+    },
+    {
       title: 'Date-based conditions',
       desc: 'Compare dates with TODAY, TODAY+7 or TODAY-3, or with THIS_MONTH, LAST_MONTH and NEXT_MONTH, which match the whole calendar month. Use another field as the basis, such as coloring the assignee by the deadline.',
     },
     {
-      title: 'Field label styling',
-      desc: 'Give field labels their own background color, text color and bold. Also works on group headings, table names and table column names.',
+      title: 'Field name styling',
+      desc: 'Give field names (headings) their own background color, text color and bold. Also works on group headings, table names and table column names.',
     },
     {
       title: 'Copy button',
@@ -68,7 +76,7 @@ const page: PluginEnPage = {
     },
     {
       title: 'Copy settings to other fields',
-      desc: 'Copy one field\'s settings to several fields at once. Choose label styling, value styling or input limits, and only those items are overwritten.',
+      desc: 'Copy one field\'s settings to several fields at once. Choose field name styling, value styling or input limits, and only those items are overwritten.',
     },
     {
       title: 'Auto-fill reading (furigana)',
@@ -98,34 +106,34 @@ const page: PluginEnPage = {
   notes: [
     'Not supported on Kintone mobile.',
     'Tested on the latest version of Google Chrome, which is recommended.',
-    'Label styling changes background color, text color and bold only; the font and font size of labels do not change. Labels are not shown on the record list, so label styling does not apply there.',
-    'Rich text, calculated, attachment, user/organization/group selection, related records, record number, group and table fields support label styling only. Link fields also support value styling (since v2.9.0) and, since v2.12.0, placeholders (outside tables only) and character type limits (inside and outside tables); link columns inside tables support label styling and character type limits.',
+    'Field name styling changes background color, text color and bold only; the font and font size of field names do not change. Field names are not shown on the record list, so field name styling does not apply there.',
+    'Rich text, calculated, attachment, user/organization/group selection, related records, record number, group and table fields support field name styling only. Link fields also support value styling (since v2.9.0) and, since v2.12.0, placeholders (outside tables only) and character type limits (inside and outside tables); link columns inside tables support label styling and character type limits.',
     'The settings screen is available in Japanese, English and Simplified Chinese.',
     'This plugin is developed independently by KIZUNA Works and is not provided or guaranteed by Cybozu, Inc. Kintone is a registered trademark of Cybozu, Inc.',
   ],
   faqs: [
     {
       q: 'What are the 14 features of Field Styler?',
-      a: 'Background color, font (15 fonts), text color, character limit, maximum lines, bold, conditional styles, font size, copy button, character type limit (8 types), placeholder, field label styling, copying settings to other fields and auto-fill of readings (furigana). All are set up without code on standard Kintone fields. Character limits, character type limits and maximum lines also work on subtable columns.',
+      a: 'Background color, font (15 fonts), text color, character limit, maximum lines, bold, conditional styles, font size, copy button, character type limit (8 types), placeholder, field name styling, copying settings to other fields and auto-fill of readings (furigana). All are set up without code on standard Kintone fields. Character limits, character type limits and maximum lines also work on subtable columns.',
     },
     {
       q: 'How is it different from Kintone\'s built-in conditional formatting?',
       a: 'Built-in conditional formatting mainly colors rows on the record list. Field Styler styles individual fields on the record details and edit screens, including background color, text color, font and size. Conditions can use TODAY+N and {field code}+N, so one setting can color records against different deadlines.',
     },
     {
-      q: 'Can I color field labels?',
-      a: 'Yes. You can set a background color, text color and bold for field labels separately (the font and font size do not change). This works on regular fields as well as group headings, table names and table column names. It applies to the record details, edit and create screens; labels are not shown on the record list.',
+      q: 'Can I color field names?',
+      a: 'Yes. You can set a background color, text color and bold for field names separately (the font and font size do not change). This works on regular fields as well as group headings, table names and table column names. It applies to the record details, edit and create screens; labels are not shown on the record list.',
     },
     {
       q: 'Can I copy settings to several fields at once?',
-      a: 'Yes. Use Copy in the settings list to copy one setting to several fields. Choose which items to copy: label styling, value styling or input limits. If the target already has settings, only the chosen items are overwritten, and its conditional styles and placeholder are kept.',
+      a: 'Yes. Use Copy in the settings list to copy one setting to several fields. Choose which items to copy: field name styling, value styling or input limits. If the target already has settings, only the chosen items are overwritten, and its conditional styles and placeholder are kept.',
     },
     {
       q: 'How many conditional styles can I set?',
       a: 'Up to 10 conditions per field. You can switch the field used for comparison, use TODAY+N date arithmetic, and compare with another field\'s value using {field code}+N.',
     },
   ],
-  dateModified: '2026-11-23',
+  dateModified: '2026-12-22',
 };
 
 export default page;

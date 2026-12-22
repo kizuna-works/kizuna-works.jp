@@ -65,7 +65,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   // ---- Free plugins -------------------------------------------------------
   'kw-field-styler': {
     name: 'Field Styler for Kintone',
-    summary: 'Style fields without code: background and text colors, fonts, sizes, label colors and conditional styles (up to 10 conditions, including "this month"), on detail, create, edit and print screens.',
+    summary: 'Style fields without code: background and text colors, fonts, sizes, label colors and conditional styles (up to 10 conditions, including "this month"; shown as fills or labels), on detail, create, edit and print screens.',
     page: fieldStyler,
   },
   'kw-conditional-numbering': {
