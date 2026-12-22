@@ -12,6 +12,8 @@ export type Reseller = {
   name: string;
   /** 肩書・認定表記（先方と合意した表記のまま書く）。無ければ省く */
   title?: string;
+  /** 表記を強調して出す（サイボウズの公式パートナーなど） */
+  titleStrong?: boolean;
   /** 会社サイトの URL */
   siteUrl: string;
   /** 購入・導入相談の問い合わせ先。フォームの URL か mailto: */
@@ -20,11 +22,33 @@ export type Reseller = {
   logo?: string;
   logoWidth?: number;
   logoHeight?: number;
+  /** 会社の紹介文（1段落）。先方が枠に分けずに文章でくれたときに使う。文言は先方のまま */
+  intro?: string;
+  /** 会社の YouTube チャンネル（紹介文の下にカードで出す）。icon は public 配下の正方形の画像 */
+  youtube?: { name: string; handle?: string; url: string; icon: string };
   /** 会社の紹介（3つまで）。文言は先方に確認したものだけを載せる */
   points?: { title: string; text: string }[];
 };
 
 export const resellers: Reseller[] = [
+  {
+    name: 'ペパコミ株式会社',
+    title: 'サイボウズ株式会社 公式パートナー',
+    titleStrong: true,
+    siteUrl: 'https://pepacomi.com/',
+    contactUrl: 'https://pepacomi.com/contact/',
+    logo: '/images/resellers/pepacomi.png',
+    logoWidth: 720,
+    logoHeight: 242,
+    // Wording given by the reseller on 2026-12-22 (used as is)
+    intro: 'Kintone導入・内製化支援をしている会社です。youtube「Kintone活用ちゃんねる」で活用事例を動画で公開しています。',
+    youtube: {
+      name: 'Kintone活用ちゃんねる',
+      handle: '@Kintonech',
+      url: 'https://www.youtube.com/channel/UCdwCRA5nabkUAddDCn9rADQ/videos',
+      icon: '/images/resellers/pepacomi-youtube.png',
+    },
+  },
   {
     name: '合同会社フロー',
     title: 'Kintone認定資格保有',
