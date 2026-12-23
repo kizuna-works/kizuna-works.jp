@@ -2636,6 +2636,7 @@ c:\kizuna-works.jp\
 │   │   ├── kw-table-assist-v1.5.0.zip                                # テーブルアシスト for kintone 配布ファイル（v1.5.0）
 │   │   ├── kw-table-assist-v1.5.1.zip                                # テーブルアシスト for kintone 配布ファイル（v1.5.1）
 │   │   ├── kw-table-assist-v1.6.0.zip                                # テーブルアシスト for kintone 配布ファイル（v1.6.0）
+│   │   ├── kw-table-assist-v1.6.1.zip                                # テーブルアシスト for Kintone 配布ファイル（v1.6.1・2026-12-24・版上げのみ：空のテーブルの行番号を空のまま保存）
 │   │   ├── kw-image-compress-v1.0.0.zip # 画像圧縮 for kintone 配布物（旧版・v1.0.0）
 │   │   ├── kw-image-compress-v1.0.2.zip # 画像圧縮 for kintone 配布物（旧版・参考保管・v1.0.2 連携に備えた内部の改善・お知らせなし）
 │   │   ├── kw-image-compress-v1.1.0.zip # 画像圧縮 for kintone 配布物（最新・2026-11-19・v1.1.0：日本語・英語・中国語（簡体字）の表示に対応・広告を共通版（閉じてから3時間で再表示）に更新）
