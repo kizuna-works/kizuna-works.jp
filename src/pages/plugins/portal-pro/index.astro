@@ -9,10 +9,10 @@ import ResellerCard from '../../../components/ResellerCard.astro';
 import { PREMIUM_PLAN, PRO_SET_PLAN, PRO_ADDON, yen } from '../../../data/pricing';
 import HeroSubBadges from '../../../components/HeroSubBadges.astro';
 
-const VERSION = '2.2.0';
+const VERSION = '2.3.0';
 const ZIP = `/downloads/kw-portal-pro-v${VERSION}.zip`;
 const PAGE_URL = 'https://kizuna-works.jp/plugins/portal-pro/';
-const DATE_MODIFIED = '2026-12-22';
+const DATE_MODIFIED = '2026-12-24';
 
 // Screenshots are added later. A figure is drawn only when its file exists in public/images,
 // so the page never shows a broken image while the shots are still being taken.
@@ -132,17 +132,20 @@ const SHOTS: Record<string, { file: string; alt: string; width: number; height: 
     caption: 'ポータル用JS。ダウンロードして、Kintone の全体のカスタマイズに登録します。',
   },
 };
-// v2.2.0 UPDATE box shots. Each figure is drawn only when its file exists (shots are taken after the test passes).
-const SHOTS220: Record<string, { file: string; alt: string; width: number; height: number }> = {
-  grid: { file: '/images/portal-pro-v220-grid.png', alt: 'ポータルのカレンダーの週表示。日曜から土曜が横に並び、時刻付きの予定が日ごとに並んでいる', width: 1440, height: 900 },
-  color: { file: '/images/portal-pro-v220-color.png', alt: '週表示のカレンダー。予定の区分ごとに色が変わり、会議は青、外出は緑、来客はオレンジで表示されている', width: 1440, height: 900 },
-  allday: { file: '/images/portal-pro-v220-allday.png', alt: '週表示のカレンダー。展示会や休暇などの終日の予定が時刻なしで各日の先頭に並び、そのあとに時刻順の予定が続いている', width: 1440, height: 900 },
+// v2.3.0 UPDATE box shots. Each figure is drawn only when its file exists.
+const SHOTS230: Record<string, { file: string; alt: string; width: number; height: number }> = {
+  open: { file: '/images/portal-pro-v230-open.png', alt: 'ポータルのカレンダー。見出しと操作行の［アプリを開く］から、予定のアプリを開ける', width: 1440, height: 900 },
+  add: { file: '/images/portal-pro-v230-add.png', alt: 'カレンダーの日付を押すと、新規登録の画面が小窓で開き、押した日の日付と時刻が入っている', width: 1440, height: 900 },
+  detail: { file: '/images/portal-pro-v230-detail.png', alt: 'カレンダーの予定を押すと、予定の詳細が小窓で開いている', width: 1440, height: 900 },
+  tasks: { file: '/images/portal-pro-v230-tasks.png', alt: '「自分の担当」で、アプリの選び方を［自動で探す］にし、探すスペースを選んでいる', width: 1440, height: 900 },
+  bulk: { file: '/images/portal-pro-v230-bulk.png', alt: 'マイグループの［まとめて追加］。アプリを検索してチェックし、まとめてグループに入れている', width: 1440, height: 900 },
 };
-const shotOk220 = (k: string) => fs.existsSync(path.join(process.cwd(), 'public', SHOTS220[k].file));
+const SHOT_KEYS230 = Object.keys(SHOTS230);
+const shotOk230 = (k: string) => fs.existsSync(path.join(process.cwd(), 'public', SHOTS230[k].file));
 const shotOk = (k: string) => fs.existsSync(path.join(process.cwd(), 'public', 'images', SHOTS[k].file));
 const shotClass = (k: string, extra = '') => `kbp-feature ${extra}${shotOk(k) ? '' : ' noshot'}`.trim();
 
-// The 23 widgets (19 of v1.0 plus the feed and the list view of v1.1, and the two due-alert widgets of v1.4), grouped as in the editor palette.
+// The 24 widgets (19 of v1.0 plus the feed and the list view of v1.1, the two due-alert widgets of v1.4, and the space announcements of v2.3), grouped as in the editor palette.
 const WIDGET_GROUPS: { label: string; items: { name: string; desc: string }[] }[] = [
   {
     label: '基本',
@@ -150,6 +153,7 @@ const WIDGET_GROUPS: { label: string; items: { name: string; desc: string }[] }[
       { name: 'アプリ一覧', desc: '10の表示パターン。よく使う順・分類・ピン留め・件数バッジ・開く一覧の選択' },
       { name: 'ショートカットボタン', desc: 'アプリ・一覧・新規作成・外部 URL への大きなボタン' },
       { name: 'お知らせ', desc: '重要度・掲載期間・新着バッジ・［確認しました］ボタン。マガジン表示も' },
+      { name: 'スペースのお知らせ', desc: 'スペースのお知らせ（本文）を、そのままポータルに表示する。表示だけで、編集はスペースで行う' },
       { name: 'リッチテキスト', desc: '文字・表・リンク・画像を自由に書く' },
       { name: '見出し・区切り線', desc: '画面の区切りと見出し' },
       { name: '画像・バナー', desc: '1枚・スライド・ギャラリー・画像＋文章・ロゴの5形式。タイトルを入れると見出しも出せる' },
@@ -165,7 +169,7 @@ const WIDGET_GROUPS: { label: string; items: { name: string; desc: string }[] }[
       { name: 'ゲージ', desc: '目標に対する現在値を半円で見せる' },
       { name: '進捗バー', desc: '複数の目標の達成率を並べる' },
       { name: 'ランキング・クロス集計', desc: '上位 N 件の順位表と、行×列の集計表' },
-      { name: 'カレンダー', desc: '複数のアプリの予定を色分けして重ねる。週表示は曜日を横に並べられ、予定の色を欄の値ごとに変えられる' },
+      { name: 'カレンダー', desc: '複数のアプリの予定を色分けして重ねる。週表示は曜日を横に並べられ、予定の色を欄の値ごとに変えられる。アプリを開く・日付を押して予定を登録・予定を小窓で開くにも対応' },
       { name: 'カウントダウン', desc: '期日までの日数。固定の日付でもレコードの日付でも' },
       { name: '新着の流れ', desc: 'お知らせと、最大5つのアプリの更新を、新しい順に1本の流れで', alt: 'アプリの更新を時間順に並べた新着の流れ、今月のカレンダー、自分の担当が並ぶ（Kintone なじみスタイル）。', isNew: true },
       { name: '一覧の表示', desc: 'アプリと一覧を選ぶと、Kintone の一覧画面をそのままポータルに置く。カレンダービュー・ダッシュボードも' },
@@ -174,7 +178,7 @@ const WIDGET_GROUPS: { label: string; items: { name: string; desc: string }[] }[
   {
     label: '業務',
     items: [
-      { name: '自分の担当', desc: '複数のアプリから、自分が担当のレコードを集める。［すべて見る］で開く一覧も選べる' },
+      { name: '自分の担当', desc: '複数のアプリから、自分が担当のレコードを集める。アプリは手で選ぶほか、自動で探せる。［すべて見る］で開く一覧も選べる' },
       { name: '期限アラート', desc: '期限アラートの設定を貼り付けて、超過・今日・近い期限の件数と、期限が近い5件を出す。テーブルの行ごとに判定するカードにも対応' },
       { name: '自分の期限', desc: '複数のアプリから、自分の担当の期限（超過・今日・近い）の件数を集める。テーブルの行は担当の行を1行ずつ表示' },
       { name: 'クイック入力', desc: 'ポータルからレコードを登録。ワンタップ登録も' },
@@ -358,7 +362,7 @@ const faqJsonLd = {
   title="ポータル Pro for Kintone｜開いた人の今日が並ぶポータルを組み立てる | KIZUNA Works"
   description="ポータル Pro for Kintone は、メインのポータルとスペースのポータルに、アプリ一覧・お知らせ・グラフ・クイック入力などのウィジェットをドラッグ＆ドロップで並べる KIZUNA Pro プラグイン。開いた人ごとに中身が変わり、スタイル20種とページの部品で見た目も整えられます。"
   ogTitle="ポータル Pro for Kintone｜開いた人の今日が並ぶポータルを組み立てる | KIZUNA Works"
-  ogDescription="メインのポータルとスペースのポータルを、ウィジェットで組み立てる KIZUNA Pro プラグイン。23種のウィジェット、開いた人ごとに変わる「その人の今日」、ポータルから直接登録するクイック入力、確認ボタン付きのお知らせ、スタイル20種とヒーロー帯・左メニューのデザイン、スマホ画面（ウィジェットの PC・モバイルの出し分け）、利用者が自分用に並べ替えられる画面、権限のあるリンクだけを出す左メニュー、表示する場所を選びやすい設定画面、日本語・英語・中国語（簡体字）の表示に対応します。"
+  ogDescription="メインのポータルとスペースのポータルを、ウィジェットで組み立てる KIZUNA Pro プラグイン。24種のウィジェット、開いた人ごとに変わる「その人の今日」、ポータルから直接登録するクイック入力、確認ボタン付きのお知らせ、スタイル20種とヒーロー帯・左メニューのデザイン、スマホ画面（ウィジェットの PC・モバイルの出し分け）、利用者が自分用に並べ替えられる画面、権限のあるリンクだけを出す左メニュー、表示する場所を選びやすい設定画面、日本語・英語・中国語（簡体字）の表示に対応します。"
   ogType="website"
   ogUrl={PAGE_URL}
   ogImage="https://kizuna-works.jp/images/portal-pro-banner.png"
@@ -392,7 +396,7 @@ const faqJsonLd = {
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'Kintone',
           // Literal on purpose: scripts/check-plugin-summaries.mjs reads it as text. Keep equal to VERSION.
-          "softwareVersion": "2.2.0",
+          "softwareVersion": "2.3.0",
           dateModified: DATE_MODIFIED,
           url: PAGE_URL,
           downloadUrl: `https://kizuna-works.jp${ZIP}`,
@@ -415,12 +419,12 @@ const faqJsonLd = {
               description: 'プレミアム年間サポーターに追加するプラン（年額）。',
             },
           ],
-          description: 'ポータル Pro for Kintone は、Kintone のメインのポータルとスペースのポータルに、ウィジェットを並べた画面をドラッグ＆ドロップで組み立てるプラグイン。アプリ一覧・お知らせ・ショートカット・画像・埋め込みのほか、レコード一覧・数値カード・グラフ・ゲージ・ランキング・カレンダー・カウントダウン・自分の担当・新着の流れなど23種のウィジェットを置ける。条件に「自分」「自分の組織」「今日」を使って開いた人ごとに中身を変えられ、ポータルからレコードを登録するクイック入力、［確認しました］ボタン付きのお知らせ、よく使う順に並ぶアプリ一覧と Ctrl+K のランチャーを備える。画面作成ウィザードのひな形14種とスタイル20種、ヒーロー帯・左メニュー・最大幅で見た目を整えられ、スマホ用の画面も別に組め、ウィジェットを PC だけ・モバイルだけに出し分けられる。管理者が許可した画面では、利用者が自分用にウィジェットの移動・大きさの変更・非表示・追加ができ（管理者が固定したウィジェットは動かせない）、アプリの区画の位置や Kintone 標準の部品の表示・非表示も選べる（PC のみ）。文字の大きさは小・標準・大・特大から選べ、画像にはタイトルの見出しを出せ、レコード一覧では添付ファイルを押して詳細画面やファイルを開ける。左メニューは、見る人に閲覧権限の無いスペース・アプリへのリンクを出さず、ポイントしたときの背景色とグループ・見出しの文字色も選べる。「自分の担当」の［すべて見る］は、選んだ一覧で開ける。Kintone のユーザーの言語設定に合わせて、日本語・英語・中国語（簡体字）で表示する。',
+          description: 'ポータル Pro for Kintone は、Kintone のメインのポータルとスペースのポータルに、ウィジェットを並べた画面をドラッグ＆ドロップで組み立てるプラグイン。アプリ一覧・お知らせ・ショートカット・画像・埋め込みのほか、レコード一覧・数値カード・グラフ・ゲージ・ランキング・カレンダー・カウントダウン・自分の担当・新着の流れなど24種のウィジェットを置ける。条件に「自分」「自分の組織」「今日」を使って開いた人ごとに中身を変えられ、ポータルからレコードを登録するクイック入力、［確認しました］ボタン付きのお知らせ、よく使う順に並ぶアプリ一覧と Ctrl+K のランチャーを備える。画面作成ウィザードのひな形14種とスタイル20種、ヒーロー帯・左メニュー・最大幅で見た目を整えられ、スマホ用の画面も別に組め、ウィジェットを PC だけ・モバイルだけに出し分けられる。管理者が許可した画面では、利用者が自分用にウィジェットの移動・大きさの変更・非表示・追加ができ（管理者が固定したウィジェットは動かせない）、アプリの区画の位置や Kintone 標準の部品の表示・非表示も選べる（PC のみ）。文字の大きさは小・標準・大・特大から選べ、画像にはタイトルの見出しを出せ、レコード一覧では添付ファイルを押して詳細画面やファイルを開ける。左メニューは、見る人に閲覧権限の無いスペース・アプリへのリンクを出さず、ポイントしたときの背景色とグループ・見出しの文字色も選べる。「自分の担当」の［すべて見る］は、選んだ一覧で開ける。Kintone のユーザーの言語設定に合わせて、日本語・英語・中国語（簡体字）で表示する。',
           publisher: { '@type': 'Organization', name: 'KIZUNA Works', url: 'https://kizuna-works.jp' },
           featureList: [
             'メインのポータルとスペースのポータルに、ウィジェットを並べた画面を表示（パソコンとスマホ）',
             'ドラッグ＆ドロップのエディタ：パレットから置き、角をつまんで大きさを変える。アプリ一覧のタイルをドラッグして並び順を決める。複製・削除・元に戻す・やり直し・下書きから公開',
-            '23種のウィジェット：アプリ一覧・ショートカットボタン・お知らせ・リッチテキスト・見出し・画像・リンク集・レコード一覧・数値カード・グラフ・ゲージ・進捗バー・ランキング・クロス集計・カレンダー・カウントダウン・新着の流れ・一覧の表示・自分の担当・クイック入力・埋め込み・時計',
+            '24種のウィジェット：アプリ一覧・ショートカットボタン・お知らせ・スペースのお知らせ・リッチテキスト・見出し・画像・リンク集・レコード一覧・数値カード・グラフ・ゲージ・進捗バー・ランキング・クロス集計・カレンダー・カウントダウン・新着の流れ・一覧の表示・自分の担当・クイック入力・埋め込み・時計',
             'その人の今日：条件に「自分」「自分の組織」「今日」「今週」を使い、1枚の画面で開いた人ごとに中身を変える',
             'クイック入力：ポータルからレコードを直接登録。ワンタップ登録にも対応',
             'お知らせの［確認しました］ボタン：確認した人を記録し、「お知らせの確認状況」で確認者・日時を確認（CSV 出力）',
@@ -435,8 +439,9 @@ const faqJsonLd = {
             'レコード一覧の添付ファイル：ファイル名を押して、レコードの詳細画面またはファイルを開く（設定で選ぶ）',
             'ページの部品：上のヒーロー帯（あいさつ・アプリ検索・重要なお知らせ）・左メニュー（見出し・区切り線・スペースのアプリ・よく使う・最近使った・まとめて追加・見た目3種）・全体の最大幅',
             '左メニューの権限と色：リンク先の Kintone のスペース・アプリに閲覧権限が無い人には、そのリンクを出さない（外部サイトは常に出す）。ポイントしたときの背景色、グループ名・見出しの文字色を選べる',
-            '自分の担当：［すべて見る］で開く一覧を、行ごとにアプリの一覧から選べる（例：「（作業者が自分）」）',
-            'カレンダー：週表示と今後 7 日で曜日を横に並べる（スマホは縦）・予定の色をドロップダウン／ラジオボタン／チェックボックス／複数選択の欄の値ごとに変える・終日の欄（チェックボックス）で時刻を出さない',
+            '自分の担当：アプリを手で選ぶほか、管理者が決めた範囲（スペース・先頭からの件数）から自動で探す（結果は 1 日控える）・［すべて見る］で開く一覧を、行ごとにアプリの一覧から選べる（例：「（作業者が自分）」）',
+            'カレンダー：見出しと［アプリを開く］から予定のアプリの一覧を開く・日付を押して新規登録の画面を小窓で開く（開始の日時を入れた状態・初期の時刻と所要時間は設定で決める）・予定を小窓で開く・週表示と今後 7 日で曜日を横に並べる（スマホは縦）・予定の色をドロップダウン／ラジオボタン／チェックボックス／複数選択の欄の値ごとに変える・終日の欄（チェックボックス）で時刻を出さない',
+            'スペースのお知らせ：スペースのお知らせ（本文）をポータルに表示（表示だけ）',
             '画面作成ウィザード：ひな形14種とスタイルを、仕上がりのサムネイルで選ぶ',
             '表示する人の限定、〇〇さんから見た画面のプレビュー、スペースごとの画面、ウィジェットごとの PC だけ・モバイルだけの出し分け',
             '見る人の権限でデータを取得し、アクセス権をそのまま反映。API のリクエスト数を抑えるしくみ',
@@ -749,7 +754,7 @@ const faqJsonLd = {
       <HeroSubBadges pluginId="kw-portal-pro" />
       <h1 class="kbp-hero-title">ポータル Pro for Kintone</h1>
       <p class="kbp-tagline">開いた人の"今日"が並び、そのまま仕事が始められるポータル。</p>
-      <p class="kbp-sub">ポータル Pro for Kintone は、<strong>メインのポータルとスペースのポータルに、ウィジェットを並べた画面をドラッグ＆ドロップで組み立てる</strong> Kintone プラグインです。アプリ一覧・お知らせ・グラフ・クイック入力など<strong>23種のウィジェット</strong>と、<strong>スタイル20種</strong>・ヒーロー帯・左メニューで、見た目まで整えられます。ウィジェットは PC だけ・モバイルだけにも出し分けられ、文字の大きさは「特大」まで選べます。管理者が許可した画面では、<strong>利用者が自分用にウィジェットを並べ替え・追加</strong>できます（管理者が固定したものは動かせません）。表示する場所は名前の一覧から選べ、設定は［内容］［見た目］［表示する人・画面］のタブで進められます。左メニューは、<strong>見る人に権限の無いスペース・アプリへのリンクを出さず</strong>、ポイントしたときの背景色とグループ・見出しの文字色も選べます。</p>
+      <p class="kbp-sub">ポータル Pro for Kintone は、<strong>メインのポータルとスペースのポータルに、ウィジェットを並べた画面をドラッグ＆ドロップで組み立てる</strong> Kintone プラグインです。アプリ一覧・お知らせ・グラフ・クイック入力など<strong>24種のウィジェット</strong>と、<strong>スタイル20種</strong>・ヒーロー帯・左メニューで、見た目まで整えられます。ウィジェットは PC だけ・モバイルだけにも出し分けられ、文字の大きさは「特大」まで選べます。管理者が許可した画面では、<strong>利用者が自分用にウィジェットを並べ替え・追加</strong>できます（管理者が固定したものは動かせません）。表示する場所は名前の一覧から選べ、設定は［内容］［見た目］［表示する人・画面］のタブで進められます。左メニューは、<strong>見る人に権限の無いスペース・アプリへのリンクを出さず</strong>、ポイントしたときの背景色とグループ・見出しの文字色も選べます。カレンダーは、<strong>日付を押して予定をその場で小窓で登録</strong>でき、アプリを開くリンクも付けられます。</p>
       <div class="ppp-showcase">
       <h2 class="ppp-gallery-title" id="showcase-title">どんなポータルになるか、見てみる</h2>
       <div class="ppp-showcase-tabs" role="tablist" aria-labelledby="showcase-title">
@@ -810,38 +815,28 @@ const faqJsonLd = {
       <p class="kbp-hero-note">ご利用には、プレミアム年間サポーターと KIZUNA Pro 拡張パックのご契約が必要です。ご契約が確認できるまで、設定画面にはご契約の案内だけが表示されます。<strong>30日間無料で試せます</strong>（未契約の方はプレミアムの無料体験に含まれます。プレミアム契約中の方は拡張パックだけを試せます）。</p>
     </section>
 
-    <!-- Update Info (v2.2.0) -->
+    <!-- Update Info (v2.3.0) -->
     <section class="kbp-section">
       <div class="kbp-wrap">
         <div class="update-box">
           <div class="update-head">
             <span class="update-tag">UPDATE</span>
-            <h2 class="update-title">v2.2.0：カレンダーを、週ごとに見やすく・区分ごとに色分けできるようにしました</h2>
+            <h2 class="update-title">v2.3.0：カレンダーから予定を登録でき、自分の担当のアプリを自動で探せるようにしました</h2>
           </div>
-          <p class="update-desc">ポータル Pro for Kintone を v2.2.0 にアップデートしました。</p>
+          <p class="update-desc">ポータル Pro for Kintone を v2.3.0 にアップデートしました。</p>
           <ul class="update-list">
-            <li><strong>カレンダーの週表示を改善しました。</strong>週表示と［今後 7 日］で、曜日を横に並べる形を選べます。1 週間の予定を、ひと目で見渡せます。スマートフォンでは、これまでどおり縦に並べます。</li>
-            <li><strong>予定の色分けを改善しました。</strong>ドロップダウン・ラジオボタン・チェックボックス・複数選択の欄を選ぶと、その欄の値ごとに予定の色を変えられます。他のスケジュール管理のアプリの予定も、区分ごとの色で表示できます。色を決めていない値は、アプリの行の色で表示します。</li>
-            <li><strong>終日の予定の表示を改善しました。</strong>終日の欄（チェックボックス）を選ぶと、終日の予定には時刻を出さず、1 日の先頭に並べます。翌日 0:00 に終わる予定も、1 日多く出ません。</li>
+            <li><strong>カレンダーを改善しました。</strong>ウィジェットの見出しと［アプリを開く］から、予定のアプリの一覧を開けます。日付を押すと、新規登録の画面が小窓で開き、押した日の日付と時刻が入った状態になります。保存すると小窓が閉じ、カレンダーに反映されます。予定を押すと、詳細が小窓で開きます。変更・削除のあとも、閉じるとカレンダーに反映されます。初期の時刻と所要時間は、ウィジェットの設定で決められます。</li>
+            <li><strong>自分の担当を改善しました。</strong>アプリの選び方で［自動で探す］を選ぶと、管理者が選んだスペースのアプリ（選ばなければすべてのアプリ。調べる数には上限あり）から、自分が作業者のレコードを集めて表示します。アプリを 1 つずつ選ぶ必要はありません。探した結果は 1 日控えます。</li>
+            <li><strong>アプリ一覧を改善しました。</strong>マイグループに、アプリをまとめて追加できます。アプリに自分用の名前を付けられます。タイルをドラッグして並べ替えるとき、画面の端で自動でスクロールします。アイコンが一時的に読み込めなかったときも、次の表示でもう一度読み込みます。</li>
           </ul>
-          {shotOk220('grid') && (
+          {SHOT_KEYS230.filter((k) => shotOk230(k)).map((k) => (
             <div class="update-shot">
-              <Picture class="zoomable" src={SHOTS220.grid.file} alt={SHOTS220.grid.alt} width={SHOTS220.grid.width} height={SHOTS220.grid.height} />
+              <Picture class="zoomable" src={SHOTS230[k].file} alt={SHOTS230[k].alt} width={SHOTS230[k].width} height={SHOTS230[k].height} />
             </div>
-          )}
-          {shotOk220('color') && (
-            <div class="update-shot">
-              <Picture class="zoomable" src={SHOTS220.color.file} alt={SHOTS220.color.alt} width={SHOTS220.color.width} height={SHOTS220.color.height} />
-            </div>
-          )}
-          {shotOk220('allday') && (
-            <div class="update-shot">
-              <Picture class="zoomable" src={SHOTS220.allday.file} alt={SHOTS220.allday.alt} width={SHOTS220.allday.width} height={SHOTS220.allday.height} />
-            </div>
-          )}
-          {(shotOk220('grid') || shotOk220('color') || shotOk220('allday')) && <p class="update-desc">画像をクリックすると拡大表示します。</p>}
-          <p class="update-note">この設定は、カレンダーのウィジェットの設定で選びます。選ばなければ、これまでと同じ表示です。あわせて、編集画面を改善しました。確認の表示中は自動保存されず、アプリを選ぶ欄は、アプリの多い環境でもすぐに出ます。また、アプリ一覧のアプリをドラッグして並べ替えるとき、Chrome でアプリを横に並べて開く表示が出ることがある不具合を修正しました。</p>
-          <p class="update-note">既存ユーザーの方は、最新バージョン（v2.2.0）をダウンロードして Kintone のシステム管理 → プラグインから上書きアップロードしてください。そのあと、<strong>設定画面の［ポータル用JS］から PC 用・スマホ用の JS をダウンロードし直し、Kintone システム管理の［JavaScript / CSS でカスタマイズ］に登録し直してください。</strong>ポータルの表示はポータル用 JS に入っているため、登録し直すまでは変わりません。保存済みの画面は、そのまま引き継がれます。</p>
+          ))}
+          {SHOT_KEYS230.some((k) => shotOk230(k)) && <p class="update-desc">画像をクリックすると拡大表示します。</p>}
+          <p class="update-note">カレンダーの設定は、ウィジェットの設定で選びます。選ばなければ、これまでと同じ表示です。あわせて、スペースのお知らせ（本文）を表示するウィジェットを追加しました。設定画面のリクエスト数の見積もりには、自動で探す分も含めます。</p>
+          <p class="update-note">既存ユーザーの方は、最新バージョン（v2.3.0）をダウンロードして Kintone のシステム管理 → プラグインから上書きアップロードしてください。そのあと、<strong>設定画面の［ポータル用JS］から PC 用・スマホ用の JS をダウンロードし直し、Kintone システム管理の［JavaScript / CSS でカスタマイズ］に登録し直してください。</strong>ポータルの表示はポータル用 JS に入っているため、登録し直すまでは変わりません。保存済みの画面は、そのまま引き継がれます。</p>
         </div>
       </div>
     </section>
@@ -952,7 +947,7 @@ const faqJsonLd = {
         <div class="kbp-part">
           <span class="kbp-part-no">2</span>
           <div class="kbp-part-body">
-            <h2 class="kbp-part-title">23種のウィジェット</h2>
+            <h2 class="kbp-part-title">24種のウィジェット</h2>
             <p class="kbp-part-desc">お知らせや画像のような基本のウィジェットから、アプリのデータを見せるウィジェット、ポータルから入力できるウィジェットまで、そろっています。</p>
           </div>
         </div>
@@ -1272,12 +1267,13 @@ const faqJsonLd = {
           <li>画面全体の期間ボタン（今月・今四半期・今年度など）で、連動するウィジェットを一括で切り替え</li>
           <li>スマホ用の画面を、PC とは別に並べる</li>
           <li>ウィジェットごとに、PC だけ・モバイルだけに出し分け</li>
+          <li>アプリ一覧の利用者向けの機能：マイグループへアプリをまとめて追加・アプリに自分用の名前を付ける・タイルのドラッグ中の自動スクロール</li>
           <li>利用者が自分用に編集（管理者が画面ごとに許可・PC のみ）：固定したウィジェットは動かせず、それ以外は移動・大きさの変更・非表示。候補や自分で作るウィジェットの追加。アプリの区画は左・右・上から選べ、自分のアプリのグループも作れる。［初期設定に戻す］あり。内容は利用ログアプリに保存し、別の PC でも同じ</li>
           <li>表示する場所（トップのポータル・スペース）を名前の一覧から選ぶ。設定画面の先頭に、はじめの手順。右の設定欄は［内容］［見た目］［表示する人・画面］のタブと、［くわしい設定］の折りたたみ</li>
         </ul>
-        <h3 class="kbp-h3">ウィジェット（23種）</h3>
+        <h3 class="kbp-h3">ウィジェット（24種）</h3>
         <ul class="kbp-list">
-          <li>基本：アプリ一覧・ショートカットボタン・お知らせ・リッチテキスト・見出し・画像・リンク集</li>
+          <li>基本：アプリ一覧・ショートカットボタン・お知らせ・スペースのお知らせ・リッチテキスト・見出し・画像・リンク集</li>
           <li>データ：レコード一覧（添付ファイルを押して詳細画面やファイルを開ける）・数値カード・グラフ・ゲージ・進捗バー・ランキング・クロス集計・カレンダー・カウントダウン・新着の流れ・一覧の表示</li>
           <li>業務：自分の担当・クイック入力</li>
           <li>その他：埋め込み（iframe）・時計・日付</li>
@@ -1288,6 +1284,8 @@ const faqJsonLd = {
           <li>クイック入力：ポータルからレコードを登録。ワンタップ登録にも対応</li>
           <li>お知らせの［確認しました］ボタンと、「お知らせの確認状況」（確認者・日時・CSV 出力）</li>
           <li>お知らせのマガジン表示（先頭の1件を大きなカードで）と、お知らせとアプリの更新を1本にまとめる新着の流れ</li>
+          <li>カレンダー：アプリを開く・日付を押して予定を小窓で登録・予定を小窓で開く。週表示の横並び・欄の値ごとの色分け・終日の予定</li>
+          <li>自分の担当：アプリを手で選ぶ、または管理者が決めた範囲から自動で探す。スペースのお知らせの表示</li>
           <li>アプリ一覧：10の表示パターン・よく使う順などの並び順・ピン留め・非表示・分類・件数バッジ・Ctrl+K のランチャー・列数（1〜5 列。スマホは最大 2 列）・表示するアプリ（すべて／このスペース）・Kintone に設定したアイコンの表示・分類に入れたアプリだけの表示と、絞り込んだアプリへの一括設定・タイルから開く一覧を利用者ごとに選択・［選んだアプリだけ］の表示・メニュー向きの2パターン</li>
         </ul>
         <h3 class="kbp-h3">Kintone 標準の表示</h3>
