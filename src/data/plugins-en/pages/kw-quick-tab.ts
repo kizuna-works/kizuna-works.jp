@@ -7,6 +7,7 @@ const page: PluginEnPage = {
   highlights: [
     'Tabs from space fields, no field-by-field setup',
     'All tab, sticky tab bar and required-field error jump',
+    'Up to 30 tabs; tabs that do not fit on one row wrap to the next',
     'Hide tabs by field values or by user',
   ],
   problems: [
