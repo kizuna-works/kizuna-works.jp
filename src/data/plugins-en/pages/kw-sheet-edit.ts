@@ -2,7 +2,7 @@ import type { PluginEnPage } from '../../plugins-en';
 
 const page: PluginEnPage = {
   metaTitle: 'Sheet Edit for Kintone - Free Spreadsheet Plugin | KIZUNA Works',
-  metaDescription: 'Free Kintone plugin that turns a custom view into a spreadsheet grid. Edit cells in place, copy and paste, autofill, filter all records and export to Excel.',
+  metaDescription: 'Free Kintone plugin that turns a custom view into a spreadsheet grid. Edit cells in place, copy and paste, autofill, search and filter all records, export to Excel.',
   definition: 'Sheet Edit is a free Kintone plugin that turns a record list custom view into a spreadsheet-like grid, so you can edit many records in place with copy and paste, range editing and autofill, then save them together.',
   highlights: [
     'Edit records in a spreadsheet grid, no record screens',
@@ -53,8 +53,12 @@ const page: PluginEnPage = {
       desc: 'Records are loaded in blocks of 1,000, split into sheet tabs of 100 or 200 rows, so lists with more than 10,000 records keep working.',
     },
     {
+      title: 'Search box above the grid',
+      desc: 'Type keywords to search the shown text and choice columns at once and keep only the matching rows, across all records. Choose AND or OR, wrap a phrase in double quotes, pick which columns to search, and see the hits highlighted. Numbers, dates, users and attachments are not searched. The search row can be turned off in the settings.',
+    },
+    {
       title: 'Filter and sort all records',
-      desc: 'Column menus filter all records, not just the loaded block: keyword search for text, multiple choices including blank, number ranges, and date ranges with Today, This week, This month and more. Filter by subtable columns and by the logged-in user, including the process management assignee. Set an initial sort of up to 3 fields; records with the same value in the first field are ordered by the next.',
+      desc: 'Column menus filter all records, not just the loaded block: keyword search for text, multiple choices including blank, Empty or Not empty for text, number, date, date-time, time and multi-line columns (not rich text), number ranges, and date ranges with Today, This week, This month and more. Filter by subtable columns and by the logged-in user, including the process management assignee. Set an initial sort of up to 3 fields; records with the same value in the first field are ordered by the next.',
     },
     {
       title: 'Opens where you left off',
@@ -130,7 +134,7 @@ const page: PluginEnPage = {
       a: 'No. The Excel export button writes all filtered records with the shown columns to an xlsx file (with a record number column first). The file is generated entirely in the browser. The xlsx library (SheetJS, Apache-2.0) is bundled in the plugin and nothing is loaded from an external CDN.',
     },
   ],
-  dateModified: '2026-11-23',
+  dateModified: '2026-12-24',
 };
 
 export default page;
