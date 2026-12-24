@@ -431,6 +431,6 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-zoom-connect': {
     name: 'Zoom Connect for Kintone',
-    summary: 'Press one button on a schedule record to create a Zoom meeting in your own Zoom account and write the join URL, meeting ID and passcode back to the record. Delete or recreate the meeting from the record, and see a notice when the record date and the Zoom meeting date no longer match. Premium picks a free Zoom user automatically, copies the invitation, applies default meeting settings, records the actual start, end and attendee count, and works with KIZUNA Bridge. Supports Japanese, English and Simplified Chinese.',
+    summary: 'Press one button on a schedule record to create a Zoom meeting in your own Zoom account and write the join URL, meeting ID and passcode back to the record. Delete or recreate the meeting from the record, and see a notice when the record date and the Zoom meeting date no longer match. Premium imports upcoming meetings (including ones created directly in Zoom) into records from the list view, one record per occurrence for recurring meetings, marking deleted ones. It also picks a free Zoom user automatically, copies the invitation, applies default meeting settings, records the actual start, end and attendee count, and works with KIZUNA Bridge. Supports Japanese, English and Simplified Chinese.',
   },
 };

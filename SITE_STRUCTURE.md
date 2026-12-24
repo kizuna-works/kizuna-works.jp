@@ -316,7 +316,7 @@ c:\kizuna-works.jp\
 │   │   │   ├── ai-card-assist/
 │   │   │   │   └── index.astro # 【プレミアムプラグイン】AI名刺アシスト for Kintone 製品ページ（/plugins/ai-card-assist/）v1.2.0（第27弾・2026-12-19 公開・2026-12-20 に v1.2.0）。名刺を撮影すると、お客様が契約している生成 AI（Gemini・OpenAI・Claude・Azure OpenAI）が読み取り、確認してから名刺アプリへ登録する。3 ステップ・主な機能・「データの取り扱い」の節（画像の送り先・API キーの保管・各社の入力の扱いと規約リンク・Gemini 無料枠は使用不可・Azure OpenAI の案内）・「AI の利用料の目安」の節（幅で掲載・各社料金表リンク）・設定 6 タブ・スマホの連絡先に追加（iPhone／Android／PC）・無料/プレミアム比較表・手順・注意・FAQ・SecurityBox・ShareButtons。UPDATE ボックスは v1.2.0 の 1 つ（スクショ ai-card-assist-v120-01・02）。スクショは public/images/ai-card-assist-shot-01〜07.png。配布 zip は public/downloads/kw-ai-card-assist-v1.2.0.zip
 │   │   │   ├── zoom-connect/
-│   │   │   │   └── index.astro # 【プレミアムプラグイン】Zoom連携 for Kintone 製品ページ（/plugins/zoom-connect/）v1.0.0（第29弾・2026-12-24 公開）。予定のレコードの［Zoom 会議を作成］で、お客様の Zoom アカウントに会議を作り、参加 URL などを書き込む。3 つの操作（作成・作り直し・削除）・主な機能・「Zoom 側で準備すること」（scope 7 つ）・設定 5 項目・使う前に知っておくこと・「データの取り扱い」（アクセストークンがブラウザのメモリに渡ることを明記）・無料/プレミアム比較表・手順・注意（商標の注記と「Zoom の公式パートナー製品ではない」）・FAQ・SecurityBox・ShareButtons。UPDATE ボックスなし（初版）。スクショは public/images/zoom-connect-shot-01〜03.png・zoom-connect-config-01〜02.png。配布 zip は public/downloads/kw-zoom-connect-v1.0.0.zip
+│   │   │   │   └── index.astro # 【プレミアムプラグイン】Zoom連携 for Kintone 製品ページ（/plugins/zoom-connect/）v1.1.0（第29弾・2026-12-24 公開・2026-12-25 v1.1.0 で一覧からの取り込みを追加。UPDATE ボックスは v1.1.0。画像の差し込み予定：zoom-connect-import-01.png・zoom-connect-config-03.png）。予定のレコードの［Zoom 会議を作成］で、お客様の Zoom アカウントに会議を作り、参加 URL などを書き込む。3 つの操作（作成・作り直し・削除）・主な機能・「Zoom 側で準備すること」（scope 7 つ）・設定 5 項目・使う前に知っておくこと・「データの取り扱い」（アクセストークンがブラウザのメモリに渡ることを明記）・無料/プレミアム比較表・手順・注意（商標の注記と「Zoom の公式パートナー製品ではない」）・FAQ・SecurityBox・ShareButtons。UPDATE ボックスなし（初版）。スクショは public/images/zoom-connect-shot-01〜03.png・zoom-connect-config-01〜02.png。配布 zip は public/downloads/kw-zoom-connect-v1.1.0.zip
 │   │   │   ├── sheet-pro/
 │   │   │   │   └── index.astro # 【KIZUNA Pro プラグイン】シート Pro for kintone 製品ページ（/plugins/sheet-pro/）v1.6.1（2026-12-21・第7弾・v1.6.1 は版上げのみ＝お知らせのみ）。シート編集・エクセル一括貼り付け・コピーアシスト・横並びシートの統合＋Excel の操作・xlsx の取り込みと往復・書き出しのひな形・集計表・ポータル Pro のウィジェット表示。UPDATE ボックスは v1.6.0 のみ（シート編集 v1.11.0 を取り込み・初期ソートを最大 3 つの条件で指定・キー移動で選択中のセルが見える位置まで表示が追従・人を選ぶ欄を開いたままの Ctrl＋S。v1.5.0 の条件ルールに別の欄の条件を最大 10 個まで付け「すべて満たす／いずれかを満たす」で判定・横並びシートの色分けも条件ごとに判定する欄を選べる・v1.2.0 のテーブルの一致した行だけ表示・条件ルールにテーブルの欄・v1.1.0 のユーザー・組織・グループ選択のセルの編集は主な機能に残す）
 │   │   │   ├── layout-pro/
@@ -1447,7 +1447,8 @@ c:\kizuna-works.jp\
 │   │   ├── zoom-connect-icon.png               # Zoom連携 for Kintone アイコン（200×200・製品ページヒーロー・ランキング用）
 │   │   ├── zoom-connect-banner.png             # Zoom連携 for Kintone 見出しバナー（1200×630）
 │   │   ├── zoom-connect-shot-01.png / -02 / -03.png  # Zoom連携の画面写真（01 作成済みの詳細画面／02 作成前の［Zoom 会議を作成］／03 日時のずれの表示）
-│   │   ├── zoom-connect-config-01.png / -02.png  # Zoom連携の設定画面（01 全体／02 会議の設定〜ボタンの表示条件）
+│   │   ├── zoom-connect-config-01.png / -02.png / -03.png  # Zoom連携の設定画面（01 全体〔使う機能〜欄の対応〕／02 会議の設定〜ボタンの表示条件／03 取り込みの設定・v1.1.0）
+│   │   ├── zoom-connect-import-01.png             # Zoom連携 v1.1.0 の UPDATE ボックス（一覧の［Zoom から取り込む］と取り込み結果の窓）
 │   │   ├── sheet-pro-icon.png                   # シート Pro アイコン（200×200・製品ページヒーロー）
 │   │   ├── sheet-pro-v110-people.png            # シート Pro v1.1.0 スクショ — 担当者（ユーザー選択）のセルを候補の一覧から選んでいる画面（UPDATE ボックス）
 │   │   ├── sheet-pro-v120-rows / -rule .png/.webp  # シート Pro v1.2.0 UPDATE スクショ（rows＝業種で絞り込み一致した行だけ表示／rule＝テーブルの支払期限の条件ルールで行を色付け）。撮影アプリ 2060
