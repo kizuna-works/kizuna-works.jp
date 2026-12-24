@@ -1,0 +1,1130 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import ResellerCard from '../../../components/ResellerCard.astro';
+import PremiumPlanCard from '../../../components/PremiumPlanCard.astro';
+import SupporterPlanCard from '../../../components/SupporterPlanCard.astro';
+import SupporterCTA from '../../../components/SupporterCTA.astro';
+import SecurityBox from '../../../components/SecurityBox.astro';
+import ShareButtons from '../../../components/ShareButtons.astro';
+import PluginFaqSection from '../../../components/PluginFaqSection.astro';
+import Picture from '../../../components/Picture.astro';
+import HeroDownload from '../../../components/HeroDownload.astro';
+import HeroSubBadges from '../../../components/HeroSubBadges.astro';
+---
+
+<Layout
+  title="一覧タブ for Kintone - 一覧をタブで切り替える無料プラグイン | KIZUNA Works"
+  description="一覧タブ for Kintone は、レコード一覧の上に一覧をタブで並べ、1クリックで切り替えられる無料の Kintone プラグイン。出す一覧・順番・表示名・色を選べ、件数も表示できます。"
+  ogTitle="一覧タブ for Kintone - 一覧をタブで切り替える無料プラグイン | KIZUNA Works"
+  ogDescription="一覧の切り替えを、ワンクリックに。レコード一覧の上に一覧をタブで並べます。順番と色を設定でき、件数も表示できます。無料で利用できます。"
+  ogType="website"
+  ogUrl="https://kizuna-works.jp/plugins/view-tab/"
+  ogImage="https://kizuna-works.jp/images/view-tab-banner.png"
+  canonical="https://kizuna-works.jp/plugins/view-tab/"
+>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://kizuna-works.jp/plugins/view-tab/",
+          "url": "https://kizuna-works.jp/plugins/view-tab/",
+          "name": "一覧タブ for Kintone - 一覧をタブで切り替える無料プラグイン | KIZUNA Works",
+          "description": "一覧タブ for Kintone は、レコード一覧の上に一覧をタブで並べ、1クリックで切り替えられる無料の Kintone プラグイン。出す一覧・順番・表示名・色を選べ、件数も表示できます。",
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://kizuna-works.jp/images/view-tab-banner.png",
+            "width": 1200,
+            "height": 630
+          },
+          "isPartOf": {
+            "@type": "WebSite",
+            "name": "KIZUNA Works",
+            "url": "https://kizuna-works.jp/"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "ホーム",
+              "item": "https://kizuna-works.jp/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "kintoneプラグイン",
+              "item": "https://kizuna-works.jp/plugins/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "一覧タブ for Kintone",
+              "item": "https://kizuna-works.jp/plugins/view-tab/"
+            }
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "一覧タブ for Kintone",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "Web (kintone)",
+          "softwareVersion": "1.0.0",
+          "dateModified": "2026-12-24",
+          "url": "https://kizuna-works.jp/plugins/view-tab/",
+          "downloadUrl": "https://kizuna-works.jp/downloads/kw-view-tab-v1.0.0.zip",
+          "image": "https://kizuna-works.jp/images/view-tab-banner.png",
+          "offers": {
+            "@type": "Offer",
+            "name": "基本プラン（無料）",
+            "price": "0",
+            "priceCurrency": "JPY",
+            "availability": "https://schema.org/InStock",
+            "description": "全機能が利用可能。完全無料でダウンロードできます。"
+          },
+          "description": "一覧タブ for Kintone は、レコード一覧の上に一覧をタブで並べ、1クリックで切り替えられる無料の Kintone プラグイン。出す一覧・順番・表示名・色を選べ、件数も表示できます。",
+          "publisher": {
+            "@type": "Organization",
+            "name": "KIZUNA Works",
+            "url": "https://kizuna-works.jp"
+          },
+          "featureList": [
+            "アプリの一覧をタブで横に並べ、選択中の一覧を強調",
+            "1クリックで一覧を切り替え（Ctrl＋クリックで別タブ）",
+            "出す一覧・並び順・表示名を管理者が設定",
+            "表示位置はメニューと一覧の間／ツールバー右側",
+            "入りきらない場合は「他○件」・折り返し・横スクロール",
+            "形8種・配色10種とカスタム色・タブごとの色",
+            "タブに件数を表示（最大5個・既定はオフ）",
+            "一覧コントロールなどで隠した一覧はタブに出さない",
+            "日本語・英語・中国語（簡体字）対応・ゲストスペース対応"
+          ]
+        }
+      ]
+    }
+    </script>
+  </Fragment>
+
+  <style is:global>
+    body { background-color: #FFFFFF; }
+
+    :root {
+      --color-navy: #1B3A6B;
+      --color-green: #2E8B2E;
+      --color-bg: #F0F4F8;
+      --color-text: #333333;
+      --color-text-light: #666666;
+      --color-white: #ffffff;
+      --color-gray-light: #e2e8f0;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    .fade-in.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, rgba(27,58,107,0.88) 0%, rgba(42,82,152,0.80) 100%),
+                  url('/images/plugins-bg.png') center center / cover no-repeat;
+      color: var(--color-white);
+      padding: 80px 5%;
+      text-align: center;
+    }
+
+    .hero-icon {
+      width: 200px;
+      height: 200px;
+      border-radius: 24px;
+      margin: 0 auto 24px;
+      display: block;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background-color: var(--color-green);
+      color: var(--color-white);
+      padding: 6px 20px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero-version {
+      display: inline-block;
+      background-color: rgba(255,255,255,0.2);
+      color: var(--color-white);
+      padding: 4px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+
+    .hero-title {
+      font-size: 40px;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 24px;
+    }
+
+    .hero-copy {
+      font-size: 17px;
+      max-width: 720px;
+      margin: 0 auto 40px;
+      line-height: 1.8;
+      opacity: 0.92;
+    }
+
+    .section-wrapper {
+      padding: 80px 5%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .section-bg {
+      background-color: var(--color-bg);
+    }
+
+    .section-title {
+      text-align: center;
+      color: var(--color-navy);
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .section-title-left {
+      color: var(--color-navy);
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 32px;
+      padding-left: 16px;
+      border-left: 5px solid var(--color-green);
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--color-text-light);
+      font-size: 15px;
+      margin-bottom: 48px;
+    }
+
+    .problem-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .problem-card {
+      background-color: var(--color-white);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      padding: 32px 24px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .problem-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+
+    .problem-icon {
+      font-size: 44px;
+      display: block;
+      margin-bottom: 16px;
+    }
+
+    .problem-title {
+      font-size: 17px;
+      color: var(--color-navy);
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .problem-desc {
+      font-size: 14px;
+      color: var(--color-text-light);
+      line-height: 1.7;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .feature-list li {
+      background-color: var(--color-white);
+      border-radius: 10px;
+      padding: 20px 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      font-size: 15px;
+      color: var(--color-text);
+      line-height: 1.7;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .feature-list li::before {
+      content: '✅';
+      flex-shrink: 0;
+      font-size: 18px;
+      margin-top: 1px;
+    }
+
+    .feature-list li strong {
+      color: var(--color-navy);
+    }
+
+    .feature-list li code {
+      background: #eef1f4;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 13px;
+      color: var(--color-navy);
+    }
+
+    .steps-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      counter-reset: step-counter;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .steps-list li {
+      counter-increment: step-counter;
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--color-gray-light);
+      font-size: 15px;
+      color: var(--color-text);
+      line-height: 1.7;
+    }
+
+    .steps-list li:last-child {
+      border-bottom: none;
+    }
+
+    .steps-list li::before {
+      content: counter(step-counter);
+      flex-shrink: 0;
+      width: 36px;
+      height: 36px;
+      background-color: var(--color-navy);
+      color: var(--color-white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .notes-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .notes-list li {
+      padding-left: 20px;
+      position: relative;
+      font-size: 14px;
+      color: var(--color-text-light);
+      line-height: 1.7;
+    }
+
+    .notes-list li::before {
+      content: '※';
+      position: absolute;
+      left: 0;
+      color: #94a3b8;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .pricing-card {
+      background-color: var(--color-white);
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      padding: 36px 20px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+
+    .pricing-card.recommended {
+      border: 2px solid var(--color-green);
+    }
+
+    .recommended-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--color-green);
+      color: var(--color-white);
+      padding: 4px 16px;
+      border-radius: 20px;
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .plan-name {
+      font-size: 20px;
+      color: var(--color-navy);
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .plan-price {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .plan-price .amount {
+      font-size: 40px;
+      font-weight: 900;
+      color: var(--color-navy);
+    }
+
+    .plan-price .unit {
+      font-size: 14px;
+      color: var(--color-text-light);
+    }
+
+    .plan-discount {
+      text-align: center;
+      color: var(--color-green);
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 24px;
+    }
+
+    .plan-features {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 32px;
+      flex-grow: 1;
+    }
+
+    .plan-features li {
+      margin-bottom: 12px;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    .pricing-card .btn-primary {
+      display: block;
+      text-align: center;
+      padding: 15px 16px;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+
+    .bottom-cta {
+      background: linear-gradient(135deg, #1B3A6B 0%, #2a5298 100%);
+      color: var(--color-white);
+      text-align: center;
+      padding: 60px 5%;
+    }
+
+    .bottom-cta-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .bottom-cta-desc {
+      font-size: 16px;
+      margin-bottom: 32px;
+      opacity: 0.9;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--color-green);
+      color: var(--color-white);
+      padding: 16px 40px;
+      border-radius: 30px;
+      font-size: 18px;
+      font-weight: 700;
+      transition: background-color 0.3s, transform 0.3s;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover {
+      background-color: #36a336;
+      transform: translateY(-2px);
+    }
+
+    .related-posts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .related-post-card {
+      background-color: var(--color-white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+    }
+    .related-post-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.15);
+    }
+    .related-post-thumb {
+      width: 100%;
+      aspect-ratio: 1200 / 630;
+      overflow: hidden;
+      background-color: #f8fafc;
+    }
+    .related-post-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .related-post-content {
+      padding: 18px 20px 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .related-post-title {
+      color: var(--color-navy);
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    .related-post-desc {
+      color: var(--color-text-light);
+      font-size: 13px;
+      line-height: 1.7;
+      margin: 0 0 12px;
+      flex-grow: 1;
+    }
+    .related-post-link {
+      color: var(--color-green);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Screenshot frames — sized to the image's natural width (not upscaled),
+       centered, and clickable to enlarge in the lightbox. */
+    .screenshot-frame {
+      width: -moz-fit-content;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+      border: 1px solid var(--color-gray-light);
+      background: #ffffff;
+    }
+    .screenshot-frame img {
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+    .screenshot-frame.shot-mobile { width: 240px; }
+    .screenshot-frame.shot-mobile img { width: 100%; }
+    .screenshot-pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .screenshot-pair.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .screenshot-pair figure { margin: 0; }
+    .screenshot-pair figcaption {
+      text-align: center;
+      color: var(--color-text-light);
+      font-size: 13px;
+      margin-top: 10px;
+    }
+    .screenshot-pair .screenshot-frame { margin: 0 auto; }
+
+    /* Smaller, centered screenshot inside the update box */
+    .update-shot {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+    .update-shot .zoom-hint {
+      text-align: center;
+      color: var(--color-text-light);
+      font-size: 12px;
+      margin: 10px 0 0;
+    }
+
+    /* Config Screenshots Grid */
+    .config-screenshots {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 32px;
+    }
+    .config-shot {
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .config-shot:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.15);
+    }
+    .config-shot img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-bottom: 1px solid var(--color-gray-light);
+    }
+    .config-shot-caption {
+      padding: 16px 20px;
+    }
+    .config-shot-caption strong {
+      display: block;
+      color: var(--color-navy);
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .config-shot-caption p {
+      color: var(--color-text-light);
+      font-size: 13px;
+      line-height: 1.7;
+      margin: 0;
+    }
+
+    /* Zoomable images + lightbox overlay (small screenshots open enlarged) */
+    .zoomable { cursor: zoom-in; }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+    .lightbox.is-open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      width: auto;
+      height: auto;
+      border-radius: 8px;
+      box-shadow: 0 12px 48px rgba(0,0,0,0.5);
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 14px;
+      right: 22px;
+      width: 44px;
+      height: 44px;
+      background: rgba(255,255,255,0.12);
+      border: none;
+      color: #fff;
+      font-size: 28px;
+      line-height: 1;
+      border-radius: 50%;
+      cursor: pointer;
+    }
+    .lightbox-close:hover { background: rgba(255,255,255,0.25); }
+    .zoom-hint {
+      text-align: center;
+      color: var(--color-text-light);
+      font-size: 12px;
+      margin-top: 10px;
+    }
+
+    .ea-example-table {
+      width: 100%;
+      min-width: 640px;
+      border-collapse: collapse;
+      background: var(--color-white);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      font-size: 14px;
+    }
+    .ea-example-table th,
+    .ea-example-table td {
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 1px solid var(--color-gray-light);
+      line-height: 1.7;
+    }
+    .ea-example-table thead th {
+      background: var(--color-navy);
+      color: var(--color-white);
+      font-weight: 700;
+      font-size: 13px;
+      border-bottom: none;
+    }
+    .ea-example-table tbody tr:last-child td { border-bottom: none; }
+    .ea-example-table tbody tr:nth-child(even) { background: #f8fafc; }
+    .ea-example-table td strong { color: var(--color-navy); }
+
+    /* Update box (version highlight) */
+    .update-box {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--color-white);
+      border: 1px solid var(--color-gray-light);
+      border-left: 5px solid var(--color-green);
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      padding: 32px 32px 36px;
+    }
+    .update-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .update-tag {
+      background-color: var(--color-green);
+      color: var(--color-white);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .update-title { color: var(--color-navy); font-size: 20px; font-weight: 700; line-height: 1.4; margin: 0; }
+    .update-desc { color: var(--color-text); font-size: 15px; line-height: 1.8; margin: 0 0 16px; }
+    .update-list { margin: 0 0 8px; padding-left: 1.4em; color: var(--color-text); font-size: 15px; line-height: 1.8; }
+    .update-list li { margin-bottom: 6px; }
+    .update-list strong { color: var(--color-navy); }
+    .update-note { color: var(--color-text-light); font-size: 13px; line-height: 1.7; margin: 18px 0 0; }
+
+    @media (max-width: 768px) {
+      .related-posts-grid { grid-template-columns: 1fr; }
+      .hero { padding: 60px 5%; }
+      .hero-title { font-size: 28px; }
+      .hero-copy { font-size: 15px; }
+      .update-box { padding: 24px 20px 28px; }
+      .update-title { font-size: 17px; }
+      .hero-icon { width: 140px; height: 140px; }
+      .section-wrapper { padding: 60px 5%; }
+      .problem-grid { grid-template-columns: 1fr; }
+      .bottom-cta-title { font-size: 22px; }
+      .pricing-grid { grid-template-columns: 1fr; gap: 32px; }
+      /* One column here, so let long labels wrap instead of overflowing */
+      .pricing-card .btn-primary {
+        white-space: normal;
+      }
+      .config-screenshots { grid-template-columns: 1fr; }
+      .screenshot-pair.cols-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero fade-in">
+      <img
+        src="/images/view-tab-icon.png"
+        alt="一覧タブ for Kintone プラグイン アイコン"
+        class="hero-icon"
+        width="200"
+        height="200"
+        onerror="this.src='/images/favicon.png'"
+      />
+      <div>
+        <span class="hero-badge">無料配布中</span>
+        <span class="hero-version">v1.0.0</span>
+      </div>
+      <HeroSubBadges pluginId="kw-view-tab" />
+      <h1 class="hero-title">一覧タブ for Kintone</h1>
+      <p class="hero-copy">一覧タブ for Kintone は、<strong>レコード一覧の上に一覧をタブで並べ、1クリックで切り替えられる</strong> Kintone プラグインです。出す一覧・順番・表示名・色を選べ、タブに件数も表示できます。レコード一覧の切り替え用です。レコード画面の項目をタブで分けるには <a href="/plugins/quick-tab/" style="color:#fff;text-decoration:underline;">クイックタブ</a> をお使いください。</p>
+      <HeroDownload href="/downloads/kw-view-tab-v1.0.0.zip" />
+    </section>
+
+    <!-- Problem Section -->
+    <section class="section-bg">
+      <div class="section-wrapper fade-in">
+        <h2 class="section-title">こんな課題を解決します</h2>
+        <p class="section-subtitle">Kintone 標準の一覧切り替えは、ドロップダウンから一覧名を選びます。</p>
+        <div class="problem-grid">
+          <div class="problem-card">
+            <span class="problem-icon">🔁</span>
+            <h3 class="problem-title">切り替えのたびに探している</h3>
+            <p class="problem-desc">「出荷前」「出荷後」などを1日に何度も行き来します。そのたびにドロップダウンを開いて、一覧名を探しています。</p>
+          </div>
+          <div class="problem-card">
+            <span class="problem-icon">👀</span>
+            <h3 class="problem-title">作った一覧が使われない</h3>
+            <p class="problem-desc">一覧を用意しても、開くまで見えません。どんな一覧があるのか、利用者に伝わっていません。</p>
+          </div>
+          <div class="problem-card">
+            <span class="problem-icon">🔢</span>
+            <h3 class="problem-title">残りの件数が分からない</h3>
+            <p class="problem-desc">出荷前が何件あるかを知るために、わざわざ一覧を開いて確かめています。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrapper fade-in">
+      <h2 class="section-title">一覧をタブで並べて、1クリックで切り替え</h2>
+      <p class="section-subtitle">今見ている一覧は、色で分かります。画像はクリックで拡大できます。</p>
+      <div class="screenshot-pair">
+        <figure>
+          <div class="screenshot-frame" style="max-width:640px;">
+            <Picture class="zoomable" src="/images/view-tab-record-01.png" alt="一覧タブ レコード一覧画面 — 一覧の上に「すべて」「出荷前」「出荷後」「売上済み」のタブが並び、「出荷前」が選ばれている" width="1280" height="800" />
+          </div>
+          <figcaption>「出荷前」を選んでいる例</figcaption>
+        </figure>
+      </div>
+      <ul class="feature-list" style="max-width:900px;margin:28px auto 0;">
+        <li><span><strong>標準の一覧をそのまま開きます</strong> — 一覧の編集や他の機能は、いつもどおり使えます。Ctrl＋クリックで別のタブにも開けます。</span></li>
+        <li><span><strong>表・カレンダー・カスタマイズの一覧に対応</strong> — どの形式を開いていても、タブが出ます。</span></li>
+        <li><span><strong>表示位置は2つ</strong> — メニューと一覧の間（既定）か、ツールバー右側を選べます。</span></li>
+      </ul>
+      <p class="zoom-hint">画像をクリックすると拡大表示します</p>
+    </section>
+
+    <section class="section-bg">
+      <div class="section-wrapper fade-in">
+      <h2 class="section-title">一覧が多くても、横幅に合わせて表示</h2>
+      <p class="section-subtitle">入りきらないときの見せ方を選べます。</p>
+      <div class="screenshot-pair">
+        <figure>
+          <div class="screenshot-frame" style="max-width:640px;">
+            <Picture class="zoomable" src="/images/view-tab-record-02.png" alt="一覧タブ レコード一覧画面 — 右端の「他3件」を押すと、残りの一覧がメニューで表示されている" width="1040" height="800" />
+          </div>
+          <figcaption>「他○件」のメニューを開いた例</figcaption>
+        </figure>
+      </div>
+      <ul class="feature-list" style="max-width:900px;margin:28px auto 0;">
+        <li><span><strong>「他○件」にまとめる（既定）</strong> — 常に1段で表示します。</span></li>
+        <li><span><strong>折り返して全部見せる</strong> — すべての一覧を1クリックで開けます。</span></li>
+        <li><span><strong>横にスクロールする</strong> — 並び順を保ったまま、1段で表示します。</span></li>
+      </ul>
+      <p class="zoom-hint">画像をクリックすると拡大表示します</p>
+      </div>
+    </section>
+
+    <section class="section-wrapper fade-in">
+      <h2 class="section-title">タブに件数を表示できる</h2>
+      <p class="section-subtitle">「出荷前 12」のように、残りの件数が一覧を開く前に分かります。</p>
+      <div class="screenshot-pair">
+        <figure>
+          <div class="screenshot-frame" style="max-width:640px;">
+            <Picture class="zoomable" src="/images/view-tab-record-03.png" alt="一覧タブ レコード一覧画面 — 各タブの一覧名の右に件数が表示されている" width="1280" height="800" />
+          </div>
+          <figcaption>件数を表示した例</figcaption>
+        </figure>
+      </div>
+      <ul class="feature-list" style="max-width:900px;margin:28px auto 0;">
+        <li><span><strong>最大5個のタブに表示</strong> — 件数を出すタブは、設定画面で選びます。</span></li>
+        <li><span><strong>既定はオフ</strong> — オンにすると Kintone の API リクエスト数が増えます。設定画面に目安を表示します。</span></li>
+        <li><span><strong>取得した件数は5分間使い回します</strong> — レコードの追加・編集・削除・ステータス変更のあとは取り直します。</span></li>
+      </ul>
+      <p class="zoom-hint">画像をクリックすると拡大表示します</p>
+    </section>
+
+    <section class="section-bg">
+      <div class="section-wrapper fade-in">
+      <h2 class="section-title">形と色を、アプリに合わせる</h2>
+      <p class="section-subtitle">形は8種、配色は10種とカスタム色です。</p>
+      <div class="screenshot-pair">
+        <figure>
+          <div class="screenshot-frame" style="max-width:640px;">
+            <Picture class="zoomable" src="/images/view-tab-record-04.png" alt="一覧タブ レコード一覧画面 — ピル型のタブで、選択中の「出荷前」を青で表示" width="1280" height="800" />
+          </div>
+          <figcaption>形と色を変えた例</figcaption>
+        </figure>
+      </div>
+      <ul class="feature-list" style="max-width:900px;margin:28px auto 0;">
+        <li><span><strong>タブごとの色</strong> — 工程ごとに色を分けられます。</span></li>
+        <li><span><strong>読みにくい色は知らせます</strong> — 文字と背景の明るさの差が小さいと、設定画面に警告を出します。</span></li>
+        <li><span><strong>マイカラー</strong> — よく使う色を登録できます。同じブラウザなら、別のアプリの設定でも使えます。</span></li>
+      </ul>
+      <p class="zoom-hint">画像をクリックすると拡大表示します</p>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section-wrapper fade-in">
+      <h2 class="section-title">主な機能</h2>
+      <p class="section-subtitle">一覧の切り替えに絞ったプラグインです。</p>
+      <ul class="feature-list">
+        <li><span>アプリの一覧をタブで横に並べ、選択中の一覧を強調</span></li>
+        <li><span>1クリックで一覧を切り替え（Ctrl＋クリックで別タブ）</span></li>
+        <li><span>出す一覧・並び順・表示名を管理者が設定</span></li>
+        <li><span>表示位置はメニューと一覧の間／ツールバー右側</span></li>
+        <li><span>入りきらない場合は「他○件」・折り返し・横スクロール</span></li>
+        <li><span>形8種・配色10種とカスタム色・タブごとの色</span></li>
+        <li><span>タブに件数を表示（最大5個・既定はオフ）</span></li>
+        <li><span>一覧コントロールなどで隠した一覧はタブに出さない</span></li>
+        <li><span>日本語・英語・中国語（簡体字）対応・ゲストスペース対応</span></li>
+      </ul>
+    </section>
+
+    <section class="section-bg">
+      <div class="section-wrapper fade-in">
+      <h2 class="section-title">設定画面</h2>
+      <p class="section-subtitle">プレビューを見ながら、タブ・デザイン・表示・件数を設定します。</p>
+      <div class="screenshot-pair">
+        <figure>
+          <div class="screenshot-frame" style="max-width:840px;">
+            <Picture class="zoomable" src="/images/view-tab-config-01.png" alt="一覧タブ 設定画面 — 上部のプレビューと、タブに出す一覧の選択・並べ替え・表示名の欄" width="1366" height="900" />
+          </div>
+          <figcaption>① タブ：出す一覧・順番・表示名</figcaption>
+        </figure>
+        <figure>
+          <div class="screenshot-frame" style="max-width:840px;">
+            <Picture class="zoomable" src="/images/view-tab-config-02.png" alt="一覧タブ 設定画面 — 上部のプレビューと、形と配色の見本" width="1366" height="900" />
+          </div>
+          <figcaption>② デザイン：形と配色</figcaption>
+        </figure>
+      </div>
+      <ul class="feature-list" style="max-width:900px;margin:28px auto 0;">
+        <li><span><strong>はじめはすべての一覧が選ばれています</strong> — 保存するだけで使い始められます。</span></li>
+        <li><span><strong>一覧の追加・削除を知らせます</strong> — 追加した一覧はタブに足せます。削除した一覧はまとめて取り除けます。</span></li>
+      </ul>
+      <p class="zoom-hint">画像をクリックすると拡大表示します</p>
+      </div>
+    </section>
+
+    <!-- Install Steps Section -->
+    <section class="section-wrapper fade-in">
+      <h2 class="section-title">インストール手順</h2>
+      <p class="section-subtitle">PC のレコード一覧画面で動きます。</p>
+      <ol class="steps-list">
+        <li><span>「プランについて」セクションのダウンロードボタンから <code>kw-view-tab-v1.0.0.zip</code> をダウンロード</span></li>
+        <li><span>Kintone の<strong>システム管理 → プラグイン</strong>を開き、「読み込む」ボタンから ZIP をアップロード</span></li>
+        <li><span>使用するアプリの<strong>アプリ設定 → プラグイン</strong>で「一覧タブ for kintone」を追加</span></li>
+        <li><span>プラグイン設定画面で、タブに出す一覧と見た目を選んで「保存」</span></li>
+        <li><span><strong>「アプリを更新」</strong>をクリックすると設定が反映されます</span></li>
+      </ol>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="section-bg">
+      <div class="section-wrapper fade-in">
+        <h2 class="section-title">プランについて</h2>
+        <p class="section-subtitle">基本機能は完全無料でご利用いただけます。広告エリアの非表示と改善要望の送付をご希望の場合は、年間サポーターをお選びください。</p>
+        <div class="pricing-grid">
+          <div class="pricing-card">
+            <h3 class="plan-name">基本プラン</h3>
+            <div class="plan-price">
+              <span class="amount">¥0</span>
+              <span class="unit">/ 完全無料</span>
+            </div>
+            <ul class="plan-features">
+              <li>✅ 全機能が利用可能</li>
+              <li>✅ 利用期限なし・いつまでも無料</li>
+              <li>✅ 設定画面・レコード一覧に控えめな広告エリア表示あり</li>
+            </ul>
+            <a href="/downloads/kw-view-tab-v1.0.0.zip" download class="btn-primary" id="btn-download">無料でダウンロード</a>
+          </div>
+          <SupporterPlanCard pluginId="kw-view-tab" />
+          <PremiumPlanCard />
+        </div>
+        <ResellerCard />
+      </div>
+    </section>
+
+    <!-- Notes Section -->
+    <section class="section-wrapper fade-in">
+      <h2 class="section-title-left">注意事項</h2>
+      <ul class="notes-list">
+        <li>Kintone は、サイボウズ株式会社の登録商標です。</li>
+        <li>本プラグインは KIZUNA Works が独自に開発したものであり、サイボウズ株式会社が提供・保証するものではありません。</li>
+        <li>動作は Google Chrome／Microsoft Edge の最新版での確認を推奨します。</li>
+        <li>対象は PC のレコード一覧画面です。スマートフォンには対応していません。</li>
+        <li>一覧を切り替えると画面を読み込み直します。かかる時間は標準の切り替えと同じくらいです。画面で一時的に付けた絞り込みは外れます。</li>
+        <li>タブは画面の表示を変えるもので、アクセス権ではありません。</li>
+        <li>一覧の名前と絞り込み条件の変更は、反映まで最大1日かかります。プラグインの設定を保存し直すと、すぐ反映されます。</li>
+        <li>件数の反映は最大5分遅れることがあります。「（作業者が自分）」の件数は出せません。</li>
+        <li>同じ名前の一覧があると、一覧の情報を取得できません。名前を変えてください。</li>
+        <li>標準の一覧切り替えを隠すと、グラフの切り替えも隠れます。</li>
+        <li>本プラグインの使用により生じたいかなる損害についても、KIZUNA Works は責任を負いません。</li>
+        <li>ppk（秘密鍵）ファイルは配布物に含まれていません。</li>
+      </ul>
+    </section>
+
+    <SecurityBox pluginId="kw-view-tab" />
+    <PluginFaqSection pluginId="kw-view-tab" pageUrl="https://kizuna-works.jp/plugins/view-tab/" />
+    <SupporterCTA pluginId="kw-view-tab" />
+    <ShareButtons title="一覧タブ for Kintone" />
+
+    <!-- Related Plugins Section -->
+    <section class="section-wrapper fade-in">
+      <h2 class="section-title">関連プラグイン</h2>
+      <p class="section-subtitle">一覧とレコード画面を見やすくする Kintone プラグイン</p>
+      <div class="related-posts-grid">
+        <a href="/plugins/view-control/" class="related-post-card">
+          <div class="related-post-thumb">
+            <Picture src="/images/view-control-banner.png" alt="一覧コントロール for Kintone プラグイン" width="1200" height="630" card />
+          </div>
+          <div class="related-post-content">
+            <h3 class="related-post-title">一覧コントロール</h3>
+            <p class="related-post-desc">ユーザー・組織・グループごとに、見せる一覧を出し分けます。隠した一覧はタブにも出ません。</p>
+            <span class="related-post-link">プラグインを見る →</span>
+          </div>
+        </a>
+        <a href="/plugins/quick-filter/" class="related-post-card">
+          <div class="related-post-thumb">
+            <Picture src="/images/quick-filter-banner.png" alt="クイックフィルター for Kintone プラグイン" width="1200" height="630" card />
+          </div>
+          <div class="related-post-content">
+            <h3 class="related-post-title">クイックフィルター</h3>
+            <p class="related-post-desc">一覧の上のボタンで、レコードをすばやく絞り込みます。</p>
+            <span class="related-post-link">プラグインを見る →</span>
+          </div>
+        </a>
+        <a href="/plugins/quick-tab/" class="related-post-card">
+          <div class="related-post-thumb">
+            <Picture src="/images/quick-tab-banner.png" alt="クイックタブ for Kintone プラグイン" width="1200" height="630" card />
+          </div>
+          <div class="related-post-content">
+            <h3 class="related-post-title">クイックタブ</h3>
+            <p class="related-post-desc">レコード画面の項目をタブで分けます。一覧ではなくレコード画面が対象です。</p>
+            <span class="related-post-link">プラグインを見る →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="bottom-cta fade-in">
+      <h2 class="bottom-cta-title">ご質問・ご要望</h2>
+      <p class="bottom-cta-desc">プラグインのご質問や改善要望など、お気軽にお問い合わせください。</p>
+      <a href="/contact/" class="btn-primary">お問い合わせ</a>
+    </section>
+
+    <!-- Lightbox overlay -->
+    <div class="lightbox" id="ea-lightbox" aria-hidden="true">
+      <button class="lightbox-close" type="button" aria-label="閉じる">×</button>
+      <img src="" alt="拡大画像" />
+    </div>
+  </main>
+
+  <script is:inline>
+    document.addEventListener('DOMContentLoaded', () => {
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+      const faqQuestions = document.querySelectorAll('.faq-question');
+      faqQuestions.forEach(question => {
+        question.addEventListener('click', () => {
+          const item = question.parentElement;
+          const answer = question.nextElementSibling;
+          const isOpen = item.classList.contains('is-open');
+
+          document.querySelectorAll('.faq-item').forEach(otherItem => {
+            if (otherItem !== item) {
+              otherItem.classList.remove('is-open');
+              otherItem.querySelector('.faq-answer').style.maxHeight = null;
+            }
+          });
+
+          if (isOpen) {
+            item.classList.remove('is-open');
+            answer.style.maxHeight = null;
+          } else {
+            item.classList.add('is-open');
+            answer.style.maxHeight = answer.scrollHeight + "px";
+          }
+        });
+      });
+
+      // Lightbox: click any .zoomable screenshot to view it enlarged.
+      const lightbox = document.getElementById('ea-lightbox');
+      const lightboxImg = lightbox ? lightbox.querySelector('img') : null;
+      const closeLightbox = () => {
+        if (!lightbox) return;
+        lightbox.classList.remove('is-open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        if (lightboxImg) lightboxImg.src = '';
+      };
+      if (lightbox && lightboxImg) {
+        document.querySelectorAll('img.zoomable').forEach(img => {
+          img.addEventListener('click', () => {
+            lightboxImg.src = img.currentSrc || img.src;
+            lightboxImg.alt = img.alt || '拡大画像';
+            lightbox.classList.add('is-open');
+            lightbox.setAttribute('aria-hidden', 'false');
+          });
+        });
+        lightbox.addEventListener('click', closeLightbox);
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeLightbox();
+        });
+      }
+
+      const dlBtn = document.getElementById('btn-download');
+      if (dlBtn) {
+        dlBtn.addEventListener('click', () => {
+          if (typeof gtag === 'function') {
+            gtag('event', 'file_download', {
+              file_name: 'kw-view-tab-v1.0.0.zip',
+              file_extension: 'zip',
+              link_text: '無料でダウンロード',
+              link_url: '/downloads/kw-view-tab-v1.0.0.zip'
+            });
+          }
+        });
+      }
+    });
+  </script>
+</Layout>

@@ -217,6 +217,10 @@ export const pluginsEn: Record<string, PluginEn> = {
     name: 'Text Join for Kintone',
     summary: 'Join values from several fields, including drop-downs, users and dates, into one text field with formatting. Subtable rows, conditional rules and duplicate checks.',
   },
+  'kw-view-tab': {
+    name: 'View Tab for Kintone',
+    summary: 'Show the views of an app as tabs above the record list and switch with one click. Choose the views, order, labels and colors, and optionally show record counts on the tabs.',
+  },
   'kw-view-control': {
     name: 'View Control for Kintone',
     summary: 'Show or hide record list views and graphs per user, organization or group, choose which view opens first, and guard direct links to hidden views.',

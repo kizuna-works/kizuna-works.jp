@@ -384,6 +384,15 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       },
     ],
   },
+  'kw-view-tab': {
+    extraComm: [
+      {
+        label: '一覧の情報と件数の取得（自ドメイン内）',
+        detail:
+          '一覧の名前と絞り込み条件を、自ドメインの kintone REST API（/k/v1/app/views.json・設定画面では /k/v1/preview/app/views.json）から読み取ります。件数の表示をオンにしたときだけ、/k/v1/records.json で件数を取得します。読み取りだけで、レコードやアプリの設定は書き換えません。件数と一覧の情報はお使いのブラウザの中に保存し、外部には送りません。',
+      },
+    ],
+  },
   'kw-view-control': {
     extraComm: [
       {

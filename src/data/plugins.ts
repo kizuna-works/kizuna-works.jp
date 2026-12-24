@@ -1442,6 +1442,32 @@ export const plugins: Plugin[] = [
     releaseDate: '2026-12-12',
     summaryVersion: '1.1.0',
   },
+  {
+    id: 'kw-view-tab',
+    pluginId: 'chlnffdkpladpcobeleefdlkoblbeejh',
+    name: '一覧タブ for Kintone',
+    formName: '一覧タブ for Kintone',
+    subtitle: 'kintone プラグイン',
+    slug: 'view-tab',
+    multilingual: true,
+    categories: ['一覧表示'],
+    description:
+      'レコード一覧画面の上に、アプリの一覧をタブで並べ、1クリックで切り替えられる kintone プラグイン。出す一覧・順番・表示名を選べ、形8種・配色10種とカスタム色で見た目を合わせられます。タブに入りきらない一覧は「他○件」にまとめる・折り返す・横にスクロールするから選べます。タブに件数を表示することもできます（最大5個・既定はオフ）。一覧コントロールなどで隠した一覧はタブに出しません。多言語対応。',
+    image: '/images/view-tab-banner.png',
+    imageAlt:
+      '一覧タブ for Kintone プラグイン — 一覧の切り替えをワンクリックに。一覧名をタブで横並びに表示し、並び順と色を設定でき、件数も表示できる',
+    imageWidth: 1200,
+    imageHeight: 630,
+    status: 'available',
+    price: 0,
+    cardDescription:
+      'レコード一覧の上に一覧をタブで並べ、1クリックで切り替えられます。出す一覧・順番・表示名・色を選べ、タブに件数も出せます。',
+    problemTitle: '一覧を切り替えるたびに、ドロップダウンから探している',
+    problemDesc:
+      '「出荷前」「出荷後」などの一覧を1日に何度も行き来するのに、毎回ドロップダウンを開いて一覧名を探している。どんな一覧があるかは開くまで分からず、今どれを見ているかも目に入りにくい',
+    releaseDate: '2026-12-24',
+    summaryVersion: '1.0.0',
+  },
 ];
 
 /**
