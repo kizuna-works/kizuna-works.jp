@@ -2470,6 +2470,34 @@ export const premiumPlugins: Plugin[] = [
     releaseDate: '2026-12-19',
     summaryVersion: '1.2.0',
   },
+  {
+    id: 'kw-zoom-connect',
+    pluginId: 'jaiioanallgbbiipcfbfkbnccgjaamhn',
+    name: 'Zoom連携 for kintone',
+    formName: 'Zoom連携 for kintone',
+    subtitle: 'プレミアムプラグイン',
+    slug: 'zoom-connect',
+    multilingual: true,
+    categories: ['自動入力', '情報共有'],
+    description:
+      '予定のレコードの詳細画面で［Zoom 会議を作成］を押すと、お客様の Zoom アカウントに会議を作り、参加 URL・ミーティング ID・パスコードをレコードに書き込むプラグインです。日時を変えたときは［作り直す］、不要になったときは［会議を削除］で、Zoom 側の会議もそろえられます。レコードの日時と Zoom 会議の日時がずれていると、詳細画面で知らせます。Zoom の管理者が作った Server-to-Server OAuth アプリの情報を設定するだけで、中継サーバーや Make などの連携サービスは要りません。プレミアムでは、複数の利用者から空いている人を自動で選び（一覧の順・使用回数が少ない順・前後の余白・同時に開ける会議の数）、招待文のコピー、会議の設定の初期値、会議のあとの記録（実際の開始・終了・参加人数）、ボタンの表示条件、KIZUNA ブリッジ連携が使えます。日本語・英語・中国語（簡体字）に対応しています。',
+    image: '/images/zoom-connect-banner.png',
+    imageAlt:
+      'Zoom連携 for Kintone バナー — 予定のレコードから、Zoom 会議をボタン 1 つで。空いている利用者を自動で選んで会議を作り、参加 URL をレコードに書き込む',
+    imageWidth: 1200,
+    imageHeight: 630,
+    status: 'available',
+    tier: 'premium',
+    cardDescription:
+      '予定のレコードのボタン 1 つで Zoom 会議を作り、参加 URL・ミーティング ID・パスコードを書き込みます。削除・作り直し・日時のずれの知らせ付き。複数の利用者から空いている人を自動で選ぶ、招待文のコピー、会議のあとの記録の取り込みも使えます。',
+    problemTitle: '予定ごとに Zoom で会議を作って、URL をレコードに貼り直している',
+    problemDesc:
+      '商談や面談の予定を Kintone に入れたあと、Zoom を開いて会議を作り、参加 URL を予定に貼っている。複数の人が Zoom アカウントを使い回していて、空いているアカウントを探すのに手間がかかる。日時を変えると、Zoom の会議が古いまま残る。Make などの連携サービスや中継サーバーを用意するのは大げさ',
+    bornFrom: 'supporter-request',
+    bridge: 'ブリッジのルールから、Zoom 会議の作成・削除・作り直し、会議のあとの記録の取り込みを実行できます。',
+    releaseDate: '2026-12-24',
+    summaryVersion: '1.0.0',
+  },
 ];
 
 /**
