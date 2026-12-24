@@ -1467,6 +1467,7 @@ export const plugins: Plugin[] = [
       '「出荷前」「出荷後」などの一覧を1日に何度も行き来するのに、毎回ドロップダウンを開いて一覧名を探している。どんな一覧があるかは開くまで分からず、今どれを見ているかも目に入りにくい',
     releaseDate: '2026-12-24',
     summaryVersion: '1.0.0',
+    bornFrom: 'supporter-request',
   },
 ];
 
