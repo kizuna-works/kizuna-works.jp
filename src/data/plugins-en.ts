@@ -309,7 +309,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-sheet-pro': {
     name: 'Sheet Pro for Kintone',
-    summary: 'Work in the record list with Excel-style operations, import and export Excel files, and get a pivot-style summary. Includes Sheet Edit, Excel Paste, Copy Assist and Horizontal Sheet.',
+    summary: 'Work in the record list with Excel-style operations, filter rows from a search box above the sheet, import and export Excel files, and get a pivot-style summary. Includes Sheet Edit, Excel Paste, Copy Assist and Horizontal Sheet.',
   },
   'kw-layout-pro': {
     name: 'Layout Pro for Kintone',
