@@ -219,7 +219,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-view-tab': {
     name: 'View Tab for Kintone',
-    summary: 'Show the views of an app as tabs above the record list and switch with one click. Choose the views, order, labels and colors, and optionally show record counts on the tabs.',
+    summary: 'Show the views of an app as tabs above the record list and switch with one click. Choose the views, order, labels and colors, and optionally show record counts, or just a mark for views that have records, on the tabs.',
   },
   'kw-view-control': {
     name: 'View Control for Kintone',

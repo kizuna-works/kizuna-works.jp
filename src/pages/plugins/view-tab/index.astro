@@ -15,9 +15,9 @@ import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
 
 <Layout
   title="一覧タブ for Kintone - 一覧をタブで切り替える無料プラグイン | KIZUNA Works"
-  description="一覧タブ for Kintone は、レコード一覧の上に一覧をタブで並べ、1クリックで切り替えられる無料の Kintone プラグイン。出す一覧・順番・表示名・色を選べ、件数も表示できます。"
+  description="一覧タブ for Kintone は、レコード一覧の上に一覧をタブで並べ、1クリックで切り替えられる無料の Kintone プラグイン。出す一覧・順番・表示名・色を選べ、件数やレコードの有無も表示できます。"
   ogTitle="一覧タブ for Kintone - 一覧をタブで切り替える無料プラグイン | KIZUNA Works"
-  ogDescription="一覧の切り替えを、ワンクリックに。レコード一覧の上に一覧をタブで並べます。順番と色を設定でき、件数も表示できます。無料で利用できます。"
+  ogDescription="一覧の切り替えを、ワンクリックに。レコード一覧の上に一覧をタブで並べます。順番と色を設定でき、件数やレコードの有無も表示できます。無料で利用できます。"
   ogType="website"
   ogUrl="https://kizuna-works.jp/plugins/view-tab/"
   ogImage="https://kizuna-works.jp/images/view-tab-banner.png"
@@ -33,7 +33,7 @@ import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
           "@id": "https://kizuna-works.jp/plugins/view-tab/",
           "url": "https://kizuna-works.jp/plugins/view-tab/",
           "name": "一覧タブ for Kintone - 一覧をタブで切り替える無料プラグイン | KIZUNA Works",
-          "description": "一覧タブ for Kintone は、レコード一覧の上に一覧をタブで並べ、1クリックで切り替えられる無料の Kintone プラグイン。出す一覧・順番・表示名・色を選べ、件数も表示できます。",
+          "description": "一覧タブ for Kintone は、レコード一覧の上に一覧をタブで並べ、1クリックで切り替えられる無料の Kintone プラグイン。出す一覧・順番・表示名・色を選べ、件数やレコードの有無も表示できます。",
           "primaryImageOfPage": {
             "@type": "ImageObject",
             "url": "https://kizuna-works.jp/images/view-tab-banner.png",
@@ -74,10 +74,10 @@ import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
           "name": "一覧タブ for Kintone",
           "applicationCategory": "BusinessApplication",
           "operatingSystem": "Web (kintone)",
-          "softwareVersion": "1.0.0",
-          "dateModified": "2026-12-24",
+          "softwareVersion": "1.1.0",
+          "dateModified": "2026-12-25",
           "url": "https://kizuna-works.jp/plugins/view-tab/",
-          "downloadUrl": "https://kizuna-works.jp/downloads/kw-view-tab-v1.0.0.zip",
+          "downloadUrl": "https://kizuna-works.jp/downloads/kw-view-tab-v1.1.0.zip",
           "image": "https://kizuna-works.jp/images/view-tab-banner.png",
           "offers": {
             "@type": "Offer",
@@ -87,7 +87,7 @@ import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
             "availability": "https://schema.org/InStock",
             "description": "全機能が利用可能。完全無料でダウンロードできます。"
           },
-          "description": "一覧タブ for Kintone は、レコード一覧の上に一覧をタブで並べ、1クリックで切り替えられる無料の Kintone プラグイン。出す一覧・順番・表示名・色を選べ、件数も表示できます。",
+          "description": "一覧タブ for Kintone は、レコード一覧の上に一覧をタブで並べ、1クリックで切り替えられる無料の Kintone プラグイン。出す一覧・順番・表示名・色を選べ、件数やレコードの有無も表示できます。",
           "publisher": {
             "@type": "Organization",
             "name": "KIZUNA Works",
@@ -100,7 +100,10 @@ import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
             "表示位置はメニューと一覧の間／ツールバー右側",
             "入りきらない場合は「他○件」・折り返し・横スクロール",
             "形8種・配色10種とカスタム色・タブごとの色",
-            "タブに件数を表示（最大5個・既定はオフ）",
+            "タブに件数、またはレコードの有無の印を表示（最大5個・既定はオフ）",
+            "ステータスなどで絞り込んだ一覧の件数は、1回の API リクエストにまとめて取得",
+            "取得した結果を使い回す時間を5・15・30・60分から選択",
+            "つまみ・ボタン・プレビューのドラッグでタブを並べ替え",
             "一覧コントロールなどで隠した一覧はタブに出さない",
             "日本語・英語・中国語（簡体字）対応・ゲストスペース対応"
           ]
@@ -747,6 +750,10 @@ import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
     .update-list strong { color: var(--color-navy); }
     .update-note { color: var(--color-text-light); font-size: 13px; line-height: 1.7; margin: 18px 0 0; }
 
+    .update-shot { max-width: 640px; margin: 0 auto 20px; }
+    .update-shot img { max-width: 100%; height: auto; border: 1px solid var(--color-gray-light); border-radius: 8px; }
+    .update-shot .zoom-hint { text-align: center; color: var(--color-text-light); font-size: 12px; margin-top: 6px; }
+
     @media (max-width: 768px) {
       .related-posts-grid { grid-template-columns: 1fr; }
       .hero { padding: 60px 5%; }
@@ -781,14 +788,41 @@ import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
       />
       <div>
         <span class="hero-badge">無料配布中</span>
-        <span class="hero-version">v1.0.0</span>
+        <span class="hero-version">v1.1.0</span>
       </div>
       <HeroSubBadges pluginId="kw-view-tab" />
       <h1 class="hero-title">一覧タブ for Kintone</h1>
-      <p class="hero-copy">一覧タブ for Kintone は、<strong>レコード一覧の上に一覧をタブで並べ、1クリックで切り替えられる</strong> Kintone プラグインです。出す一覧・順番・表示名・色を選べ、タブに件数も表示できます。レコード一覧の切り替え用です。レコード画面の項目をタブで分けるには <a href="/plugins/quick-tab/" style="color:#fff;text-decoration:underline;">クイックタブ</a> をお使いください。</p>
-      <HeroDownload href="/downloads/kw-view-tab-v1.0.0.zip" />
+      <p class="hero-copy">一覧タブ for Kintone は、<strong>レコード一覧の上に一覧をタブで並べ、1クリックで切り替えられる</strong> Kintone プラグインです。出す一覧・順番・表示名・色を選べ、タブに件数やレコードの有無の印も表示できます。レコード一覧の切り替え用です。レコード画面の項目をタブで分けるには <a href="/plugins/quick-tab/" style="color:#fff;text-decoration:underline;">クイックタブ</a> をお使いください。</p>
+      <HeroDownload href="/downloads/kw-view-tab-v1.1.0.zip" />
     </section>
     <RequestOriginBadge as="note" />
+
+    <!-- Update Info (v1.1.0) -->
+    <section class="section-wrapper fade-in">
+      <div class="update-box">
+        <div class="update-head">
+          <span class="update-tag">UPDATE</span>
+          <h2 class="update-title">v1.1.0：タブの並べ替えがしやすくなり、件数表示の API リクエストを減らせるようになりました</h2>
+        </div>
+        <p class="update-desc">一覧タブ for Kintone を v1.1.0 にアップデートしました（2026年12月25日）。</p>
+        <p class="update-desc"><strong>1. タブの並べ替えを操作しやすくしました。</strong>［↑］［↓］を続けて押すと、同じタブが動き続けます。［先頭へ］［末尾へ］も追加しました。つまみを大きくし、一覧名でも掴めるようにしました。プレビューのタブをドラッグして並べ替えることもできます。</p>
+        <div class="update-shot">
+          <Picture class="zoomable" src="/images/view-tab-v110-01.png" alt="一覧タブ 設定画面 — 上部のプレビューと、タブの一覧のつまみと［先頭へ］［↑］［↓］［末尾へ］のボタン" width="1280" height="800" />
+        </div>
+        <p class="update-desc"><strong>2. 件数表示の API リクエストを減らしました。</strong>ステータス・ドロップダウン・ラジオボタンだけで絞り込んだ一覧は、1回にまとめて取得します。こうした一覧が5タブなら、最大5回が1回になります。取得した結果を使い回す時間は、5・15・30・60分から選べます（初期値は5分）。</p>
+        <p class="update-desc"><strong>3. 「レコードがあるかどうか」だけの印を選べます。</strong>件数の代わりに、レコードがあるタブに印を付けます。</p>
+        <div class="update-shot">
+          <Picture class="zoomable" src="/images/view-tab-v110-02.png" alt="一覧タブ レコード一覧画面 — レコードがあるタブの一覧名の右に赤い丸の印が付いている" width="1280" height="800" />
+        </div>
+        <div class="update-shot">
+          <Picture class="zoomable" src="/images/view-tab-v110-03.png" alt="一覧タブ 設定画面の「④ 件数」 — 表示のしかたと、取得した結果を使い回す時間の選択" width="1280" height="800" />
+          <p class="zoom-hint">画像をクリックすると拡大表示します</p>
+        </div>
+        <p class="update-note">まとめて取得できるのは合計500件までです。超えるときは、件数の多い一覧を個別に取得します。それ以外の条件の一覧は、これまでどおりタブ1つにつき1回です。有無の印を出すときも、API リクエストは使います。</p>
+        <p class="update-note">詳細画面でステータスを進めたあと一覧に戻ると、件数をすぐに取り直すようにしました。</p>
+        <p class="update-note">保存済みの設定は、そのまま使えます。まとめて取得する動きは、設定を保存し直さなくても有効です。最新版（v1.1.0）をダウンロードして、Kintone のシステム管理 → プラグインから上書きアップロードしてください。</p>
+      </div>
+    </section>
 
     <!-- Problem Section -->
     <section class="section-bg">
@@ -856,8 +890,8 @@ import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
     </section>
 
     <section class="section-wrapper fade-in">
-      <h2 class="section-title">タブに件数を表示できる</h2>
-      <p class="section-subtitle">「出荷前 12」のように、残りの件数が一覧を開く前に分かります。</p>
+      <h2 class="section-title">タブに件数やレコードの有無を表示できる</h2>
+      <p class="section-subtitle">「出荷前 12」のように件数を出すか、レコードがあるタブに印を付けます。</p>
       <div class="screenshot-pair">
         <figure>
           <div class="screenshot-frame" style="max-width:640px;">
@@ -867,9 +901,10 @@ import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
         </figure>
       </div>
       <ul class="feature-list" style="max-width:900px;margin:28px auto 0;">
-        <li><span><strong>最大5個のタブに表示</strong> — 件数を出すタブは、設定画面で選びます。</span></li>
-        <li><span><strong>既定はオフ</strong> — オンにすると Kintone の API リクエスト数が増えます。設定画面に目安を表示します。</span></li>
-        <li><span><strong>取得した件数は5分間使い回します</strong> — レコードの追加・編集・削除・ステータス変更のあとは取り直します。</span></li>
+        <li><span><strong>最大5個のタブに表示</strong> — 出すタブは、設定画面で選びます。件数と有無の印のどちらかを選べます。</span></li>
+        <li><span><strong>既定はオフ</strong> — オンにすると Kintone の API リクエスト数が増えます。有無の印でも同じです。設定画面に目安を表示します。</span></li>
+        <li><span><strong>まとめて取得します</strong> — ステータス・ドロップダウン・ラジオボタンだけで絞り込んだ一覧は、1回にまとめます。合計500件を超えるときは、件数の多い一覧を個別に取得します。それ以外の一覧は、タブ1つにつき1回です。</span></li>
+        <li><span><strong>取得した結果を使い回します</strong> — 5・15・30・60分から選べます（初期値は5分）。レコードの追加・編集・削除・ステータス変更のあとは取り直します。</span></li>
       </ul>
       <p class="zoom-hint">画像をクリックすると拡大表示します</p>
     </section>
@@ -906,7 +941,10 @@ import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
         <li><span>表示位置はメニューと一覧の間／ツールバー右側</span></li>
         <li><span>入りきらない場合は「他○件」・折り返し・横スクロール</span></li>
         <li><span>形8種・配色10種とカスタム色・タブごとの色</span></li>
-        <li><span>タブに件数を表示（最大5個・既定はオフ）</span></li>
+        <li><span>つまみ・ボタン・プレビューのドラッグでタブを並べ替え</span></li>
+        <li><span>タブに件数、またはレコードの有無の印を表示（最大5個・既定はオフ）</span></li>
+        <li><span>ステータスなどで絞り込んだ一覧は、1回の API リクエストにまとめて取得</span></li>
+        <li><span>取得した結果を使い回す時間を5・15・30・60分から選択（初期値5分）</span></li>
         <li><span>一覧コントロールなどで隠した一覧はタブに出さない</span></li>
         <li><span>日本語・英語・中国語（簡体字）対応・ゲストスペース対応</span></li>
       </ul>
@@ -931,6 +969,7 @@ import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
         </figure>
       </div>
       <ul class="feature-list" style="max-width:900px;margin:28px auto 0;">
+        <li><span><strong>並べ替えは3通り</strong> — つまみや一覧名のドラッグ、行の［先頭へ］［↑］［↓］［末尾へ］、プレビューのタブのドラッグです。</span></li>
         <li><span><strong>はじめはすべての一覧が選ばれています</strong> — 保存するだけで使い始められます。</span></li>
         <li><span><strong>一覧の追加・削除を知らせます</strong> — 追加した一覧はタブに足せます。削除した一覧はまとめて取り除けます。</span></li>
       </ul>
@@ -943,7 +982,7 @@ import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
       <h2 class="section-title">インストール手順</h2>
       <p class="section-subtitle">PC のレコード一覧画面で動きます。</p>
       <ol class="steps-list">
-        <li><span>「プランについて」セクションのダウンロードボタンから <code>kw-view-tab-v1.0.0.zip</code> をダウンロード</span></li>
+        <li><span>「プランについて」セクションのダウンロードボタンから <code>kw-view-tab-v1.1.0.zip</code> をダウンロード</span></li>
         <li><span>Kintone の<strong>システム管理 → プラグイン</strong>を開き、「読み込む」ボタンから ZIP をアップロード</span></li>
         <li><span>使用するアプリの<strong>アプリ設定 → プラグイン</strong>で「一覧タブ for kintone」を追加</span></li>
         <li><span>プラグイン設定画面で、タブに出す一覧と見た目を選んで「保存」</span></li>
@@ -968,7 +1007,7 @@ import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
               <li>✅ 利用期限なし・いつまでも無料</li>
               <li>✅ 設定画面・レコード一覧に控えめな広告エリア表示あり</li>
             </ul>
-            <a href="/downloads/kw-view-tab-v1.0.0.zip" download class="btn-primary" id="btn-download">無料でダウンロード</a>
+            <a href="/downloads/kw-view-tab-v1.1.0.zip" download class="btn-primary" id="btn-download">無料でダウンロード</a>
           </div>
           <SupporterPlanCard pluginId="kw-view-tab" />
           <PremiumPlanCard />
@@ -988,7 +1027,7 @@ import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
         <li>一覧を切り替えると画面を読み込み直します。かかる時間は標準の切り替えと同じくらいです。画面で一時的に付けた絞り込みは外れます。</li>
         <li>タブは画面の表示を変えるもので、アクセス権ではありません。</li>
         <li>一覧の名前と絞り込み条件の変更は、反映まで最大1日かかります。プラグインの設定を保存し直すと、すぐ反映されます。</li>
-        <li>件数の反映は最大5分遅れることがあります。「（作業者が自分）」の件数は出せません。</li>
+        <li>件数と有無の印の反映は、使い回す時間（5〜60分・初期値5分）だけ遅れることがあります。「（作業者が自分）」の件数は出せません。</li>
         <li>同じ名前の一覧があると、一覧の情報を取得できません。名前を変えてください。</li>
         <li>標準の一覧切り替えを隠すと、グラフの切り替えも隠れます。</li>
         <li>本プラグインの使用により生じたいかなる損害についても、KIZUNA Works は責任を負いません。</li>
@@ -1119,10 +1158,10 @@ import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
         dlBtn.addEventListener('click', () => {
           if (typeof gtag === 'function') {
             gtag('event', 'file_download', {
-              file_name: 'kw-view-tab-v1.0.0.zip',
+              file_name: 'kw-view-tab-v1.1.0.zip',
               file_extension: 'zip',
               link_text: '無料でダウンロード',
-              link_url: '/downloads/kw-view-tab-v1.0.0.zip'
+              link_url: '/downloads/kw-view-tab-v1.1.0.zip'
             });
           }
         });
