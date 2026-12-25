@@ -1765,7 +1765,7 @@ export const premiumPlugins: Plugin[] = [
     problemDesc:
       '入力の補助、日付の入力、項目の説明、注釈、選択肢の検索をそれぞれ別のプラグインで設定していて、画面の数も設定の手間も多い。保存してから入力漏れや表記のばらつきに気づく。項目が多いレコードで、どこまで入力したか分からない。',
     releaseDate: '2026-12-19',
-    summaryVersion: '1.2.0',
+    summaryVersion: '1.2.1',
     bundles: [
       { id: 'kw-input-assist', role: '入力アシスト' },
       { id: 'kw-date-assist', role: '日付入力アシスト' },
