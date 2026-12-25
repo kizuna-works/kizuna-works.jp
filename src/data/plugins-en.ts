@@ -153,7 +153,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-conditional-form': {
     name: 'Conditional Form for Kintone',
-    summary: 'Show, hide, require, lock, auto-fill and filter fields by conditions on values, status or user. Validate formats, and stop or confirm before save, approve or delete. Subtable columns can be targeted too, and the add and remove row buttons can be hidden.',
+    summary: 'Show, hide, require, lock, auto-fill and filter fields by conditions on values, status or user. Validate formats, and stop or confirm before save, approve or delete. Subtable columns can be targeted too, locked row by row, and the add and remove row buttons can be hidden.',
     page: conditionalForm,
   },
   'kw-sheet-edit': {
