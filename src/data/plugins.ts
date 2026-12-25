@@ -2500,7 +2500,7 @@ export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-zoom-connect',
     pluginId: 'jaiioanallgbbiipcfbfkbnccgjaamhn',
-    name: 'Zoom連携 for kintone',
+    name: 'Zoom連携 for Kintone',
     formName: 'Zoom連携 for kintone',
     subtitle: 'プレミアムプラグイン',
     slug: 'zoom-connect',
