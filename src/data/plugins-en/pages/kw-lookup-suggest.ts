@@ -67,6 +67,10 @@ const page: PluginEnPage = {
       desc: 'Set how many candidates to show, from 1 to 500 (default 10). The count of matches stays visible at the bottom of the list.',
     },
     {
+      title: 'Text size and bold items',
+      desc: 'Per lookup, choose the text size of the suggestions (Standard, Large or Extra large) and whether to bold the first item only or all items. On desktop the list also grows taller; on mobile only the text changes. The default looks the same as before.',
+    },
+    {
       title: 'Numbers and dates formatted as in the source',
       desc: 'Thousands separators, decimal places and units follow the source field settings, and datetimes use the user\'s time zone. Only the display changes; copied values stay raw.',
     },
@@ -129,7 +133,7 @@ const page: PluginEnPage = {
       a: 'Yes. Use the up and down arrow keys to move and Enter to confirm. Esc clears the selection. This works in regular lookup fields and inside subtables. When no candidate is selected, Enter behaves as usual in Kintone, and keys used during IME composition go to the IME.',
     },
   ],
-  dateModified: '2026-11-23',
+  dateModified: '2026-12-25',
 };
 
 export default page;
