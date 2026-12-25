@@ -355,7 +355,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-input-template': {
     name: 'Input Template for Kintone',
-    summary: 'Fill several fields and subtable rows at once by picking a saved set of values. Shared templates from admins and personal templates for each user, which can be edited while saving and afterwards. Lookups are fetched automatically on apply.',
+    summary: 'Fill several fields and subtable rows at once by picking a saved set of values. Shared templates from admins and personal templates for each user, which can be edited while saving and afterwards. A shared template can also fill in values and table rows as soon as the new record screen opens. Lookups are fetched automatically on apply.',
   },
   'kw-barcode-assist': {
     name: 'Barcode Assist for Kintone',
