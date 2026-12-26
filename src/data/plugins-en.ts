@@ -65,7 +65,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   // ---- Free plugins -------------------------------------------------------
   'kw-field-styler': {
     name: 'Field Styler for Kintone',
-    summary: 'Style fields without code: background and text colors, fonts, sizes, label colors and conditional styles (up to 10 conditions, including "this month"; shown as fills or labels), on detail, create, edit and print screens.',
+    summary: 'Style fields without code: background and text colors, fonts, sizes, label colors and conditional styles (up to 10 conditions, including "this month"; shown as fills or labels), on detail, create, edit and print screens. Also auto-fills readings of kanji in hiragana, katakana or romaji.',
     page: fieldStyler,
   },
   'kw-conditional-numbering': {
@@ -301,7 +301,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-design-pro': {
     name: 'Design Pro for Kintone',
-    summary: 'Six design plugins in one: field styles, form decoration, themes, comment control, user autofill and printable reports, plus display patterns and print layouts.',
+    summary: 'Six design plugins in one: field styles, form decoration, themes, comment control, user autofill and printable reports, plus display patterns and print layouts. Readings of kanji can be auto-filled in hiragana, katakana or romaji.',
   },
   'kw-portal-pro': {
     name: 'Portal Pro for Kintone',

@@ -3,9 +3,9 @@ import type { PluginEnPage } from '../../plugins-en';
 const page: PluginEnPage = {
   metaTitle: 'Field Styler - Free Kintone Field Styling Plugin | KIZUNA Works',
   metaDescription:
-    'Field Styler is a free Kintone plugin to style fields without code: colors, fonts, sizes, field name colors, conditional styles by date or value, input limits and auto-fill of readings (furigana).',
+    'Field Styler is a free Kintone plugin to style fields without code: colors, fonts, sizes, field name colors, conditional styles by date or value, input limits and auto-fill of readings (furigana, romaji).',
   definition:
-    'Field Styler is a free Kintone plugin that styles fields without code: background and text colors, fonts, sizes and bold, field name colors, conditional styles based on values or dates, plus input limits, placeholders and auto-fill of readings (furigana).',
+    'Field Styler is a free Kintone plugin that styles fields without code: background and text colors, fonts, sizes and bold, field name colors, conditional styles based on values or dates, plus input limits, placeholders and auto-fill of readings (furigana and romaji).',
   highlights: [
     '14 styling and input features, all set up without JavaScript',
     'Conditional colors with TODAY+N, "this month" and up to 10 conditions',
@@ -80,7 +80,7 @@ const page: PluginEnPage = {
     },
     {
       title: 'Auto-fill reading (furigana)',
-      desc: 'Type kanji with an IME in one text field and the reading you typed is filled into another text field, in hiragana or katakana. Set up to 5 pairs. Readings you edit by hand are not overwritten. Pasted text, subtable fields and mobile are not covered.',
+      desc: 'Type kanji with an IME in one text field and the reading you typed is filled into another text field, in hiragana, katakana or romaji (Hepburn, half-width). For romaji, choose the letter case and whether long vowels are dropped (SATO) or kept (SATOU). One kanji field can fill both a furigana field and a romaji field. Set up to 5 pairs. Readings you edit by hand are not overwritten. Pasted text, subtable fields and mobile are not covered.',
     },
     {
       title: 'Screen and print, with live preview',
@@ -132,8 +132,12 @@ const page: PluginEnPage = {
       q: 'How many conditional styles can I set?',
       a: 'Up to 10 conditions per field. You can switch the field used for comparison, use TODAY+N date arithmetic, and compare with another field\'s value using {field code}+N.',
     },
+    {
+      q: 'Can it fill in names in romaji?',
+      a: 'Yes, since v2.15.0. Type kanji with an IME and the reading is filled in as half-width Hepburn romaji. Choose SATO TARO, Sato Taro or sato taro, and whether long vowels are dropped or kept. A space between family and given name appears when you type a space in the kanji field. Some long vowels cannot be told apart from the reading alone, so correct the value if needed; your edits are not overwritten.',
+    },
   ],
-  dateModified: '2026-12-22',
+  dateModified: '2026-12-26',
 };
 
 export default page;
