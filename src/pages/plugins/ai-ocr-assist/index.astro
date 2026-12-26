@@ -1,0 +1,850 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Picture from '../../../components/Picture.astro';
+import ResellerCard from '../../../components/ResellerCard.astro';
+import ProPlanNote from '../../../components/ProPlanNote.astro';
+import SecurityBox from '../../../components/SecurityBox.astro';
+import PremiumFaqSection from '../../../components/PremiumFaqSection.astro';
+import ShareButtons from '../../../components/ShareButtons.astro';
+import TrialBanner from '../../../components/TrialBanner.astro';
+import HeroDownload from '../../../components/HeroDownload.astro';
+import HeroSubBadges from '../../../components/HeroSubBadges.astro';
+---
+
+<Layout
+  title="AI-OCR アシスト for Kintone｜書類を AI が読み取り、確認してレコードに取り込み | KIZUNA Works"
+  description="請求書・注文書・納品書などの書類を、お客様が契約している生成 AI（Gemini・OpenAI・Claude・Azure OpenAI）が読み取り、確認画面で直してから Kintone のレコードに取り込めるプラグインです。見本の書類への割り当ては AI の下書きで作れます。書類は弊社に送られません。多言語に対応したプレミアムプラグインです。"
+  ogTitle="AI-OCR アシスト for Kintone｜書類を AI が読み取り、確認してレコードに取り込み | KIZUNA Works"
+  ogDescription="請求書・注文書・納品書などの書類を、お客様が契約している生成 AI（Gemini・OpenAI・Claude・Azure OpenAI）が読み取り、確認画面で直してから Kintone のレコードに取り込めるプラグインです。見本の書類への割り当ては AI の下書きで作れます。書類は弊社に送られません。多言語に対応したプレミアムプラグインです。"
+  ogType="website"
+  ogUrl="https://kizuna-works.jp/plugins/ai-ocr-assist/"
+  ogImage="https://kizuna-works.jp/images/ai-ocr-assist-banner.png"
+  canonical="https://kizuna-works.jp/plugins/ai-ocr-assist/"
+>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://kizuna-works.jp/plugins/ai-ocr-assist/",
+          "url": "https://kizuna-works.jp/plugins/ai-ocr-assist/",
+          "name": "AI-OCR アシスト for Kintone｜書類を AI が読み取り、確認してレコードに取り込み | KIZUNA Works",
+          "description": "請求書・注文書・納品書などの書類を、お客様が契約している生成 AI が読み取り、確認画面で直してから Kintone のレコードに取り込めるプラグイン。書類は KIZUNA Works に送られません。",
+          "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://kizuna-works.jp/images/ai-ocr-assist-banner.png",
+            "width": 1200,
+            "height": 630
+          },
+          "isPartOf": { "@type": "WebSite", "name": "KIZUNA Works", "url": "https://kizuna-works.jp/" }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://kizuna-works.jp/" },
+            { "@type": "ListItem", "position": 2, "name": "kintoneプラグイン", "item": "https://kizuna-works.jp/plugins/" },
+            { "@type": "ListItem", "position": 3, "name": "AI-OCR アシスト for Kintone", "item": "https://kizuna-works.jp/plugins/ai-ocr-assist/" }
+          ]
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "AI-OCR アシスト for Kintone",
+          "applicationCategory": "BusinessApplication",
+          "operatingSystem": "kintone",
+          "softwareVersion": "1.0.0",
+          "dateModified": "2026-12-26",
+          "url": "https://kizuna-works.jp/plugins/ai-ocr-assist/",
+          "downloadUrl": "https://kizuna-works.jp/downloads/kw-ai-ocr-assist-v1.0.0.zip",
+          "image": "https://kizuna-works.jp/images/ai-ocr-assist-banner.png",
+          "offers": [
+            {
+              "@type": "Offer",
+              "name": "無料プラン",
+              "price": "0",
+              "priceCurrency": "JPY",
+              "availability": "https://schema.org/InStock",
+              "description": "詳細画面での書類の読み取り・確認・登録を、書類の枚数の制限なくお使いいただけます（有効なテンプレートは 5 つまで・利用期限なし）。AI の利用料はお客様が AI 事業者へ直接支払います。"
+            },
+            {
+              "@type": "Offer",
+              "name": "プレミアム年間サポーター（ちょこっと＆プレミアムプラグインすべて込み）",
+              "price": "16500",
+              "priceCurrency": "JPY",
+              "availability": "https://schema.org/InStock",
+              "description": "プレミアム年間サポーター（税込 ¥16,500/年）に加入すると、テンプレートを 6 つ以上使う・一覧からのまとめて読み取り・Box と Google ドライブからの取り込み・直した内容からの指示文の改善案が使え、広告非表示になり、ちょこっと＆プレミアムプラグインすべても利用できます。単品販売はありません。"
+            }
+          ],
+          "description": "見本の書類に読み取る箇所と入れるフィールドを割り当てておくと、請求書・注文書・納品書などの書類（画像・PDF）を、お客様が契約している生成 AI（Gemini・OpenAI・Claude・Azure OpenAI）が読み取り、確認画面で直してから Kintone のレコードに取り込む Kintone プラグイン。割り当ては AI の下書きで作れる。明細の表はサブテーブルの行に展開し、金額の検算、複数ページの PDF、ルックアップへの入力に対応する。書類の画像は Kintone のプロキシを経由して、お客様が選んだ AI 事業者へだけ送られ、KIZUNA Works のサーバーは通らない。Gemini の無料枠は入力が Google の改善に使われるため使えない。AI の利用料はお客様が AI 事業者へ直接支払い、1 ページあたりおおよそ 0.5〜3 円が目安。日本語・英語・中国語（簡体字）で表示できる。",
+          "publisher": { "@type": "Organization", "name": "KIZUNA Works", "url": "https://kizuna-works.jp" },
+          "featureList": [
+            "見本の書類（画像・PDF）に、読み取る箇所と入れるフィールドを割り当てる（同じ種類の書類を同じ形で取り込める）",
+            "［AI で下書きを作る］で割り当てを作り、読み取りで枠の位置を合わせる。枠は移動・大きさの変更で直せる",
+            "お客様が契約している生成 AI（Gemini・OpenAI・Claude・Azure OpenAI）で読み取り、確認画面で直してから登録（自動では保存しない）",
+            "明細の表をサブテーブルの行に展開。複数ページの PDF にも対応",
+            "小計・消費税（2 種）・合計や、明細の合計の検算（内税・値引き行にも対応。合わないときは警告）",
+            "割り当てた項目が空のときは「要確認」にして知らせる（書類に無いことがある項目は範囲ごとに除外できる）",
+            "設定画面で、済・未の印と 4 手順のチェックリスト、入力の誤りへのジャンプ、［AI で下書きまで作る］を提供",
+            "和暦・英語の日付、「末日」「付」「頃」、「¥56,100-」「12万3千円」「▲500」のような金額の書き方を読み取る。年のない日付は候補のボタンで入れられる",
+            "「2026年12月吉日」のような日付は、入れる日（読み取った日・月の 1 日・月末・入れない）を選べる",
+            "確認画面で枠と番号を隠して原本を確かめられる。複数行の欄は広げて編集できる",
+            "取引先などのルックアップへ、読み取った名前で参照先を探して入力。見つからない・複数あるときは「読み取りの注意」から選んで直せる",
+            "書類の種類に合うテンプレートを、AI が自動で判別",
+            "詳細画面の読み取りボタンの位置と色を設定（スマホの Kintone アプリでも読み取り・確認ができる）",
+            "書類の画像は Kintone のプロキシを経由して、選んだ AI 事業者へだけ送信（KIZUNA Works には送らない）",
+            "Gemini の無料枠は入力が Google の改善に使われるため使用不可（有料枠の確認が必須）",
+            "有効なテンプレートを 6 つ以上使う、一覧からのまとめて読み取り（プレミアム）",
+            "Box・Google ドライブのフォルダからの取り込み（プレミアム）",
+            "原本を Box・Google ドライブに置いたまま、レコードにはリンクだけ残す（Kintone のディスク容量を使わずに取り込む）（プレミアム）",
+            "直した内容から、テンプレートごとの指示文の改善案を作る（承認制・版を戻せる）（プレミアム）",
+            "KIZUNA ブリッジとの連携。日本語・英語・中国語（簡体字）に対応。ゲストスペースにも対応"
+          ]
+        }
+      ]
+    }
+    </script>
+  </Fragment>
+
+  <style is:global>
+    body { background-color: #F0F4F8; }
+    :root {
+      --color-navy: #1B3A6B;
+      --color-green: #2E8B2E;
+      --color-bg-light: #F0F4F8;
+      --color-text-main: #333333;
+      --color-text-muted: #64748b;
+      --color-white: #FFFFFF;
+      --shadow-card: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .afp-hero {
+      background: linear-gradient(135deg, rgba(21,41,77,0.72) 0%, rgba(27,58,107,0.55) 60%, rgba(46,139,46,0.5) 130%),
+                  url('/images/premium-plugins-bg.png') center center / cover no-repeat;
+      background-color: #1B3A6B;
+      color: #fff;
+      padding: 56px 5% 48px;
+      text-align: center;
+    }
+    .afp-hero-icon {
+      width: 132px; height: 132px; object-fit: contain; display: block; margin: 0 auto 16px;
+      background: rgba(255,255,255,0.14); border-radius: 24px; padding: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+    .afp-hero-badges { display: flex; gap: 10px; justify-content: center; align-items: center; margin-bottom: 14px; }
+    .afp-badge-premium {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.5);
+      color: #fff; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.06em;
+      padding: 6px 14px; border-radius: 20px; line-height: 1;
+    }
+    /* Crown and label are separate flex items with line-height:1 so the emoji
+       centres against the text instead of sitting on its baseline. */
+    .afp-badge-premium .crown { display: block; line-height: 1; font-size: 1.02em; }
+    .afp-badge-premium .label { display: block; line-height: 1; }
+    /* The crown is a separate flex item with line-height:1 so it centres against
+       the label instead of sitting on the text baseline. */
+    .afp-badge-premium .crown { display: block; line-height: 1; font-size: 1.02em; }
+    .afp-badge-premium .label { display: block; line-height: 1; }
+    .afp-hero-version {
+      display: inline-flex; align-items: center; line-height: 1;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.4);
+      color: #fff; font-weight: 700; font-size: 0.82rem; padding: 6px 12px; border-radius: 20px;
+    }
+    .afp-hero h1 { font-size: 2.1rem; font-weight: 700; margin: 0 0 10px; letter-spacing: 0.04em; }
+    .afp-hero .afp-tagline { font-size: 1.15rem; font-weight: 600; margin: 0 0 8px; }
+    .afp-hero .afp-sub { font-size: 1rem; opacity: 0.92; margin: 0 auto; max-width: 720px; line-height: 1.8; }
+    .afp-hero-gradient-line { height: 6px; background: linear-gradient(to right, var(--color-navy), var(--color-green)); }
+
+    .afp-wrap { max-width: 1100px; margin: 0 auto; padding: 0 5%; }
+    .afp-section { padding: 56px 0; }
+    .afp-section.alt { background: #fff; }
+    .afp-h2 {
+      font-size: 1.7rem; color: var(--color-navy); margin: 0 0 28px; padding-left: 16px;
+      border-left: 5px solid var(--color-green);
+    }
+    .afp-lead {
+      font-size: 1.08rem; line-height: 1.9; color: var(--color-text-main);
+      background: #fff; border-radius: 12px; padding: 28px 32px; box-shadow: var(--shadow-card);
+      /* The lead is itself a white card, so keep a gap below it */
+      margin: 0 0 26px;
+    }
+    .afp-lead strong { color: var(--color-navy); }
+
+    .afp-feature { display: grid; grid-template-columns: 1.05fr 1fr; gap: 32px; align-items: center; margin-bottom: 48px; }
+    .afp-feature:last-child { margin-bottom: 0; }
+    .afp-feature.reverse { grid-template-columns: 1fr 1.05fr; }
+    .afp-feature.reverse .afp-feature-text { order: 2; }
+    .afp-feature picture, .afp-feature img { width: 100%; height: auto; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: var(--shadow-card); background: #fff; display: block; }
+    .afp-feature img { cursor: zoom-in; }
+    .afp-feature h3 { font-size: 1.25rem; color: var(--color-navy); margin: 0 0 12px; }
+    .afp-feature p { font-size: 1rem; line-height: 1.8; margin: 0; }
+
+    .afp-grid-feats { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+    .afp-feat-card { background: #fff; border-radius: 10px; padding: 24px; box-shadow: var(--shadow-card); }
+    .afp-feat-card h3 { font-size: 1.1rem; color: var(--color-navy); margin: 0 0 10px; }
+    .afp-feat-card p { font-size: 0.95rem; line-height: 1.75; margin: 0; }
+
+    .afp-shot { max-width: 960px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; box-shadow: var(--shadow-card); overflow: hidden; }
+    .afp-shot img { width: 100%; height: auto; display: block; background: #F0F4F8; cursor: zoom-in; }
+    .afp-shot-cap { text-align: center; font-size: 0.9rem; color: var(--color-text-muted); margin: 12px 0 0; }
+
+    .afp-tablewrap { overflow-x: auto; }
+    table.afp-compare { border-collapse: collapse; width: 100%; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow-card); min-width: 520px; }
+    table.afp-compare th, table.afp-compare td { border: 1px solid #e2e8f0; padding: 12px 14px; text-align: left; }
+    table.afp-compare thead th { background: var(--color-navy); color: #fff; }
+    table.afp-compare td.c, table.afp-compare th.c { text-align: center; }
+    table.afp-compare tbody tr:nth-child(even) { background: #f8fafc; }
+
+    .afp-plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 44px; align-items: stretch; }
+    .afp-plan-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 34px 28px 30px; box-shadow: var(--shadow-card); position: relative; text-align: center; display: flex; flex-direction: column; }
+    .afp-plan-card.recommended { border: 2px solid var(--color-green); }
+    .afp-plan-badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--color-green); color: #fff; font-weight: 700; font-size: 0.82rem; padding: 6px 18px; border-radius: 20px; white-space: nowrap; }
+    .afp-plan-name { font-size: 1.3rem; color: var(--color-navy); margin: 0 0 18px; }
+    .afp-plan-price { margin-bottom: 6px; }
+    .afp-plan-price .amt { font-size: 2.4rem; font-weight: 700; color: var(--color-navy); }
+    .afp-plan-price .unit { font-size: 0.95rem; color: var(--color-text-muted); margin-left: 4px; }
+    .afp-plan-discount { color: var(--color-green); font-weight: 700; font-size: 0.92rem; margin-bottom: 16px; }
+    .afp-plan-features { list-style: none; padding: 0; margin: 18px 0 24px; text-align: left; flex-grow: 1; }
+    .afp-plan-features li { font-size: 0.95rem; line-height: 1.7; padding: 9px 0; border-bottom: 1px solid #eef2f7; }
+    .afp-plan-cta { display: block; background: var(--color-navy); color: #fff; font-weight: 700; padding: 14px 20px; border-radius: 8px; text-decoration: none; transition: background .2s, transform .2s, box-shadow .2s; }
+    .afp-plan-card.recommended .afp-plan-cta { background: var(--color-green); }
+    .afp-plan-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.16); }
+    .afp-plan-compare-head { font-size: 1.15rem; color: var(--color-navy); margin: 8px 0 16px; padding-left: 12px; border-left: 4px solid var(--color-green); }
+
+    .afp-note { background: #fff8e6; border-left: 4px solid #e0a400; padding: 14px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; line-height: 1.7; }
+    .afp-cautions { background: #fff; border-radius: 10px; padding: 24px 28px; box-shadow: var(--shadow-card); }
+    .afp-cautions li { margin: 8px 0; line-height: 1.7; }
+
+    .afp-cta { background: linear-gradient(135deg, #15294d 0%, #1B3A6B 60%, #2E8B2E 140%); color: #fff; text-align: center; padding: 56px 5%; }
+    .afp-cta h2 { font-size: 1.6rem; margin: 0 0 12px; }
+    .afp-cta p { font-size: 1.05rem; opacity: 0.95; max-width: 640px; margin: 0 auto 24px; line-height: 1.8; }
+    .afp-cta-btn { display: inline-block; background: #fff; color: var(--color-navy); font-weight: 700; font-size: 1.05rem; padding: 16px 36px; border-radius: 10px; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+    .afp-cta-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,0.3); }
+
+    .afp-blog-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .afp-blog-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: var(--shadow-card); overflow: hidden; text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+    .afp-blog-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,0.14); }
+    .afp-blog-card img { width: 100%; height: auto; display: block; aspect-ratio: 1200 / 630; object-fit: cover; background: #F0F4F8; }
+    .afp-blog-body { padding: 18px 20px 20px; }
+    .afp-blog-body h3 { font-size: 1.05rem; color: var(--color-navy); margin: 0 0 10px; line-height: 1.5; }
+    .afp-blog-body p { font-size: 0.9rem; line-height: 1.7; color: var(--color-text-main); margin: 0 0 12px; }
+    .afp-blog-link { color: var(--color-green); font-weight: 700; font-size: 0.9rem; }
+
+    .zoomable { cursor: zoom-in; }
+
+    /* Update box (version highlight) */
+    .update-box {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--color-white);
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid var(--color-green);
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      padding: 32px 32px 36px;
+    }
+    .update-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .update-tag {
+      background-color: var(--color-green);
+      color: var(--color-white);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .update-title {
+      color: var(--color-navy);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 0;
+    }
+    .update-desc {
+      color: var(--color-text-main);
+      font-size: 15px;
+      line-height: 1.8;
+      margin: 0 0 24px;
+    }
+    .update-desc strong { color: var(--color-navy); }
+    .update-note {
+      color: var(--color-text-muted);
+      font-size: 13px;
+      line-height: 1.7;
+      margin: 18px 0 0;
+    }
+    /* Smaller, centered screenshot inside the update box */
+    .update-shot {
+      max-width: 640px;
+      margin: 0 auto 24px;
+    }
+    .update-shot img { width: 100%; height: auto; display: block; }
+    .update-shot .zoom-hint {
+      text-align: center;
+      color: var(--color-text-muted);
+      font-size: 12px;
+      margin: 10px 0 0;
+    }
+    /* Screenshot frame used inside the update box */
+    .screenshot-frame {
+      max-width: 980px;
+      margin: 0 auto;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+    .screenshot-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .afp-steps { counter-reset: afpstep; list-style: none; padding: 0; margin: 8px 0 4px; }
+    .steps-list li { display: flex; gap: 20px; align-items: flex-start; padding: 18px 0; border-top: 1px dashed #d7dee8; line-height: 1.9; }
+    .steps-list li:first-child { border-top: none; }
+    .steps-list li::before {
+      counter-increment: afpstep; content: counter(afpstep);
+      flex-shrink: 0; width: 38px; height: 38px; background: var(--color-navy); color: #fff;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px;
+    }
+    .steps-list li > span { flex: 1; min-width: 0; font-size: 14.5px; }
+
+    .afp-cfgstep { margin-bottom: 40px; }
+    .afp-cfgstep:last-child { margin-bottom: 0; }
+    .afp-cfgstep-head { display: flex; align-items: flex-start; gap: 14px; margin: 0 auto 16px; max-width: 960px; }
+    .afp-cfgstep-badge { flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: var(--color-navy); color: #fff; font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; }
+    .afp-cfgstep-body h3 { font-size: 1.2rem; color: var(--color-navy); margin: 4px 0 6px; }
+    .afp-cfgstep-body p { font-size: 0.98rem; line-height: 1.8; margin: 0; color: var(--color-text-main); }
+    .afp-cfgstep-body p strong { color: var(--color-navy); }
+
+    .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 24px; cursor: zoom-out; }
+    .lightbox.is-open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 92vh; width: auto; height: auto; border-radius: 8px; box-shadow: 0 12px 48px rgba(0,0,0,0.5); }
+    .lightbox-close { position: absolute; top: 14px; right: 22px; width: 44px; height: 44px; background: rgba(255,255,255,0.12); border: none; color: #fff; font-size: 28px; line-height: 1; border-radius: 50%; cursor: pointer; }
+    .lightbox-close:hover { background: rgba(255,255,255,0.25); }
+
+    @media (max-width: 768px) {
+      .afp-hero h1 { font-size: 1.6rem; }
+      .afp-feature, .afp-feature.reverse { grid-template-columns: 1fr; }
+      .afp-feature.reverse .afp-feature-text { order: 0; }
+      .afp-plan-grid { grid-template-columns: 1fr; }
+      .afp-blog-grid { grid-template-columns: 1fr; }
+      .afp-h2 { font-size: 1.4rem; }
+      .update-box { padding: 24px 20px 28px; }
+      .update-title { font-size: 17px; }
+    }
+
+
+    /* Product-specific blocks */
+    .aca-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 0 0 24px; }
+    .aca-box { background: #fff; border-radius: 10px; box-shadow: var(--shadow-card); padding: 20px 22px; border-top: 5px solid var(--color-navy); min-width: 0; }
+    .aca-box.g { border-top-color: var(--color-green); }
+    .aca-box h3 { font-size: 1.1rem; margin: 0 0 8px; color: var(--color-navy); }
+    .aca-box p { font-size: 0.95rem; line-height: 1.75; margin: 0; }
+    .aca-box p + p { margin-top: 8px; }
+    .aca-shot { min-width: 0; }
+    .aca-shot.is-phone { max-width: 360px; }
+    .aca-shot.is-tall { max-width: 720px; }
+    .aca-links { margin: 12px 0 0; padding-left: 1.2em; line-height: 1.9; font-size: 0.95rem; }
+    .aca-links a { color: var(--color-navy); word-break: break-all; }
+    .aca-price { background: #fff; border-radius: 12px; box-shadow: var(--shadow-card); padding: 28px 32px; border-left: 5px solid #e0a400; }
+    .aca-price .big { font-size: 1.15rem; line-height: 1.8; margin: 0 0 14px; color: var(--color-text-main); }
+    .aca-price .big strong { color: var(--color-navy); }
+    .aca-price p { font-size: 0.97rem; line-height: 1.85; margin: 0 0 12px; }
+    .aca-price h3 { font-size: 1rem; color: var(--color-navy); margin: 18px 0 4px; }
+    td.aca-ng { color: #b42318; font-weight: 700; }
+  </style>
+
+  <main>
+    <!-- Hero -->
+    <section class="afp-hero">
+      <img class="afp-hero-icon" src="/images/ai-ocr-assist-icon.png" alt="AI-OCR アシスト for Kintone アイコン" width="200" height="200" loading="eager" />
+      <div class="afp-hero-badges">
+        <span class="afp-badge-premium"><span class="crown" aria-hidden="true">👑</span><span class="label">PREMIUM PLUGIN</span></span>
+        <span class="afp-hero-version">v1.0.0</span>
+      </div>
+      <HeroSubBadges pluginId="kw-ai-ocr-assist" />
+      <h1>AI-OCR アシスト for Kintone</h1>
+      <p class="afp-tagline">書類を AI が読み取り、確認して Kintone のレコードに。</p>
+      <p class="afp-sub">見本の書類に「読み取る箇所」と「入れるフィールド」を割り当てておくと、同じ種類の書類を、お客様が契約している生成 AI（Gemini・OpenAI・Claude・Azure OpenAI）が読み取ります。読み取った結果は確認画面で直してから、Kintone のレコードに取り込めます。割り当ては AI の下書きで作れ、明細の表はサブテーブルの行に入り、金額の検算もできます。書類は、お客様が選んだ AI 事業者にだけ送られ、KIZUNA Works には送られません。Box・Google ドライブの書類のまとめての取り込みは、プレミアムでお使いいただけます。日本語・英語・中国語（簡体字）に対応しています。</p>
+      <HeroDownload href="/downloads/kw-ai-ocr-assist-v1.0.0.zip" premium />
+    </section>
+    <div class="afp-hero-gradient-line"></div>
+
+    <!-- 定義（結論ファースト） -->
+    <section class="afp-section">
+      <div class="afp-wrap">
+        <p class="afp-lead">
+          <strong>AI-OCR アシスト for Kintone</strong> は、請求書・注文書・納品書・申込書などの書類（画像・PDF）を、<strong>お客様が契約している生成 AI</strong>が読み取り、確認画面で直してから Kintone のレコードに取り込む Kintone プラグインです。見本の書類に読み取る箇所とフィールドを割り当てておくだけで、<strong>同じ種類の書類を、何枚でも同じ形で</strong>取り込めます。専用の AI-OCR サービスを契約しなくても、<strong>お客様が使っている AI と Kintone だけ</strong>で動きます。書類は Kintone を経由して、お客様が選んだ AI 事業者へだけ送られ、<strong>KIZUNA Works は書類も読み取り結果も受け取りません</strong>。KIZUNA Works のプレミアムプラグインで、無料でも詳細画面での読み取り・確認・登録を、書類の枚数の制限なく使えます。
+        </p>
+      </div>
+    </section>
+
+    <!-- 使い方の流れ -->
+    <section class="afp-section">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">見本を作る、読み取る、確認して登録する。3 ステップ</h2>
+        <div class="aca-two">
+          <div class="aca-box"><h3>1. 見本の書類に割り当てる（最初に 1 回）</h3><p>設定画面で見本の書類を読み込み、読み取る箇所を囲んで、入れるフィールドを選びます。［AI で下書きを作る］を押すと、箇所と割り当ての候補を AI が作ります。枠はドラッグで直せます。</p></div>
+          <div class="aca-box"><h3>2. 読み取って、確認画面で直す</h3><p>レコードに書類を添付して保存し、詳細画面の［AI で読み取る］を押します。書類の画像と読み取り結果が並びます。怪しい項目は黄色で知らせます。自動では保存しません。</p></div>
+          <div class="aca-box g"><h3>3. 登録する</h3><p>［登録する］を押すと、レコードに値が入ります。明細の表はサブテーブルの行に入ります。状態は「確認済み」になります。</p></div>
+        </div>
+        <div class="afp-shot aca-shot">
+          <Picture class="zoomable" src="/images/ai-ocr-assist-shot-02.png" alt="テンプレートの割り当て画面。左に見本の請求書があり、請求番号・日付・取引先・明細の表・小計・消費税・合計に枠が付き、右に枠ごとの割り当て先のフィールドが並んでいる" width="1500" height="1000" />
+        </div>
+        <p class="afp-shot-cap">割り当て画面。AI の下書きのあと、読み取りで枠の位置を合わせ、手で直せます。画像をクリックすると拡大表示します</p>
+        <div class="afp-shot aca-shot" style="margin-top:28px;">
+          <Picture class="zoomable" src="/images/ai-ocr-assist-shot-03.png" alt="詳細画面の確認画面。左に書類の画像と読み取った箇所のハイライト、右に読み取った値が入力欄とサブテーブルの表で並び、［登録する］ボタンがある" width="1500" height="1000" />
+        </div>
+        <p class="afp-shot-cap">確認画面。読み取った箇所が書類の上で光り、違うところはその場で直せます。枠が文字に重なるときは［枠を隠す］で原本だけを見られます</p>
+        <div class="afp-shot aca-shot is-phone" style="margin-top:28px;">
+          <Picture class="zoomable" src="/images/ai-ocr-assist-shot-07.png" alt="スマホの Kintone アプリで、書類を読み取り、確認画面で結果を確かめている画面" width="780" height="1688" />
+        </div>
+        <p class="afp-shot-cap">スマホの Kintone アプリでも、詳細画面から読み取りと確認ができます</p>
+      </div>
+    </section>
+
+    <!-- 主な機能 -->
+    <section class="afp-section alt">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">主な機能</h2>
+        <div class="afp-grid-feats">
+          <div class="afp-feat-card">
+            <h3>見本の書類に、読み取る箇所を割り当てる</h3>
+            <p>見本の上で、読み取りたい箇所をドラッグで囲み、入れるフィールドを選びます。項目の名前や、「税込の合計」のような説明、日付の書き方のヒントも足せます。枠は、移動や大きさの変更、矢印キーでの微調整ができます。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>AI で下書きを作る</h3>
+            <p>［AI で下書きを作る］を押すと、書類の項目と明細の表の範囲、フィールドの割り当ての候補を AI が作ります。そのあと読み取りを 1 回行い、枠の位置を合わせます。2 ページ目以降の枠は、ページごとに合わせ直します（3 ページまで）。位置を確かめてほしい枠は、黄色で知らせます。下書きは、確かめて保存するまで反映されません。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>4 社の AI から選べる</h3>
+            <p>Gemini・OpenAI・Claude・Azure OpenAI から、お客様が契約している AI を選びます。AI の契約と API キーは、お客様が用意します。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>明細の表を、サブテーブルの行に</h3>
+            <p>表の範囲を囲み、列ごとにサブテーブルの列を割り当てます。読み取った明細は、行として入ります。複数ページの PDF は、ページをまたぐ明細をつなげます（初期値 10 ページ・最大 30 ページ）。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>金額の検算</h3>
+            <p>「小計＋消費税＝合計」「明細の金額の合計＝小計」「数量×単価＝金額」を、テンプレートごとに選べます。消費税は 8% と 10% の 2 つを指定でき、内税や値引き行（▲500）にも対応します。合わないときは、確認画面で警告します（登録は止めません）。値が足りず確かめられないときは、その旨を灰色で知らせます。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>和暦・英語の日付、金額の書き方に対応</h3>
+            <p>「令和 8 年 12 月 5 日」「Dec 5, 2026」「2026年12月末日」「¥56,100-」「12万3千円」「▲500」「1.000,50」のような書き方を、日付と数値に直します。年が書かれていない日付は、推測せず黄色で知らせ、［2026 年として入れる］のボタンで入れられます。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>「吉日」の日付は、入れる日を選べる</h3>
+            <p>「2026年12月吉日」のように日が書かれていない書類は、入れる日を「読み取った日（初期値）」「月の 1 日」「月末」「入れない」から選べます。テンプレートの範囲ごとに変えることもできます。確認画面では黄色で知らせます。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>確認画面で、原本を見やすく</h3>
+            <p>［枠を隠す］を押すと、書類の上の枠と番号が消え、選んだ項目の範囲だけが細い枠で出ます。複数行の文字列とリッチエディターの欄は縦に広げられ、［広げる］で画面いっぱいに開いて直せます。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>空欄は「要確認」にして見逃さない</h3>
+            <p>割り当てた項目が空だったときは、確認画面でその欄を黄色にし、状態を「要確認」にします。書類に無いことがある項目は、範囲ごとに「書類に無いことがある」を選ぶと、空でも注意しません。ルックアップで値が入る欄も注意しません。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>設定画面で、次にやることがわかる</h3>
+            <p>設定の済・未が目次に印で出て、最初の 1 件までの 4 手順がチェックリストになります。入力の誤りはその欄の下に出て、保存時は誤りの欄へ移ります。見本のファイルを選んで［AI で下書きまで作る］を押すと、下書きから位置合わせまでを続けて行います。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>取引先などのルックアップに入れる</h3>
+            <p>ルックアップのコピー先に割り当てた箇所は、読み取った名前で参照先のアプリを探し、1 件だけ見つかったときにルックアップへ入れます。見つからない・複数あるときは空のままにして、理由を知らせます。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>「読み取りの注意」から選んで直す</h3>
+            <p>ルックアップが入らなかった項目は、詳細画面の「読み取りの注意」の［〇〇から選ぶ］［探す］で、候補を選んで直せます。一覧の［読み取りの注意を直す］から、注意の残るレコードを順に直すこともできます。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>書類の種類を自動で判別</h3>
+            <p>テンプレートが複数あるときは、書類の 1 ページ目から、どのテンプレートかを AI が判別します。判別できないときは、テンプレートを選ぶ画面を出します。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>ボタンの位置と色を選べる</h3>
+            <p>詳細画面の［AI で読み取る］［確認する］は、レコード画面の上のメニュー・ツールバーの左端・スペースフィールドから置き場所を選び、背景と文字の色を決められます。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>読み取りの記録を残す</h3>
+            <p>AI が読んだ値と、確認して登録した値を、レコードに記録します。状態（未読み取り・要確認・確認済み・読み取り失敗・テンプレート不明）も一覧で見分けられます。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>ブリッジ連携</h3>
+            <p>確認済み・取り込み完了などをきっかけに、KIZUNA ブリッジのルールを動かせます（ブリッジ側は KIZUNA Pro が必要です）。ブリッジが入っていないアプリでは、何もしません。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>テンプレートを 6 つ以上使う（プレミアム）</h3>
+            <p>請求書・注文書・納品書など、書類の種類や取引先ごとにテンプレートを作り、6 つ以上を同時に使えます。無料では、有効なテンプレートは 5 つまでです。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>まとめて読み取る（プレミアム）</h3>
+            <p>一覧で、状態が「未読み取り」で書類が添付されている（または原本が Box・Google ドライブにある）レコードを、1 回に最大 200 件まで続けて読み取ります。読み取ったものは「要確認」になり、詳細画面で 1 件ずつ確認します。途中で中止することもできます。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>Box・Google ドライブから取り込む（プレミアム）</h3>
+            <p>Box のフォルダの書類、または Google ドライブで選んだ書類を、1 ファイル 1 レコードで取り込み、読み取ります。同じファイルは二重に取り込みません。読み取れなかった書類も、レコードとして残ります。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>Kintone の容量を使わずに取り込む（プレミアム）</h3>
+            <p>原本は Box・Google ドライブに置いたまま、レコードにはリンクだけを残せます。確認画面や読み取り直しでは、その都度そこから原本を取り出して表示します。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>直した内容から、指示文の改善案を作る（プレミアム）</h3>
+            <p>確認画面で直した内容をもとに、テンプレートごとの指示文の改善案を作ります。反映は、差分を見て承認する方式（自動も選べます）です。いつでも前の版に戻せます。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>日本語・英語・中国語に対応</h3>
+            <p>画面と設定画面が、Kintone の表示言語に合わせて<strong>日本語・英語・中国語（簡体字）</strong>で表示されます。ゲストスペースにも対応します。</p>
+          </div>
+        </div>
+        <div class="afp-shot aca-shot" style="margin-top:28px;">
+          <Picture class="zoomable" src="/images/ai-ocr-assist-shot-06.png" alt="読み取りの注意の画面。取引先のルックアップが複数見つかった項目に、参照先の取引先マスタから選ぶ［取引先から選ぶ］ボタンがあり、候補の一覧から選べる" width="1500" height="1000" />
+        </div>
+        <p class="afp-shot-cap">読み取りの注意。取引先が見つからない・複数あるときは、候補から選んで直せます</p>
+        <div class="afp-shot aca-shot" style="margin-top:28px;">
+          <Picture class="zoomable" src="/images/ai-ocr-assist-shot-04.png" alt="一覧のまとめて読み取りの結果。読み取ったレコードの件数、要確認・テンプレート不明・失敗の件数と、［開く］のリンクが表示されている" width="1500" height="1000" />
+        </div>
+        <p class="afp-shot-cap">一覧からのまとめて読み取り。結果の件数と、開くリンクが出ます</p>
+      </div>
+    </section>
+
+    <!-- Box・Google ドライブ -->
+    <section class="afp-section">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">Box・Google ドライブの書類を取り込む（プレミアム）</h2>
+        <p style="margin:-8px 0 24px;line-height:1.9;">書類の置き場所から、レコードにしてまとめて取り込めます。接続は、管理者が設定画面で行います。</p>
+        <div class="aca-two">
+          <div class="aca-box">
+            <h3>Box</h3>
+            <p>お客様の Box に連携用のアプリ（サービスアカウント）を作り、取り込むフォルダに「編集者」として招待します。一覧の［Box から取り込む］で、フォルダ直下の新しい書類を 1 ファイル 1 レコードで取り込みます。「一覧を開いたときに裏で取り込む」も選べます。</p>
+          </div>
+          <div class="aca-box g">
+            <h3>Google ドライブ</h3>
+            <p>管理者が、取り込むフォルダを 1 つ指定します。利用者は、一覧の［Google ドライブから取り込む］で、そのフォルダの中のファイルだけを選べます。ほかのフォルダは見えません。要求するアクセス権は「このアプリで開いたファイルだけ」です。</p>
+          </div>
+        </div>
+        <p style="margin:0 0 24px;line-height:1.9;">取り込んだ書類の原本は、Kintone の添付ファイルにもコピーするか、Box・Google ドライブに置いたまま「原本のリンク」だけを残すかを選べます。置いたままにすると Kintone のディスク容量を使いません。原本を移動・削除すると表示できなくなりますが、読み取った値はレコードに残ります。</p>
+        <div class="afp-shot aca-shot" style="margin-bottom:12px;">
+          <Picture class="zoomable" src="/images/ai-ocr-assist-shot-10.png" alt="設定画面の一括・取り込みタブ。取り込みの共通設定の「原本の保存先」で、Box・Google ドライブに置いたままレコードにはリンクだけ残す設定を選び、その説明が表示されている" width="1500" height="1000" />
+        </div>
+        <p class="afp-shot-cap" style="margin-bottom:28px;">原本の保存先は、設定画面で選びます</p>
+        <div class="afp-shot aca-shot" style="margin-top:8px;">
+          <Picture class="zoomable" src="/images/ai-ocr-assist-shot-05.png" alt="設定画面の一括・取り込みタブ。Box の接続（クライアント ID・企業 ID・接続を確かめるボタン）と、Google ドライブの接続と取り込みフォルダの欄が並んでいる" width="1500" height="1000" />
+        </div>
+        <p class="afp-shot-cap">設定画面の取り込みタブ。接続の手順が、番号つきで出ます</p>
+        <div class="afp-note">取り込みは、誰かが Kintone を開いているときに動きます（サーバーを持たないため、誰も開いていない間は取り込めません）。Google ドライブは仕組み上、フォルダを自動で見張れないので、書類をまとめて選んで取り込みます。取り込み後は、書類をそのまま残すか、「取り込み済み」フォルダへ移すかを選べます。</div>
+      </div>
+    </section>
+
+    <!-- データの取り扱い -->
+    <section class="afp-section alt" id="data-handling">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">データの取り扱い。書類は、どこへ送られるのか</h2>
+        <p style="margin:-8px 0 24px;line-height:1.9;">書類には、取引先の情報や金額が含まれます。送り先と、AI 事業者での扱いを、先に確かめてからお使いください。</p>
+        <div class="aca-two">
+          <div class="aca-box g">
+            <h3>送り先は、お客様が選んだ AI 事業者だけ</h3>
+            <p>書類の画像は、Kintone のサーバー（プラグインのプロキシ）を経由して、お客様が選んだ AI 事業者へだけ送られます。<strong>KIZUNA Works のサーバーは通りません。</strong>弊社は、書類も読み取り結果も受け取りません。</p>
+            <p>読み取った結果は、お客様の Kintone に保存されるだけです。</p>
+          </div>
+          <div class="aca-box g">
+            <h3>API キーの保管</h3>
+            <p>API キーは、プラグインのプロキシ設定に保存します。利用者の画面（レコード画面）からは読めません。プラグインの設定画面を開ける管理者は、参照できます。</p>
+            <p>設定画面には、キーの末尾 4 桁だけを表示します。</p>
+          </div>
+          <div class="aca-box">
+            <h3>Box・Google ドライブの扱い</h3>
+            <p>ファイルは、利用者のブラウザから Box・Google へ直接取得します。KIZUNA Works のサーバーは通りません。接続の情報（Box のクライアントシークレット、Google の更新用トークン）は、プラグインのプロキシ設定に保存し、レコード画面からは読めません。</p>
+          </div>
+          <div class="aca-box">
+            <h3>「学習」で送るのは、直した値だけ</h3>
+            <p>プレミアムの「学習」では、書類の画像は送りません。確認画面で直した項目の、AI が読んだ値と確認した値の文字列だけを、お客様が選んだ AI 事業者へ送ります。</p>
+          </div>
+        </div>
+
+        <h3 class="afp-plan-compare-head">AI 事業者での、入力の扱い</h3>
+        <div class="afp-tablewrap">
+          <table class="afp-compare">
+            <thead>
+              <tr><th>AI 事業者</th><th>入力（書類の画像）の扱い</th><th>規約・資料</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Gemini（有料枠）</td><td>入力を、製品の改善に使いません。</td><td><a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">Gemini API 追加利用規約</a></td></tr>
+              <tr><td>Gemini（無料枠）</td><td class="aca-ng">入力が Google の製品の改善に使われます。このプラグインでは使えません。</td><td><a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">Gemini API 追加利用規約</a></td></tr>
+              <tr><td>Claude（Anthropic API）</td><td>既定では、学習に使いません。不正利用の監視のため、約 30 日間保存されます。</td><td><a href="https://platform.claude.com/docs/en/manage-claude/api-and-data-retention" target="_blank" rel="noopener noreferrer">API とデータの保持（Anthropic）</a></td></tr>
+              <tr><td>OpenAI API</td><td>既定では、学習に使いません。不正利用の監視のため、約 30 日間保存されます。</td><td><a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noopener noreferrer">Data controls（OpenAI）</a></td></tr>
+              <tr><td>Azure OpenAI</td><td>学習に使いません。</td><td><a href="https://learn.microsoft.com/en-us/legal/cognitive-services/openai/data-privacy" target="_blank" rel="noopener noreferrer">データ、プライバシー、セキュリティ（Microsoft）</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="afp-note"><strong>Gemini の無料枠は、使えないようにしています。</strong>設定画面で、有料枠（請求先アカウントを設定したプロジェクト）のキーであることの確認チェックを入れないと、接続テストも保存もできません。保存したあとでも、読み取りの途中で無料枠と分かったときは、読み取りを止めて案内を出します。API キーからは課金の状態を調べられないため、確認チェックはお客様の申告です。</div>
+        <p style="margin:16px 0 0;line-height:1.9;">各社の扱いは、変わることがあります。ご契約の前に、各社の規約でご確認ください。</p>
+        <div class="afp-note" style="margin-top:20px;"><strong>社内の規定で、外部の AI を使えない場合は、Azure OpenAI を選べます。</strong>お客様ご自身の Azure の契約の中で動かせるため、社内で承認済みのクラウドの範囲に収められる場合があります。お使いになれるかは、社内の規定に沿ってご確認ください。</div>
+      </div>
+    </section>
+
+    <!-- AI の利用料の目安 -->
+    <section class="afp-section" id="ai-cost">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">AI の利用料の目安</h2>
+        <div class="aca-price">
+          <p class="big">書類 1 ページの読み取りにかかる AI の利用料は、<strong>おおよそ 0.5〜3 円</strong>です（1,000 ページで 500 円〜3,000 円程度）。</p>
+          <p>選ぶ AI とモデル、書類の大きさや項目の数、為替によって変わります。AI の利用料はドル建てのため、円安になると高くなります。初期値の軽量なモデルを使ったときの目安で、上位のモデルを選ぶとさらに高くなります。</p>
+          <p>テンプレートが複数あるときは、どの書類かを見分ける呼び出しが加わります。複数ページの PDF は、ページ数ぶんかかります。割り当ての下書きは、下書きと位置合わせで 2 回分かかります。</p>
+          <p>利用料は、お客様が AI 事業者へ直接支払います。正確な単価は、各社の料金表でご確認ください。</p>
+          <h3>各社の料金表</h3>
+          <ul class="aca-links">
+            <li>Gemini：<a href="https://ai.google.dev/gemini-api/docs/pricing" target="_blank" rel="noopener noreferrer">https://ai.google.dev/gemini-api/docs/pricing</a></li>
+            <li>OpenAI：<a href="https://openai.com/api/pricing/" target="_blank" rel="noopener noreferrer">https://openai.com/api/pricing/</a></li>
+            <li>Anthropic：<a href="https://www.anthropic.com/pricing" target="_blank" rel="noopener noreferrer">https://www.anthropic.com/pricing</a></li>
+            <li>Azure OpenAI：<a href="https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/" target="_blank" rel="noopener noreferrer">https://azure.microsoft.com/pricing/details/cognitive-services/openai-service/</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 設定 -->
+    <section class="afp-section alt">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">設定は 6 つのタブ。AI のキーと見本の書類があれば使えます</h2>
+        <p style="text-align:center;margin:-8px auto 34px;max-width:760px;line-height:1.8;color:var(--color-text-muted);">はじめに必要なのは、①のアプリの準備、②の AI 接続、③のテンプレートです。④以降は、必要になったときに調整します。</p>
+        <div class="afp-cfgstep">
+          <div class="afp-cfgstep-head">
+            <div class="afp-cfgstep-badge">1</div>
+            <div class="afp-cfgstep-body">
+              <h3>初期設定</h3>
+              <p>テンプレートを保管するアプリを、このプラグインから作るか、既存のアプリを選びます。取り込み先のアプリには、書類の添付・状態・読み取り結果などのフィールドが必要です。［必要なフィールドを作成する］で、添付ファイルの欄も含めて作れます。作成済みの保管アプリは、アプリ名でも探せます。</p>
+            </div>
+          </div>
+          <div class="afp-shot aca-shot">
+            <Picture class="zoomable" src="/images/ai-ocr-assist-shot-08.png" alt="設定画面の「初期設定」タブ。保管アプリの「別の保管アプリに替える」に、アプリ ID の欄、「アプリ名（空のままでも探せます）」の欄と［アプリを探す］ボタンがあり、候補の保管アプリが［選ぶ］ボタンと一緒に並んでいる" width="1500" height="1000" />
+          </div>
+          <p class="afp-shot-cap" style="margin-bottom:32px;">保管アプリはアプリ名で探し、候補の［選ぶ］で選べます</p>
+          <div class="afp-cfgstep-head">
+            <div class="afp-cfgstep-badge">2</div>
+            <div class="afp-cfgstep-body">
+              <h3>AI 接続</h3>
+              <p>AI 事業者を選び、API キーを入れて［接続テスト］を押します。Gemini は、有料枠であることの確認チェックが必要です。接続テストでは、見本の書類を 1 枚読み取り、結果と所要時間を確かめられます（AI の利用料がごくわずかかかります）。</p>
+            </div>
+          </div>
+          <div class="afp-cfgstep-head">
+            <div class="afp-cfgstep-badge">3</div>
+            <div class="afp-cfgstep-body">
+              <h3>テンプレート</h3>
+              <p>見本の書類を読み込み、読み取る箇所とフィールドを割り当てます。［AI で下書きを作る］も使えます。検算のルールや、書類を見分けるための特徴も、ここで決めます。</p>
+            </div>
+          </div>
+          <div class="afp-cfgstep-head">
+            <div class="afp-cfgstep-badge">4</div>
+            <div class="afp-cfgstep-body">
+              <h3>読み取りの動き</h3>
+              <p>ボタンの位置と色、すでに値があるフィールドの扱い（空欄だけ入れる／すべて上書き）、サブテーブルの扱い、「吉日」の日付の入れ方、PDF の最大ページ数を選びます。</p>
+            </div>
+          </div>
+          <div class="afp-shot aca-shot">
+            <Picture class="zoomable" src="/images/ai-ocr-assist-shot-09.png" alt="設定画面の「読み取りの動き」タブ。読み取りボタンの場所と色、書き込み方の欄があり、「2026年12月吉日」のような日付の入れ方は「読み取った日（既定）」が選ばれている" width="1500" height="1000" />
+          </div>
+          <p class="afp-shot-cap" style="margin-bottom:32px;">「2026年12月吉日」のような日付の入れ方は、一覧から選びます。初期値は「読み取った日」です</p>
+          <div class="afp-cfgstep-head">
+            <div class="afp-cfgstep-badge">5</div>
+            <div class="afp-cfgstep-body">
+              <h3>一括・取り込み（プレミアム）</h3>
+              <p>一覧からのまとめて読み取りと、Box・Google ドライブの接続、取り込むフォルダ、取り込み後の扱いを設定します。</p>
+            </div>
+          </div>
+          <div class="afp-cfgstep-head">
+            <div class="afp-cfgstep-badge">6</div>
+            <div class="afp-cfgstep-body">
+              <h3>学習・連携</h3>
+              <p>指示文の改善案を作る「学習」（プレミアム）と、KIZUNA ブリッジとの連携を設定します。学習は、指定した「学習を実行する人」が一覧を開いたときに動きます。</p>
+            </div>
+          </div>
+          <div class="afp-shot aca-shot is-tall">
+            <Picture class="zoomable" src="/images/ai-ocr-assist-shot-01.png" alt="設定画面の全体。左に目次と確認画面のプレビュー、右に初期設定・AI 接続・テンプレートなど 6 つのタブがある" width="1500" height="1900" />
+          </div>
+          <p class="afp-shot-cap">設定画面。左で、読み取り結果の確認画面の見た目を確かめながら設定できます</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- プランについて -->
+    <section class="afp-section">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">プランについて</h2>
+        <p style="margin:-12px 0 30px;line-height:1.8;">無料プランでも、<strong>詳細画面での読み取り・確認・登録を、書類の枚数の制限なく</strong>お使いいただけます（有効なテンプレートは 5 つまで）。<strong>テンプレートを 6 つ以上使う・一覧からのまとめて読み取り・Box と Google ドライブからの取り込み・直した内容からの指示文の改善案</strong>と広告非表示は、<strong>プレミアム年間サポーター</strong>で解放されます（単品販売はありません）。AI の利用料は、どちらのプランでもお客様が AI 事業者へ直接支払います。</p>
+
+        <div class="afp-plan-grid">
+          <div class="afp-plan-card">
+            <h3 class="afp-plan-name">無料プラン</h3>
+            <div class="afp-plan-price"><span class="amt">¥0</span><span class="unit">/ 完全無料</span></div>
+            <ul class="afp-plan-features">
+              <li>✅ 詳細画面での読み取り・確認・登録（書類の枚数の制限なし）</li>
+              <li>✅ 見本の書類への割り当て・AI の下書き・枠の調整</li>
+              <li>✅ 明細の表・金額の検算・複数ページの PDF</li>
+              <li>✅ ルックアップへの入力・「読み取りの注意」の修正</li>
+              <li>✅ 有効なテンプレートは 5 つまで</li>
+              <li>✅ 利用期限なし（レコード一覧画面に控えめな広告あり）</li>
+            </ul>
+            <a href="/downloads/kw-ai-ocr-assist-v1.0.0.zip" download class="afp-plan-cta" id="btn-download">無料でダウンロード</a>
+          </div>
+
+          <div class="afp-plan-card recommended">
+            <span class="afp-plan-badge">👑 全機能を解放</span>
+            <h3 class="afp-plan-name">プレミアム年間サポーター</h3>
+            <div class="afp-plan-price"><span class="amt">¥16,500</span><span class="unit">/年（税込）</span></div>
+            <div class="afp-plan-discount">税抜 ¥15,000 ／ 月額換算 約 1,250 円</div>
+            <ul class="afp-plan-features">
+              <li>✅ <strong>テンプレートを 6 つ以上使う</strong></li>
+              <li>✅ <strong>一覧からのまとめて読み取り（1 回に最大 200 件）</strong></li>
+              <li>✅ <strong>Box・Google ドライブからの取り込み</strong></li>
+              <li>✅ 直した内容からの指示文の改善案（学習）</li>
+              <li>✅ プラグイン内の<strong>広告非表示</strong></li>
+              <li>✅ ちょこっと＆プレミアムプラグイン<strong>すべて</strong>も対象（契約期間中に新しく公開されるちょこっと・プレミアムプラグインも追加料金なし）</li>
+            </ul>
+            <a href="/plugins/supporter/?plan=all" class="afp-plan-cta">プレミアム年間サポーターを申し込む →</a>
+          </div>
+        </div>
+
+        <div style="margin: 0 0 32px;">
+          <TrialBanner />
+        </div>
+
+        <ProPlanNote />
+
+        <ResellerCard />
+
+        <h3 class="afp-plan-compare-head">機能の詳細比較</h3>
+        <div class="afp-tablewrap">
+          <table class="afp-compare">
+            <thead>
+              <tr><th>機能</th><th class="c">無料プラン</th><th class="c">プレミアム年間サポーター</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>詳細画面での読み取り・確認・登録</td><td class="c">○（枚数の制限なし）</td><td class="c">○</td></tr>
+              <tr><td>見本の書類への割り当て・AI の下書き・枠の調整</td><td class="c">○</td><td class="c">○</td></tr>
+              <tr><td>明細の表・金額の検算・複数ページの PDF</td><td class="c">○</td><td class="c">○</td></tr>
+              <tr><td>和暦・英語の日付、金額の書き方の読み取り</td><td class="c">○</td><td class="c">○</td></tr>
+              <tr><td>ルックアップへの入力・「読み取りの注意」の修正</td><td class="c">○</td><td class="c">○</td></tr>
+              <tr><td>ボタンの位置と色の設定</td><td class="c">○</td><td class="c">○</td></tr>
+              <tr><td>KIZUNA ブリッジ連携（ブリッジ側は KIZUNA Pro が必要）</td><td class="c">○</td><td class="c">○</td></tr>
+              <tr><td>有効なテンプレートの数</td><td class="c">5 つまで</td><td class="c">制限なし</td></tr>
+              <tr><td>一覧からのまとめて読み取り</td><td class="c">－</td><td class="c">○</td></tr>
+              <tr><td>Box のフォルダからの取り込み</td><td class="c">－</td><td class="c">○</td></tr>
+              <tr><td>Google ドライブからの取り込み</td><td class="c">－</td><td class="c">○</td></tr>
+              <tr><td>直した内容からの指示文の改善案（学習）</td><td class="c">－</td><td class="c">○</td></tr>
+              <tr><td>レコード一覧画面の広告</td><td class="c">あり</td><td class="c">なし</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin:16px 0 0;line-height:1.8;">1 回のまとめて読み取り 200 件、PDF の 30 ページの上限は、技術上の安全装置です（ライセンスによる制限ではありません）。プレミアム年間サポーターの契約が終わっても、設定・テンプレート・取り込んだレコードは消えません。有効なテンプレートが 6 つ以上あるときは先頭の 5 つだけが動き、残りは「停止中」と表示されます。</p>
+      </div>
+    </section>
+
+    <!-- インストール手順 -->
+    <section class="afp-section alt">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">インストール手順</h2>
+        <ol class="afp-steps steps-list">
+          <li><span>システム管理者で Kintone にログインし、<strong>歯車アイコン → Kintone システム管理 → プラグイン</strong> を開き、<strong>「読み込む」</strong>からプラグイン zip をアップロードします。</span></li>
+          <li><span>書類を取り込みたいアプリで <strong>アプリの設定 → プラグイン → 「＋追加する」</strong> から「AI-OCR アシスト」を追加します。</span></li>
+          <li><span>プラグインの設定画面を開き、<strong>①初期設定</strong>で保管アプリを作り、［必要なフィールドを作成する］を押します。<strong>②AI 接続</strong>で AI 事業者を選んで API キーを入れ、接続テストを通します。</span></li>
+          <li><span><strong>③テンプレート</strong>で見本の書類を読み込み、［AI で下書きを作る］などで割り当てを作って保存します。</span></li>
+          <li><span><strong>「アプリを更新」</strong>を実行して反映します。</span></li>
+          <li><span>レコードに書類（画像・PDF）を添付して保存し、詳細画面の<strong>［AI で読み取る］</strong>を押します。確認画面で内容を直して<strong>［登録する］</strong>を押します。</span></li>
+        </ol>
+        <div class="afp-note">AI 事業者との契約と、API キーの発行は、お客様ご自身で行ってください。Gemini は、請求先アカウントを設定したプロジェクト（有料枠）のキーが必要です。保管アプリやフィールドを自動で作るには、アプリ作成の権限が必要です。</div>
+      </div>
+    </section>
+
+    <!-- 注意事項 -->
+    <section class="afp-section">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">ご利用にあたっての注意</h2>
+        <div class="afp-cautions">
+          <ul>
+            <li>AI の読み取りには、誤りがありえます。<strong>登録の前に、確認画面で内容をご確認ください</strong>（自動では保存しません）。読み取りの結果は、書類の画質やレイアウト、選んだ AI によって変わります。手書きは読めることがありますが、保証できません。精度の数字はお示ししていません。まず実際の書類でお試しください。</li>
+            <li>AI の契約・利用料・利用規約は、お客様と AI 事業者との間のものです。KIZUNA Works は、AI の契約・課金に関与しません。</li>
+            <li>書類の画像は、お客様が選んだ AI 事業者へ送られます。送信先の扱いは、各社の規約に従います。<a href="#data-handling">データの取り扱い</a>をご確認ください。</li>
+            <li>追加・編集の画面では、書類を読み取れません。添付ファイルは、保存するまで取り出せないためです。保存したあとの詳細画面で読み取ってください。</li>
+            <li>読み取った値は、REST API で書き込みます。Kintone の保存のイベント（create.submit・edit.submit など）は発火しないため、ほかのカスタマイズの「保存時の処理」は動きません。</li>
+            <li>一覧のボタン（まとめて読み取り・取り込み・読み取りの注意を直す）は、表形式の一覧だけに出ます。カレンダー形式の一覧・カスタマイズビューには出ません。</li>
+            <li>一覧のボタンと設定画面は、パソコンで使います。スマホの Kintone アプリでは、詳細画面での読み取りと確認ができます。</li>
+            <li>Box・Google ドライブからの取り込みは、誰かが Kintone を開いているときだけ動きます。Google ドライブは、フォルダを自動で見張れません。</li>
+            <li>Kintone のスタンダードコース以上が必要です（ライトコースはプラグインを使えません）。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <PremiumFaqSection
+      pluginId="kw-ai-ocr-assist"
+      pageUrl="https://kizuna-works.jp/plugins/ai-ocr-assist/"
+      headingClass="afp-h2"
+      alt
+    />
+
+    <!-- セキュリティ -->
+    <section class="afp-section">
+      <div class="afp-wrap">
+        <SecurityBox pluginId="kw-ai-ocr-assist" />
+        <ShareButtons title="AI-OCR アシスト for Kintone" />
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="afp-cta">
+      <h2>プレミアム年間サポーターで使ってみる</h2>
+      <p>AI-OCR アシストをはじめ、ちょこっと＆プレミアムプラグインすべてをご利用いただけます。年額 ¥16,500（税込）。まずは無料プランでお試しいただけます（利用期限なし）。</p>
+      <a class="afp-cta-btn" href="/plugins/supporter/?plan=all">プレミアム年間サポーターを申し込む →</a>
+    </section>
+  </main>
+
+  <div class="lightbox" id="aoa-lightbox" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="閉じる">×</button>
+    <img src="" alt="拡大画像" />
+  </div>
+
+  <script is:inline>
+    (function () {
+      var lb = document.getElementById('aoa-lightbox');
+      var lbImg = lb ? lb.querySelector('img') : null;
+      function closeLb() { if (!lb) return; lb.classList.remove('is-open'); lb.setAttribute('aria-hidden', 'true'); if (lbImg) lbImg.src = ''; }
+      if (lb && lbImg) {
+        document.querySelectorAll('img.zoomable').forEach(function (img) {
+          img.addEventListener('click', function () {
+            lbImg.src = img.currentSrc || img.src;
+            lbImg.alt = img.alt || '拡大画像';
+            lb.classList.add('is-open');
+            lb.setAttribute('aria-hidden', 'false');
+          });
+        });
+        lb.addEventListener('click', closeLb);
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
+      }
+    })();
+    (function () {
+      var dl = document.getElementById('btn-download');
+      if (dl && typeof gtag === 'function') {
+        dl.addEventListener('click', function () {
+          gtag('event', 'file_download', {
+            file_name: 'kw-ai-ocr-assist-v1.0.0.zip',
+            file_extension: 'zip',
+            link_text: '無料でダウンロード',
+            link_url: '/downloads/kw-ai-ocr-assist-v1.0.0.zip'
+          });
+        });
+      }
+    })();
+  </script>
+</Layout>

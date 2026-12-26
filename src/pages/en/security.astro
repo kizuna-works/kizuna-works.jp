@@ -5,7 +5,7 @@ const title = 'Security and Data Handling | KIZUNA Works';
 const description =
   'How KIZUNA Works Kintone plugins handle data: records stay in Kintone, external calls are limited to license checks, no third-party CDNs. Verify it with F12.';
 const pageUrl = 'https://kizuna-works.jp/en/security/';
-const updated = '2026-11-08';
+const updated = '2026-12-26';
 ---
 
 <Layout
@@ -31,7 +31,7 @@ const updated = '2026-11-08';
           "name": "Security and Data Handling | KIZUNA Works",
           "description": "The security policy and data handling of KIZUNA Works Kintone plugins.",
           "inLanguage": "en",
-          "dateModified": "2026-12-16",
+          "dateModified": "2026-12-26",
           "isPartOf": {
             "@type": "WebSite",
             "name": "KIZUNA Works",
@@ -54,7 +54,7 @@ const updated = '2026-11-08';
               "name": "Are Kintone records or field values sent outside?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "As a rule, no. Your records and field values are never sent to our servers, and external communication is limited to license checks (the plugin ID and your domain name only). There are only six exceptions. Address Assist for Kintone sends only the postal code you entered to zipcloud to convert it into an address. Chat Notify for Kintone exists to deliver Kintone content to chat, so it sends the notification text to the webhook registered by the administrator. Sidebar Enhancer for Kintone embeds sites specified by the administrator in its Links tab, so the viewer's browser connects to those sites directly. Google Drive Connect for Kintone and Box Connect for Kintone transfer the attachments specified in the transfer rules to the Google Drive or Box folder chosen by the administrator. Google Forms Connect for Kintone reads the response spreadsheet of the Google Form chosen by the administrator (it does not send Kintone values). All of these are listed under \"External communication in detail\"."
+                "text": "As a rule, no. Your records and field values are never sent to our servers, and external communication is limited to license checks (the plugin ID and your domain name only). There are only eight exceptions. Address Assist for Kintone sends only the postal code you entered to zipcloud to convert it into an address. Chat Notify for Kintone exists to deliver Kintone content to chat, so it sends the notification text to the webhook registered by the administrator. Sidebar Enhancer for Kintone embeds sites specified by the administrator in its Links tab, so the viewer's browser connects to those sites directly. Google Drive Connect for Kintone and Box Connect for Kintone transfer the attachments specified in the transfer rules to the Google Drive or Box folder chosen by the administrator. Google Forms Connect for Kintone reads the response spreadsheet of the Google Form chosen by the administrator (it does not send Kintone values). AI Business Card Assist for Kintone and AI-OCR Assist for Kintone exist to read images with AI, so they send the business card or document image to the AI provider chosen by the administrator (Gemini, OpenAI, Claude or Azure OpenAI) through the Kintone proxy; our server is not in the path and we receive neither the image nor the result. AI-OCR Assist also fetches files from Box and Google Drive directly from the browser. All of these are listed under \"External communication in detail\"."
               }
             },
             {
@@ -370,7 +370,7 @@ const updated = '2026-11-08';
     <section class="sec-hero">
       <h1>Security and Data Handling</h1>
       <p>
-        KIZUNA Works Kintone plugins are designed <strong>not to send your records or other business data outside</strong>. External communication is limited to license checks (the plugin ID and your domain name only). We <strong>do not depend on third-party CDNs, which carry a risk of tampering</strong>, and settings are stored in Kintone's standard encrypted storage. For the six plugins whose features require external communication, <strong>exactly what is sent where is listed in full under "External communication in detail"</strong>. If you want to be sure, you can verify it yourself with your browser's developer tools (F12).
+        KIZUNA Works Kintone plugins are designed <strong>not to send your records or other business data outside</strong>. External communication is limited to license checks (the plugin ID and your domain name only). We <strong>do not depend on third-party CDNs, which carry a risk of tampering</strong>, and settings are stored in Kintone's standard encrypted storage. For the eight plugins whose features require external communication, <strong>exactly what is sent where is listed in full under "External communication in detail"</strong>. If you want to be sure, you can verify it yourself with your browser's developer tools (F12).
       </p>
       <span class="sec-updated">Last updated: {updated}</span>
     </section>
@@ -397,7 +397,7 @@ const updated = '2026-11-08';
         </div>
       </div>
       <p class="sec-note">
-        Note: the following six plugins need some external communication for their features to work. The details are listed below under "External communication in detail".
+        Note: the following eight plugins need some external communication for their features to work. The details are listed below under "External communication in detail".
       </p>
       <ul class="sec-note-list">
         <li><strong>Address Assist for Kintone</strong>: sends only the entered postal code to zipcloud to convert it into an address.</li>
@@ -406,6 +406,8 @@ const updated = '2026-11-08';
         <li><strong>Google Drive Connect for Kintone</strong>: transfers the attachments specified in the transfer rules to the Google Drive folder chosen by the administrator.</li>
         <li><strong>Box Connect for Kintone</strong>: transfers the attachments specified in the transfer rules to the Box folder chosen by the administrator.</li>
         <li><strong>Google Forms Connect for Kintone</strong>: reads the response spreadsheet of the Google Form chosen by the administrator (it does not send Kintone values).</li>
+        <li><strong>AI Business Card Assist for Kintone</strong>: sends the business card image to the AI provider chosen by the administrator to read it (without going through our server).</li>
+        <li><strong>AI-OCR Assist for Kintone</strong>: sends the document image to the AI provider chosen by the administrator to read it (without going through our server). Files in Box and Google Drive are fetched directly from the browser.</li>
       </ul>
     </section>
 
@@ -474,6 +476,18 @@ const updated = '2026-11-08';
                 <td>Google Forms Connect for Kintone only</td>
               </tr>
               <tr>
+                <td>AI provider chosen<br>by the administrator<br>(generativelanguage.googleapis.com /<br>api.openai.com /<br>api.anthropic.com /<br>the Azure OpenAI endpoint<br>the administrator specifies)</td>
+                <td>Reading business card and document images with AI</td>
+                <td><strong>Only the business card or document image (a JPEG reduced to 1,600px on the long edge) and the reading instructions</strong>. The destination is limited to the one provider the administrator chose, reached through the kintone proxy (our server is not in the path, and we receive neither the image nor the result). The API key is stored in the plugin's proxy settings and cannot be read from the record screen. The Gemini free tier cannot be used because its input is used to improve Google products. In AI-OCR Assist's "learning" (premium), no image is sent; only the text of the corrected values is.</td>
+                <td>AI Business Card Assist for Kintone and AI-OCR Assist for Kintone only</td>
+              </tr>
+              <tr>
+                <td>Box and Google<br>(api.box.com /<br>www.googleapis.com /<br>accounts.google.com /<br>apis.google.com)</td>
+                <td>Fetching and moving documents in Box and Google Drive</td>
+                <td><strong>Fetching documents from the folder the administrator specified, and moving them to an "imported" folder</strong>. Google access is limited to the drive.file scope (only files the user selected and the specified folder). Files are fetched directly from the user's browser; our server is not in the path. Connection credentials (the Box client secret and the Google refresh token) are kept in kintone's proxy settings and cannot be read from the record screen. For Google authorization, our static receiving page (kizuna-works.jp/drive-connect/callback.html) only passes the authorization code within the browser. Google's official script (apis.google.com) is loaded only when the Google file picker is used.</td>
+                <td>AI-OCR Assist for Kintone only (premium import features)</td>
+              </tr>
+              <tr>
                 <td>Webhook URL registered<br>by the administrator<br>(Slack / Microsoft Teams / Google Chat / LINE WORKS)<br>or the Chatwork API<br>(api.chatwork.com)</td>
                 <td>Sending notifications</td>
                 <td><strong>What is written in the notification rule's message template</strong> (inserted field values, the record URL, the name of the user who made the change, etc.). It is sent directly to each service through the Kintone proxy, without going through our server. Fields not written in the template are not sent. The Chatwork API token is stored in the plugin's external connection settings (an area only app administrators can access) and is used in a way that users on record screens cannot read.</td>
@@ -540,7 +554,7 @@ const updated = '2026-11-08';
         <div class="sec-faq">
           <details>
             <summary>Are Kintone records or field values sent outside?</summary>
-            <div class="faq-a">As a rule, no. Your records and field values are never sent to our servers, and external communication is limited to license checks (the plugin ID and your domain name only). There are only six exceptions. Address Assist for Kintone sends only the postal code you entered to zipcloud to convert it into an address. Chat Notify for Kintone exists to deliver Kintone content to chat, so it sends the notification text to the webhook registered by the administrator. Sidebar Enhancer for Kintone embeds sites specified by the administrator in its Links tab, so the viewer's browser connects to those sites directly. Google Drive Connect for Kintone and Box Connect for Kintone transfer the attachments specified in the transfer rules to the Google Drive or Box folder chosen by the administrator. Google Forms Connect for Kintone reads the response spreadsheet of the Google Form chosen by the administrator (it does not send Kintone values). All of these are listed under "External communication in detail".</div>
+            <div class="faq-a">As a rule, no. Your records and field values are never sent to our servers, and external communication is limited to license checks (the plugin ID and your domain name only). There are only eight exceptions. Address Assist for Kintone sends only the postal code you entered to zipcloud to convert it into an address. Chat Notify for Kintone exists to deliver Kintone content to chat, so it sends the notification text to the webhook registered by the administrator. Sidebar Enhancer for Kintone embeds sites specified by the administrator in its Links tab, so the viewer's browser connects to those sites directly. Google Drive Connect for Kintone and Box Connect for Kintone transfer the attachments specified in the transfer rules to the Google Drive or Box folder chosen by the administrator. Google Forms Connect for Kintone reads the response spreadsheet of the Google Form chosen by the administrator (it does not send Kintone values). AI Business Card Assist for Kintone and AI-OCR Assist for Kintone exist to read images with AI, so they send the business card or document image to the AI provider chosen by the administrator (Gemini, OpenAI, Claude or Azure OpenAI) through the Kintone proxy; our server is not in the path and we receive neither the image nor the result. AI-OCR Assist also fetches files from Box and Google Drive directly from the browser. All of these are listed under "External communication in detail".</div>
           </details>
           <details>
             <summary>Where do the plugins communicate?</summary>

@@ -429,6 +429,10 @@ export const pluginsEn: Record<string, PluginEn> = {
     name: 'AI Business Card Assist for Kintone',
     summary: 'Photograph a business card and your own generative AI (Gemini, OpenAI, Claude or Azure OpenAI) reads it. Check the result, then register it in a business card app. Works on smartphones, links cards to a company master (also after registration), fills in the missing furigana or English name, and warns about duplicates. Card images go only to the AI provider you choose, never to KIZUNA Works.',
   },
+  'kw-ai-ocr-assist': {
+    name: 'AI-OCR Assist for Kintone',
+    summary: 'Assign the areas to read and the fields to fill on a sample document once, and your own generative AI (Gemini, OpenAI, Claude or Azure OpenAI) reads invoices, purchase orders and similar documents (images or PDFs). Check the result, then import it into kintone records. The assignment can be drafted by AI, line items go into subtable rows, and amounts are cross-checked. Documents go only to the AI provider you choose, never to KIZUNA Works.',
+  },
   'kw-zoom-connect': {
     name: 'Zoom Connect for Kintone',
     summary: 'Press one button on a schedule record to create a Zoom meeting in your own Zoom account and write the join URL, meeting ID and passcode back to the record. Delete or recreate the meeting from the record, and see a notice when the record date and the Zoom meeting date no longer match. Premium imports upcoming meetings (including ones created directly in Zoom) into records from the list view, one record per occurrence for recurring meetings, marking deleted ones. It also picks a free Zoom user automatically, copies the invitation, applies default meeting settings, records the actual start, end and attendee count, and works with KIZUNA Bridge. Supports Japanese, English and Simplified Chinese.',

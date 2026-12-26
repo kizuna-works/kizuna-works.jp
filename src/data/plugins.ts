@@ -2498,6 +2498,32 @@ export const premiumPlugins: Plugin[] = [
     summaryVersion: '1.2.0',
   },
   {
+    id: 'kw-ai-ocr-assist',
+    pluginId: 'knpcecbhdemegkdmahhjpomjgncaejlo',
+    name: 'AI-OCR アシスト for Kintone',
+    formName: 'AI-OCR アシスト for kintone',
+    subtitle: 'プレミアムプラグイン',
+    slug: 'ai-ocr-assist',
+    multilingual: true,
+    categories: ['自動入力', '一括処理', '入力チェック'],
+    description:
+      '請求書・注文書・納品書・申込書などの書類（画像・PDF）を、お客様が契約している生成 AI（Gemini・OpenAI・Claude・Azure OpenAI）が読み取り、確認画面で直してから Kintone のレコードに取り込むプラグインです。見本の書類に「読み取る箇所」と「入れるフィールド」を割り当てておくだけで、同じ種類の書類を何枚でも同じ形で取り込めます。割り当ては［AI で下書きを作る］で作れ、枠は移動や大きさの変更で直せます。表の明細はサブテーブルの行へ展開し、小計・消費税・合計の検算、複数ページの PDF、和暦と英語の日付に対応します。取引先などのルックアップは、読み取った名前で参照先を探して入れ、見つからない・複数あるときは「読み取りの注意」から選んで直せます。詳細画面での読み取りと確認は、書類の枚数に制限がありません。AI の利用料はお客様が AI 事業者へ直接支払います（1 ページあたりのおおよその目安は製品ページに掲載）。有効なテンプレートを 6 つ以上使う、一覧からのまとめて読み取り、Box・Google ドライブのフォルダからの取り込み、直した内容から指示文の改善案を作る機能はプレミアムです。日本語・英語・中国語（簡体字）に対応します。',
+    image: '/images/ai-ocr-assist-banner.png',
+    imageAlt:
+      'AI-OCR アシスト for Kintone バナー — 書類を置くだけで、Kintone に入る。見本の書類に読み取る箇所とフィールドを割り当て、AI が読み取り、確認してからレコードに取り込む',
+    imageWidth: 1200,
+    imageHeight: 630,
+    status: 'available',
+    tier: 'premium',
+    cardDescription:
+      '見本の書類に読み取る箇所とフィールドを割り当てておくと、請求書などの書類を AI が読み取り、確認してからレコードに取り込みます。割り当ては AI の下書きで作れ、明細の表・金額の検算・複数ページの PDF に対応。Box・Google ドライブの書類のまとめての取り込みもできます。',
+    problemTitle: '請求書や注文書を見ながら Kintone に手で打ち込んでいて、時間がかかり打ち間違いも出る',
+    problemDesc:
+      '届いた請求書・注文書・納品書を見ながら、取引先・日付・金額・明細を 1 件ずつ入力している。書類ごとに打ち込む場所が違い、明細が長いと時間がかかる。Box や Google ドライブに溜まった書類を、1 つずつ開いて添付し直している。AI-OCR のサービスは、月額費用がかさみ、Kintone との連携にも別の設定が要る',
+    releaseDate: '2026-12-26',
+    summaryVersion: '1.0.0',
+  },
+  {
     id: 'kw-zoom-connect',
     pluginId: 'jaiioanallgbbiipcfbfkbnccgjaamhn',
     name: 'Zoom連携 for Kintone',

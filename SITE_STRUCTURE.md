@@ -315,6 +315,8 @@ c:\kizuna-works.jp\
 │   │   │   │   └── index.astro # 【プレミアムプラグイン】管理者アシスト for kintone 製品ページ（/plugins/admin-assist/）v1.2.0（2026-12-10・選択欄の絞り込み・組織図の起点・つながり図の配置と間隔・ノードの移動・フロー図の線とホバー強調・名前の表示言語・一覧の操作の統一を反映。v1.1.0 は 2026-12-09・記録する人を組織・グループでも指定・点検の帯・共通管理の項目名とカスタマイズ項目・アプリ名の文字列点検・組織図の見え方〔向き・拡大縮小・ミニマップ・人数と色〕・作業者を探すの整理と速さ・利用者の言語での名前・つながり図とフロー図の見え方・一覧の絞り込みを反映。初版 v1.0.0 は 2026-12-06・第26弾）。組織変更や異動のあと、プロセス管理の作業者が外れていないかを、記録した過去と今を比べて見つける。組織図・プロセスのフロー図・アプリ一覧・つながり図・作業者を探す・記録日の比較・作業者の設定チェック・アプリ点検・過去の組織の CSV 取り込み・詳しく記録。無料の範囲とプレミアムの範囲の比較表・FAQ（premium-faqs.ts）・SecurityBox。画面写真は未撮影（ページ内のコメントに予定のファイル名）
 │   │   │   ├── ai-card-assist/
 │   │   │   │   └── index.astro # 【プレミアムプラグイン】AI名刺アシスト for Kintone 製品ページ（/plugins/ai-card-assist/）v1.2.0（第27弾・2026-12-19 公開・2026-12-20 に v1.2.0）。名刺を撮影すると、お客様が契約している生成 AI（Gemini・OpenAI・Claude・Azure OpenAI）が読み取り、確認してから名刺アプリへ登録する。3 ステップ・主な機能・「データの取り扱い」の節（画像の送り先・API キーの保管・各社の入力の扱いと規約リンク・Gemini 無料枠は使用不可・Azure OpenAI の案内）・「AI の利用料の目安」の節（幅で掲載・各社料金表リンク）・設定 6 タブ・スマホの連絡先に追加（iPhone／Android／PC）・無料/プレミアム比較表・手順・注意・FAQ・SecurityBox・ShareButtons。UPDATE ボックスは v1.2.0 の 1 つ（スクショ ai-card-assist-v120-01・02）。スクショは public/images/ai-card-assist-shot-01〜07.png。配布 zip は public/downloads/kw-ai-card-assist-v1.2.0.zip
+│   │   │   ├── ai-ocr-assist/
+│   │   │   │   └── index.astro # 【プレミアムプラグイン】AI-OCR アシスト for Kintone 製品ページ（/plugins/ai-ocr-assist/）v1.0.0（第28弾・2026-12-26 公開）。見本の書類に読み取る箇所とフィールドを割り当て、お客様が契約している生成 AI（Gemini・OpenAI・Claude・Azure OpenAI）が読み取り、確認してからレコードに取り込む。3 ステップ・主な機能・Box／Google ドライブ取り込み・「データの取り扱い」の節（画像の送り先・API キーの保管・各社の入力の扱いと規約リンク・Gemini 無料枠は使用不可・「学習」で送るのは直した値だけ）・「AI の利用料の目安」の節（1 ページ 0.5〜3 円・各社料金表リンク）・設定 6 タブ・無料/プレミアム比較表・手順・注意・FAQ・SecurityBox・ShareButtons。UPDATE ボックスなし（初版）。スクショは public/images/ai-ocr-assist-shot-01〜07.png。配布 zip は public/downloads/kw-ai-ocr-assist-v1.0.0.zip
 │   │   │   ├── zoom-connect/
 │   │   │   │   └── index.astro # 【プレミアムプラグイン】Zoom連携 for Kintone 製品ページ（/plugins/zoom-connect/）v1.1.0（第29弾・2026-12-24 公開・2026-12-25 v1.1.0 で一覧からの取り込みを追加。UPDATE ボックスは v1.1.0。画像の差し込み予定：zoom-connect-import-01.png・zoom-connect-config-03.png）。予定のレコードの［Zoom 会議を作成］で、お客様の Zoom アカウントに会議を作り、参加 URL などを書き込む。3 つの操作（作成・作り直し・削除）・主な機能・「Zoom 側で準備すること」（scope 7 つ）・設定 5 項目・使う前に知っておくこと・「データの取り扱い」（アクセストークンがブラウザのメモリに渡ることを明記）・無料/プレミアム比較表・手順・注意（商標の注記と「Zoom の公式パートナー製品ではない」）・FAQ・SecurityBox・ShareButtons。UPDATE ボックスなし（初版）。スクショは public/images/zoom-connect-shot-01〜03.png・zoom-connect-config-01〜02.png。配布 zip は public/downloads/kw-zoom-connect-v1.1.0.zip
 │   │   │   ├── sheet-pro/
@@ -470,6 +472,7 @@ c:\kizuna-works.jp\
 │   │   │   ├── plugin-acl-checker-release.md    # アクセス権チェッカー v1.0.0 公開のお知らせ（2026-12-03・プレミアム第25弾）
 │   │   │   ├── plugin-admin-assist-release.md   # 管理者アシスト v1.0.0 公開のお知らせ（2026-12-06・プレミアム第26弾・新規）
 │   │   │   ├── plugin-ai-card-assist-release.md # AI名刺アシスト v1.0.0 公開のお知らせ（プレミアム第27弾・2026-12-19 公開）
+│   │   │   ├── plugin-ai-ocr-assist-release.md # AI-OCR アシスト v1.0.0 公開のお知らせ（プレミアム第28弾・2026-12-26）
 │   │   │   ├── plugin-ai-card-assist-v120-update.md # AI名刺アシスト v1.2.0 アップデートのお知らせ（2026-12-20・同日の v1.1.0 の内容も統合）
 │   │   │   ├── plugin-zoom-connect-release.md # Zoom連携 v1.0.0 公開のお知らせ（プレミアム第29弾・2026-12-24）
 │   │   │   ├── bridge-v240-update.md        # KIZUNAブリッジ v2.4.0 アップデートのお知らせ（2026-11-26・ユーザー・組織・グループの欄に氏名で入れてもログイン名を案内して置き換えられる・ログイン名に空白がある人も1名として入る）
@@ -1460,6 +1463,9 @@ c:\kizuna-works.jp\
 │   │   ├── ai-card-assist-banner.png            # AI名刺アシスト for Kintone 見出しバナー（1200×630）
 │   │   ├── ai-card-assist-shot-01.png / -02 / -03 / -04 / -05 / -06 / -07.png  # AI名刺アシストの画面写真（01 確認画面／02 登録後の詳細画面／03 スマホの撮影と確認／04 設定の AI 接続／05 両面の読み取り／06 まとめて読み取る／07 人脈マップ）
 │   │   ├── ai-card-assist-v120-01.png / -02.png  # AI名刺アシスト v1.2.0 の UPDATE ボックス（01 まとめて読み取りの表示する項目と取引先の列／02 URL の形式の誤りで止めた行）
+│   │   ├── ai-ocr-assist-icon.png              # AI-OCR アシスト for Kintone アイコン（200×200・製品ページヒーロー・ランキング用）
+│   │   ├── ai-ocr-assist-banner.png            # AI-OCR アシスト for Kintone 見出しバナー（1200×630）
+│   │   ├── ai-ocr-assist-shot-01.png / -02 / -03 / -04 / -05 / -06 / -07 / -08 / -09 / -10.png  # AI-OCR アシストの画面写真（01 設定画面全体／02 割り当て画面（下書きと位置合わせのあと）／03 詳細画面の確認画面／04 一覧のまとめて読み取りの結果／05 Box・Google ドライブの接続欄／06 読み取りの注意と候補から選ぶ／07 スマホの確認画面／08 設定画面「初期設定」の保管アプリをアプリ名で探す／09 設定画面「読み取りの動き」の吉日の日付の入れ方／10 設定画面の原本の保存先と原本のリンク）
 │   │   ├── zoom-connect-icon.png               # Zoom連携 for Kintone アイコン（200×200・製品ページヒーロー・ランキング用）
 │   │   ├── zoom-connect-banner.png             # Zoom連携 for Kintone 見出しバナー（1200×630）
 │   │   ├── zoom-connect-shot-01.png / -02 / -03.png  # Zoom連携の画面写真（01 作成済みの詳細画面／02 作成前の［Zoom 会議を作成］／03 日時のずれの表示）
