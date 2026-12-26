@@ -1025,6 +1025,31 @@ const FIGURES = [
       { n: '5', name: '新しい郵便番号に追いつかない', desc: '日本郵便のデータは毎月更新。マスタは入れ直さないと古くなる。', tag: 'マスタ', paid: true },
     ]),
   },
+  {
+    name: 'kintone-juufuku-check-overview',
+    w: 1000, h: 400,
+    el: overview5([
+      { n: '1', name: '重複チェック用の欄に手で入力する', desc: '項目をつないだ値を1つの欄に入れ、「値の重複を禁止する」で止める。', tag: '標準・手入力', paid: true },
+      { n: '2', name: '自動計算でつなぎ、グラフで探す', desc: '項目を自動でつなぎ、同じ値が2件以上あるものを表のグラフで見つける。', tag: '標準・後から発見', paid: true },
+      { n: '3', name: 'プラグインで組み合わせを確かめる', desc: 'キーの項目を選ぶだけ。入力中に知らせ、保存するときに確認を出す。', tag: '保存前に防ぐ', paid: false },
+    ], 400),
+  },
+  {
+    name: 'kintone-juufuku-check-key-flow',
+    w: 1000, h: 210,
+    el: flowCaptioned(['訪問日・訪問先・\n時間帯を入力', '自動計算で\n1つの値につなぐ', '表のグラフで\n値ごとに数える', '2件以上なら\n重複'], C.navy, '保存は止まらない。登録したあとに重複を見つけるための仕組み'),
+  },
+  {
+    name: 'kintone-juufuku-check-pitfalls',
+    w: 1000, h: 633,
+    el: overview5([
+      { n: '1', name: 'すでに重複したデータがある', desc: '重複が残っているフィールドには「値の重複を禁止する」を設定できない。', tag: '標準', paid: true },
+      { n: '2', name: '登録済みのレコードはキーが空', desc: '自動計算の欄をあとから足しても、保存し直すまで値が入らない。', tag: '自動計算', paid: true },
+      { n: '3', name: 'レコードの再利用で同じ値が残る', desc: '日付や担当者もコピーされ、直し忘れるとそのまま二重登録になる。', tag: '再利用', paid: true },
+      { n: '4', name: 'CSV読み込みとAPI', desc: 'プラグインの確認は画面での入力だけ。読み込んだ分はグラフで確かめる。', tag: 'プラグイン', paid: true },
+      { n: '5', name: '表記ゆれは別の値になる', desc: '全角と半角、大文字と小文字、スペースの有無が違うと重複にならない。', tag: '全方式', paid: true },
+    ], 633),
+  },
 ];
 
 // The bundled Noto Sans JP WOFF is a subset without arrows and similar symbols;
