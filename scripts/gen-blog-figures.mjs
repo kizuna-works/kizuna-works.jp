@@ -1050,6 +1050,31 @@ const FIGURES = [
       { n: '5', name: '表記ゆれは別の値になる', desc: '全角と半角、大文字と小文字、スペースの有無が違うと重複にならない。', tag: '全方式', paid: true },
     ], 633),
   },
+  {
+    name: 'kintone-getsumatsu-eigyoubi-overview',
+    w: 1000, h: 400,
+    el: overview5([
+      { n: '1', name: '標準の計算式で出す', desc: 'N日後と月末まで。祝日は除けず、計算結果は手で直せない。', tag: '標準・自動', paid: true },
+      { n: '2', name: '候補ボタンで入れる（日付入力アシスト）', desc: '先月末・翌月末・3営業日後など。祝日と会社休日を除いて数える。', tag: 'ワンクリック', paid: false },
+      { n: '3', name: '自動で入れる（経過計算アシスト）', desc: '開始日を入れると、同じ月や翌月の末日が終了日に入る。', tag: '末日を自動入力', paid: false },
+    ], 400),
+  },
+  {
+    name: 'kintone-getsumatsu-eigyoubi-flow',
+    w: 1000, h: 210,
+    el: flowCaptioned(['基準：請求日\n11月20日', '月：翌月\n12月20日', '日：末日\n12月31日', '前の営業日\n12月28日'], C.navy, '12月29日から31日を会社休日に登録している場合（2026年の例）'),
+  },
+  {
+    name: 'kintone-getsumatsu-eigyoubi-pitfalls',
+    w: 1000, h: 633,
+    el: overview5([
+      { n: '1', name: '候補の日付は押したときだけ入る', desc: '保存時やCSV読み込みでは計算しない。基準の日付を直したら押し直す。', tag: '日付入力アシスト', paid: true },
+      { n: '2', name: '祝日データには対象の年がある', desc: '同梱は2020年から2035年まで。会社休日は毎年自分で登録する。', tag: '日付入力アシスト', paid: true },
+      { n: '3', name: 'モバイルで使える範囲が違う', desc: '日付入力アシストはメニューだけ。経過計算アシストは対応していない。', tag: 'モバイル', paid: true },
+      { n: '4', name: '「稼働日」は土日だけを除く', desc: '経過計算アシストの稼働日の日数は、祝日と会社休日を含めて数える。', tag: '経過計算アシスト', paid: true },
+      { n: '5', name: 'ボタンで入れた日付では自動入力が動かない', desc: 'ほかのプラグインやルックアップが入れた開始日では計算されない。', tag: '組み合わせ', paid: true },
+    ], 633),
+  },
 ];
 
 // The bundled Noto Sans JP WOFF is a subset without arrows and similar symbols;
