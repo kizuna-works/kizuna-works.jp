@@ -10,10 +10,10 @@ import { PREMIUM_PLAN, PRO_SET_PLAN, PRO_ADDON, yen } from '../../../data/pricin
 import HeroSubBadges from '../../../components/HeroSubBadges.astro';
 import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
 
-const VERSION = '1.12.0';
+const VERSION = '1.13.0';
 const ZIP = `/downloads/kw-design-pro-v${VERSION}.zip`;
 const PAGE_URL = 'https://kizuna-works.jp/plugins/design-pro/';
-const DATE_MODIFIED = '2026-12-26';
+const DATE_MODIFIED = '2026-12-29';
 
 // The six single products this one bundles. Cards are built from plugins.ts so names and slugs never drift.
 const singleOf = (id: string) => {
@@ -51,7 +51,11 @@ const faqs: { q: string; a: string }[] = [
   },
   {
     q: '「表示パターン」では、何ができますか？',
-    a: '「お客様提示用」「社内確認用」のように、見せる項目の組み合わせに名前を付けて登録し、レコード画面のボタンで切り替えます。詳細・編集・新規作成の画面で使え、パソコンとスマートフォンの両方に対応します。最初に開くパターンは、押したボタン、ステータス（作業者のとき別のパターンにもできます）、フィールドの値の条件、ユーザー・組織・グループ、既定のパターンの順に決まります。ボタンは、ユーザー・組織・グループで絞って表示することもできます。',
+    a: '「お客様提示用」「社内確認用」のように、見せる項目の組み合わせに名前を付けて登録し、レコード画面のボタンで切り替えます。詳細・編集・新規作成の画面で使え、パソコンとスマートフォンの両方に対応します。最初に開くパターンは、押したボタン、ステータス（作業者のとき別のパターンにもできます）、フィールドの値の条件、ユーザー・組織・グループ、既定のパターンの順に決まります。ボタンで切り替えたパターンは、次のレコードに引き継ぐか、レコードを開くたびに最初のパターンに戻すかを設定で選べます。ボタンは、ユーザー・組織・グループで絞って表示することもできます。',
+  },
+  {
+    q: '1台のパソコンを複数の人で使っています。前の人が切り替えた表示が残りませんか？',
+    a: '設定の「ボタンで切り替えたパターン」で「レコードを開くたびに最初のパターンに戻す」を選ぶと、別のレコードを開いたときは最初のパターンになります。同じレコードの詳細・編集・保存の間は、選んだパターンのままです。初期値は「次のレコードにも引き継ぐ」で、ブラウザのタブを閉じるまで覚えます。',
   },
   {
     q: '表示パターンで隠した項目は、見られなくなりますか？',
@@ -112,7 +116,7 @@ const faqJsonLd = {
 <Layout
   heroBg="/images/kizuna-pro-hero-bg.webp"
   title="デザイン Pro for Kintone｜画面の見せ方も、印刷も、ひとつに | KIZUNA Works"
-  description="デザイン Pro for Kintone は、フィールドスタイラー・FormDeco・テーマスタイラー・コメントコントロール・ユーザーオートフィル・帳票デザイナーの6つを1つにまとめた KIZUNA Pro プラグイン。見せる項目を切り替える表示パターン、［印刷 ▼］で選ぶ印刷パターン、印刷プレビュー上の仕上げ、一覧からのまとめ印刷、PDF の添付保存に対応。使う機能を機能ごとに選べ、日本語・英語・中国語（簡体字）の表示にも対応します。"
+  description="デザイン Pro for Kintone は、フィールドスタイラー・FormDeco・テーマスタイラー・コメントコントロール・ユーザーオートフィル・帳票デザイナーの6つを1つにまとめた KIZUNA Pro プラグイン。見せる項目を切り替える表示パターン（切り替えを次のレコードに引き継ぐかも選択可）、［印刷 ▼］で選ぶ印刷パターン、印刷プレビュー上の仕上げ、一覧からのまとめ印刷、PDF の添付保存に対応。使う機能を機能ごとに選べ、日本語・英語・中国語（簡体字）の表示にも対応します。"
   ogTitle="デザイン Pro for Kintone｜画面の見せ方も、印刷も、ひとつに | KIZUNA Works"
   ogDescription="装飾・配色・承認印・帳票の6つのプラグインを1つに統合。表示パターンの切り替え、［印刷 ▼］で選ぶ印刷パターン、印刷プレビュー上の仕上げ、まとめ印刷、PDF の添付保存に対応する KIZUNA Pro プラグインです。"
   ogType="website"
@@ -129,7 +133,7 @@ const faqJsonLd = {
           '@id': PAGE_URL,
           url: PAGE_URL,
           name: 'デザイン Pro for Kintone｜画面の見せ方も、印刷も、ひとつに | KIZUNA Works',
-          description: 'デザイン Pro for Kintone は、Kintone の画面の装飾・配色・承認印・帳票の6つの機能を1つのプラグインにまとめ、見せる項目を切り替える表示パターン、印刷パターン、印刷プレビュー上の仕上げ、まとめ印刷、PDF の添付保存もできる Kintone プラグイン（KIZUNA Pro プラグイン）。',
+          description: 'デザイン Pro for Kintone は、Kintone の画面の装飾・配色・承認印・帳票の6つの機能を1つのプラグインにまとめ、見せる項目を切り替える表示パターン（切り替えを次のレコードに引き継ぐかも選べる）、印刷パターン、印刷プレビュー上の仕上げ、まとめ印刷、PDF の添付保存もできる Kintone プラグイン（KIZUNA Pro プラグイン）。',
           dateModified: DATE_MODIFIED,
           primaryImageOfPage: { '@type': 'ImageObject', url: 'https://kizuna-works.jp/images/design-pro-banner.png', width: 1200, height: 630 },
           isPartOf: { '@type': 'WebSite', name: 'KIZUNA Works', url: 'https://kizuna-works.jp/' },
@@ -148,7 +152,7 @@ const faqJsonLd = {
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'Kintone',
           // Literal on purpose: scripts/check-plugin-summaries.mjs reads it as text. Keep equal to VERSION.
-          "softwareVersion": "1.12.0",
+          "softwareVersion": "1.13.0",
           dateModified: DATE_MODIFIED,
           url: PAGE_URL,
           downloadUrl: `https://kizuna-works.jp${ZIP}`,
@@ -171,7 +175,7 @@ const faqJsonLd = {
               description: 'プレミアム年間サポーターに追加するプラン（年額）。',
             },
           ],
-          description: 'デザイン Pro for Kintone は、Kintone のフィールドスタイラー・FormDeco・テーマスタイラー・コメントコントロール・ユーザーオートフィル・帳票デザイナーの6つの機能を1つの設定画面で使えるプラグイン。詳細・編集・新規で見せる項目をボタンで切り替える「表示パターン」（パソコン・スマートフォン）、詳細画面の［印刷 ▼］で選ぶ印刷パターン（見たまま・仕上げたレイアウト・帳票テンプレート）、印刷プレビュー上で項目の位置・幅・文字の大きさ・改ページを整える「仕上げ」、一覧からのまとめ印刷、PDF を作って添付ファイルに保存する機能（保存だけで印刷画面を開かない設定も可）に対応。KIZUNAブリッジのルールから、PDF の作成と本人の押印を実行できる。同じアプリにもとのプラグインが有効で設定済みのときは、その機能はもとのプラグインが動く。もとのプラグインの設定は［単品の設定を読み込む］で引き継げる。',
+          description: 'デザイン Pro for Kintone は、Kintone のフィールドスタイラー・FormDeco・テーマスタイラー・コメントコントロール・ユーザーオートフィル・帳票デザイナーの6つの機能を1つの設定画面で使えるプラグイン。詳細・編集・新規で見せる項目をボタンで切り替える「表示パターン」（パソコン・スマートフォン。切り替えたパターンは次のレコードに引き継ぐか、開くたびに最初のパターンに戻すかを選べる）、詳細画面の［印刷 ▼］で選ぶ印刷パターン（見たまま・仕上げたレイアウト・帳票テンプレート）、印刷プレビュー上で項目の位置・幅・文字の大きさ・改ページを整える「仕上げ」、一覧からのまとめ印刷、PDF を作って添付ファイルに保存する機能（保存だけで印刷画面を開かない設定も可）に対応。KIZUNAブリッジのルールから、PDF の作成と本人の押印を実行できる。同じアプリにもとのプラグインが有効で設定済みのときは、その機能はもとのプラグインが動く。もとのプラグインの設定は［単品の設定を読み込む］で引き継げる。',
           publisher: { '@type': 'Organization', name: 'KIZUNA Works', url: 'https://kizuna-works.jp' },
           featureList: [
             'フィールドスタイラー：フィールドの背景色・文字色・フォント・太字・サイズ・条件付きスタイル（今月・先月・来月の判定を含む）・リンク欄の値の装飾・文字数制限・入力文字種制限（リンク欄にも設定可）・コピー・プレースホルダー（リンク欄にも設定可・複数行は改行可）・設定画面のプレビュー・読みの自動入力（漢字を IME で入力すると、変換前の読みをひらがな／カタカナ／ローマ字で別の欄へ自動入力・ローマ字は文字の形と長音の扱いを選択・最大5組・追加／編集画面）・条件付きスタイルのラベル表示（丸いラベル・角丸の四角・枠線だけ・点＋文字）・比較値を選択肢から選ぶ・プロセス管理のステータスの装飾（一覧）',
@@ -180,7 +184,7 @@ const faqJsonLd = {
             'コメントコントロール：コメント欄の開き方、一覧のコメント件数の色分け・ホバーで全文表示（マウスを乗せた行のコメントを表示）',
             'ユーザーオートフィル：ユーザー属性の転記（テーブルの行では、行のユーザー選択から同じ行の欄へ転記）、プロフィールカード、捺印',
             '帳票デザイナー：PDF や白紙の用紙に項目を配置したテンプレート、1件・まとめての印刷、PDF の添付保存（帳票ごとに印刷画面を開かず保存だけで終えることも選べる）、テンプレートを見られる人の指定、テンプレート編集の方眼線とグリッド間隔（1mm・2mm・5mm）、テーブルを展開した一覧帳票の縞模様の色を変える単位（1行ごと・レコードごと）、関連レコード一覧を明細（テーブル形式）として出力',
-            '表示パターン：詳細・編集・新規で見せる項目をボタンで切り替える。最初に開くパターンを、ステータス・値の条件・ユーザー・組織・グループで決められる（アクセス権ではない）',
+            '表示パターン：詳細・編集・新規で見せる項目をボタンで切り替える。最初に開くパターンを、ステータス・値の条件・ユーザー・組織・グループで決められる。ボタンで切り替えたパターンは次のレコードに引き継ぐか、開くたびに最初のパターンに戻すかを選べる（アクセス権ではない）',
             '印刷パターン：詳細画面の［印刷 ▼］で、見たまま・仕上げたレイアウト・帳票テンプレートから選んで印刷プレビューへ進む',
             '印刷プレビュー上の仕上げ：項目の位置・幅・文字の大きさ・改ページを、印刷される位置として整える（アプリの管理者のみ）',
             'まとめ印刷：一覧の絞り込みの結果を、選んだ印刷パターン（またはステータスに合った印刷パターン）で印刷',
@@ -520,7 +524,7 @@ const faqJsonLd = {
       <HeroSubBadges pluginId="kw-design-pro" />
       <h1 class="kbp-hero-title">デザイン Pro for Kintone</h1>
       <p class="kbp-tagline">画面を整えて、そのまま好きなレイアウトで印刷。</p>
-      <p class="kbp-sub">デザイン Pro for Kintone は、<strong>フィールドスタイラー・FormDeco・テーマスタイラー・コメントコントロール・ユーザーオートフィル・帳票デザイナーの6つを1つにまとめた</strong> Kintone プラグインです。6つの機能を、<strong>1つの設定画面</strong>で扱えます。見せる項目を切り替える表示パターン、印刷パターンの選択、印刷プレビュー上の仕上げ、まとめ印刷、PDF の添付保存（印刷画面を開かず保存だけで終えることもできます）など、Pro だけの機能も加わります。</p>
+      <p class="kbp-sub">デザイン Pro for Kintone は、<strong>フィールドスタイラー・FormDeco・テーマスタイラー・コメントコントロール・ユーザーオートフィル・帳票デザイナーの6つを1つにまとめた</strong> Kintone プラグインです。6つの機能を、<strong>1つの設定画面</strong>で扱えます。見せる項目を切り替える表示パターン、印刷パターンの選択、印刷プレビュー上の仕上げ、まとめ印刷、PDF の添付保存（印刷画面を開かず保存だけで終えることもできます）など、Pro だけの機能も加わります。ボタンで切り替えた表示パターンは、次のレコードに引き継ぐか、開くたびに最初のパターンに戻すかを選べます。</p>
       <div class="kbp-pillars">
         <a class="kbp-pillar" href="#pro-patterns"><span class="kbp-pillar-no">POINT 1</span><span class="kbp-pillar-name">表示パターン</span><span class="kbp-pillar-desc">見せる項目を、役割や場面に合わせてボタンで切り替え</span></a>
         <a class="kbp-pillar" href="#pro-print"><span class="kbp-pillar-no">POINT 2</span><span class="kbp-pillar-name">印刷パターンと仕上げ</span><span class="kbp-pillar-desc">見たまま・仕上げたレイアウト・帳票テンプレートから選んで印刷</span></a>
@@ -744,7 +748,7 @@ const faqJsonLd = {
                 <figcaption>［捺印］で押した印</figcaption>
               </figure>
               <figure class="kbp-shot">
-                <Picture src="/images/user-autofill-profile-card.png" alt="申請者の名前の欄に表示したプロフィールカード。顔のイラスト、名前、所属、役職、社員番号が並んでいる" width="594" height="200" class="zoomable kfp-shot-narrow" />
+                <Picture src="/images/user-autofill-profile-card.png" alt="申請者の名前の欄に表示したプロフィールカード。顔のイラスト、名前、所属、役職、従業員IDが並んでいる" width="594" height="200" class="zoomable kfp-shot-narrow" />
                 <figcaption>ユーザーの名前に出すプロフィールカード</figcaption>
               </figure>
             </div>
@@ -784,7 +788,7 @@ const faqJsonLd = {
         </div>
 
         <ul class="kfp-new-grid kfp-new-grid--pro">
-          <li><span class="kfp-new-tag">Pro だけ</span><h3>表示パターン</h3><p>見せる項目の組み合わせに名前を付け、ボタンで切り替えます。詳細・編集・新規で使え、スマートフォンにも対応します。</p><a href="#pro-patterns">詳しく見る ↓</a></li>
+          <li><span class="kfp-new-tag">Pro だけ</span><h3>表示パターン</h3><p>見せる項目の組み合わせに名前を付け、ボタンで切り替えます。詳細・編集・新規で使え、スマートフォンにも対応します。切り替えを次のレコードに引き継ぐかも選べます。</p><a href="#pro-patterns">詳しく見る ↓</a></li>
           <li><span class="kfp-new-tag">Pro だけ</span><h3>印刷パターン</h3><p>［印刷 ▼］で、見たまま・仕上げたレイアウト・帳票テンプレートから選んで印刷します。</p><a href="#pro-print">詳しく見る ↓</a></li>
           <li><span class="kfp-new-tag">Pro だけ</span><h3>印刷プレビュー上の仕上げ</h3><p>項目の位置・幅・文字の大きさ・改ページを、印刷される位置として整えます。</p><a href="#pro-editor">詳しく見る ↓</a></li>
           <li><span class="kfp-new-tag">Pro だけ</span><h3>まとめ印刷</h3><p>一覧の絞り込みの結果を、選んだ印刷パターンでまとめて印刷します。</p><a href="#pro-batch">詳しく見る ↓</a></li>
@@ -805,12 +809,17 @@ const faqJsonLd = {
             </ul>
             <p><strong>最初に開くパターン</strong>は、次の順に決まります。</p>
             <ol>
-              <li>押したボタン</li>
+              <li>押したボタン（次のレコードにも引き継ぐかは、下の設定で選べます）</li>
               <li>ステータス（作業者のときだけ別のパターンにもできます）</li>
               <li>フィールドの値の条件</li>
               <li>ユーザー・組織・グループ</li>
               <li>既定のパターン</li>
             </ol>
+            <p><strong>ボタンで切り替えたパターン</strong>は、設定で次の2つから選べます。</p>
+            <ul>
+              <li><strong>次のレコードにも引き継ぐ</strong>（初期値）：ブラウザのタブを閉じるまで覚えます。</li>
+              <li><strong>レコードを開くたびに最初のパターンに戻す</strong>：1台のパソコンを複数の人で使うときにおすすめです。同じレコードの詳細・編集・保存の間は、選んだパターンのままです。</li>
+            </ul>
             <p class="kbp-example"><strong>例：</strong>見積書で「お客様提示用」に社内の原価欄を入れず、「社内確認用」に全項目を入れておく。営業は「お客様提示用」で開き、必要なときだけ［社内確認用］に切り替える。</p>
             <p>表示パターンは<strong>画面の見せ方を切り替える機能で、アクセス権ではありません</strong>。隠した項目も、［すべて］・CSV・API では見られます。</p>
           </div>
@@ -982,6 +991,7 @@ const faqJsonLd = {
         <ul class="kbp-list">
           <li>表示パターン：詳細・編集・新規で見せる項目をボタンで切り替える（パソコン・スマートフォン。アクセス権ではない）</li>
           <li>最初に開くパターン：押したボタン・ステータス・値の条件・ユーザー／組織／グループ・既定の順に決める</li>
+          <li>ボタンで切り替えたパターン：次のレコードにも引き継ぐか、レコードを開くたびに最初のパターンに戻すかを選ぶ</li>
           <li>印刷パターン：［印刷 ▼］で、見たまま・仕上げたレイアウト・帳票テンプレートから選ぶ</li>
           <li>見たまま印刷：フォームの並びと装飾から、印刷用の配置を自動で作る</li>
           <li>印刷プレビュー上の仕上げ：項目の位置・幅・文字の大きさ・改ページ・テーブルの列を整える（アプリの管理者のみ）</li>

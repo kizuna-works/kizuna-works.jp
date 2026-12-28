@@ -301,7 +301,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-design-pro': {
     name: 'Design Pro for Kintone',
-    summary: 'Six design plugins in one: field styles, form decoration, themes, comment control, user autofill and printable reports, plus display patterns and print layouts. Readings of kanji can be auto-filled in hiragana, katakana or romaji.',
+    summary: 'Six design plugins in one: field styles, form decoration, themes, comment control, user autofill and printable reports, plus display patterns and print layouts. The pattern you switch to can carry over to the next record or reset each time a record is opened. Readings of kanji can be auto-filled in hiragana, katakana or romaji.',
   },
   'kw-portal-pro': {
     name: 'Portal Pro for Kintone',
