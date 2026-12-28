@@ -1075,6 +1075,33 @@ const FIGURES = [
       { n: '5', name: 'ボタンで入れた日付では自動入力が動かない', desc: 'ほかのプラグインやルックアップが入れた開始日では計算されない。', tag: '組み合わせ', paid: true },
     ], 633),
   },
+  {
+    name: 'kintone-douji-henshuu-flow',
+    w: 1000, h: 210,
+    el: flowCaptioned(['Aさんが\n編集画面を開く', 'Bさんも\n同じ画面を開く', 'Bさんが\n先に保存', 'Aさんは\n保存できない'], C.navy, '先に開いた人ではなく、先に保存した人の内容が残る'),
+  },
+  {
+    name: 'kintone-douji-henshuu-overview',
+    w: 1000, h: 633,
+    el: overview5([
+      { n: '1', name: 'Kintone標準の更新のお知らせ', desc: '古い内容での上書きは防げる。気づけるのは相手が保存したあと。', tag: '保存されたあと', paid: true },
+      { n: '2', name: '足あと「編集中のお知らせ」', desc: '誰がいつから編集しているかを、書き始める前に知らせる。', tag: '編集を始める前', paid: false },
+      { n: '3', name: '自動保存アシスト', desc: '操作が途切れたら保存して、編集画面の開きっぱなしを減らす。', tag: '席を外したとき', paid: false },
+      { n: '4', name: 'シート編集', desc: 'ほかの人が更新済みなら上書きせずに警告。入力した値は残る。', tag: '一覧で編集', paid: false },
+      { n: '5', name: 'レコードロック', desc: '承認後などの条件で編集を止める。編集中かどうかは見ていない。', tag: '確定したあと', paid: false },
+    ], 633),
+  },
+  {
+    name: 'kintone-douji-henshuu-pitfalls',
+    w: 1000, h: 633,
+    el: overview5([
+      { n: '1', name: 'お知らせだけで、編集は止めない', desc: '帯が出ていても編集も保存もできる。声をかける約束を決めておく。', tag: '運用', paid: true },
+      { n: '2', name: '急に閉じると、しばらく残る', desc: 'ブラウザの強制終了などでは、最大4分ほど表示が残ることがある。', tag: '表示', paid: true },
+      { n: '3', name: '「記録しない人」の編集は知らせない', desc: '「足あとを見られる人」を指定したときは、その人だけに表示する。', tag: '設定', paid: true },
+      { n: '4', name: 'ほかのプラグインやAPIの更新は対象外', desc: '知らせるのは、人が編集画面か一覧のその場編集を開いているとき。', tag: '対象', paid: true },
+      { n: '5', name: '足あと管理アプリと対応コース', desc: '記録用のアプリを最初に作る。スタンダードコース以上が必要。', tag: '準備', paid: true },
+    ], 633),
+  },
 ];
 
 // The bundled Noto Sans JP WOFF is a subset without arrows and similar symbols;
