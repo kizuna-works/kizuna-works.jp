@@ -4,7 +4,7 @@ import Layout from '../layouts/Layout.astro';
 
 <Layout
   title="プライバシーポリシー | KIZUNA Works"
-  description="KIZUNA Worksのプライバシーポリシー。個人情報の取り扱い・Cookieの使用・アクセス解析・ライセンス管理に加え、Kintoneプラグイン「ドライブ連携」が扱うGoogleユーザーデータの取得範囲・保存方針・限定的な使用について明記しています。"
+  description="KIZUNA Worksのプライバシーポリシー。個人情報の取り扱い・Cookieの使用・アクセス解析・ライセンス管理に加え、Google アカウントに接続するKintoneプラグインが扱うGoogleユーザーデータの取得範囲・保存方針・限定的な使用について明記しています。"
   ogTitle="プライバシーポリシー | KIZUNA Works"
   ogDescription="KIZUNA Worksのプライバシーポリシー。個人情報・Cookie・アクセス解析・ライセンス管理に加え、Googleユーザーデータの取り扱いを明記しています。"
   ogUrl="https://kizuna-works.jp/privacy/"
@@ -18,7 +18,7 @@ import Layout from '../layouts/Layout.astro';
       "@id": "https://kizuna-works.jp/privacy/",
       "url": "https://kizuna-works.jp/privacy/",
       "name": "プライバシーポリシー | KIZUNA Works",
-      "description": "KIZUNA Worksのプライバシーポリシーページです。個人情報の取り扱い、Cookieの使用、アクセス解析、およびKintoneプラグイン「ドライブ連携」におけるGoogleユーザーデータの取り扱いについて説明しています。",
+      "description": "KIZUNA Worksのプライバシーポリシーページです。個人情報の取り扱い、Cookieの使用、アクセス解析、およびGoogle アカウントに接続するKintoneプラグインにおけるGoogleユーザーデータの取り扱いについて説明しています。",
       "isPartOf": {
         "@type": "WebSite",
         "name": "KIZUNA Works",
@@ -228,24 +228,27 @@ import Layout from '../layouts/Layout.astro';
       </section>
 
       <section class="policy-section">
-        <h2>4. Google ユーザーデータの取り扱い（Kintoneプラグイン「ドライブ連携」）</h2>
-        <p>KIZUNA Works が提供する Kintone プラグイン「ドライブ連携 for Kintone」は、ご利用者様の Google アカウントに接続し、Google Drive API を利用します。本項は、当該プラグインが取り扱う Google ユーザーデータについて定めるものです。他のプラグイン・無料Webツールは Google アカウントに接続しません。</p>
+        <h2>4. Google ユーザーデータの取り扱い（Kintoneプラグイン「ドライブ連携」「フォーム連携」「スプレッドシート連携」「AI-OCR アシスト」）</h2>
+        <p>KIZUNA Works が提供する Kintone プラグイン「ドライブ連携 for Kintone」は、ご利用者様の Google アカウントに接続し、Google Drive API を利用します。このほか、フォーム連携・スプレッドシート連携・AI-OCR アシスト for Kintone も、アプリ管理者が接続した場合に Google アカウントへ接続します。本項は、これら4つのプラグイン（以下「本プラグイン」）が取り扱う Google ユーザーデータについて定めるものです。各プラグインが扱う情報と送信先は「<a href="/security/">セキュリティ・データの取り扱い</a>」ページに記載しています。これら以外のプラグイン・無料Webツールは Google アカウントに接続しません。</p>
 
         <p><strong>取得するアクセス権（スコープ）</strong></p>
-        <p>本プラグインが要求するスコープは <strong>https://www.googleapis.com/auth/drive.file</strong> の1つのみです。これは「本アプリが作成したファイル・フォルダ」と「ご利用者様が選択画面（Google Picker）で明示的に選んだフォルダ」に限定されたアクセス権であり、ドライブ内のその他のファイルを参照することはできません。</p>
+        <p>本プラグインが要求するスコープは <strong>https://www.googleapis.com/auth/drive.file</strong> の1つのみです。これは「本アプリが作成したファイル・フォルダ」と「ご利用者様が選択画面（Google Picker）で明示的に選んだファイル・フォルダ」に限定されたアクセス権であり、ドライブ内のその他のファイルを参照することはできません。</p>
 
         <p><strong>取得・利用する情報と目的</strong></p>
         <ul>
-          <li>Kintone の添付ファイル ── ご指定のフォルダへアップロードするため</li>
-          <li>ファイル名・ファイルサイズ ── 転送済みかどうかを判定し、二重転送を防ぐため</li>
-          <li>保存先フォルダのID・名称 ── 転送先を特定し、レコード単位のフォルダを作成するため</li>
-          <li>接続した Google アカウントの表示名・メールアドレス ── 設定画面に接続先を表示するため</li>
+          <li>ドライブ連携：Kintone の添付ファイル ── ご指定のフォルダへアップロードするため</li>
+          <li>ドライブ連携：ファイル名・ファイルサイズ ── 転送済みかどうかを判定し、二重転送を防ぐため</li>
+          <li>ドライブ連携：保存先フォルダのID・名称 ── 転送先を特定し、レコード単位のフォルダを作成するため</li>
+          <li>フォーム連携：ご指定の回答スプレッドシートのID・名称と回答の内容 ── 回答を読み取り、Kintone のレコードとして登録するため（シートへの書き込みは行いません）</li>
+          <li>スプレッドシート連携：ご指定のスプレッドシートのID・名称とシートの値、列と対応づけたフィールドの値、レコード番号・同期状態 ── シートと Kintone のレコードを双方向に同期するため</li>
+          <li>AI-OCR アシスト：ご指定のフォルダにある書類のファイル（中身・ファイル名） ── 書類を取り込んで読み取り、取り込んだファイルを「取り込み済み」フォルダへ移動するため</li>
+          <li>共通：接続した Google アカウントの表示名・メールアドレス ── 設定画面に接続先を表示するため</li>
         </ul>
 
         <p><strong>保存について</strong></p>
         <ul>
-          <li>KIZUNA Works のサーバーは、ファイルの送信経路に一切関与しません。ファイルはご利用者様のブラウザから Google ドライブへ直接送信されます。</li>
-          <li>KIZUNA Works は、ファイルの内容・ファイル名・フォルダ情報のいずれも保存しません。</li>
+          <li>KIZUNA Works のサーバーは、ファイルやシートの値の送信経路に一切関与しません。これらはご利用者様のブラウザと Google の間で直接送受信されます。</li>
+          <li>KIZUNA Works は、ファイルの内容・ファイル名・フォルダ情報・シートの値のいずれも保存しません。</li>
           <li>接続情報（リフレッシュトークン等）は、ご利用者様の Kintone 環境内のプラグイン設定領域にのみ保存され、KIZUNA Works は保持しません。</li>
           <li>アクセストークンはブラウザの sessionStorage にのみ一時的に保持され、タブを閉じると消去されます。</li>
         </ul>
@@ -253,7 +256,7 @@ import Layout from '../layouts/Layout.astro';
         <p><strong>限定的な使用（Limited Use）</strong></p>
         <ul>
           <li>取得した Google ユーザーデータを、上記の目的以外に利用しません。</li>
-          <li>第三者に販売・譲渡・提供しません。</li>
+          <li>第三者に販売・譲渡・提供しません。ただし AI-OCR アシストは、書類を読み取るため、Google ドライブから取り込んだ書類の画像を、アプリ管理者が選んだ AI 事業者へ送信します（KIZUNA Works のサーバーは経由しません）。</li>
           <li>広告目的で利用しません。</li>
           <li>機械学習・AIモデルの学習に利用しません。</li>
           <li>人間が閲覧することはありません（法令に基づく場合、ご利用者様の明示的な同意がある場合、セキュリティ上の必要がある場合を除きます）。</li>
@@ -261,7 +264,7 @@ import Layout from '../layouts/Layout.astro';
         <p>本プラグインによる Google ユーザーデータの利用および他アプリへの転送は、限定的な使用の要件を含む「<a href="https://developers.google.com/terms/api-services-user-data-policy?hl=ja" target="_blank" rel="noopener noreferrer">Google API サービスのユーザーデータに関するポリシー</a>」に準拠します。</p>
 
         <p><strong>接続の解除</strong></p>
-        <p>プラグイン設定画面の「接続を解除」から、いつでも接続を解除できます。また Google アカウントの「サードパーティ製のアプリとサービス」からもアクセス権を取り消せます。接続を解除しても、Google ドライブ上のファイルは削除されません。</p>
+        <p>プラグイン設定画面の「接続を解除」から、いつでも接続を解除できます。また Google アカウントの「サードパーティ製のアプリとサービス」からもアクセス権を取り消せます。接続を解除しても、Google ドライブ上のファイルやスプレッドシートは削除されません。</p>
       </section>
 
       <section class="policy-section">

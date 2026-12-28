@@ -4,7 +4,7 @@ import Picture from '../../components/Picture.astro';
 
 const title = 'Privacy Policy | KIZUNA Works';
 const description =
-  'The KIZUNA Works privacy policy: personal information, cookies, analytics and plugin banners, and how Google Drive Connect for Kintone handles Google user data.';
+  'The KIZUNA Works privacy policy: personal information, cookies, analytics and plugin banners, and how our Kintone plugins that connect to Google handle Google user data.';
 const pageUrl = 'https://kizuna-works.jp/en/privacy/';
 ---
 
@@ -27,7 +27,7 @@ const pageUrl = 'https://kizuna-works.jp/en/privacy/';
       "@id": "https://kizuna-works.jp/en/privacy/",
       "url": "https://kizuna-works.jp/en/privacy/",
       "name": "Privacy Policy | KIZUNA Works",
-      "description": "The KIZUNA Works privacy policy: personal information, cookies, analytics, and how Google Drive Connect for Kintone handles Google user data.",
+      "description": "The KIZUNA Works privacy policy: personal information, cookies, analytics, and how our Kintone plugins that connect to Google handle Google user data.",
       "inLanguage": "en",
       "isPartOf": {
         "@type": "WebSite",
@@ -239,24 +239,27 @@ const pageUrl = 'https://kizuna-works.jp/en/privacy/';
       </section>
 
       <section class="policy-section">
-        <h2>4. Handling of Google user data (Kintone plugin "Google Drive Connect")</h2>
-        <p>"Google Drive Connect for Kintone", a Kintone plugin provided by KIZUNA Works, connects to the user's Google account and uses the Google Drive API. This section sets out how the plugin handles Google user data. Our other plugins and free web tools do not connect to Google accounts.</p>
+        <h2>4. Handling of Google user data (Kintone plugins "Google Drive Connect", "Google Forms Connect", "Spreadsheet Sync" and "AI-OCR Assist")</h2>
+        <p>"Google Drive Connect for Kintone", a Kintone plugin provided by KIZUNA Works, connects to the user's Google account and uses the Google Drive API. Google Forms Connect, Spreadsheet Sync and AI-OCR Assist for Kintone also connect to a Google account when an app administrator sets up the connection. This section sets out how these four plugins ("the plugins") handle Google user data. The information each plugin handles and where it is sent are described on the "<a href="/en/security/">Security and Data Handling</a>" page. No other plugins or free web tools connect to Google accounts.</p>
 
         <p><strong>Access requested (scope)</strong></p>
-        <p>The plugin requests only one scope: <strong>https://www.googleapis.com/auth/drive.file</strong>. This access is limited to "files and folders created by this app" and "folders the user explicitly selects in the picker (Google Picker)". The plugin cannot see any other files in your Drive.</p>
+        <p>The plugins request only one scope: <strong>https://www.googleapis.com/auth/drive.file</strong>. This access is limited to "files and folders created by this app" and "files and folders the user explicitly selects in the picker (Google Picker)". The plugins cannot see any other files in your Drive.</p>
 
         <p><strong>Information collected and used, and why</strong></p>
         <ul>
-          <li>Kintone attachments: to upload them to the folder you specify</li>
-          <li>File names and file sizes: to tell whether a file has already been transferred and prevent duplicate transfers</li>
-          <li>The ID and name of the destination folder: to identify where files go and to create a folder for each record</li>
-          <li>The display name and email address of the connected Google account: to show which account is connected on the settings screen</li>
+          <li>Google Drive Connect: Kintone attachments, to upload them to the folder you specify</li>
+          <li>Google Drive Connect: file names and file sizes, to tell whether a file has already been transferred and prevent duplicate transfers</li>
+          <li>Google Drive Connect: the ID and name of the destination folder, to identify where files go and to create a folder for each record</li>
+          <li>Google Forms Connect: the ID and name of the response spreadsheet you specify and the responses in it, to read the responses and register them as Kintone records (nothing is written to the sheet)</li>
+          <li>Spreadsheet Sync: the ID and name of the spreadsheet you specify, the values in the sheet, the values of the fields mapped to columns, and the record number and sync status, to sync the sheet and Kintone records in both directions</li>
+          <li>AI-OCR Assist: the document files (contents and file names) in the folder you specify, to import and read the documents and move imported files to the "imported" folder</li>
+          <li>All four plugins: the display name and email address of the connected Google account, to show which account is connected on the settings screen</li>
         </ul>
 
         <p><strong>Storage</strong></p>
         <ul>
-          <li>KIZUNA Works servers are not involved in the path of the files at all. Files are sent directly from the user's browser to Google Drive.</li>
-          <li>KIZUNA Works does not store file contents, file names or folder information.</li>
+          <li>KIZUNA Works servers are not involved in the path of files or sheet values at all. They are exchanged directly between the user's browser and Google.</li>
+          <li>KIZUNA Works does not store file contents, file names, folder information or sheet values.</li>
           <li>Connection data (such as the refresh token) is stored only in the plugin settings area of the user's Kintone environment. KIZUNA Works does not keep it.</li>
           <li>The access token is held only temporarily in the browser's sessionStorage and is deleted when the tab is closed.</li>
         </ul>
@@ -264,15 +267,15 @@ const pageUrl = 'https://kizuna-works.jp/en/privacy/';
         <p><strong>Limited Use</strong></p>
         <ul>
           <li>We do not use Google user data for any purpose other than those listed above.</li>
-          <li>We do not sell, transfer or provide it to third parties.</li>
+          <li>We do not sell, transfer or provide it to third parties. The one exception is AI-OCR Assist: to read documents, it sends images of the documents imported from Google Drive to the AI provider chosen by the app administrator (without going through KIZUNA Works servers).</li>
           <li>We do not use it for advertising.</li>
           <li>We do not use it to train machine learning or AI models.</li>
           <li>No human reads it (except where required by law, with the user's explicit consent, or where necessary for security).</li>
         </ul>
-        <p>The plugin's use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+        <p>The plugins' use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
 
         <p><strong>Disconnecting</strong></p>
-        <p>You can disconnect at any time with "Disconnect" on the plugin settings screen. You can also revoke access from "Third-party apps and services" in your Google account. Disconnecting does not delete the files in Google Drive.</p>
+        <p>You can disconnect at any time with "Disconnect" on the plugin settings screen. You can also revoke access from "Third-party apps and services" in your Google account. Disconnecting does not delete files or spreadsheets in Google Drive.</p>
       </section>
 
       <section class="policy-section">

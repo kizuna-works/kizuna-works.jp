@@ -41,6 +41,7 @@ export const PREMIUM_PLAN = {
   scope: 'ちょこっと＆プレミアムプラグインすべて',
   priceExTax: 15000,
   priceInTax: 16500,
+  monthlyInTax: 1375,   // 16,500 / 12 = 1,375
 };
 
 /**
