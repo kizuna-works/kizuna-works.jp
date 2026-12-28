@@ -149,7 +149,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-input-assist': {
     name: 'Input Assist for Kintone',
-    summary: 'Pick values from past entries or other apps, clean up pasted values with per-field dictionaries, open narrow fields in a large editor, guide input order and check duplicates before saving.',
+    summary: 'Pick values from past entries or other apps, clean up pasted values with per-field dictionaries, open narrow fields in a large editor, guide input order and check duplicates before saving. Combination duplicate checks also run when saving on the mobile app.',
   },
   'kw-conditional-form': {
     name: 'Conditional Form for Kintone',
@@ -317,7 +317,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-input-guide-pro': {
     name: 'Input Guide Pro for Kintone',
-    summary: 'Set up input help in one settings screen: input assist, date input, field comments, annotations, option search and fuzzy matching. Check everything before saving, unify spelling variants, show field descriptions automatically and see a progress bar. Settings of the single plugins can be imported.',
+    summary: 'Set up input help in one settings screen: input assist, date input, field comments, annotations, option search and fuzzy matching. Check everything before saving, unify spelling variants, show field descriptions automatically and see a progress bar. Combination duplicate checks also run when saving on the mobile app. Settings of the single plugins can be imported.',
   },
 
   // ---- Premium plugins -------------------------------------------------------
