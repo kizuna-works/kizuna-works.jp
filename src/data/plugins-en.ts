@@ -423,7 +423,7 @@ export const pluginsEn: Record<string, PluginEn> = {
   },
   'kw-admin-assist': {
     name: 'Admin Assist for Kintone',
-    summary: 'Find process management assignees that dropped out after a reorganization by comparing recorded past states with today, with an org chart, process flow diagrams and an app list on one screen. Also lists the plugins and JavaScript/CSS customizations in your apps to find ones that need review, and exports app settings documents.',
+    summary: 'Find process management assignees that dropped out after a reorganization by comparing recorded past states with today, with an org chart, process flow diagrams and an app list on one screen. Also lists the plugins and JavaScript/CSS customizations in your apps to find ones that need review, and exports app settings documents. Adds selected fields to other apps in bulk without overwriting existing ones (checking is free; running the copy is Premium).',
   },
   'kw-ai-card-assist': {
     name: 'AI Business Card Assist for Kintone',
