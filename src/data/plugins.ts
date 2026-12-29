@@ -118,9 +118,15 @@ export interface Plugin {
   /**
    * Set only when the PUBLISHED version shows its screens in Japanese, English and
    * Simplified Chinese (switching on the Kintone user's language). Renders the
-   * 「多言語対応」 badge on the grid card and the product page hero.
+   * 「多言語対応」 badge on the product page hero (the lists state it once for all plugins).
    */
   multilingual?: true;
+  /**
+   * Smartphone support of the PUBLISHED version. 'full' = the main feature works on mobile
+   * Kintone; 'partial' = only some features do (the product page must say which). Omit when
+   * nothing works there. Renders the 「スマホ対応」/「スマホ一部対応」 badge on the cards.
+   */
+  mobile?: 'full' | 'partial';
   /**
    * KIZUNA Pro products only: the standalone plugins this Pro product bundles, with the
    * role each one plays inside it. Single source for the 「収録」 list on the Pro page and
@@ -212,6 +218,7 @@ export const plugins: Plugin[] = [
   },
   {
     id: 'kw-lookup-suggest',
+    mobile: 'full',
     pluginId: 'lepnkidknipkkicliackimcjphfnicaj',
     name: 'ルックアップサジェスト for Kintone',
     formName: 'ルックアップサジェスト for kintone',
@@ -313,6 +320,7 @@ export const plugins: Plugin[] = [
   },
   {
     id: 'kw-record-lock',
+    mobile: 'full',
     pluginId: 'maeelgojcoehjhfflbghhfkfbgkaljmb',
     name: 'レコードロック for Kintone',
     formName: 'レコードロック for kintone',
@@ -618,6 +626,7 @@ export const plugins: Plugin[] = [
   },
   {
     id: 'kw-input-assist',
+    mobile: 'partial',
     pluginId: 'gpchcdgbjjbonekcognaeieeabfndeon',
     name: '入力アシスト for Kintone',
     formName: '入力アシスト for kintone',
@@ -643,6 +652,7 @@ export const plugins: Plugin[] = [
   },
   {
     id: 'kw-conditional-form',
+    mobile: 'full',
     pluginId: 'njedbadpjojklmcimokndljdeilbpepg',
     name: '条件分岐フォーム for Kintone',
     formName: '条件分岐フォーム for kintone',
@@ -873,6 +883,7 @@ export const plugins: Plugin[] = [
   },
   {
     id: 'kw-status-bulk-action',
+    mobile: 'full',
     pluginId: 'blbeilamoocikkaogkjkmiodgbfejooh',
     name: 'ステータス一括実行 for Kintone',
     formName: 'ステータス一括実行 for kintone',
@@ -951,6 +962,7 @@ export const plugins: Plugin[] = [
   },
   {
     id: 'kw-reuse-control',
+    mobile: 'full',
     pluginId: 'kkceikbkapbhdldeeabdnjejenelmdig',
     name: 'レコード再利用コントロール for Kintone',
     formName: 'レコード再利用コントロール for kintone',
@@ -1031,6 +1043,7 @@ export const plugins: Plugin[] = [
   },
   {
     id: 'kw-text-join',
+    mobile: 'full',
     pluginId: 'kepofamplmoaicbelfanckelbdbobeck',
     name: '文字列結合 for Kintone',
     formName: '文字列結合 for kintone',
@@ -1058,6 +1071,7 @@ export const plugins: Plugin[] = [
   },
   {
     id: 'kw-view-control',
+    mobile: 'full',
     pluginId: 'jdmigbhjdejldnieeagmdeibjkamkjfe',
     name: '一覧コントロール for Kintone',
     formName: '一覧コントロール for kintone',
@@ -1084,6 +1098,7 @@ export const plugins: Plugin[] = [
   },
   {
     id: 'kw-table-assist',
+    mobile: 'partial',
     pluginId: 'mjjohecgmgfgnhbmflhilolnhfjnimbk',
     name: 'テーブルアシスト for Kintone',
     formName: 'テーブルアシスト for kintone',
@@ -1133,6 +1148,7 @@ export const plugins: Plugin[] = [
   },
   {
     id: 'kw-after-save',
+    mobile: 'full',
     pluginId: 'fklodgifdfbgampadilgcbaobdjhiben',
     name: '保存後ナビ for Kintone',
     formName: '保存後ナビ for kintone',
@@ -1158,6 +1174,7 @@ export const plugins: Plugin[] = [
   },
   {
     id: 'kw-lottery-roulette',
+    mobile: 'full',
     pluginId: 'fjobdfdhjnkpeibbeafammgpbanphhfl',
     name: '抽選ルーレット for Kintone',
     formName: '抽選ルーレット for kintone',
@@ -1310,6 +1327,7 @@ export const plugins: Plugin[] = [
   },
   {
     id: 'kw-image-compress',
+    mobile: 'full',
     pluginId: 'afpkgjmmcmbnfdplopejhaaejbjignci',
     name: '画像圧縮 for Kintone',
     formName: '画像圧縮 for kintone',
@@ -1337,6 +1355,7 @@ export const plugins: Plugin[] = [
   },
   {
     id: 'kw-footprint',
+    mobile: 'partial',
     pluginId: 'hflicpcacdoblelkcbkbiglcoabljfen',
     name: '足あと for Kintone',
     formName: '足あと for kintone',
@@ -1365,6 +1384,7 @@ export const plugins: Plugin[] = [
   },
   {
     id: 'kw-date-assist',
+    mobile: 'partial',
     pluginId: 'fmigofnchnfflpjlkblohkmmlljojdca',
     name: '日付入力アシスト for Kintone',
     formName: '日付入力アシスト for kintone',
@@ -1418,6 +1438,7 @@ export const plugins: Plugin[] = [
   },
   {
     id: 'kw-option-search',
+    mobile: 'full',
     pluginId: 'kklaiopkggcpmljkbhpiapcjghiidndg',
     name: '選択肢サーチ for Kintone',
     formName: '選択肢サーチ for kintone',
@@ -1479,6 +1500,7 @@ export const plugins: Plugin[] = [
 export const premiumPlugins: Plugin[] = [
   {
     id: 'kw-bridge',
+    mobile: 'full',
     pluginId: 'djieeeejenngldihbbjilfoiaigmgmji',
     name: 'KIZUNAブリッジ for Kintone',
     formName: 'KIZUNAブリッジ for kintone',
@@ -1540,6 +1562,7 @@ export const premiumPlugins: Plugin[] = [
   },
   {
     id: 'kw-lookup-pro',
+    mobile: 'partial',
     pluginId: 'niiiehblfbnfacbeimhecogljmalgkik',
     name: 'ルックアップ Pro for Kintone',
     formName: 'ルックアップ Pro for kintone',
@@ -1575,6 +1598,7 @@ export const premiumPlugins: Plugin[] = [
   },
   {
     id: 'kw-file-pro',
+    mobile: 'partial',
     pluginId: 'lidjkapphnkccohbiiobeojdmpfdgijm',
     name: '添付ファイル Pro for Kintone',
     formName: '添付ファイル Pro for kintone',
@@ -1609,6 +1633,7 @@ export const premiumPlugins: Plugin[] = [
   },
   {
     id: 'kw-design-pro',
+    mobile: 'partial',
     pluginId: 'iljihgmgbhknfelbemhjdhlpngghchld',
     name: 'デザイン Pro for Kintone',
     formName: 'デザイン Pro for kintone',
@@ -1646,6 +1671,7 @@ export const premiumPlugins: Plugin[] = [
   },
   {
     id: 'kw-portal-pro',
+    mobile: 'full',
     pluginId: 'falcfcbpbjfohggkbkdkolloegikdoem',
     name: 'ポータル Pro for Kintone',
     formName: 'ポータル Pro for kintone',
@@ -1741,6 +1767,7 @@ export const premiumPlugins: Plugin[] = [
   },
   {
     id: 'kw-input-guide-pro',
+    mobile: 'partial',
     pluginId: 'igjbbdnhepopgmgofabboiidpceiompn',
     name: '入力ガイド Pro for Kintone',
     formName: '入力ガイド Pro for kintone',
@@ -1878,6 +1905,7 @@ export const premiumPlugins: Plugin[] = [
   },
   {
     id: 'kw-related-enhancer',
+    mobile: 'partial',
     pluginId: 'omdiblonbpnnkdlolocbmildpnljcocc',
     name: '関連レコード拡張 for Kintone',
     formName: '関連レコード拡張 for kintone',
@@ -1982,6 +2010,7 @@ export const premiumPlugins: Plugin[] = [
   },
   {
     id: 'kw-input-template',
+    mobile: 'full',
     pluginId: 'npnalkmflfpgbbhdlhhlcdigoojpocjg',
     name: '入力テンプレート for Kintone',
     formName: '入力テンプレート for kintone',
@@ -2007,6 +2036,7 @@ export const premiumPlugins: Plugin[] = [
   },
   {
     id: 'kw-barcode-assist',
+    mobile: 'full',
     pluginId: 'bahfobplbiddbjfgdifnpglofgelkgep',
     name: 'バーコードアシスト for Kintone',
     formName: 'バーコードアシスト for kintone',
@@ -2033,6 +2063,7 @@ export const premiumPlugins: Plugin[] = [
   },
   {
     id: 'kw-pdf-edit',
+    mobile: 'partial',
     pluginId: 'bipolgklpkbelnpikabehboagbopofff',
     name: 'PDF編集アシスト for Kintone',
     formName: 'PDF編集アシスト for kintone',
@@ -2060,6 +2091,7 @@ export const premiumPlugins: Plugin[] = [
   },
   {
     id: 'kw-calendar-view',
+    mobile: 'full',
     pluginId: 'oagclocaohgifopdddhfpamnbpdnlgim',
     name: 'カレンダービュー for Kintone',
     formName: 'カレンダービュー for kintone',
@@ -2115,6 +2147,7 @@ export const premiumPlugins: Plugin[] = [
   },
   {
     id: 'kw-lookup-filter',
+    mobile: 'full',
     pluginId: 'fiiogbdfdclefnpehfckcohfkgnlbogj',
     name: 'ルックアップ絞り込み for Kintone',
     formName: 'ルックアップ絞り込み for kintone',
@@ -2197,6 +2230,7 @@ export const premiumPlugins: Plugin[] = [
   },
   {
     id: 'kw-annotation',
+    mobile: 'full',
     pluginId: 'jlhoinomneggmfbinlghbkfdpgfkdoad',
     name: '注釈アシスト for Kintone',
     formName: '注釈アシスト for kintone',
@@ -2306,6 +2340,7 @@ export const premiumPlugins: Plugin[] = [
   },
   {
     id: 'kw-free-lookup',
+    mobile: 'full',
     pluginId: 'pgpecibgmogebgjfnbciihfikmiophjl',
     name: 'フリールックアップ for Kintone',
     formName: 'フリールックアップ for kintone',
@@ -2364,6 +2399,7 @@ export const premiumPlugins: Plugin[] = [
   },
   {
     id: 'kw-record-acl-assist',
+    mobile: 'full',
     pluginId: 'jadehbhgagbpfhkffajflenobnnkcpla',
     name: 'レコード権限アシスト for Kintone',
     formName: 'レコード権限アシスト for kintone',
@@ -2392,6 +2428,7 @@ export const premiumPlugins: Plugin[] = [
   },
   {
     id: 'kw-due-alert',
+    mobile: 'full',
     pluginId: 'oclhhilfiddladmcnalbndboohlfnkkb',
     name: '期限アラート for Kintone',
     formName: '期限アラート for kintone',
@@ -2472,6 +2509,7 @@ export const premiumPlugins: Plugin[] = [
   },
   {
     id: 'kw-ai-card-assist',
+    mobile: 'full',
     pluginId: 'hiiinpibpphmknokjpnajfmhbjgmpjaf',
     name: 'AI名刺アシスト for Kintone',
     formName: 'AI名刺アシスト for kintone',
@@ -2499,6 +2537,7 @@ export const premiumPlugins: Plugin[] = [
   },
   {
     id: 'kw-ai-ocr-assist',
+    mobile: 'full',
     pluginId: 'knpcecbhdemegkdmahhjpomjgncaejlo',
     name: 'AI-OCR アシスト for Kintone',
     formName: 'AI-OCR アシスト for kintone',
@@ -2525,6 +2564,7 @@ export const premiumPlugins: Plugin[] = [
   },
   {
     id: 'kw-zoom-connect',
+    mobile: 'full',
     pluginId: 'jaiioanallgbbiipcfbfkbnccgjaamhn',
     name: 'Zoom連携 for Kintone',
     formName: 'Zoom連携 for kintone',

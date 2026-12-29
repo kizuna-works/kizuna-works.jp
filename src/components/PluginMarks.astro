@@ -1,0 +1,39 @@
+---
+/**
+ * Leading card badges: NEW or UPDATE (see data/plugin-updates.ts), then mobile support
+ * (`mobile` in plugins.ts). Renders nothing when none applies.
+ */
+import { allPlugins } from '../data/plugins';
+import type { PluginMark } from '../data/plugin-updates';
+
+interface Props {
+  pluginId: string;
+  mark?: PluginMark;
+}
+const { pluginId, mark } = Astro.props;
+const mobile = allPlugins.find((p) => p.id === pluginId)?.mobile;
+const day = mark ? mark.date.split('-').map(Number).join('/') : '';
+---
+
+{mark?.kind === 'new' && <span class="pmk pmk-new" title={`${day} に公開した新しいプラグインです`}>NEW</span>}
+{mark?.kind === 'update' && <span class="pmk pmk-update" title={`${day} に v${mark.version} へアップデートしました`}>UPDATE</span>}
+{mobile === 'full' && <span class="pmk pmk-mobile" title="スマートフォンの Kintone でも使えます（設定はパソコンで行います）">スマホ対応</span>}
+{mobile === 'partial' && <span class="pmk pmk-mobile pmk-partial" title="スマートフォンの Kintone では一部の機能が使えます。使える範囲は製品ページをご覧ください">スマホ一部対応</span>}
+
+<style>
+  .pmk {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border: 1px solid transparent;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .pmk-new { background: #c62828; color: #fff; letter-spacing: 0.06em; }
+  .pmk-update { background: #0b6f68; color: #fff; letter-spacing: 0.04em; }
+  .pmk-mobile { background: #e7f5e7; color: #1f5c1f; border-color: #2e8b2e; }
+  .pmk-partial { background: #fff; border-style: dashed; }
+</style>

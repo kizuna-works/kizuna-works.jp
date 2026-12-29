@@ -51,6 +51,8 @@ c:\kizuna-works.jp\
 │   │   ├── ShareButtons.astro  # SNS共有ボタン（X/LINE/はてブは静的intentリンク・URLコピー/OS共有シートのみJS）。全プラグイン個別ページ末尾に設置。title="〇〇 for kintone"・URLはAstro.urlから自動導出
 │   │   ├── BridgeBadge.astro # 「ブリッジ連携」バッジ（as="badge" ヒーロー）と説明帯（as="note"）。plugins.ts の bridge フィールドがある製品だけ表示
 │   │   ├── HeroSubBadges.astro # 製品ページのヒーロー2行目（2026-11-01）。1行目＝シリーズ PLUGIN＋バージョン、2行目＝この部品で「リクエストから誕生／多言語対応／KIZUNA Pro 版あり／ブリッジ連携」の順。plugins.ts の bornFrom・multilingual・Pro の bundles・bridge で出し分け、該当なしなら何も描かない。全75製品ページに設置
+│   │   ├── CommonSupportNote.astro # プラグイン共通の対応（多言語対応・ゲストスペース対応）を1行で示す帯（2026-12-29）。/plugins/ の絞り込みの下と /plugins/ranking/ の一覧の上に置く。カードごとの「多言語対応」バッジの代わり
+│   │   ├── PluginMarks.astro   # カードのタグ「NEW／UPDATE／スマホ対応／スマホ一部対応」（2026-12-29）。/plugins/ と /plugins/ranking/ のカードで使う。スマホは plugins.ts の mobile（full／partial）、NEW／UPDATE は plugin-updates.ts
 │   │   ├── MultilingualBadge.astro # 「🌐 多言語対応」バッジ（製品ページのヒーロー）。plugins.ts の multilingual: true がある製品だけ表示。全製品ページに入れてあり、無料製品の hero-version の隣は gap 付き（2026-10-31）
 │   │   ├── ProEditionBadge.astro # 「KIZUNA Pro 版あり →」バッジ（製品ページのヒーロー・2026-11-08）。KIZUNA Pro が収録している単体プラグインに付き、その Pro のページへリンクする。元は plugins.ts の Pro 製品の `bundles`（`proEditionOf()`）。一覧のカード（`.badge-pro-edition`）とランキング（`.rb-pro`）も同じデータ。文言は「統合」ではなく「Pro 版あり」（単体版は続くため）
 │   │   ├── BridgeFeatureBand.astro # トップページの帯「KIZUNAブリッジ おすすめの機能」（KIZUNA Pro 帯の直下）。ブリッジの機能をひとつずつ紹介し、製品ページのその機能の説明箇所へ遷移。FEATURES に足して CURRENT を書き換えると差し替わる（2026-10-27 初回＝プラグインの一括更新 → /plugins/bridge/#plugin-update）
@@ -70,6 +72,7 @@ c:\kizuna-works.jp\
 │   │   └── Picture.astro       # PNG指定で同名 .webp があれば <picture> で WebP を優先配信。card 指定時は <base>-800.webp を srcset に足す（カードの実表示幅は400px前後なので原寸1200pxを配らない）。WebP が無ければ素の <img> を出すだけなので置き換え安全。派生画像は scripts/gen-image-derivatives.mjs が生成
 │   ├── data/                   # ビルド時参照される TS データ
 │   │   ├── i18n.ts             # 日本語⇔英語ページの対応表（2026-11-23）。Layout.astro がここを引いて hreflang（ja/en/x-default）・ヘッダーの［English］／［日本語］・英語ブラウザ向けの「英語版あり」帯を出す。英語ページを足したら STATIC_PAIRS に1行足す（製品ページは plugins-en.ts の page から自動）
+│   │   ├── plugin-updates.ts   # NEW（releaseDate から30日以内）と UPDATE（題名に vX.Y.0 があるお知らせから30日以内）の判定（2026-12-29）。ビルド時に計算し、毎日の自動ビルドで期限切れになる。両方に当たるときは NEW だけ
 │   │   ├── plugins-en.ts       # 全プラグインの英語名と英語の概要（/en/plugins/ の一覧の元）。plugins.ts の全 id が必要（無いとビルドで止まる）。`page` を持つ製品だけ /en/plugins/<slug>/ を生成
 │   │   ├── plugins-en/pages/<id>.ts # 英語の製品ページの本文（定義文・課題・機能・スクショ・注意事項・FAQ）。スクショは日本語ページの画像を流用
 │   │   ├── plugins.ts          # プラグイン一覧の単一情報源（グリッド・フォーム・JSON-LDの元）。KIZUNA Pro 製品の `bundles` が収録製品の一覧（Pro のページの「収録」と「KIZUNA Pro 版あり」バッジの元。存在しない id や二重の収録はビルドで止める）。`categories` は目的カテゴリを1〜3個持つ配列。先頭にそのプラグインの主目的を書くが、チップはすべて同じ体裁でカテゴリ色だけが変わる（並び順に表示上の意味は持たせていない）。`bornFrom: 'supporter-request'` はサポーターのリクエストで**新規開発した**製品に付けるフラグで、一覧カード／トップのショーケース／製品ページのバッジ（RequestOriginBadge）と /plugins/・/plugins/supporter/ の件数がすべてこの1か所から出る

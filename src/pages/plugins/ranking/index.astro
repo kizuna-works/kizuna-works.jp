@@ -6,6 +6,9 @@
 import Layout from '../../../layouts/Layout.astro';
 import { allPlugins as plugins, type Plugin, proEditionOf, proEditionTitle } from '../../../data/plugins';
 import installRanking from '../../../data/install-ranking.json';
+import PluginMarks from '../../../components/PluginMarks.astro';
+import { getPluginMarks } from '../../../data/plugin-updates';
+import CommonSupportNote from '../../../components/CommonSupportNote.astro';
 import ExtensionNotice from '../../../components/ExtensionNotice.astro';
 
 const PAGE_URL = 'https://kizuna-works.jp/plugins/ranking/';
@@ -17,6 +20,7 @@ const PAGE_URL = 'https://kizuna-works.jp/plugins/ranking/';
 // 残るので、架空の順位が出ることはない。トップの Top3 も同じスナップショットを読む。
 type RankedPlugin = { pluginId: string; name: string; pageUrl: string };
 
+const marks = await getPluginMarks();
 const sourceList: RankedPlugin[] = installRanking.ranking;
 // JSON-LD の dateModified は「順位を集計した日」。ビルド日ではなくスナップショットの
 // 取得日時を使う（取得に失敗したビルドで日付だけ進むのを避ける）。JST 基準。
@@ -58,7 +62,6 @@ const ranked = sourceList.map((rp, i) => {
     // real link raised above the row's stretched name link.
     fromRequest: meta?.bornFrom === 'supporter-request',
     bridge: !!meta?.bridge,
-    multilingual: !!meta?.multilingual,
     pro: meta ? proEditionOf(meta.id) : undefined,
   };
 });
@@ -141,6 +144,7 @@ const rankedListJson = JSON.stringify(
 
     <section class="ranking-list-section">
       <div class="ranking-list-inner">
+        <div style="margin-bottom:16px"><CommonSupportNote /></div>
         <ol class="ranking-list" aria-label="プラグインダウンロードランキング">
           {ranked.map((p) => (
             <li class={`ranking-row rank-${p.rank <= 3 ? p.rank : 'n'}`}>
@@ -163,9 +167,9 @@ const rankedListJson = JSON.stringify(
                   <p class="ranking-summary">{p.summary}</p>
                   {/* Always rendered so cards without badges keep the same height */}
                   <div class="ranking-badges">
+                    <PluginMarks pluginId={p.pluginId} mark={marks.get(p.pluginId)} />
                     {p.fromRequest && <span class="ranking-badge rb-request" title="サポーターの方からのリクエストをもとに開発したプラグインです">リクエストから誕生</span>}
                     {p.bridge && <span class="ranking-badge rb-bridge" title="KIZUNAブリッジ for Kintone と連携できます">ブリッジ連携</span>}
-                    {p.multilingual && <span class="ranking-badge rb-i18n" title="日本語・英語・中国語（簡体字）で表示できます">多言語対応</span>}
                     {p.pro && <a class="ranking-badge rb-pro" href={`/plugins/${p.pro.slug}/`} title={proEditionTitle(p.pro)}>KIZUNA Pro 版あり</a>}
                   </div>
                 </div>
@@ -391,8 +395,6 @@ const rankedListJson = JSON.stringify(
   .rb-request::before { content: '💬'; }
   .rb-bridge { background: #fffaf0; color: #7a5512; border-color: #b8862b; }
   .rb-bridge::before { content: '🔗'; }
-  .rb-i18n { background: #f0f6ff; color: #1B3A6B; border-color: #1B3A6B; }
-  .rb-i18n::before { content: '🌐'; }
   .rb-pro {
     position: relative;
     z-index: 1;
