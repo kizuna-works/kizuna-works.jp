@@ -12,8 +12,8 @@ const DATE = '2026-12-29';
 // The same arrays render the visible text and the JSON-LD, so the two can never drift apart (Google requires them to match).
 const steps = [
   { name: '拡張機能をインストールする', text: 'Chrome ウェブストアから「KW Plugin Settings Copier for Kintone」をインストールします（公開準備中）。' },
-  { name: 'コピー元のアプリを開く', text: '設定済みのアプリを Kintone で開き、ツールバーのアイコンをクリックします。操作画面が開き、そのアプリがコピー元に選ばれます。' },
-  { name: 'プラグインを選ぶ', text: 'コピーするプラグインを選びます。設定を読み取り、同じプラグインを使っているアプリの一覧を表示します。' },
+  { name: 'コピー元のアプリを開く', text: 'プラグインを設定済みのアプリを Kintone で開き、ツールバーのアイコンをクリックします。操作画面が開き、そのアプリがコピー元に選ばれます。' },
+  { name: 'プラグインを選ぶ', text: 'コピーするプラグインを選びます。そのプラグインの設定を読み取り、同じプラグインを使っているアプリの一覧を表示します。' },
   { name: 'コピー先を選んで確認する', text: 'コピー先のアプリにチェックを入れて、［コピー先を確認する］を押します。アプリごとの状態が表示されます。' },
   { name: 'コピーする', text: '内容を見て、コピーします。進み具合が表示され、途中で中止することもできます。' },
   { name: 'アプリを更新する', text: '反映するアプリを選び、［アプリを更新する］を押します。更新する前に、各アプリの設定画面を開いて内容を確かめられます。' },
@@ -21,12 +21,16 @@ const steps = [
 
 const faqs = [
   {
+    q: 'フィールドや一覧など、アプリの設定もコピーできますか？',
+    a: 'できません。コピーするのは、選んだプラグインの設定画面で保存した内容だけです。フィールド・一覧・アクセス権・プロセス管理などのアプリの設定と、レコードのデータはコピーしません。',
+  },
+  {
     q: 'どのプラグインの設定でもコピーできますか？',
     a: '設定を Kintone の標準の保存先に置いているプラグインが対象です。設定を提供元のサーバーなどに保存するプラグインは、コピーできません。KIZUNA Works 以外のプラグインの設定もコピーできますが、動作保証の対象外です。',
   },
   {
     q: 'コピー先のアプリに、プラグインが入っていなくても使えますか？',
-    a: 'コピーするのは設定だけで、プラグイン本体は追加しません。コピー先のアプリには、あらかじめ同じプラグインを追加しておいてください。追加されていないアプリは、確認の画面で「コピーできません」と表示し、書き込みません。',
+    a: 'コピーするのはプラグインの設定だけで、プラグイン本体は追加しません。コピー先のアプリには、あらかじめ同じプラグインを追加しておいてください。追加されていないアプリは、確認の画面で「コピーできません」と表示し、書き込みません。',
   },
   {
     q: 'コピーしたあとで、元に戻せますか？',
@@ -119,7 +123,7 @@ const jsonLd = {
     {
       '@type': 'HowTo',
       name: 'Kintone のプラグイン設定を複数のアプリへコピーする手順',
-      description: 'Chrome 拡張機能 KW Plugin Settings Copier for Kintone で、設定済みのアプリからほかのアプリへプラグインの設定をコピーする手順。',
+      description: 'Chrome 拡張機能 KW Plugin Settings Copier for Kintone で、プラグインを設定済みのアプリからほかのアプリへプラグインの設定をコピーする手順。',
       inLanguage: 'ja',
       step: steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.name, text: s.text })),
     },
@@ -734,9 +738,10 @@ const jsonLd = {
         <span class="hero-version">v1.0.0</span>
       </div>
       <h1 class="hero-title">KW Plugin Settings Copier for Kintone</h1>
-      <p class="hero-subtitle">1つのアプリで済ませた設定を、ほかのアプリへまとめてコピー。</p>
+      <p class="hero-subtitle">1つのアプリで済ませたプラグインの設定を、ほかのアプリへまとめてコピー。</p>
       <p class="hero-copy">
         KW Plugin Settings Copier for Kintone は、Kintone のプラグイン設定を、選んだ複数のアプリへまとめてコピーする Chrome 拡張機能です。<br>
+        コピーするのはプラグインの設定だけです。フィールドや一覧などのアプリの設定、レコードはコピーしません。<br>
         コピーする前の設定は自動で残るので、元に戻せます。無料で使えます。
       </p>
       <p class="hero-copy" style="margin-bottom: 0;">
@@ -752,25 +757,25 @@ const jsonLd = {
           <div class="usecase-card">
             <div>
               <h3 class="usecase-title">同じ見た目や動きを、多くのアプリでそろえたい</h3>
-              <p class="usecase-desc">一覧の色分けや画面の装飾など、どのアプリでも同じにしたい設定を、1つのアプリで作ってからまとめて配れます。</p>
+              <p class="usecase-desc">一覧の色分けや画面の装飾など、どのアプリでも同じにしたいプラグインの設定を、1つのアプリで作ってからまとめて配れます。</p>
             </div>
           </div>
           <div class="usecase-card">
             <div>
-              <h3 class="usecase-title">設定を変えるたびに、全アプリを直している</h3>
+              <h3 class="usecase-title">プラグインの設定を変えるたびに、全アプリを直している</h3>
               <p class="usecase-desc">変更は1つのアプリで行い、同じプラグインを使っているアプリの一覧から選んでコピーします。直し忘れや入力の違いを防げます。</p>
             </div>
           </div>
           <div class="usecase-card">
             <div>
-              <h3 class="usecase-title">テスト用のアプリで決めた設定を、本番のアプリへ移したい</h3>
+              <h3 class="usecase-title">テスト用のアプリで決めたプラグインの設定を、本番のアプリへ移したい</h3>
               <p class="usecase-desc">試して決めた設定を、入力し直さずにそのまま移せます。運用中のアプリへの反映は、内容を確かめてから行えます。</p>
             </div>
           </div>
           <div class="usecase-card">
             <div>
-              <h3 class="usecase-title">別の Kintone 環境でも、同じ設定を使いたい</h3>
-              <p class="usecase-desc">設定をファイルに保存し、もう一方の環境で読み込んでコピーします。開発用と本番用で環境を分けている場合に使えます。</p>
+              <h3 class="usecase-title">別の Kintone 環境でも、同じプラグインの設定を使いたい</h3>
+              <p class="usecase-desc">プラグインの設定をファイルに保存し、もう一方の環境で読み込んでコピーします。開発用と本番用で環境を分けている場合に使えます。</p>
             </div>
           </div>
         </div>
@@ -828,7 +833,7 @@ const jsonLd = {
             <Picture class="lightbox-image" src={`${IMG}/04-backups.png`} alt="控えの一覧。日時・アプリ・プラグイン・控えた設定の列があり、各行に［元に戻す］［JSON で保存］［削除］のボタンが並んでいる" width="1280" height="800" />
           </div>
           <div class="gallery-content">
-            <h3 class="gallery-title">コピー前の設定に戻せる</h3>
+            <h3 class="gallery-title">コピー前のプラグインの設定に戻せる</h3>
             <p class="gallery-desc">書き込む前の設定が「控え」に残ります。［元に戻す］を押してアプリを更新すると、コピーする前の状態に戻ります。</p>
           </div>
         </div>
@@ -881,6 +886,8 @@ const jsonLd = {
             </thead>
             <tbody>
               <tr><td class="cat-cell">プラグインの設定</td><td>コピーできます。コピー先の設定は、コピー元の内容で置き換わります</td></tr>
+              <tr><td class="cat-cell">アプリの設定</td><td>コピーしません。フィールド・一覧・アクセス権・プロセス管理などが当てはまります</td></tr>
+              <tr><td class="cat-cell">レコードのデータ</td><td>コピーしません。読み取りもしません</td></tr>
               <tr><td class="cat-cell">外部に保存される設定</td><td>コピーできません。提供元のサーバーなど、Kintone の外に設定を保存するプラグインが当てはまります</td></tr>
               <tr><td class="cat-cell">API キーなどの情報</td><td>コピーされません。設定とは別に保存される情報は、コピー先の設定画面で入れ直してください</td></tr>
               <tr><td class="cat-cell">プラグイン本体</td><td>追加しません。コピー先のアプリに、あらかじめ同じプラグインを追加しておいてください</td></tr>
