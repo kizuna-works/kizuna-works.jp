@@ -94,4 +94,19 @@ export const extensions: Extension[] = [
     audienceTag: '管理者向け',
     status: 'available',
   },
+  {
+    slug: 'kw-plugin-settings-copier-for-kintone',
+    name: 'KW Plugin Settings Copier for Kintone',
+    description:
+      'Kintone のプラグイン設定を、設定済みのアプリから選んだ複数のアプリへまとめてコピーする Chrome 拡張機能。コピーする前にフィールドの違いや更新していない変更を確認でき、コピー後の照合とアプリの更新まで1つの画面で進められます。コピー前の設定は自動で残るので、元に戻せます。',
+    shortDescription:
+      'プラグインの設定を、選んだ複数のアプリへまとめてコピー。元の設定に戻せます。',
+    bannerImage: '/images/extensions/kw-plugin-settings-copier-banner.png',
+    bannerAlt: 'KW Plugin Settings Copier for Kintone のバナー画像',
+    iconImage: '/images/extensions/kw-plugin-settings-copier-icon.png',
+    iconAlt: 'KW Plugin Settings Copier for Kintone アイコン',
+    chromeWebStoreUrl: '',
+    audienceTag: '管理者向け',
+    status: 'coming-soon',
+  },
 ];
