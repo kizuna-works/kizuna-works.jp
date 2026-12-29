@@ -122,6 +122,13 @@ export interface Plugin {
    */
   multilingual?: true;
   /**
+   * Set only when the PUBLISHED version was tested in an app inside a guest space (main feature,
+   * not just the settings screen). Renders the 「ゲストスペース対応」 badge on the product page
+   * hero; remaining limits must be written in the notes of that page. Omit when it cannot be
+   * installed there (kw-admin-assist needs its log app outside guest spaces).
+   */
+  guestSpace?: true;
+  /**
    * Smartphone support of the PUBLISHED version. 'full' = the main feature works on mobile
    * Kintone; 'partial' = only some features do (the product page must say which). Omit when
    * nothing works there. Renders the 「スマホ対応」/「スマホ一部対応」 badge on the cards.
@@ -146,6 +153,7 @@ export const plugins: Plugin[] = [
     subtitle: 'Kintone プラグイン',
     slug: 'field-styler',
     multilingual: true,
+    guestSpace: true,
     categories: ['装飾・配色', '表示・編集制御', '自動入力'],
     description:
       '背景色・文字色・フォントサイズ・条件付きスタイル・入力制御など全14機能をノーコードで設定できるプラグイン。フィールド名（見出し）にも背景色・文字色・太字を付けられ、入力担当者が区分けをひと目で見分けられます。チェックボックス・複数選択・リンク欄の値の装飾・プレースホルダー・入力文字種制限、設定のまとめコピー、漢字の読み（ひらがな・カタカナ・ローマ字）の自動入力にも対応。条件付きスタイルは「今月・先月・来月」でも判定でき、塗りつぶしの代わりに丸いラベルなどで表示することもできます。比較値はドロップダウン・チェックボックス・プロセス管理のステータスなどの選択肢から選べ、ステータスの色分けにも対応します。設定画面のプレビューで、詳細画面と追加・編集画面の見え方を確かめながら設定できます。設定ごとに「画面と印刷」の出し分けができ、Kintone の印刷画面にも適用。色の指定欄にはカラーパレットが付き、日本語・英語・中国語（簡体字）の表示に対応。文字数制限・入力文字種制限はサブテーブル内の列にも設定可。',
@@ -173,6 +181,7 @@ export const plugins: Plugin[] = [
     subtitle: 'Kintone プラグイン',
     slug: 'kw-conditional-numbering',
     multilingual: true,
+    guestSpace: true,
     bridge: 'ブリッジが他のアプリに作った・変えたレコードにも、保存したときと同じように採番します。',
     categories: ['自動入力', '一括処理', '入力チェック'],
     description:
@@ -199,6 +208,7 @@ export const plugins: Plugin[] = [
     subtitle: 'Kintone プラグイン',
     slug: 'form-deco',
     multilingual: true,
+    guestSpace: true,
     categories: ['装飾・配色'],
     description:
       'レコード詳細画面の罫線スタイルと、スペースフィールドの装飾（背景色・テキスト・画像・コールアウト・リンク／ボタン）をノーコードで設定するプラグイン。折りたたみ見出し・上部に固定・改ページ、画面と印刷の出し分け、カラーパレット、日本語・英語・中国語（簡体字）に対応。',
@@ -225,6 +235,7 @@ export const plugins: Plugin[] = [
     subtitle: 'Kintone プラグイン',
     slug: 'lookup-suggest',
     multilingual: true,
+    guestSpace: true,
     categories: ['自動入力'],
     description:
       'ルックアップに、入力中の候補をその場で表示するライブサジェスト機能を追加するプラグイン。別画面に切り替える手間がなくなり、候補は ↓↑ と Enter キーだけで選べ、複数フィールドの横断検索で同名顧客の取り違えも防げます。候補の項目と並びは Kintone のルックアップの設定どおりで、選択肢・数値・ユーザーなど文字列以外でも探せます。品番や区切りの無い英数字のコードを途中まで入れても絞り込め、ルックアップ絞り込みと併用すれば候補をレコードの値で限定できます。候補に出る数値や日時は、参照先のフィールドの設定どおりに表示します。最大表示件数は 1〜500 件まで設定できます。参照先に名前が重なるレコードがあって値を取得できなかったときは、Kintone の選択画面を自動で開きます。候補の文字の大きさと太字にする項目も選べます。サブテーブル内・スマホ対応。',
@@ -251,6 +262,7 @@ export const plugins: Plugin[] = [
     subtitle: 'Kintone プラグイン',
     slug: 'quick-search',
     multilingual: true,
+    guestSpace: true,
     categories: ['検索・閲覧'],
     description:
       '一覧画面のフィルター/ソートアイコン横にインライン検索バーを追加するプラグイン。AND/OR切替・複数キーワードで複数フィールドを横断検索でき、「"商品A 赤"」の語句検索と「=」の完全一致、関連レコード一覧の案件名・担当者名の検索にも対応。書き方は「?」ボタンで確認でき、期間絞り込み（対象の日付フィールドは好きな順に並べ替え可）も使えます。検索窓の大きさも選べます。ユーザー選択・組織選択・グループ選択・作成者・更新者の欄も、名前やコードで検索できます。添付ファイルの欄は、ファイル名の一部で検索できます（文字を読み取れるPDFなどは中身の文字でも該当）。表示は日本語・英語・中国語（簡体字）に対応します。',
@@ -292,6 +304,7 @@ export const plugins: Plugin[] = [
     releaseDate: '2026-05-03',
     summaryVersion: '1.1.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-quick-side-view',
@@ -317,6 +330,7 @@ export const plugins: Plugin[] = [
     releaseDate: '2026-04-18',
     summaryVersion: '1.1.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-record-lock',
@@ -327,6 +341,7 @@ export const plugins: Plugin[] = [
     subtitle: 'Kintone プラグイン',
     slug: 'record-lock',
     multilingual: true,
+    guestSpace: true,
     bridge: 'ブリッジが他のアプリのレコードを変える前に、ロックを確かめます。ロック中のレコード・欄は書きません。',
     categories: ['表示・編集制御'],
     description:
@@ -353,6 +368,7 @@ export const plugins: Plugin[] = [
     subtitle: 'Kintone プラグイン',
     slug: 'field-comment',
     multilingual: true,
+    guestSpace: true,
     categories: ['入力チェック', '画面レイアウト'],
     description:
       'フィールド名やグループの見出し、フォームのラベルの横にヘルプアイコンや常時表示のコメントを追加するプラグイン。ホバー／クリック／常時表示の3モードで、編集・新規作成画面にも表示。見出しに1つ付ければ、まとまった項目の説明も1か所で伝えられます。テーブルの名前や列見出しにも付けられます。色の欄はマイカラーを登録できるカラーパレット付きで、画面表示は日本語・英語・中国語（簡体字）に対応。',
@@ -378,6 +394,7 @@ export const plugins: Plugin[] = [
     subtitle: 'Kintone プラグイン',
     slug: 'theme-styler',
     multilingual: true,
+    guestSpace: true,
     categories: ['装飾・配色', '一覧表示'],
     description:
       'アプリのテーマカラーをヘッダー・行・罫線・フォーム背景まで一括で着色。色はアプリ名／レコード詳細画面／明細ヘッダーと場所ごとに指定でき、変わる場所は設定画面のプレビューで確認できます。グループの枠やテーブル名の帯も同じ色に揃い、画面と印刷のどちらに出すかも選べます。タイトル帯には関連アプリ・社内ポータル・外部サイトへのリンクを集約。色の欄にはカラーパレット（マイカラー登録）が付き、設定画面は日本語・英語・中国語（簡体字）に対応。',
@@ -420,6 +437,7 @@ export const plugins: Plugin[] = [
     releaseDate: '2026-05-23',
     summaryVersion: '1.5.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-quick-history-view',
@@ -445,6 +463,7 @@ export const plugins: Plugin[] = [
     releaseDate: '2026-05-24',
     summaryVersion: '1.2.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-related-record-popup',
@@ -470,6 +489,7 @@ export const plugins: Plugin[] = [
     releaseDate: '2026-05-29',
     summaryVersion: '1.1.1',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-summary-bar',
@@ -479,6 +499,7 @@ export const plugins: Plugin[] = [
     subtitle: 'Kintone プラグイン',
     slug: 'summary-bar',
     multilingual: true,
+    guestSpace: true,
     categories: ['集計・計算', '一覧表示'],
     description:
       '一覧画面のヘッダーに、合計・平均・最大・最小・件数の集計カードを並べて表示するプラグイン。絞り込みに連動して即時に再集計し、勤務時間などの時間も「〇時間〇分」で集計できます。カードごとの条件集計では、「本日以前」「本日より後」のように開いた日を基準に絞り込めるほか、「が空」「が空でない」も条件にできます。集計値の小数桁と丸め方（四捨五入・切り捨て・切り上げ）もカードごとに選べます。集計値による条件付きの色分けにも対応。カードごとの配色の上書きには、マイカラーが使えます。',
@@ -521,6 +542,7 @@ export const plugins: Plugin[] = [
     problemFeatured: true,
     releaseDate: '2026-06-03',
     multilingual: true,
+    guestSpace: true,
     summaryVersion: '1.8.0',
   },
   {
@@ -546,6 +568,7 @@ export const plugins: Plugin[] = [
     problemDesc: 'フィールドを手動で割り当てず、タブでスッキリ整理して目的の項目に素早くたどり着きたい',
     releaseDate: '2026-06-05',
     multilingual: true,
+    guestSpace: true,
     summaryVersion: '1.8.0',
   },
   {
@@ -556,6 +579,7 @@ export const plugins: Plugin[] = [
     subtitle: 'Kintone プラグイン',
     slug: 'file-preview',
     multilingual: true,
+    guestSpace: true,
     categories: ['検索・閲覧'],
     description:
       '添付された画像・PDF・Excel・Word・PowerPoint・テキストを、ダウンロードや画面遷移なしで、その場のフルスクリーンモーダルでプレビューするプラグイン。サブテーブル内（一覧で「表示する」を押して展開したテーブルも含む）や関連レコード一覧に表示した参照先アプリの添付にも対応し、同じ欄の複数ファイルを連続で閲覧できます。PDF・画像はその場で印刷でき、拡大・縮小もできます。PDF はプレビューのまま中の語を検索でき、リンクを押したり、文字や段落（トリプルクリック）を選んでコピーしたりもできます。見ているファイル・ページ・検索語、PDF では選んだ文字の箇所を指す「この箇所のリンク」を、詳細画面・一覧画面のプレビューからコピーして共有でき、リンクを開くとその箇所でプレビューが開きます。PDF・画像・テキストは別タブでも開け、ファイル名をクリックしたときの開き方（プレビューかブラウザの別タブ）も選べます。パスワード付きのPDF・Excel・Wordもブラウザ内で復号して表示できます。',
@@ -597,6 +621,7 @@ export const plugins: Plugin[] = [
     releaseDate: '2026-06-05',
     summaryVersion: '1.7.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-list-styler',
@@ -623,6 +648,7 @@ export const plugins: Plugin[] = [
     releaseDate: '2026-06-07',
     summaryVersion: '1.6.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-input-assist',
@@ -633,6 +659,7 @@ export const plugins: Plugin[] = [
     subtitle: 'Kintone プラグイン',
     slug: 'input-assist',
     multilingual: true,
+    guestSpace: true,
     categories: ['自動入力', '入力チェック'],
     description:
       '過去に入力した値やほかのアプリの値を候補表示して選ぶだけで入力できるプラグイン。貼り付けた値や手入力した値の表記ゆれは、フィールドごとの辞書で自動的にそろえます（先頭だけ・末尾だけなど置き換える位置や、辞書を使う条件も指定可）。狭い入力欄は大きなダイアログで開いて全文を見ながら書けます。いずれもサブテーブル内に対応。入力順を色で誘導するガイド、未入力チェック（項目ごとにステータスで絞り込み可・フィールドの値に応じて対象を切り替えるパターンも可・非表示にした項目は自動で対象外・追加画面ではラジオボタンなど初期値のある選択欄を選ぶまで未入力として扱う）も備えます。重複チェックは、入力中の確認に加え、請求日・取引先・金額や作業日・担当者のように、複数のフィールドの値が同じレコードを、保存時に確認できます（ユーザー選択・組織選択・グループ選択は1つでも同じなら同じ値・取引先ごとなど条件つき・保存させない設定も可・スマートフォンでも保存時に確認）。',
@@ -658,6 +685,7 @@ export const plugins: Plugin[] = [
     formName: '条件分岐フォーム for kintone',
     subtitle: 'Kintone プラグイン',
     multilingual: true,
+    guestSpace: true,
     slug: 'conditional-form',
     categories: ['表示・編集制御', '自動入力'],
     description:
@@ -684,6 +712,7 @@ export const plugins: Plugin[] = [
     subtitle: 'Kintone プラグイン',
     slug: 'sheet-edit',
     multilingual: true,
+    guestSpace: true,
     categories: ['一括処理', '一覧表示', '出力・帳票'],
     description:
       '一覧（カスタマイズビュー）を表計算風グリッドに置き換え、表示中フィールドをその場で直接編集・保存できます。サブテーブル（明細）の行展開・行ごとの編集にも対応。コピペ・範囲一括編集・連番オートフィル・競合検知、条件に合う行の色付け・編集不可（日付は今月／先月／来月も指定可）、表の上の検索窓（AND／OR）、列の絞り込みは全件が対象（空欄／空欄でない・日付の期間・テーブルの列・ログインユーザー・作業者）、初期ソートは最大3条件、左の列の固定、列ごとの幅と折り返し、2つ目のテーブルの表示、Excel出力まで一覧上で完結。',
@@ -726,6 +755,7 @@ export const plugins: Plugin[] = [
     releaseDate: '2026-06-14',
     summaryVersion: '1.7.0',
     multilingual: true,
+    guestSpace: true,
     bridge: 'ブリッジのルールで、付箋を貼った・確認しました・対応済みにしたことを、保管アプリのチャット通知で知らせます。',
   },
   {
@@ -752,6 +782,7 @@ export const plugins: Plugin[] = [
     releaseDate: '2026-06-26',
     summaryVersion: '2.2.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-comment-control',
@@ -777,6 +808,7 @@ export const plugins: Plugin[] = [
     releaseDate: '2026-06-27',
     summaryVersion: '1.1.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-user-autofill',
@@ -786,6 +818,7 @@ export const plugins: Plugin[] = [
     subtitle: 'Kintone プラグイン',
     slug: 'user-autofill',
     multilingual: true,
+    guestSpace: true,
     categories: ['自動入力'],
     description:
       'ユーザー選択で選んだ人の組織・役職・メール・従業員IDなどを対応フィールドへ自動転記（テーブルの行ごとの転記にも対応）。プロフィールカードや承認欄の捺印をスペースに表示し、印刷・PDFにも出力。担当者本人が押すまで印を出さない本人捺印にも対応。印刷でも色を保ち、カラーパレットと日本語・英語・中国語（簡体字）の表示に対応。',
@@ -811,6 +844,7 @@ export const plugins: Plugin[] = [
     subtitle: 'Kintone プラグイン',
     slug: 'bulk-update',
     multilingual: true,
+    guestSpace: true,
     bridge: 'ブリッジのルールから一括更新を実行できます。一括更新したレコードにもブリッジのルールが動きます。',
     categories: ['一括処理', '履歴・復元'],
     description:
@@ -838,6 +872,7 @@ export const plugins: Plugin[] = [
     subtitle: 'Kintone プラグイン',
     slug: 'excel-paste',
     multilingual: true,
+    guestSpace: true,
     bornFrom: 'supporter-request',
     categories: ['一括処理', '自動入力'],
     description:
@@ -880,6 +915,7 @@ export const plugins: Plugin[] = [
     releaseDate: '2026-07-06',
     summaryVersion: '1.2.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-status-bulk-action',
@@ -891,6 +927,7 @@ export const plugins: Plugin[] = [
     slug: 'status-bulk-action',
     bridge: 'ブリッジのルールからステータスの一括実行を呼び出せます。一括で進めたレコードにもブリッジのルールが動きます。',
     multilingual: true,
+    guestSpace: true,
     categories: ['一括処理', '一覧表示'],
     description:
       'プロセス管理のステータス・作業者を、標準のレコード一覧からまとめて一括実行できるプラグイン。対象を現在ステータスごとにグループ分けしてアクションを選ぶだけで、まとめて次に進められます。次の作業者は遷移先の設定（選択／全員／作成者／フィールド指定など）に応じて自動判定。独自条件（勤務時間 ≧ 8:30 のような時間の条件も可）を満たさないレコードは事前に除外し、現在ステータスの滞留日数も一覧に色で可視化（日付型の起算フィールドや、作業者だけが編集できるアプリでも記録）。モバイルでも実行できます。ボタンを出す一覧も選べます。表示は日本語・英語・中国語（簡体字）に対応します。',
@@ -933,6 +970,7 @@ export const plugins: Plugin[] = [
     releaseDate: '2026-07-13',
     summaryVersion: '2.3.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-elapsed-assist',
@@ -959,6 +997,7 @@ export const plugins: Plugin[] = [
     releaseDate: '2026-07-17',
     summaryVersion: '1.5.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-reuse-control',
@@ -986,6 +1025,7 @@ export const plugins: Plugin[] = [
     releaseDate: '2026-07-20',
     summaryVersion: '1.2.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-record-recovery',
@@ -1013,6 +1053,7 @@ export const plugins: Plugin[] = [
     releaseDate: '2026-07-24',
     summaryVersion: '1.1.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-read-check',
@@ -1040,6 +1081,7 @@ export const plugins: Plugin[] = [
     releaseDate: '2026-07-25',
     summaryVersion: '1.1.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-text-join',
@@ -1050,6 +1092,7 @@ export const plugins: Plugin[] = [
     subtitle: 'Kintone プラグイン',
     slug: 'text-join',
     multilingual: true,
+    guestSpace: true,
     bridge: 'ブリッジが他のアプリに書いたレコードでも、結合した値を作り直します。',
     categories: ['自動入力', '入力チェック', '一括処理'],
     description:
@@ -1095,6 +1138,7 @@ export const plugins: Plugin[] = [
     releaseDate: '2026-08-04',
     summaryVersion: '1.1.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-table-assist',
@@ -1104,6 +1148,7 @@ export const plugins: Plugin[] = [
     formName: 'テーブルアシスト for kintone',
     slug: 'table-assist',
     multilingual: true,
+    guestSpace: true,
     bridge: 'ブリッジが他のアプリに書いたレコードでも、集計値と行番号を保存したときと同じように書き込みます。',
     categories: ['集計・計算'],
     description:
@@ -1145,6 +1190,7 @@ export const plugins: Plugin[] = [
     releaseDate: '2026-08-08',
     summaryVersion: '1.3.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-after-save',
@@ -1171,6 +1217,7 @@ export const plugins: Plugin[] = [
     releaseDate: '2026-08-11',
     summaryVersion: '1.1.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-lottery-roulette',
@@ -1197,6 +1244,7 @@ export const plugins: Plugin[] = [
     releaseDate: '2026-08-11',
     summaryVersion: '1.1.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-autosave-assist',
@@ -1223,6 +1271,7 @@ export const plugins: Plugin[] = [
     releaseDate: '2026-08-14',
     summaryVersion: '1.1.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-link-assist',
@@ -1231,6 +1280,7 @@ export const plugins: Plugin[] = [
     formName: 'リンクアシスト for kintone',
     slug: 'link-assist',
     multilingual: true,
+    guestSpace: true,
     bridge: 'ブリッジが他のアプリに書いたレコードでも、保存したときと同じように URL を整えます。',
     categories: ['入力チェック', '一覧表示'],
     description:
@@ -1274,6 +1324,7 @@ export const plugins: Plugin[] = [
     releaseDate: '2026-08-22',
     summaryVersion: '1.1.1',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-split-view',
@@ -1299,6 +1350,7 @@ export const plugins: Plugin[] = [
     releaseDate: '2026-09-01',
     summaryVersion: '1.3.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-table-preview',
@@ -1324,6 +1376,7 @@ export const plugins: Plugin[] = [
     releaseDate: '2026-09-05',
     summaryVersion: '1.4.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-image-compress',
@@ -1333,6 +1386,7 @@ export const plugins: Plugin[] = [
     formName: '画像圧縮 for kintone',
     slug: 'image-compress',
     multilingual: true,
+    guestSpace: true,
     bridge: 'ブリッジが他のアプリに書いたレコードの画像も、設定どおりに圧縮します。',
     bornFrom: 'supporter-request',
     categories: ['一括処理'],
@@ -1381,6 +1435,7 @@ export const plugins: Plugin[] = [
     releaseDate: '2026-10-01',
     summaryVersion: '1.5.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-date-assist',
@@ -1391,6 +1446,7 @@ export const plugins: Plugin[] = [
     subtitle: 'Kintone プラグイン',
     slug: 'date-assist',
     multilingual: true,
+    guestSpace: true,
     bornFrom: 'supporter-request',
     categories: ['自動入力'],
     description:
@@ -1418,6 +1474,7 @@ export const plugins: Plugin[] = [
     subtitle: 'Kintone プラグイン',
     slug: 'my-shortcut',
     multilingual: true,
+    guestSpace: true,
     categories: ['自動入力'],
     description:
       'よく使う値（あいさつ文・住所・定型文など）を自分のショートカットキーに登録し、フィールドでキーを押すだけで入力できる Kintone プラグイン。登録は Ctrl+I、一覧は Ctrl+P（設定で変更可）。画面にボタンは置かず、フィールドにカーソルを入れたときだけ印が出ます（登録の無いフィールドにも出せます）。キーを決めずに登録し、一覧から選んで入力することもできます。本人だけが見える個人の登録と、設定で指定した管理者が作る全員共通の登録があり、1件の値は最大 5,000 字。文字列・複数行・リッチエディター（カーソル位置に差し込み）・数値などと、テーブル内のフィールドに対応。除外するフィールドも設定できます。印の位置・マーク・色・大きさは設定で変えられます。登録は保管アプリに保存（ゲストスペースではそのスペース内に作成）。多言語対応。',
@@ -1445,6 +1502,7 @@ export const plugins: Plugin[] = [
     subtitle: 'Kintone プラグイン',
     slug: 'option-search',
     multilingual: true,
+    guestSpace: true,
     categories: ['自動入力'],
     description:
       'ドロップダウン・複数選択・チェックボックスの選択肢を、文字を打って絞り込み、キーボードだけで選べる Kintone プラグイン。全角・半角、大文字・小文字、ひらがな・カタカナの違いは区別せず、スペースで区切ると「関 支店」のようにすべての語を含む選択肢だけに絞れます。「東京都」に「とうきょう」「tokyo」「13」のような読み・コードなどの別名を登録すると、どれを打っても見つかります。複数選択・チェックボックスは選んだ値をチップで表示し、縦に長いチェックボックスも1行にまとまります。検索欄が空のときは最近使った選択肢を最大5件上に表示。表示方式は、標準の入力部分を検索欄に置き換える方式と、虫めがねボタンで検索パネルを開く方式から欄ごとに選べます。テーブル内の欄にも対応し、スマートフォンでは全画面の検索パネルで選べます。多言語対応。',
@@ -1471,6 +1529,7 @@ export const plugins: Plugin[] = [
     subtitle: 'Kintone プラグイン',
     slug: 'view-tab',
     multilingual: true,
+    guestSpace: true,
     categories: ['一覧表示'],
     description:
       'レコード一覧画面の上に、アプリの一覧をタブで並べ、1クリックで切り替えられる Kintone プラグイン。出す一覧・順番・表示名を選べ、形8種・配色10種とカスタム色で見た目を合わせられます。タブに入りきらない一覧は「他○件」にまとめる・折り返す・横にスクロールするから選べます。タブに件数、またはレコードの有無の印を表示することもできます（最大5個・既定はオフ）。一覧コントロールなどで隠した一覧はタブに出しません。多言語対応。',
@@ -1507,6 +1566,7 @@ export const premiumPlugins: Plugin[] = [
     subtitle: 'KIZUNA Pro プラグイン',
     slug: 'bridge',
     multilingual: true,
+    guestSpace: true,
     categories: ['自動入力', '入力チェック', '一括処理'],
     description:
       '保存やボタンをきっかけに、他のアプリのレコードを作る・変える・ステータスを進める処理をルールで自動化し、当社のプラグインとも連携し、画面を通らずに保存したレコードへの採番の当て直しもできます。新規作成・編集の画面にボタンを置いて、日付や値をその場で入れることもできます（置き場所は実際の画面でドラッグして決め、グリッド線とガイドでそろえられ、種類・形・色・書体も選べます）。日付は「先月末日」「59か月後の末日」などを、関数を書かずに選ぶだけで入れられます。ルールの複製もできます。テーブルの列へ行ごとに値を入れる、テーブルの列を変えたときにその行だけを計算する、テーブルの列へ前の行の値を写して必要な行数だけ足す（前の行を直すと次の行も合わせて直る）、テーブルの日付を前の行の日付＋日数（営業日も可）で上から順に入れる、新しく足した行だけを対象にする、宛先を付けたコメントで担当者に通知する、他のアプリのテーブルの列を行を指定して書き換える（見つけた行の選んだ列だけを変える）、総額を回数で分けた請求予定など回数ぶんのレコードを他のアプリにまとめて作る（金額の按分と余り・日付を毎月などに進める・休みの日を避ける・作る前に予定の表で直せる）、他のアプリにレコードを作れたときだけ、このレコードにも値を入れる、付箋ボードなど他のプラグインが書き込んだレコードを書き込み先のチャット通知で送る、期限アラートが出す期限の段階や残り日数をルールの条件や本文の差し込みに使う（期限アラートの帯からルールなしでチャット通知へ渡すこともできる）、といったこともできます。ステータス一括実行で進めたレコードにも「アクションを実行した後」のルールを当てられます。不在カレンダーでの営業日の計算（日本の祝日を休みに数える設定つき）や、当社プラグインをまとめて最新版にする更新機能も備えます。',
@@ -1534,6 +1594,7 @@ export const premiumPlugins: Plugin[] = [
     subtitle: 'KIZUNA Pro プラグイン',
     slug: 'search-pro',
     multilingual: true,
+    guestSpace: true,
     categories: ['検索・閲覧', '集計・計算', '出力・帳票'],
     description:
       '検索・絞り込み・集計・CSV出力を、ひとつの条件でつなぎます。効いている条件は帯に並べて×で外せ、よく使う条件は保存して呼び出せます。集計カードを押して絞り込み、絞った結果はそのまま一括処理へ。4つの機能も1つの設定画面で。絞り込みの窓には、一覧を開いたときの初期値も決められます。窓の［絞り込む］ボタンで反映できます。検索窓の長さ・高さも選べ、ユーザー・組織・グループの名前や、添付ファイルのファイル名でも探せます。窓とカードの色の欄はマイカラーが使えます。CSV は出力できる人（ユーザー・組織・グループ。組織は直接所属している人だけ）を限定できます。指定した人には、検索窓と絞り込みの窓を大きな文字で表示できます。集計カードの絞り込みには、関連レコード一覧の項目と「が空」も使えます。使う機能は機能ごとに選べます。表示は日本語・英語・中国語（簡体字）に対応します。',
@@ -1569,6 +1630,7 @@ export const premiumPlugins: Plugin[] = [
     subtitle: 'KIZUNA Pro プラグイン',
     slug: 'lookup-pro',
     multilingual: true,
+    guestSpace: true,
     categories: ['自動入力', '検索・閲覧', '入力チェック'],
     description:
       '入力中の候補表示・候補の絞り込み・マスターのその場登録・フリールックアップ・マスター更新の自動反映の5機能を1つの設定画面で使えます。欄ごとの一覧で設定を確認し、まとめて設定で候補表示とその場登録を一括作成。絞り込みの条件をその場登録に引き継ぎ、フリールックアップの取得元が更新されたら詳細画面で知らせます。ルックアップで取得したとき、取得元のテーブルの行をこのアプリのテーブルへまとめて写す「テーブルのコピー」と、追加画面を開いたときに値の入ったルックアップを自動で取得する「自動取得」にも対応。選んだルックアップは、編集画面を開いたときも取り直せます。新規登録のパネルでは漢字の欄に入力した読みを読みの欄へ自動入力でき、絞り込みの条件には作業者（プロセス管理）も指定できます。参照先に名前が重なるレコードがあって値を取得できなかったときは、Kintone の選択画面を自動で開きます。入力中の候補は、文字の大きさと太字にする項目も選べます。ルックアップの欄に打った文字の読みを、新規登録のパネルの読みの欄へ引き継ぐこともできます。機能ごとに「使う」を選べ、表示は日本語・英語・中国語（簡体字）に対応します。',
@@ -1605,6 +1667,7 @@ export const premiumPlugins: Plugin[] = [
     subtitle: 'KIZUNA Pro プラグイン',
     slug: 'file-pro',
     multilingual: true,
+    guestSpace: true,
     categories: ['検索・閲覧', '出力・帳票', '一括処理'],
     description:
       '添付ファイルのプレビュー・一覧のアイコン表示・ZIP出力・画像圧縮・PDFへの書き込みを1つの設定画面で使えます。ZIP出力は、詳細画面で出力のたびにテンプレートを選べます。詳細画面の［このレコードの添付］でテーブル内も含む全添付を並べ、一覧の［添付の容量］で合計と大きいレコード、圧縮でおよそ減る量を確認できます（画像の一括圧縮は、設定でオンにしたときだけ）。ZIP に入れる画像だけを縮める、一覧の［添付を検索］でファイル名と中の語（Kintone の添付ファイルの検索で当たる範囲）から探す、PDF・画像を1つの PDF にまとめる、保存したとき新しく添付したファイルの名前をそろえる、形式・大きさ・点数のきまりで添付を確かめる、許可した人のほかは添付を保存できなくする「ダウンロードの制限」、にも対応します。使う機能は機能ごとに選べ、使わない機能は何も出しません。プレビューは拡大・縮小でき、PDF は中の語の検索・リンク・文字の選択とコピーもでき、見ている箇所（ファイル・PDF のページ・検索語、選んだ文字の箇所）のリンクをコピーして共有でき、画面の右に並べる・別ウインドウで開くこともでき、ファイル名をクリックしたときの開き方（プレビュー・別タブ・別ウインドウ）も選べ、設定でオンにすると、スマートフォン・タブレット（Kintone モバイル）のレコード詳細画面でもタップしてプレビューを開き、そのレコードの添付を前後に切り替えて見られます。表示は日本語・英語・中国語（簡体字）に対応します。',
@@ -1640,6 +1703,7 @@ export const premiumPlugins: Plugin[] = [
     subtitle: 'KIZUNA Pro プラグイン',
     slug: 'design-pro',
     multilingual: true,
+    guestSpace: true,
     bornFrom: 'supporter-request',
     categories: ['装飾・配色', '表示・編集制御', '出力・帳票'],
     description:
@@ -1678,6 +1742,7 @@ export const premiumPlugins: Plugin[] = [
     subtitle: 'KIZUNA Pro プラグイン',
     slug: 'portal-pro',
     multilingual: true,
+    guestSpace: true,
     categories: ['情報共有', '集計・計算', '装飾・配色'],
     description:
       'メインのポータルとスペースのポータルに、ウィジェットを並べた画面をドラッグ＆ドロップで組み立てます。アプリ一覧・お知らせ・ショートカット・画像・埋め込みのほか、レコード一覧・数値カード・グラフ・ゲージ・ランキング・カレンダー・カウントダウン・新着の流れ・一覧の表示・自分の担当といったデータのウィジェットを置けます。開いた人ごとに「自分」「自分の組織」「今日」の条件で中身が変わり、ポータルからレコードを登録するクイック入力、［確認しました］で読んだ人を記録するお知らせ、よく使う順に並ぶアプリ一覧（スペースのアプリだけの表示と、分類に入れたアプリだけの表示にも対応。タイルは編集画面でドラッグして並べ替え、押したときに開く一覧は利用者ごとに選べます）と Ctrl+K のランチャーも備えます。期限アラートの設定を貼り付けて、期限の件数と期限が近いレコード、自分の期限のアプリ横断も出せます。画面作成ウィザードのひな形14種とスタイル20種、上のヒーロー帯・左メニュー（見出し・スペースのアプリ・よく使うアプリ・まとめて追加）・最大幅で、見た目まですぐに整えられます。表示する場所は名前の一覧から選べ、右の設定欄はタブで整理されています。スマホ用の画面も別に組め、ウィジェットごとに PC だけ・モバイルだけの出し分けもできます。管理者が許可した画面では、利用者が自分用にウィジェットの移動・大きさの変更・非表示・追加ができ（管理者が固定したウィジェットは動かせません）、アプリの区画を左・右・上から選べ、Kintone 標準の部品の表示・非表示も選べます（PC のみ）。文字の大きさは特大まで選べ、画像にはタイトルの見出しを出せ、レコード一覧では添付ファイルを押して詳細画面やファイルを開けます。左メニューは、見る人に権限の無いスペース・アプリへのリンクを出さず、ポイントしたときの背景色とグループ・見出しの文字色も選べます。「自分の担当」の［すべて見る］は、選んだ一覧で開けます。カレンダーは、見出しからアプリを開け、日付を押して予定を小窓で登録でき、予定も小窓で開けます。自分の担当は、管理者が決めた範囲のアプリから自動で探せます。スペースのお知らせの本文も表示でき、アプリ一覧はマイグループへのまとめて追加と自分用の名前に対応します。表示は日本語・英語・中国語（簡体字）に対応します。',
@@ -1705,6 +1770,7 @@ export const premiumPlugins: Plugin[] = [
     subtitle: 'KIZUNA Pro プラグイン',
     slug: 'sheet-pro',
     multilingual: true,
+    guestSpace: true,
     categories: ['一覧表示', '一括処理', '集計・計算'],
     description:
       'Kintone の一覧を Excel と同じ操作で使える表にします。範囲の選択・コピーと貼り付け・打ち始めで上書き・ユーザー・組織・グループ選択のセルの編集・フィル・行の追加と削除・検索と置換・集計行・計算列・テーブルの一致した行だけの表示・テーブルの欄を条件にした色付け・1 つの色付けルールに別の欄の条件を複数付けること（すべて満たす／いずれかを満たす）・初期ソートを 3 つの条件で指定すること・キーで移動したとき選んだセルが見える位置まで表示が動くこと・シートの上の検索窓での行の絞り込み・列の「空欄／空欄でない」の絞り込みに対応し、Excel ファイル（xlsx）の取り込み（一覧形式・見出し 2 段・テーブル付き・注文書などの定型の Excel）と、Excel で直して戻す機能、書き出しのひな形、集計表もこれ 1 つで。シート編集・エクセル一括貼り付け・コピーアシスト・横並びシート（絞り込み・区切り線・見出しの色分け）の 4 つを 1 つの設定画面にまとめ、ポータル Pro の「一覧の埋め込み」にも表示できます。日本語・英語・中国語（簡体字）に対応します。',
@@ -1739,6 +1805,7 @@ export const premiumPlugins: Plugin[] = [
     subtitle: 'KIZUNA Pro プラグイン',
     slug: 'layout-pro',
     multilingual: true,
+    guestSpace: true,
     categories: ['画面レイアウト', '検索・閲覧', '入力チェック'],
     description:
       'レコード画面の区切り方を、1 つの設定画面で組み立てます。区画ごとに「左の枠・右の枠」「タブ」「折りたたみ」を選び、目次の位置（左・上・右のサイドバー）も決められ、ライブプレビューで確かめながら作れます。新規作成は「次へ」で区画ごとに案内する入力ステップ、保存時に未入力の必須項目をまとめて示す一覧、区画を直接開くリンク、Alt＋矢印キーでの区画・タブの移動に対応。タブの見出し用のスペースが無くてもタブを出せ、タブは30件まで追加できます。クイック目次・クイックタブ・アコーディオンタブ・分割ビュー・サイドバー拡張の 5 つも 1 つにまとまります。',
@@ -1774,6 +1841,7 @@ export const premiumPlugins: Plugin[] = [
     subtitle: 'KIZUNA Pro プラグイン',
     slug: 'input-guide-pro',
     multilingual: true,
+    guestSpace: true,
     bornFrom: 'supporter-request',
     categories: ['入力チェック', '自動入力', '表示・編集制御'],
     description:
@@ -1826,6 +1894,7 @@ export const premiumPlugins: Plugin[] = [
     releaseDate: '2026-06-20',
     summaryVersion: '1.11.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-dashboard',
@@ -1851,6 +1920,7 @@ export const premiumPlugins: Plugin[] = [
     releaseDate: '2026-06-27',
     summaryVersion: '1.17.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-attribute-filter',
@@ -1877,6 +1947,7 @@ export const premiumPlugins: Plugin[] = [
     releaseDate: '2026-07-01',
     summaryVersion: '2.3.1',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-lookup-sync',
@@ -1902,6 +1973,7 @@ export const premiumPlugins: Plugin[] = [
     releaseDate: '2026-07-04',
     summaryVersion: '2.5.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-related-enhancer',
@@ -1928,6 +2000,7 @@ export const premiumPlugins: Plugin[] = [
     problemDesc: '関係する情報が複数のアプリに分かれていて、関連レコード一覧を並べると該当のないアプリも場所を取る。日報のサブテーブルに書いた案件ごとの作業時間を、案件の画面にその案件の分だけ集めて合計したい。休暇申請の画面に、自分の過去の申請履歴を並べたい（標準の関連レコード一覧はユーザー選択を条件にできない）。関連レコードの合計・件数を別アプリやExcelで出している。承認済みだけ・特定の区分だけ・表示外の項目やサブテーブルも集計したい。区分ごとの件数や合計を、別のサブテーブルに書き出したい（確認日などの手入力は残したまま）',
     releaseDate: '2026-07-11',
     multilingual: true,
+    guestSpace: true,
     summaryVersion: '2.6.0',
   },
   {
@@ -1939,6 +2012,7 @@ export const premiumPlugins: Plugin[] = [
     slug: 'card-board',
     bridge: 'カードをドラッグしてフィールドの値やステータスを変えたときも、ブリッジのルールが動きます。カードの添付ファイル名をクリックすると、添付ファイルプレビュー・添付ファイル Pro のプレビューがその場で開きます。',
     multilingual: true,
+    guestSpace: true,
     categories: ['一覧表示', '集計・計算'],
     description:
       'レコード一覧を「状態カード（上部）＋詳細カード（下部）」の2段カンバンに切替表示するプラグイン。詳細カードを状態カードや下段のレーンへドラッグ&ドロップしてステータス・選択肢・文字列の値を変更でき（ドラッグ中は画面が自動スクロール）、状態別の件数・集計値を全幅で俯瞰（勤務時間などの時間は〇時間〇分で集計）。連動（カンバン）/個別（ギャラリー）モード・添付サムネイル・ライブプレビュー付き設定に対応。カードに添付ファイル名を並べ、クリックで添付ファイルプレビューを開けます。選択式の欄は値ごとに文字色を変えられます。ユーザー・組織・グループごとのレーンに分けて、ドラッグで担当を付け替えられます。カードのドラッグで KIZUNAブリッジのルールを動かせ、日本語・英語・中国語（簡体字）で表示できます。',
@@ -1981,6 +2055,7 @@ export const premiumPlugins: Plugin[] = [
     releaseDate: '2026-07-29',
     summaryVersion: '2.3.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-sidebar-enhancer',
@@ -2007,6 +2082,7 @@ export const premiumPlugins: Plugin[] = [
     releaseDate: '2026-07-30',
     summaryVersion: '1.4.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-input-template',
@@ -2033,6 +2109,7 @@ export const premiumPlugins: Plugin[] = [
     releaseDate: '2026-08-02',
     summaryVersion: '1.9.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-barcode-assist',
@@ -2060,6 +2137,7 @@ export const premiumPlugins: Plugin[] = [
     releaseDate: '2026-08-10',
     summaryVersion: '1.3.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-pdf-edit',
@@ -2088,6 +2166,7 @@ export const premiumPlugins: Plugin[] = [
     releaseDate: '2026-08-21',
     summaryVersion: '1.5.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-calendar-view',
@@ -2098,6 +2177,7 @@ export const premiumPlugins: Plugin[] = [
     subtitle: 'プレミアムプラグイン',
     slug: 'calendar-view',
     multilingual: true,
+    guestSpace: true,
     bridge: 'ブリッジの不在カレンダーを、人ごとの予定表（タイムライン）や月のカレンダーで見られます。カレンダー上で予定を動かした・追加したときも、ブリッジのルールが動きます。ブリッジで作成・更新したレコードにも、［時間帯で日時を決める］の設定を当てられます。',
     categories: ['一覧表示', '検索・閲覧', '入力チェック'],
     description:
@@ -2144,6 +2224,7 @@ export const premiumPlugins: Plugin[] = [
     releaseDate: '2026-08-30',
     summaryVersion: '1.3.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-lookup-filter',
@@ -2154,6 +2235,7 @@ export const premiumPlugins: Plugin[] = [
     subtitle: 'プレミアムプラグイン',
     slug: 'lookup-filter',
     multilingual: true,
+    guestSpace: true,
     categories: ['検索・閲覧', '表示・編集制御', '入力チェック'],
     description:
       'ルックアップの［取得］で開く選択画面を、打つたびに絞れる探しやすい検索画面にし、候補を入力中のレコードの値で絞り込みます。表示項目と並びは Kintone のルックアップの設定どおりで、数値は単位・桁区切りどおり、添付ファイルの画像はサムネイルで表示。選択肢・数値・ユーザーなど文字列以外や、数万件のマスタも探せます。選んだ値を Kintone が取得できなかったとき（参照先に名前が重なるレコードがあるとき）は、Kintone の選択画面を自動で開きます。',
@@ -2199,6 +2281,7 @@ export const premiumPlugins: Plugin[] = [
     releaseDate: '2026-09-11',
     summaryVersion: '1.1.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-lookup-add',
@@ -2208,6 +2291,7 @@ export const premiumPlugins: Plugin[] = [
     subtitle: 'プレミアムプラグイン',
     slug: 'lookup-add',
     multilingual: true,
+    guestSpace: true,
     bornFrom: 'supporter-request',
     categories: ['自動入力', '入力チェック'],
     description:
@@ -2237,6 +2321,7 @@ export const premiumPlugins: Plugin[] = [
     subtitle: 'プレミアムプラグイン',
     slug: 'annotation',
     multilingual: true,
+    guestSpace: true,
     bornFrom: 'supporter-request',
     categories: ['情報共有', '入力チェック'],
     description:
@@ -2283,6 +2368,7 @@ export const premiumPlugins: Plugin[] = [
     releaseDate: '2026-09-29',
     summaryVersion: '1.1.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-quick-filter',
@@ -2292,6 +2378,7 @@ export const premiumPlugins: Plugin[] = [
     subtitle: 'プレミアムプラグイン',
     slug: 'quick-filter',
     multilingual: true,
+    guestSpace: true,
     categories: ['検索・閲覧', '一覧表示'],
     description:
       '一覧の上にフィールドごとの絞り込みの窓を並べ、件数つきの候補から値を選ぶだけで絞り込めます。複数の窓は同時に効き、複数行の文字列の行やキーワード入力でも絞り込め、テーブル内やルックアップ先・関連レコード先の値にも対応します。日付は期間ボタンでも絞れ、テーブル内の日付にも使えます。窓ごとに初期値を決めておけば、一覧を開いたときから絞り込んだ状態で表示できます。窓の［絞り込む］ボタンで、選んだ条件を一覧に反映できます。選択は一覧ごとに記憶されます。帯の配色のカスタムには、マイカラーが使えます。',
@@ -2337,6 +2424,7 @@ export const premiumPlugins: Plugin[] = [
     releaseDate: '2026-10-16',
     summaryVersion: '1.4.0',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-free-lookup',
@@ -2347,6 +2435,7 @@ export const premiumPlugins: Plugin[] = [
     subtitle: 'プレミアムプラグイン',
     slug: 'free-lookup',
     multilingual: true,
+    guestSpace: true,
     bridge: 'ブリッジが他のアプリに書いたレコードでも、キーに一致する 1 件から値をコピーします。',
     bornFrom: 'supporter-request',
     categories: ['自動入力', '検索・閲覧'],
@@ -2394,6 +2483,7 @@ export const premiumPlugins: Plugin[] = [
     releaseDate: '2026-10-23',
     summaryVersion: '1.6.0',
     multilingual: true,
+    guestSpace: true,
     bridge: 'ブリッジのルールから、レコードの添付ファイルを Box へ転送できます。',
     bornFrom: 'supporter-request',
   },
@@ -2425,6 +2515,7 @@ export const premiumPlugins: Plugin[] = [
     releaseDate: '2026-10-24',
     summaryVersion: '1.3.1',
     multilingual: true,
+    guestSpace: true,
   },
   {
     id: 'kw-due-alert',
@@ -2435,6 +2526,7 @@ export const premiumPlugins: Plugin[] = [
     subtitle: 'プレミアムプラグイン',
     slug: 'due-alert',
     multilingual: true,
+    guestSpace: true,
     categories: ['一覧表示', '通知・メール', '画面レイアウト'],
     description:
       '期限が近いレコード・過ぎたレコードを、一覧の色と目印（「あと2日」「2日超過」）、件数の帯、詳細画面のお知らせ、右サイドバーの「期限」タブで知らせるプラグインです。通知を増やさず、開いた画面で気づけます。帯の件数を押すと、その段階のレコードだけの一覧になります。期限の欄がないアプリでも、「受付日＋7日」「承認待ちになってから＋8時間」のように期限を算出でき、日付の月の末日を期限にすることもできます。テーブルの行ごとに期限を判定し、同じ行の担当者に知らせることもできます。自分の担当のレコードだけを対象にすることや、見せる相手の指定もできます（プレミアム）。無料でも、期限のルール1つで色・目印・件数の帯を使えます。サイドバー拡張・一覧スタイラー・KIZUNAブリッジ・ポータル Pro とも連携し、日本語・英語・中国語（簡体字）に対応します。',
@@ -2463,6 +2555,7 @@ export const premiumPlugins: Plugin[] = [
     slug: 'acl-checker',
     bornFrom: 'supporter-request',
     multilingual: true,
+    guestSpace: true,
     categories: ['表示・編集制御'],
     description:
       '指定したユーザー・組織・グループから見たレコード画面を、管理者が自分の画面のまま確認できるプラグインです。ダミーアカウントでログインし直す必要がありません。見えない理由は「アプリのアクセス権 2 行目」のように設定の行まで表示し、一度も効かない行や並び順の誤りを自動で見つけて直し方を案内します。組織・グループのメンバーを順に確認、組織やグループを組み合わせた仮想ユーザー、全員の権限の一覧、複数人の比較、他のプラグイン・JavaScript の再現はプレミアム年間サポーターで使えます。確認中は保存を止めます。',
@@ -2516,6 +2609,7 @@ export const premiumPlugins: Plugin[] = [
     subtitle: 'プレミアムプラグイン',
     slug: 'ai-card-assist',
     multilingual: true,
+    guestSpace: true,
     categories: ['自動入力', '情報共有', '出力・帳票'],
     description:
       '名刺を撮影またはファイルで選ぶと、お客様が契約している生成 AI（Gemini・OpenAI・Claude・Azure OpenAI）が読み取り、確認画面で直してから、名刺アプリに登録するプラグインです。スマホのカメラからその場で登録でき、取引先マスタへの紐づけ（登録のあとからでも可能）、同じ人が登録済みのときのお知らせ（一致した理由つき）、ふりがなと英字氏名の補完、vCard の書き出し（スマホの連絡先へ）も使えます。名刺アプリと取引先マスタは、プラグインから自動で作れます。読み取りと登録は枚数に制限がなく、AI の利用料はお客様が AI 事業者へ直接支払います（1 枚あたりのおおよその目安は製品ページに掲載）。表と裏の両面の読み取り、最大 50 枚のまとめて読み取り（表示項目の選択・登録前の形式の確認・取引先の新規登録）、同じ人の異動履歴、社内の知り合いの表示と人脈マップ、CSV・vCard の取り込みと書き出し、住所の整形、読み取り項目の追加、部署・役職の分類はプレミアムです。日本語・英語・中国語（簡体字）に対応します。',
@@ -2544,6 +2638,7 @@ export const premiumPlugins: Plugin[] = [
     subtitle: 'プレミアムプラグイン',
     slug: 'ai-ocr-assist',
     multilingual: true,
+    guestSpace: true,
     categories: ['自動入力', '一括処理', '入力チェック'],
     description:
       '請求書・注文書・納品書・申込書などの書類（画像・PDF）を、お客様が契約している生成 AI（Gemini・OpenAI・Claude・Azure OpenAI）が読み取り、確認画面で直してから Kintone のレコードに取り込むプラグインです。見本の書類に「読み取る箇所」と「入れるフィールド」を割り当てておくだけで、同じ種類の書類を何枚でも同じ形で取り込めます。割り当ては［AI で下書きを作る］で作れ、枠は移動や大きさの変更で直せます。表の明細はサブテーブルの行へ展開し、小計・消費税・合計の検算、複数ページの PDF、和暦と英語の日付に対応します。取引先などのルックアップは、読み取った名前で参照先を探して入れ、見つからない・複数あるときは「読み取りの注意」から選んで直せます。詳細画面での読み取りと確認は、書類の枚数に制限がありません。AI の利用料はお客様が AI 事業者へ直接支払います（1 ページあたりのおおよその目安は製品ページに掲載）。有効なテンプレートを 6 つ以上使う、一覧からのまとめて読み取り、Box・Google ドライブのフォルダからの取り込み、直した内容から指示文の改善案を作る機能はプレミアムです。日本語・英語・中国語（簡体字）に対応します。',
@@ -2571,6 +2666,7 @@ export const premiumPlugins: Plugin[] = [
     subtitle: 'プレミアムプラグイン',
     slug: 'zoom-connect',
     multilingual: true,
+    guestSpace: true,
     categories: ['自動入力', '情報共有'],
     description:
       '予定のレコードの詳細画面で［Zoom 会議を作成］を押すと、お客様の Zoom アカウントに会議を作り、参加 URL・ミーティング ID・パスコードをレコードに書き込むプラグインです。日時を変えたときは［作り直す］、不要になったときは［会議を削除］で、Zoom 側の会議もそろえられます。レコードの日時と Zoom 会議の日時がずれていると、詳細画面で知らせます。Zoom の管理者が作った Server-to-Server OAuth アプリの情報を設定するだけで、中継サーバーや Make などの連携サービスは要りません。プレミアムでは、一覧の［Zoom から取り込む］で、Zoom の管理画面で直接登録した会議も含む今後の会議をまとめてレコードにできます（定期的な会議は 1 回ごとに 1 件・削除された会議は「削除済み」）。取り込みは、一覧を開いたときに自動で行うこともでき（一覧を開くたび〜1日1回）、定期的なミーティングかどうかをフィールドに書き込めます。複数の利用者から空いている人を自動で選び（一覧の順・使用回数が少ない順・前後の余白・同時に開ける会議の数）、招待文のコピー、会議の設定の初期値、会議のあとの記録（実際の開始・終了・参加人数）、ボタンの表示条件、KIZUNA ブリッジ連携が使えます。日本語・英語・中国語（簡体字）に対応しています。',

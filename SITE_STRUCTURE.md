@@ -54,6 +54,7 @@ c:\kizuna-works.jp\
 │   │   ├── CommonSupportNote.astro # プラグイン共通の対応（多言語対応・ゲストスペース対応）を1行で示す帯（2026-12-29）。/plugins/ の絞り込みの下と /plugins/ranking/ の一覧の上に置く。カードごとの「多言語対応」バッジの代わり
 │   │   ├── PluginMarks.astro   # カードのタグ「NEW／UPDATE／スマホ対応／スマホ一部対応」（2026-12-29）。/plugins/ と /plugins/ranking/ のカードで使う。スマホは plugins.ts の mobile（full／partial）、NEW／UPDATE は plugin-updates.ts
 │   │   ├── MultilingualBadge.astro # 「🌐 多言語対応」バッジ（製品ページのヒーロー）。plugins.ts の multilingual: true がある製品だけ表示。全製品ページに入れてあり、無料製品の hero-version の隣は gap 付き（2026-10-31）
+│   │   ├── GuestSpaceBadge.astro # 「ゲストスペース対応」バッジ（製品ページのヒーロー・HeroSubBadges から表示・2026-12-29）。plugins.ts の guestSpace: true がある製品だけ。ゲストスペースのアプリで主な機能を確かめた製品に付け、残る制限はその製品ページの注意事項に書く。管理者アシストは記録アプリをゲストスペースに置けないため付けない
 │   │   ├── ProEditionBadge.astro # 「KIZUNA Pro 版あり →」バッジ（製品ページのヒーロー・2026-11-08）。KIZUNA Pro が収録している単体プラグインに付き、その Pro のページへリンクする。元は plugins.ts の Pro 製品の `bundles`（`proEditionOf()`）。一覧のカード（`.badge-pro-edition`）とランキング（`.rb-pro`）も同じデータ。文言は「統合」ではなく「Pro 版あり」（単体版は続くため）
 │   │   ├── BridgeFeatureBand.astro # トップページの帯「KIZUNAブリッジ おすすめの機能」（KIZUNA Pro 帯の直下）。ブリッジの機能をひとつずつ紹介し、製品ページのその機能の説明箇所へ遷移。FEATURES に足して CURRENT を書き換えると差し替わる（2026-10-27 初回＝プラグインの一括更新 → /plugins/bridge/#plugin-update）
 │   │   ├── BridgeUpdateNote.astro # 製品ページの UPDATE ボックス末尾の1行「まとめて更新」。KIZUNAブリッジの［プラグインの更新］タブ（/plugins/bridge/#plugin-update）へ誘導。UPDATE ボックスのある製品ページ51件に設置（2026-10-27）

@@ -1,0 +1,42 @@
+---
+/**
+ * Marks a plugin that works in apps inside a guest space.
+ * Driven by the `guestSpace` field in `src/data/plugins.ts`: renders nothing unless the
+ * product has the field. Hero pill only; the product lists state it once for all plugins
+ * in CommonSupportNote.astro.
+ */
+import { allPlugins } from '../data/plugins';
+
+interface Props {
+  /** Product id in plugins.ts (e.g. 'kw-field-comment'). */
+  pluginId: string;
+}
+
+const { pluginId } = Astro.props;
+const on = allPlugins.find((p) => p.id === pluginId)?.guestSpace;
+---
+
+{on && (
+  <span class="gsb-badge" title="ゲストスペース内のアプリでも使えます"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8.5" cy="8" r="4"/><path d="M1 20c0-4.2 3.2-7 7.5-7s7.5 2.8 7.5 7z"/><circle cx="17" cy="9" r="3"/><path d="M17.8 20H23c0-3.6-2.3-6-6-6-.6 0-1.1.1-1.6.2 1.6 1.4 2.4 3.4 2.4 5.8z"/></svg><span>ゲストスペース対応</span></span>
+)}
+
+<style>
+  /* Hero pill: same footprint as the multilingual and bridge pills */
+  .gsb-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    padding: 6px 14px;
+    border-radius: 20px;
+    line-height: 1;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+  .gsb-badge svg { flex: none; margin: -1px 0; }
+</style>
