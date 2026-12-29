@@ -1,0 +1,17 @@
+---
+/**
+ * States that advertising emails are refused. Put it close to every
+ * ContactAddress: the refusal has to be published together with the address.
+ * Renders a block-level span so it can sit inside p, td and li.
+ */
+interface Props {
+  lang?: 'ja' | 'en';
+}
+const { lang = 'ja' } = Astro.props;
+const text =
+  lang === 'en'
+    ? 'Please do not send advertising or promotional emails to this address.'
+    : '広告宣伝メールの送信はお断りします。';
+---
+
+<span class="no-ad-mail" style="display:block;margin-top:4px;font-size:0.85em;font-weight:400;line-height:1.6;color:#64748b;">{text}</span>
