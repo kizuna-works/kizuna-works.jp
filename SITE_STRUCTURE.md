@@ -2857,7 +2857,8 @@ c:\kizuna-works.jp\
 │   │   ├── kw-view-control-v1.0.2.zip                            # 一覧コントロール for kintone 配布ファイル（旧版・参考保管）
 │   │   ├── kw-view-control-v1.0.3.zip                            # 一覧コントロール for kintone 配布ファイル（最新・v1.0.3 設定画面で一覧・グラフを取得できなかった理由を表示＝一覧名の重複（GAIA_DU01）／グラフ名の重複（GAIA_DU04）を案内。取得できていないときに「登録されていません」と断定せず、名前スナップショット（meta）も空で上書きしない）
 │   │   ├── kw-view-control-v1.1.1.zip  # 一覧コントロール for kintone 配布ファイル（旧版・v1.1.1：最新版を入れても設定画面に「新しいバージョンがあります」が出続けていたのを修正・版上げのみ・お知らせなし）
-│   │   └── kw-view-control-v1.2.0.zip  # 一覧コントロール for kintone 配布ファイル（最新・v1.2.0：一覧タブとの連携に備えた内部の改善）
+│   │   ├── kw-view-control-v1.2.0.zip  # 一覧コントロール for kintone 配布ファイル（旧版・v1.2.0：一覧タブとの連携に備えた内部の改善）
+│   │   └── kw-view-control-v1.2.1.zip  # 一覧コントロール for kintone 配布ファイル（最新・v1.2.1・2026-12-29・版上げのみ：ポータル Pro の「一覧の表示」の中で、案内パネルのリンクから一覧を開けるよう修正）
 │   ├── libs/                   # プラグインが実行時にSRI付きで読み込む自社配信ライブラリ・フォント（第三者CDN不使用）。kw-file-preview / kw-sheet-edit / kw-file-export / kw-barcode-assist / kw-report-designer / kw-pdf-edit が使用
 │   │   ├── README.md           # 収録ライブラリ・バージョン・ライセンス・更新手順・現行SRIハッシュ
 │   │   ├── pdfjs/3.11.174/     # PDF.js（pdf.min.js / pdf.worker.min.js）— PDF描画
