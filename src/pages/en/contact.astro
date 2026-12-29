@@ -1,11 +1,12 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import ContactAddress from '../../components/ContactAddress.astro';
 
 const title = 'Contact | KIZUNA Works';
 const description =
   'Contact KIZUNA Works by email in English about Kintone plugins: questions, bug reports, quotes and trials for paid plugins. Replies within 2-3 business days.';
 const pageUrl = 'https://kizuna-works.jp/en/contact/';
-const mailto = 'mailto:info@kizuna-works.jp?subject=' + encodeURIComponent('Inquiry from kizuna-works.jp');
+const formUrl = 'https://forms.gle/2yFVaQmB9RppwiTE6';
 ---
 
 <Layout
@@ -42,11 +43,10 @@ const mailto = 'mailto:info@kizuna-works.jp?subject=' + encodeURIComponent('Inqu
           "@id": "https://kizuna-works.jp/#organization",
           "name": "KIZUNA Works",
           "url": "https://kizuna-works.jp/",
-          "email": "info@kizuna-works.jp",
           "contactPoint": {
             "@type": "ContactPoint",
             "contactType": "customer service",
-            "email": "info@kizuna-works.jp",
+            "url": "https://kizuna-works.jp/en/contact/",
             "availableLanguage": ["English", "Japanese"]
           }
         }
@@ -286,17 +286,18 @@ const mailto = 'mailto:info@kizuna-works.jp?subject=' + encodeURIComponent('Inqu
             <rect x="3" y="5" width="18" height="14" rx="2" ry="2"></rect>
           </svg>
         </div>
-        <h2>Email us in English</h2>
-        <p>For questions, requests or problems with our Kintone plugins, please write to us by email. English is fine.<br>We normally reply within 2-3 business days (Japan time).</p>
-        <p class="contact-address"><a href={mailto}>info@kizuna-works.jp</a></p>
-        <a href={mailto} class="btn-form">
-          Write an email
+        <h2>Write to us in English</h2>
+        <p>For questions, requests or problems with our Kintone plugins, please use the contact form below or write to us by email. English is fine.<br>We normally reply within 2-3 business days (Japan time).</p>
+        <p class="contact-address"><ContactAddress lang="en" /></p>
+        <a href={formUrl} target="_blank" rel="noopener noreferrer" class="btn-form">
+          Open the contact form
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M7 17L17 7"></path>
             <path d="M7 7h10v10"></path>
           </svg>
         </a>
-        <p class="contact-subject">Suggested subject: <code>Inquiry from kizuna-works.jp</code></p>
+        <p class="contact-subject">The form is a Google Form labelled in Japanese. The three fields are, from the top: your name, your email address and your message.<br>If you write by email, suggested subject: <code>Inquiry from kizuna-works.jp</code></p>
+        <p class="contact-subject">Please do not use this form or our email address for sales pitches or solicitations. We do not reply to them.</p>
       </div>
 
       <h3>What to include</h3>

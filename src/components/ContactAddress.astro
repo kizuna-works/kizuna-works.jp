@@ -1,0 +1,15 @@
+---
+/**
+ * Shows the contact address as an image (outlined glyphs) so that address
+ * harvesters cannot read it from the HTML. Never write the address itself in
+ * alt, title, aria-label or the file name. Because it cannot be copied, clicked
+ * or read aloud, always put a link to the contact form next to it.
+ */
+interface Props {
+  lang?: 'ja' | 'en';
+}
+const { lang = 'ja' } = Astro.props;
+const alt = lang === 'en' ? 'KIZUNA Works email address' : 'KIZUNA Works のメールアドレス';
+---
+
+<img src="/images/contact-address.svg" alt={alt} width="408" height="52" decoding="async" style="display:inline-block;height:1.3em;width:auto;max-width:100%;margin:0;vertical-align:-0.26em;" />

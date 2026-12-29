@@ -41,6 +41,7 @@ c:\kizuna-works.jp\
 │   │   ├── RelatedPosts.astro  # ブログ記事末尾の関連記事自動表示（タグ重複数でスコアリング・上位3件）
 │   │   ├── BlogSidebar.astro   # ブログ記事の右サイドバー（2026-10-17）。目次（スクロール追従・現在の見出しを強調）／人気の記事 TOP5（src/data/blogSidebar.ts・表示中の記事は除いて繰り上げ）／プラグインのインストール数ランキング TOP10（install-ranking.json）／KIZUNA Pro 30日間無料体験カード（PRO_SET_PLAN・/plugins/premium-trial/）／KIZUNAブリッジのカード（Pro の紺×金・/plugins/bridge/、2026-11-01）／記事の関連プラグイン（frontmatter relatedPlugins）／Chrome拡張・無料ツール。スマホでは記事の下に回る
 │   │   ├── SupporterCTA.astro  # サポーターライセンス案内ページへの誘導カード（pluginIdでURL自動付与）
+│   │   ├── ContactAddress.astro # メールアドレスを画像（/images/contact-address.svg・文字はパス化）で出す部品。迷惑メール対策のため、アドレスの文字列を HTML・alt・ファイル名に書かない。近くに必ずお問い合わせフォームへのリンクを置く
 │   │   ├── SupporterForm.astro # サポーターライセンス申込フォーム（URL ?plugin=<id> で自動選択対応）
 │   │   ├── ApplyFlow.astro     # 申込からライセンス発行までの流れの図（サポーター申込ページの「プランを選ぶ」直下。確定と支払いは別手順・支払い確認までライセンスは発行しない旨を明示）
 │   │   ├── TrialForm.astro     # プレミアム無料体験の申込フォーム（会社名/メール/ドメインのみ。mode='trial' は planType='trial'、mode='pro_trial' は KIZUNA Pro 拡張パックの体験（プレミアム契約中の方向け）で planType='pro_trial' を GAS へ送信。要素IDはモードごとに接頭辞を分け、1ページに2つ置ける）
@@ -744,6 +745,7 @@ c:\kizuna-works.jp\
 │   ├── images/                 # サイト全体で使用する画像ファイル
 │   │   ├── logo.png                        # ヘッダー用ロゴ（カラー）
 │   │   ├── logo-white.png                  # フッター用ロゴ（白）
+│   │   ├── contact-address.svg             # メールアドレスの画像（ContactAddress.astro から使う・日英共通）
 │   │   ├── favicon.png                     # ファビコン（192x192）。Google の要件が「正方形かつ48pxの倍数」なのでこの寸法。プラグインアイコン読み込み失敗時のフォールバック画像も兼ねる
 │   │   ├── apple-touch-icon.png            # iOS ホーム画面用アイコン（180x180）
 │   │   ├── ogp.png                         # OGP（SNSシェア用）デフォルトサムネイル
