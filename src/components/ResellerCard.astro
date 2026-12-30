@@ -134,11 +134,12 @@ const isMail = (url: string) => url.startsWith('mailto:');
     color: #333333;
   }
 
+  /* Stacked full-width rows: three columns inside a half-width card are too narrow to read */
   .rs-merits {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: minmax(0, 1fr);
     flex: 1 0 100%;
-    gap: 14px;
+    gap: 10px;
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -146,7 +147,7 @@ const isMail = (url: string) => url.startsWith('mailto:');
   }
 
   .rs-merits li {
-    padding: 14px 16px;
+    padding: 10px 16px;
     background-color: #f0f4f8;
     border-radius: 8px;
     font-size: 13.5px;
@@ -251,7 +252,7 @@ const isMail = (url: string) => url.startsWith('mailto:');
 
   .rs-merit-title {
     display: block;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
     font-weight: 700;
     color: #1b3a6b;
   }
@@ -288,6 +289,8 @@ const isMail = (url: string) => url.startsWith('mailto:');
     flex: 1 1 380px;
     align-items: center;
     gap: 16px;
+    /* Same header height for every reseller so buttons and boxes line up side by side */
+    min-height: 60px;
     min-width: 0;
   }
 
@@ -379,7 +382,6 @@ const isMail = (url: string) => url.startsWith('mailto:');
 
     .rs-merits {
       flex: none;
-      grid-template-columns: 1fr;
     }
 
     .rs-intro,
@@ -410,6 +412,7 @@ const isMail = (url: string) => url.startsWith('mailto:');
       flex-direction: column;
       align-items: flex-start;
       gap: 12px;
+      min-height: 0;
     }
 
     .rs-actions {
