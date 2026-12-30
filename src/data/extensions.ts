@@ -105,8 +105,9 @@ export const extensions: Extension[] = [
     bannerAlt: 'KW Plugin Settings Copier for Kintone のバナー画像',
     iconImage: '/images/extensions/kw-plugin-settings-copier-icon.png',
     iconAlt: 'KW Plugin Settings Copier for Kintone アイコン',
-    chromeWebStoreUrl: '',
+    chromeWebStoreUrl:
+      'https://chromewebstore.google.com/detail/lcgbppdkkeiaggomidhfhfelnhffoici',
     audienceTag: '管理者向け',
-    status: 'coming-soon',
+    status: 'available',
   },
 ];

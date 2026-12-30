@@ -7,11 +7,12 @@ const IMG = '/images/extensions/kw-plugin-settings-copier';
 const title = 'Kintone のプラグイン設定を複数アプリへ一括コピー - KW Plugin Settings Copier | KIZUNA Works';
 const description =
   'Kintoneのプラグイン設定を、設定済みのアプリから選んだ複数のアプリへまとめてコピーできる無料Chrome拡張機能。コピー前に状態を確認し、元の設定は自動で残るので元に戻せます。ゲストスペースと、ファイルを使った別環境へのコピーにも対応。外部送信なし。';
-const DATE = '2026-12-29';
+const STORE_URL = 'https://chromewebstore.google.com/detail/lcgbppdkkeiaggomidhfhfelnhffoici';
+const DATE = '2026-12-30';
 
 // The same arrays render the visible text and the JSON-LD, so the two can never drift apart (Google requires them to match).
 const steps = [
-  { name: '拡張機能をインストールする', text: 'Chrome ウェブストアから「KW Plugin Settings Copier for Kintone」をインストールします（公開準備中）。' },
+  { name: '拡張機能をインストールする', text: 'Chrome ウェブストアから「KW Plugin Settings Copier for Kintone」をインストールします。' },
   { name: 'コピー元のアプリを開く', text: 'プラグインを設定済みのアプリを Kintone で開き、ツールバーのアイコンをクリックします。操作画面が開き、そのアプリがコピー元に選ばれます。' },
   { name: 'プラグインを選ぶ', text: 'コピーするプラグインを選びます。そのプラグインの設定を読み取り、同じプラグインを使っているアプリの一覧を表示します。' },
   { name: 'コピー先を選んで確認する', text: 'コピー先のアプリにチェックを入れて、［コピー先を確認する］を押します。アプリごとの状態が表示されます。' },
@@ -93,6 +94,8 @@ const jsonLd = {
       url: PAGE_URL,
       image: `https://kizuna-works.jp${IMG}-banner.png`,
       screenshot: ['01-choose', '02-review', '03-copied', '04-backups', '05-source'].map((n) => `https://kizuna-works.jp${IMG}/${n}.png`),
+      downloadUrl: STORE_URL,
+      installUrl: STORE_URL,
       softwareVersion: '1.0.0',
       inLanguage: 'ja',
       dateModified: DATE,
@@ -100,8 +103,8 @@ const jsonLd = {
         '@type': 'Offer',
         price: '0',
         priceCurrency: 'JPY',
-        availability: 'https://schema.org/PreOrder',
-        description: '無料。Chrome ウェブストアで公開準備中です。',
+        availability: 'https://schema.org/InStock',
+        description: '完全無料。Chrome ウェブストアで公開中です。',
       },
       publisher: {
         '@type': 'Organization',
@@ -204,7 +207,6 @@ const jsonLd = {
       margin-bottom: 16px;
     }
 
-    .hero-badge.coming-soon { background-color: #f59e0b; }
 
     .hero-version {
       display: inline-block;
@@ -734,7 +736,7 @@ const jsonLd = {
     <section class="hero fade-in">
       <Picture src={`${IMG}-icon.png`} alt="KW Plugin Settings Copier for Kintone アイコン" class="hero-icon" width="128" height="128" loading="eager" />
       <div>
-        <span class="hero-badge coming-soon">Chrome ウェブストア 公開準備中</span>
+        <span class="hero-badge">Chrome ウェブストア 公開中</span>
         <span class="hero-version">v1.0.0</span>
       </div>
       <h1 class="hero-title">KW Plugin Settings Copier for Kintone</h1>
@@ -744,9 +746,7 @@ const jsonLd = {
         コピーするのはプラグインの設定だけです。フィールドや一覧などのアプリの設定、レコードはコピーしません。<br>
         コピーする前の設定は自動で残るので、元に戻せます。無料で使えます。
       </p>
-      <p class="hero-copy" style="margin-bottom: 0;">
-        <strong>Chrome ウェブストアで公開準備中です。</strong>公開次第、このページと<a href="/news/" style="color: var(--color-white); font-weight: 700; text-decoration: underline;">お知らせ</a>でご案内します。
-      </p>
+      <a href={STORE_URL} class="btn-primary" target="_blank" rel="noopener noreferrer">Chrome ウェブストアで入手する</a>
     </section>
 
     <section class="section-bg">

@@ -371,7 +371,7 @@ c:\kizuna-works.jp\
 │   │   │   │   └── privacy/
 │   │   │   │       └── index.astro      # KW Plugin Inventory for kintone プライバシーポリシー（/extensions/kw-plugin-inventory-for-kintone/privacy/）— 権限の用途は SECRET の STORE_LISTING.md と一致させる
 │   │   │   └── kw-plugin-settings-copier-for-kintone/
-│   │   │       ├── index.astro          # KW Plugin Settings Copier for Kintone ランディングページ（/extensions/kw-plugin-settings-copier-for-kintone/）— プラグインの設定を複数のアプリへまとめてコピー。Chrome ウェブストアで公開準備中（v1.0.0）。画像は public/images/extensions/kw-plugin-settings-copier-{banner,icon}.png と kw-plugin-settings-copier/01〜05
+│   │   │       ├── index.astro          # KW Plugin Settings Copier for Kintone ランディングページ（/extensions/kw-plugin-settings-copier-for-kintone/）— プラグインの設定を複数のアプリへまとめてコピー。Chrome ウェブストアで公開中（v1.0.0・2026-12-30・extensions.ts は status 'available'）。画像は public/images/extensions/kw-plugin-settings-copier-{banner,icon}.png と kw-plugin-settings-copier/01〜05
 │   │   │       └── privacy/
 │   │   │           └── index.astro      # KW Plugin Settings Copier for Kintone プライバシーポリシー（/extensions/kw-plugin-settings-copier-for-kintone/privacy/）— 権限の用途は SECRET の STORE_LISTING.md と一致させる
 │   │   ├── glossary/
