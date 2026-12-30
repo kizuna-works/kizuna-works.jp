@@ -8,10 +8,10 @@ import { plugins, premiumPlugins } from '../../../data/plugins';
 import { PREMIUM_PLAN, PRO_SET_PLAN, PRO_ADDON, yen } from '../../../data/pricing';
 import HeroSubBadges from '../../../components/HeroSubBadges.astro';
 
-const VERSION = '1.7.0';
+const VERSION = '1.8.0';
 const ZIP = `/downloads/kw-sheet-pro-v${VERSION}.zip`;
 const PAGE_URL = 'https://kizuna-works.jp/plugins/sheet-pro/';
-const DATE_MODIFIED = '2026-12-25';
+const DATE_MODIFIED = '2026-12-30';
 
 // The four products this one bundles. Search both free and premium lists,
 // and fail the build on a missing id instead of silently dropping the card.
@@ -135,7 +135,7 @@ const faqJsonLd = {
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'Kintone',
           // Literal on purpose: scripts/check-plugin-summaries.mjs reads it as text. Keep equal to VERSION.
-          "softwareVersion": "1.7.0",
+          "softwareVersion": "1.8.0",
           dateModified: DATE_MODIFIED,
           url: PAGE_URL,
           downloadUrl: `https://kizuna-works.jp${ZIP}`,
@@ -167,6 +167,7 @@ const faqJsonLd = {
             'テーブルの列の絞り込みで、一致した行だけを表示（複数の列はすべてに合う行だけ・Excel 出力も一致した行だけ）',
             '条件ルールにテーブルの欄を指定：条件に合った行のテーブルの欄だけに色・編集不可（日付は TODAY／TODAY±N で期限切れ・期限が近い行を色分け）',
             '1 つの条件ルールに別の欄の条件を最大 10 個まで付け、「すべて満たす／いずれかを満たす」で判定（テーブル内外の欄を混ぜられる・色付けと編集不可の両方）。横並びシートの色分けも条件ごとに判定する欄を選べる',
+            '値の重複を禁止しているフィールドもシートで編集（設定で編集可にした欄。同じ値は保存されず、セルを赤く表示）',
             '初期ソートを最大 3 つの条件で指定（上の条件から順に・同じ値なら次の条件）',
             'キーでセルを移動すると、選択中のセルが見える位置まで表示が自動で動く（横・縦とも・固定列や見出しの下に隠れない）',
             'フィル（連番・日付）とダブルクリックで下まで・複数列の並べ替え',
@@ -798,6 +799,7 @@ const faqJsonLd = {
           <li>テーブルの行の絞り込み：テーブルの列の ▾ で［一致した行だけ表示］。複数の列はすべてに合う行だけ・Excel 出力も一致した行だけ</li>
           <li>条件ルールにテーブルの欄：条件に合った行のテーブルの欄だけに色・編集不可。日付は TODAY／TODAY±N で期限切れ・期限が近い行を色分け</li>
           <li>条件ルールに複数の条件：1 つのルールに別の欄の条件を最大 10 個まで付け、「次の条件をすべて満たす」「次の条件のいずれかを満たす」で判定。テーブルの中の欄と外の欄も混ぜられ、色付けと［編集できなくする］の両方に使えます</li>
+          <li>重複禁止のフィールドの編集：設定で［編集可］にした欄（初期値はオフ）。ほかのレコードと同じ値は保存されず、セルを赤く表示して理由を示します</li>
           <li>初期ソート：最大 3 つの条件で指定。上の条件から順に並べ、同じ値なら次の条件</li>
           <li>キーで移動すると、選んだセルが見える位置まで表示が自動で動く（横・縦とも・固定列や見出しの下に隠れない・Shift＋矢印・Ctrl＋矢印・Home／End・PageDown・検索の移動でも）</li>
           <li>フィル（連番・日付）、ダブルクリックで下まで、複数列の並べ替え（第 3 キーまで）</li>

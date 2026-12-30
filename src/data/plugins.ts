@@ -1788,7 +1788,7 @@ export const premiumPlugins: Plugin[] = [
     problemDesc:
       '取引先から届く Excel の注文書を、レコードに手で写している。Excel で直したものを Kintone に戻すのに手間がかかり、書き出す Excel の体裁も毎回整え直している。一覧は見るだけで、目当ての行や記入漏れを探すのに時間がかかり、範囲のコピーや検索・置換、クロス集計のために別の Excel を作っている',
     releaseDate: '2026-11-25',
-    summaryVersion: '1.7.0',
+    summaryVersion: '1.8.0',
     bridge: 'シートで一括編集したことをきっかけに、ブリッジのルールを動かせます。',
     bundles: [
       { id: 'kw-sheet-edit', role: 'シート編集' },
