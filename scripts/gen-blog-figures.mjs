@@ -1102,6 +1102,30 @@ const FIGURES = [
       { n: '5', name: '足あと管理アプリと対応コース', desc: '記録用のアプリを最初に作る。スタンダードコース以上が必要。', tag: '準備', paid: true },
     ], 633),
   },
+  {
+    name: 'kintone-settei-copy-flow',
+    w: 1000, h: 210,
+    el: flowCaptioned(['手順1\nフィールドをそろえる', '手順2\nプラグイン設定をコピー', '手順3\n見え方を確かめる'], C.navy, 'プラグインの設定はフィールドコードを頼りに動くので、フィールドが先'),
+  },
+  {
+    name: 'kintone-settei-copy-standard',
+    w: 1000, h: 300,
+    el: contrastPanel(
+      { title: '新しいアプリを作るとき', desc: 'アプリの再利用とテンプレートが使える。フォームや一覧は引き継がれるが、プラグインの設定は入れ直す。' },
+      { title: '稼働中のアプリへ足すとき', desc: 'ほかのアプリのフィールドは複製できない。プラグインの設定も、アプリごとに設定画面で入力する。' },
+    ),
+  },
+  {
+    name: 'kintone-settei-copy-pitfalls',
+    w: 1000, h: 633,
+    el: overview5([
+      { n: '1', name: 'フィールドコードが違う', desc: 'フィールド名が同じでも、コードが違うとプラグインの設定は効かない。', tag: 'コピーの前', paid: true },
+      { n: '2', name: '［アプリを更新］を押し忘れる', desc: '設定画面では正しく見えても、運用中のアプリには反映されていない。', tag: 'コピーのあと', paid: true },
+      { n: '3', name: 'APIキーを入れ直していない', desc: '設定とは別に保存される情報は写らない。コピー先で入力する。', tag: 'コピーのあと', paid: true },
+      { n: '4', name: '絞っていたフィールドが全員に見える', desc: 'フィールドのアクセス権は写らない。更新の前に設定しておく。', tag: '更新の前', paid: true },
+      { n: '5', name: 'コピー先だけの設定が消える', desc: 'プラグインの設定は置き換わる。必要なら控えから元に戻せる。', tag: 'コピーの前', paid: true },
+    ], 633),
+  },
 ];
 
 // The bundled Noto Sans JP WOFF is a subset without arrows and similar symbols;
