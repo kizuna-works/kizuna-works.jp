@@ -2994,7 +2994,7 @@ c:\kizuna-works.jp\
 ### `src/pages/blog/index.astro`
 ブログ一覧ページ。2系統の記事ソースを統合して表示する：
 1. `src/content/blog/` — Astro コンテンツコレクション（Markdown/MDX）
-2. note.com RSS フィード — rss2json API 経由でクライアントサイド取得
+2. note.com RSS フィード — `src/pages/api/note-feed.json.js` がビルド時に note の RSS を直接読んで `/api/note-feed.json` を作り、画面がそれを読み込む（外部の変換サービス・API キーは使わない）
 
 ### `public/tools/stamp-maker.html`
 inkan（電子印鑑メーカー）のスタンドアロン HTML アプリ。  
