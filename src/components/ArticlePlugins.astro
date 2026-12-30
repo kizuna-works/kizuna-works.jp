@@ -1,0 +1,121 @@
+---
+// 「この記事で紹介したプラグイン」 at the end of a blog post: up to three main products
+// (src/data/articleLinks.ts). Not shown on roundups or when there is no main product.
+// Shows the tier only, never a price.
+import { mainPluginsOf } from '../data/articleLinks';
+import type { Plugin } from '../data/plugins';
+
+interface Props {
+  postId: string;
+}
+
+const products = (await mainPluginsOf(Astro.props.postId)).slice(0, 3);
+/** Card copy runs to several sentences; the first one says what the product does. */
+const oneLine = (p: Plugin) => /^[^。]*。?/.exec(p.cardDescription.trim())![0];
+const tier = (p: Plugin) =>
+  p.tier === 'pro'
+    ? { cls: 'pro', label: 'KIZUNA Pro' }
+    : p.tier === 'premium'
+      ? { cls: 'premium', label: 'プレミアム' }
+      : { cls: 'free', label: '無料' };
+---
+
+{products.length > 0 && (
+  <section class="article-plugins" aria-labelledby="article-plugins-heading">
+    <h2 id="article-plugins-heading">この記事で紹介したプラグイン</h2>
+    <ul>
+      {products.map((p) => (
+        <li>
+          <a href={`/plugins/${p.slug}/`}>
+            <span class="article-plugins-head">
+              <span class="article-plugins-name">{p.name}</span>
+              <span class:list={['article-plugins-tier', tier(p).cls]}>{tier(p).label}</span>
+            </span>
+            <span class="article-plugins-desc">{oneLine(p)}</span>
+            <span class="article-plugins-more">製品ページを見る →</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  .article-plugins {
+    margin-top: 48px;
+    padding: 24px;
+    background: #f4f7fb;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+  }
+  .article-plugins h2 {
+    margin: 0 0 16px;
+    color: #1B3A6B;
+    font-size: 1.2rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .article-plugins ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 12px;
+  }
+  .article-plugins li {
+    margin: 0;
+    min-width: 0;
+  }
+  .article-plugins a {
+    display: block;
+    background: #FFFFFF;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 16px 20px;
+    text-decoration: none;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .article-plugins a:hover {
+    border-color: #2E8B2E;
+    box-shadow: 0 4px 12px rgba(27, 58, 107, 0.08);
+  }
+  .article-plugins-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+  }
+  .article-plugins-name {
+    color: #1B3A6B;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+  /* Same tier colours as /plugins/problems/ */
+  .article-plugins-tier {
+    font-size: 0.72rem;
+    font-weight: 700;
+    border-radius: 4px;
+    padding: 2px 8px;
+  }
+  .article-plugins-tier.free { background: #e7f5e7; color: #1f5c1f; }
+  .article-plugins-tier.premium { background: #fdf4d9; color: #77590a; }
+  .article-plugins-tier.pro { background: #1B3A6B; color: #f0d58a; }
+  .article-plugins-desc {
+    display: block;
+    margin-top: 6px;
+    color: #4a5568;
+    font-size: 0.92rem;
+    line-height: 1.7;
+  }
+  .article-plugins-more {
+    display: block;
+    margin-top: 8px;
+    color: #2E8B2E;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+  @media (max-width: 768px) {
+    .article-plugins { padding: 18px 16px; }
+    .article-plugins a { padding: 14px 16px; }
+  }
+</style>

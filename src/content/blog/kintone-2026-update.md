@@ -6,6 +6,7 @@ updatedDate: 2026-07-03
 ogImage: "/images/blog/kintone-2026-update.png"
 tags: ["Kintone", "DX推進", "AI活用", "業務改善", "プラグイン"]
 relatedPlugins: ["kw-conditional-numbering"]
+mainPlugins: []
 ---
 
 日々の業務改善や社内のデジタルトランスフォーメーション（DX）を進めるうえで、Kintone（キントーン）は欠かせないツールとなっていますよね。2026年現在もKintoneは進化を続けており、特に直近のアップデートや最新のAI連携トレンドをキャッチアップすることは、自社のシステムをさらに使いやすくするための重要なステップです。

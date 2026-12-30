@@ -32,6 +32,11 @@ const blog = defineCollection({
 			// Plugin slugs (/plugins/<slug>/) to feature in the article sidebar.
 			// Omitted: that sidebar section is not shown (the install-ranking box always is).
 			relatedPlugins: z.array(z.string()).optional(),
+			// Which products the post is about is worked out from its links (src/data/articleLinks.ts).
+			// These two override that. mainPlugins: the main products, in display order ([] = none).
+			// excludePlugins: products linked in the body that should not be tied to the post.
+			mainPlugins: z.array(z.string()).optional(),
+			excludePlugins: z.array(z.string()).optional(),
 			// Keep the post out of the search index (robots noindex + excluded from the
 			// sitemap in astro.config.mjs). For posts that exist as documentation for
 			// current users but target a phrase with no search demand, so Google would

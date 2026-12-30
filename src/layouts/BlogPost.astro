@@ -6,6 +6,7 @@ import type { CollectionEntry } from 'astro:content';
 import Layout from './Layout.astro';
 import RelatedPosts from '../components/RelatedPosts.astro';
 import BlogSidebar from '../components/BlogSidebar.astro';
+import ArticlePlugins from '../components/ArticlePlugins.astro';
 
 type Heading = { depth: number; slug: string; text: string };
 type Props = CollectionEntry<'blog'>['data'] & { slug: string; toc?: boolean; headings?: Heading[] };
@@ -772,6 +773,7 @@ const jsonLd = {
         <div class="blog-prose">
           <slot />
         </div>
+        <ArticlePlugins postId={slug} />
         <a href="/blog/" class="blog-back-link">← ブログ一覧に戻る</a>
       </div>
     </article>

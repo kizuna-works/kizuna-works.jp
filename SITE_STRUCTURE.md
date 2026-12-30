@@ -39,6 +39,8 @@ c:\kizuna-works.jp\
 │   ├── components/             # 再利用可能なAstroコンポーネント
 │   │   ├── BlogCard.astro      # ブログ記事カード（ホームページ・ブログ一覧で使用）
 │   │   ├── RelatedPosts.astro  # ブログ記事末尾の関連記事自動表示（タグ重複数でスコアリング・上位3件）
+│   │   ├── PluginArticles.astro # 製品ページの「使い方の記事」（FAQ の前・最大5本・主役の記事が先）。data/articleLinks.ts から自動。製品はページの URL で決まるので props 不要・/en/ には出ない
+│   │   ├── ArticlePlugins.astro # ブログ記事末尾の「この記事で紹介したプラグイン」（主役の製品を最大3つ・区分と一言説明）。data/articleLinks.ts から自動
 │   │   ├── BlogSidebar.astro   # ブログ記事の右サイドバー（2026-10-17）。目次（スクロール追従・現在の見出しを強調）／人気の記事 TOP5（src/data/blogSidebar.ts・表示中の記事は除いて繰り上げ）／プラグインのインストール数ランキング TOP10（install-ranking.json）／KIZUNA Pro 30日間無料体験カード（PRO_SET_PLAN・/plugins/premium-trial/）／KIZUNAブリッジのカード（Pro の紺×金・/plugins/bridge/、2026-11-01）／記事の関連プラグイン（frontmatter relatedPlugins）／Chrome拡張・無料ツール。スマホでは記事の下に回る
 │   │   ├── SupporterCTA.astro  # サポーターライセンス案内ページへの誘導カード（pluginIdでURL自動付与）
 │   │   ├── ContactAddress.astro # メールアドレスを画像（/images/contact-address.svg・文字はパス化）で出す部品。迷惑メール対策のため、アドレスの文字列を HTML・alt・ファイル名に書かない。近くに必ずお問い合わせフォームへのリンクを置く
@@ -80,6 +82,7 @@ c:\kizuna-works.jp\
 │   │   ├── plugins-en/pages/<id>.ts # 英語の製品ページの本文（定義文・課題・機能・スクショ・注意事項・FAQ）。スクショは日本語ページの画像を流用
 │   │   ├── plugins.ts          # プラグイン一覧の単一情報源（グリッド・フォーム・JSON-LDの元）。KIZUNA Pro 製品の `bundles` が収録製品の一覧（Pro のページの「収録」と「KIZUNA Pro 版あり」バッジの元。存在しない id や二重の収録はビルドで止める）。`categories` は目的カテゴリを1〜3個持つ配列。先頭にそのプラグインの主目的を書くが、チップはすべて同じ体裁でカテゴリ色だけが変わる（並び順に表示上の意味は持たせていない）。`bornFrom: 'supporter-request'` はサポーターのリクエストで**新規開発した**製品に付けるフラグで、一覧カード／トップのショーケース／製品ページのバッジ（RequestOriginBadge）と /plugins/・/plugins/supporter/ の件数がすべてこの1か所から出る
 │   │   ├── pluginCategories.ts # プラグインの目的カテゴリ14種の定義（名称・URLスラッグ・一言説明・チップ列のグループ分け）。/plugins/ の絞り込みバーとカード上のタグ、/plugins/problems/ の課題索引が参照。カテゴリを増減するときは index.astro と problems/index.astro のチップ色（--cat-bg/--cat-fg）も追加する
+│   │   ├── articleLinks.ts    # ブログ記事と製品の対応をビルド時に作る。記事本文の /plugins/<slug>/ リンクを数えて主役／関連に分ける（frontmatter の mainPlugins・excludePlugins で上書き）。存在しない slug はビルドのログに一覧で出す
 │   │   ├── glossary.ts         # kintone 用語集の単一情報源（/glossary/ 一覧と DefinedTermSet JSON-LD を生成）。hasPage/longDescription/useCases/faq を持つ語は /glossary/<id>/ の個別ページも生成。`supersededBy` を持つ語は個別ページを noindex＋sitemap 除外にし、同じ検索意図で上位のブログ記事へ誘導する（自社2ページで表示回数を食い合うのを防ぐ。付与は GSC で順位を確認してから）
 │   │   ├── plugin-security.ts  # プラグインごとのセキュリティ事実（外部通信・同梱ライブラリ）の単一情報源。SecurityBox が参照
 │   │   ├── resellers.ts        # 販売代理店マスタ（ResellerCard と /plugins/resellers/ が参照。トップページの「販売代理店」の帯は登録が1件以上あるときだけ出る）。社名・表記・サイト・問い合わせ先・ロゴ（public/images/resellers/）・紹介の枠。**掲載は販売代理店契約の締結後、掲載内容を先方に確認してから**（契約書 第9条第4項）。2026-12-22 時点でペパコミ株式会社・合同会社フローの2社（並びは配列の順）

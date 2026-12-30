@@ -7,6 +7,7 @@ author: "KIZUNA Works"
 tags: ["Kintone", "帳票出力", "プラグイン", "業務効率化", "電子帳簿保存法"]
 ogImage: "/images/blog/kintone-cyouhyou-plugin-hikaku.png"
 relatedPlugins: ["report-designer", "kw-conditional-numbering", "field-styler"]
+mainPlugins: ["report-designer"]
 ---
 
 本記事は、Kintone構築・カスタマイズの実務経験を持つ筆者が、実際の導入支援で得た知見をもとに解説しています。

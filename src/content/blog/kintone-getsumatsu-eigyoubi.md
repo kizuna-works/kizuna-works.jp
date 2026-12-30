@@ -6,6 +6,7 @@ author: "KIZUNA Works"
 tags: ["Kintone", "日付", "営業日", "計算フィールド", "プラグイン"]
 ogImage: "/images/blog/kintone-getsumatsu-eigyoubi.png"
 relatedPlugins: ["date-assist", "elapsed-assist"]
+mainPlugins: ["date-assist", "elapsed-assist"]
 ---
 
 本記事は、Kintoneの構築・カスタマイズ支援とプラグイン開発の実務経験を持つ筆者が、サイボウズ公式ヘルプの記載と、自社プラグインの最新版の仕様（2026年12月時点）をもとに整理したものです。

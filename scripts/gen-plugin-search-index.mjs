@@ -86,7 +86,7 @@ function extract(html) {
   let h = main[0];
   for (const t of ['script', 'style', 'svg', 'noscript', 'template', 'button']) h = dropTag(h, t);
   // Shared components and the install steps.
-  h = dropElements(h, /<(?:section|div|ol|nav|aside)\b[^>]*class="[^"]*\b(?:sb-section|share-section|afp-cta|steps-list|related[\w-]*|supporter-cta[\w-]*|scta[\w-]*|trial-banner[\w-]*|ext-notice[\w-]*|breadcrumb[\w-]*)\b[^"]*"[^>]*>/i);
+  h = dropElements(h, /<(?:section|div|ol|nav|aside)\b[^>]*class="[^"]*\b(?:sb-section|share-section|plugin-articles|afp-cta|steps-list|related[\w-]*|supporter-cta[\w-]*|scta[\w-]*|trial-banner[\w-]*|ext-notice[\w-]*|breadcrumb[\w-]*)\b[^"]*"[^>]*>/i);
 
   // Split into h2 blocks and drop the boilerplate ones.
   const blocks = h.split(/(?=<h2\b)/i);

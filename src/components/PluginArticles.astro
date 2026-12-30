@@ -1,0 +1,135 @@
+---
+// 「使い方の記事」 on a product page: blog posts about this product (src/data/articleLinks.ts).
+// PluginFaqSection and PremiumFaqSection render it above the FAQ, so most product pages get
+// it for free; pages with their own FAQ markup (KIZUNA Pro) place it themselves.
+//
+// The product comes from the page URL, so there is no slug to get wrong when a page is
+// copied, and /en/ pages (where the Japanese posts must not appear) never match.
+import { articlesOf } from '../data/articleLinks';
+
+interface Props {
+  /** Class of the page's own h2, to match its other headings. */
+  headingClass?: string;
+  /** Class of the page's own width wrapper. */
+  wrapClass?: string;
+  /** Class of the page's small label above the h2. */
+  eyebrowClass?: string;
+  /** Light grey section background instead of white. */
+  alt?: boolean;
+}
+
+const MAX = 5;
+const { headingClass, wrapClass, eyebrowClass, alt = false } = Astro.props;
+const slug = /^\/plugins\/([^/]+)\/?(?:index\.html)?$/.exec(Astro.url.pathname)?.[1];
+const { main, related } = slug ? await articlesOf(slug) : { main: [], related: [] };
+const posts = [...main, ...related].slice(0, MAX);
+
+const fmt = (d: Date) =>
+  d.toLocaleDateString('ja-JP', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Tokyo' });
+---
+
+{posts.length > 0 && (
+  <section class:list={['plugin-articles', { alt }]} aria-labelledby="plugin-articles-heading">
+    <div class:list={wrapClass ?? ['plugin-articles-inner', { wide: headingClass }]}>
+      {eyebrowClass && <span class={eyebrowClass}>ARTICLES</span>}
+      <h2 id="plugin-articles-heading" class={headingClass ?? 'plugin-articles-heading'}>使い方の記事</h2>
+      <ul class="plugin-articles-list">
+        {posts.map((post) => (
+          <li>
+            <a href={`/blog/${post.id}/`}>
+              <span class="plugin-articles-title">{post.data.title}</span>
+              <span class="plugin-articles-date">
+                <time datetime={post.data.pubDate.toISOString()}>{fmt(post.data.pubDate)}</time>
+                {post.data.updatedDate && (
+                  <>（更新: <time datetime={post.data.updatedDate.toISOString()}>{fmt(post.data.updatedDate)}</time>）</>
+                )}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .plugin-articles {
+    background: #FFFFFF;
+    padding: 56px 5%;
+  }
+  .plugin-articles.alt {
+    background: #F0F4F8;
+  }
+  .plugin-articles-inner {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  /* Same width as PremiumFaqSection, which follows it */
+  .plugin-articles-inner.wide {
+    max-width: 980px;
+  }
+  .plugin-articles-heading {
+    color: #1B3A6B;
+    font-size: 1.75rem;
+    font-weight: 700;
+    text-align: center;
+    margin: 0 0 32px;
+    position: relative;
+    padding-bottom: 12px;
+  }
+  .plugin-articles-heading::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 56px;
+    height: 3px;
+    background: #2E8B2E;
+    border-radius: 2px;
+  }
+  .plugin-articles-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .plugin-articles-list li {
+    margin: 0;
+    min-width: 0;
+  }
+  .plugin-articles-list a {
+    display: block;
+    background: #FFFFFF;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #2E8B2E;
+    border-radius: 10px;
+    padding: 14px 20px;
+    text-decoration: none;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .plugin-articles-list a:hover {
+    border-color: #1B3A6B;
+    box-shadow: 0 4px 12px rgba(27, 58, 107, 0.08);
+  }
+  .plugin-articles-title {
+    display: block;
+    color: #1B3A6B;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+  .plugin-articles-date {
+    display: block;
+    margin-top: 4px;
+    color: #64748b;
+    font-size: 0.85rem;
+  }
+  @media (max-width: 768px) {
+    .plugin-articles { padding: 40px 5%; }
+    .plugin-articles-heading { font-size: 1.4rem; margin-bottom: 24px; }
+    .plugin-articles-list a { padding: 12px 16px; }
+    .plugin-articles-title { font-size: 0.95rem; }
+  }
+</style>

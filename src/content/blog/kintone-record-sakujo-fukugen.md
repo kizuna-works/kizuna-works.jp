@@ -6,6 +6,7 @@ author: "KIZUNA Works"
 tags: ["Kintone", "レコード削除", "バックアップ", "アクセス権"]
 ogImage: "/images/blog/kintone-record-sakujo-fukugen.png"
 relatedPlugins: ["record-recovery", "csv-export"]
+mainPlugins: ["record-recovery"]
 ---
 
 本記事は、Kintoneの構築・カスタマイズの実務経験をもとに、サイボウズ公式ヘルプの記載を確認してまとめています（2026年10月時点）。

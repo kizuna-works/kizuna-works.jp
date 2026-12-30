@@ -2,6 +2,7 @@
 import Layout from '../../../layouts/Layout.astro';
 import { allPlugins } from '../../../data/plugins';
 import type { Plugin } from '../../../data/plugins';
+import { articlesOf } from '../../../data/articleLinks';
 import {
   pluginCategories,
   pluginCategoryGroups,
@@ -22,6 +23,13 @@ const sections = pluginCategories
     rows: allPlugins.filter((p) => p.categories[0] === cat),
   }))
   .filter((s) => s.rows.length > 0);
+
+// One 「使い方の記事」 link per row, for products that are the main subject of a post.
+const guides = new Map(
+  await Promise.all(allPlugins.map(async (p) => [p.slug, (await articlesOf(p.slug)).guide] as const))
+);
+/** Title without the leading 【...】 label and the part after ｜, so the link stays short. */
+const shortTitle = (t: string) => t.replace(/^【[^】]*】\s*/, '').split('｜')[0];
 
 const totalCount = allPlugins.length;
 const categoryCount = sections.length;
@@ -624,6 +632,34 @@ const updated = allPlugins
 
     .pr-row:hover .pr-go { opacity: 1; }
 
+    /* Row with a link to a blog post: the <li> becomes the card and holds both links
+       (a link cannot be nested inside the row, which is itself a link). */
+    .pr-list > li { min-width: 0; }
+    .pr-has-guide {
+      background: var(--color-white);
+      border-left: 4px solid var(--color-green);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .pr-has-guide .pr-row {
+      border-left: 0;
+      border-radius: 0;
+    }
+    .pr-has-guide .pr-row:hover {
+      transform: none;
+      box-shadow: none;
+    }
+    .pr-guide {
+      display: block;
+      border-top: 1px solid var(--color-gray-light);
+      padding: 9px 20px 10px 48px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--color-navy);
+      text-decoration: none;
+    }
+    .pr-guide:hover { text-decoration: underline; }
+
     /* Category hues, one family per filter-bar group: warm = 入力・制御,
        cool = 画面, green/earth = データ・運用. Kept in step with the same map on
        /plugins/ — update both when a category is added. */
@@ -713,6 +749,7 @@ const updated = allPlugins
       .pr-body { padding-top: 28px; }
       .pr-section { scroll-margin-top: 80px; }
       .pr-row { padding: 14px 16px; }
+      .pr-guide { padding: 9px 16px 10px; }
       .pr-problem { font-size: 14px; }
       .pr-go { display: none; }
     }
@@ -797,7 +834,7 @@ const updated = allPlugins
           <p class="pr-section-desc">{section.meta.description}</p>
           <ul class="pr-list">
             {section.rows.map((p) => (
-              <li>
+              <li class:list={{ 'pr-has-guide': guides.get(p.slug) }}>
                 <a
                   href={`/plugins/${p.slug}/`}
                   class="pr-row"
@@ -826,6 +863,9 @@ const updated = allPlugins
                   </span>
                   <span class="pr-go" aria-hidden="true">→</span>
                 </a>
+                {guides.get(p.slug) && (
+                  <a href={`/blog/${guides.get(p.slug)!.id}/`} class="pr-guide">使い方の記事：{shortTitle(guides.get(p.slug)!.data.title)}</a>
+                )}
               </li>
             ))}
           </ul>

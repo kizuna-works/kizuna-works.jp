@@ -6,6 +6,7 @@
 // ちょこっとプラグイン用の PluginFaqSection とは分けている。あちらが使う
 // commonFaqs は「全機能を完全無料」「年間サポーターライセンス ¥3,300」という
 // 前提の文面で、プレミアム（単品販売なし・¥16,500/年に含む）では事実と違うため。
+import PluginArticles from './PluginArticles.astro';
 import { getPremiumFaqs, getPremiumFaqJsonLd } from '../data/premium-faqs';
 
 interface Props {
@@ -21,6 +22,9 @@ const { pluginId, pageUrl, headingClass = '', alt = false } = Astro.props;
 const faqs = getPremiumFaqs(pluginId);
 const faqJsonLd = getPremiumFaqJsonLd(pluginId, pageUrl);
 ---
+
+{/* 使い方の記事（この製品を紹介しているブログ記事。src/data/articleLinks.ts から自動） */}
+<PluginArticles headingClass={headingClass || undefined} alt={!alt} />
 
 {faqs.length > 0 && (
   <>
