@@ -12,9 +12,6 @@ const decodeXml = (s) =>
     .replace(/&apos;/g, "'")
     .replace(/&amp;/g, "&");
 
-const escapeHtml = (s) =>
-  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-
 function tag(xml, name) {
   const m = xml.match(new RegExp(`<${name}>([\\s\\S]*?)</${name}>`));
   if (!m) return "";
@@ -40,8 +37,8 @@ export async function GET() {
     const items = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)]
       .slice(0, MAX_ITEMS)
       .map(([, item]) => ({
-        // 表示側が HTML として差し込むので、題名はここでエスケープしておく
-        title: escapeHtml(tag(item, "title")),
+        // 表示側（blog/index.astro）が textContent で入れるので、ここではエスケープしない
+        title: tag(item, "title"),
         pubDate: toJst(tag(item, "pubDate")),
         link: tag(item, "link"),
         description: tag(item, "description"),

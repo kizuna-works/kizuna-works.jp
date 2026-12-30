@@ -332,9 +332,7 @@ const posts = (await getCollection('blog')).sort(
 
       const stripHtml = (html) => {
         if (!html) return '';
-        const tmp = document.createElement('div');
-        tmp.innerHTML = html;
-        return tmp.textContent || tmp.innerText || '';
+        return new DOMParser().parseFromString(html, 'text/html').body.textContent || '';
       };
 
       fetch(API_ENDPOINT)
@@ -356,13 +354,17 @@ const posts = (await getCollection('blog')).sort(
                 <div class="card-content">
                   <div class="card-meta">
                     <span class="note-badge-inline">note</span>
-                    <span class="card-date">${formatDate(item.pubDate)}</span>
+                    <span class="card-date"></span>
                   </div>
-                  <h3 class="card-title">${item.title}</h3>
-                  <p class="card-excerpt">${excerpt}</p>
+                  <h3 class="card-title"></h3>
+                  <p class="card-excerpt"></p>
                   <span class="card-button">noteで読む</span>
                 </div>
               `;
+              // note から届いた文字は HTML として解釈させず、文字としてだけ入れる
+              card.querySelector('.card-date').textContent = formatDate(item.pubDate);
+              card.querySelector('.card-title').textContent = item.title;
+              card.querySelector('.card-excerpt').textContent = excerpt;
               container.appendChild(card);
             });
           } else {
