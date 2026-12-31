@@ -13,8 +13,9 @@ const categoryLabels: Record<string, string> = {
   notice: 'お知らせ',
 };
 
+// Always format in Japan time: the build server runs in UTC, which showed times before 9:00 JST as the previous day
 const fmt = (d: Date) =>
-  `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, '0')}.${String(d.getDate()).padStart(2, '0')}`;
+  new Date(d.getTime() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10).replaceAll('-', '.');
 
 const itemListElements = allNews.map((n, i) => ({
   '@type': 'ListItem',
