@@ -437,4 +437,8 @@ export const pluginsEn: Record<string, PluginEn> = {
     name: 'Zoom Connect for Kintone',
     summary: 'Press one button on a schedule record to create a Zoom meeting in your own Zoom account and write the join URL, meeting ID and passcode back to the record. Delete or recreate the meeting from the record, and see a notice when the record date and the Zoom meeting date no longer match. Premium imports upcoming meetings (including ones created directly in Zoom) into records from the list view, one record per occurrence for recurring meetings, marking deleted ones. The import can also run automatically when the list is opened (from every time to once a day), and can write whether each meeting is recurring to a field. It also picks a free Zoom user automatically, copies the invitation, applies default meeting settings, records the actual start, end and attendee count, and works with KIZUNA Bridge. Supports Japanese, English and Simplified Chinese.',
   },
+  'kw-team-schedule': {
+    name: 'Team Schedule for Kintone',
+    summary: 'Share the schedules of people, departments and facilities on a single calendar in Kintone. Group week, group day and personal day, week and month views; click an empty slot to add an event and drag to change its time. It warns when the same person or facility is double-booked, supports private events whose title and memo are visible only to participants and the creator, repeating events, holidays, records such as daily reports created from an event, and smartphone screens. Premium shows 6 or more people, adds more facilities, can block double-booking, and adds tentative events, booking while viewing free time, unrecorded marks and more designs. Supports Japanese, English and Simplified Chinese.',
+  },
 };

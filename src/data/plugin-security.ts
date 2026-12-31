@@ -1168,6 +1168,16 @@ export const securityProfiles: Record<string, SecurityProfile> = {
       },
     ],
   },
+  'kw-team-schedule': {
+    extraComm: [
+      {
+        label: '予定の読み書きと準備',
+        scope: 'internal',
+        detail:
+          'ご利用中の Kintone ドメイン内の REST API と User API だけを使います（予定と記録先のレコードの取得・登録・更新・削除、フィールドとアクセス権の確認、組織とユーザーの取得）。フィールド・一覧・アクセス権の追加とアプリの更新は、アプリ管理者が設定画面のボタンを押したときだけ行います。日本の祝日はプラグインに同梱しているため、外部の祝日 API を呼びません。予定の内容を外部へ送ることはありません。',
+      },
+    ],
+  },
 };
 
 /**

@@ -2687,6 +2687,30 @@ export const premiumPlugins: Plugin[] = [
     releaseDate: '2026-12-24',
     summaryVersion: '1.2.0',
   },
+  {
+    id: 'kw-team-schedule',
+    mobile: 'partial',
+    pluginId: 'blljogkgmbilmaekeiniopikjgmpnafp',
+    name: 'チームスケジュール for Kintone',
+    formName: 'チームスケジュール for kintone',
+    subtitle: 'プレミアムプラグイン',
+    slug: 'team-schedule',
+    multilingual: true,
+    categories: ['情報共有', '一覧表示', '入力チェック'],
+    description:
+      '社員・部署・会議室の予定を、1枚の予定表に並べて共有するプラグインです。グループ週表示・日表示・個人の月表示があり、PC では名前を押すとその人の週の予定も開けます。設備だけの表示にも切り替えられます。空いた場所を押して登録し、ドラッグで時間を変えられます。同じ人・同じ設備の重なりを知らせ、件名とメモを参加者と作成者だけに見せる非公開の予定にも対応します。繰り返し予定、部署の予定、全員の予定、日本の祝日と会社休日、予定の内容を引き継いだ日報などの記録、スマートフォンの表示が使えます。プレミアムでは6人以上の表示、設備の追加、重複の禁止、仮予定、空き時間を見ながらの登録、未記録の印、デザインの追加が使えます。日本語・英語・中国語（簡体字）に対応しています。',
+    image: '/images/team-schedule-banner.png',
+    imageAlt: 'チームスケジュール for Kintone バナー — みんなの1週間が、ひと目でわかる。社員の予定も会議室も1枚の予定表で',
+    imageWidth: 1200,
+    imageHeight: 630,
+    status: 'available',
+    tier: 'premium',
+    cardDescription: '社員と会議室の予定を1枚の予定表で共有。登録・ドラッグでの変更、重なりの確認、非公開の予定、予定から日報を書く機能も。',
+    problemTitle: 'みんなの予定と会議室の空きが、ひと目で分からない',
+    problemDesc: '予定を各自の手帳や表計算ファイルで管理していて、誰がいつ空いているか分からない。会議室や社用車の二重予約が起きる。予定を別の場所で管理していて、日報を書くときに件名や時間を打ち直している。',
+    releaseDate: '2027-01-01',
+    summaryVersion: '1.0.0',
+  },
 ];
 
 /**
