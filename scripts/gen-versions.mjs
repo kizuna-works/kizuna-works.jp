@@ -28,7 +28,8 @@ const idToSlug = new Map(ids.map((id, i) => [id, slugs[i]]));
 
 // --- id -> kintone plugin id (32 chars, ppk-derived, static in plugins.ts) ---
 // The KW Plugin Updater extension matches installed plugins by this value.
-const pluginIds = [...pluginsTs.matchAll(/^\s+id:\s*'([^']+)',\n\s+pluginId:\s*'([a-p]{32})'/gm)];
+// Other fields (e.g. mobile) may sit between id and pluginId; stop at the next id or the end of the entry.
+const pluginIds = [...pluginsTs.matchAll(/^\s+id:\s*'([^']+)',\n(?:(?!\s+id:|\s*\},?\n)[^\n]*\n)*?\s+pluginId:\s*'([a-p]{32})'/gm)];
 const idToPluginId = new Map(pluginIds.map((m) => [m[1], m[2]]));
 if (idToPluginId.size !== ids.length) {
   console.warn(
