@@ -1,7 +1,7 @@
 ---
 title: "チームスケジュール for Kintone を公開しました"
 description: "社員・部署・会議室の予定を1枚の予定表で共有できる、プレミアムプラグインを公開しました。"
-pubDate: 2027-01-01T00:00:00+09:00
+pubDate: 2027-01-01T12:00:00+09:00
 category: "release"
 ogImage: "/images/team-schedule-banner.png"
 ---
