@@ -325,7 +325,7 @@ c:\kizuna-works.jp\
 │   │   │   ├── ai-card-assist/
 │   │   │   │   └── index.astro # 【プレミアムプラグイン】AI名刺アシスト for Kintone 製品ページ（/plugins/ai-card-assist/）v1.2.0（第27弾・2026-12-19 公開・2026-12-20 に v1.2.0）。名刺を撮影すると、お客様が契約している生成 AI（Gemini・OpenAI・Claude・Azure OpenAI）が読み取り、確認してから名刺アプリへ登録する。3 ステップ・主な機能・「データの取り扱い」の節（画像の送り先・API キーの保管・各社の入力の扱いと規約リンク・Gemini 無料枠は使用不可・Azure OpenAI の案内）・「AI の利用料の目安」の節（幅で掲載・各社料金表リンク）・設定 6 タブ・スマホの連絡先に追加（iPhone／Android／PC）・無料/プレミアム比較表・手順・注意・FAQ・SecurityBox・ShareButtons。UPDATE ボックスは v1.2.0 の 1 つ（スクショ ai-card-assist-v120-01・02）。スクショは public/images/ai-card-assist-shot-01〜07.png。配布 zip は public/downloads/kw-ai-card-assist-v1.2.0.zip
 │   │   │   ├── ai-ocr-assist/
-│   │   │   │   └── index.astro # 【プレミアムプラグイン】AI-OCR アシスト for Kintone 製品ページ（/plugins/ai-ocr-assist/）v1.0.0（第28弾・2026-12-26 公開）。見本の書類に読み取る箇所とフィールドを割り当て、お客様が契約している生成 AI（Gemini・OpenAI・Claude・Azure OpenAI）が読み取り、確認してからレコードに取り込む。3 ステップ・主な機能・Box／Google ドライブ取り込み・「データの取り扱い」の節（画像の送り先・API キーの保管・各社の入力の扱いと規約リンク・Gemini 無料枠は使用不可・「学習」で送るのは直した値だけ）・「AI の利用料の目安」の節（1 ページ 0.5〜3 円・各社料金表リンク）・設定 6 タブ・無料/プレミアム比較表・手順・注意・FAQ・SecurityBox・ShareButtons。UPDATE ボックスなし（初版）。スクショは public/images/ai-ocr-assist-shot-01〜07.png。配布 zip は public/downloads/kw-ai-ocr-assist-v1.0.0.zip
+│   │   │   │   └── index.astro # 【プレミアムプラグイン】AI-OCR アシスト for Kintone 製品ページ（/plugins/ai-ocr-assist/）v1.0.1（第28弾・2026-12-26 公開・2026-12-31 に v1.0.1）。見本の書類に読み取る箇所とフィールドを割り当て、お客様が契約している生成 AI（Gemini・OpenAI・Claude・Azure OpenAI）が読み取り、確認してからレコードに取り込む。3 ステップ・主な機能・Box／Google ドライブ取り込み・「データの取り扱い」の節（画像の送り先・API キーの保管・各社の入力の扱いと規約リンク・Gemini 無料枠は使用不可・「学習」で送るのは直した値だけ）・「AI の利用料の目安」の節（1 ページ 0.5〜3 円・各社料金表リンク）・設定 6 タブ・無料/プレミアム比較表・手順・注意・FAQ・SecurityBox・ShareButtons。UPDATE ボックスなし（初版）。スクショは public/images/ai-ocr-assist-shot-01〜07.png。配布 zip は public/downloads/kw-ai-ocr-assist-v1.0.0.zip
 │   │   │   ├── zoom-connect/
 │   │   │   │   └── index.astro # 【プレミアムプラグイン】Zoom連携 for Kintone 製品ページ（/plugins/zoom-connect/）v1.2.0（第29弾・2026-12-24 公開・2026-12-25 v1.1.0 で一覧からの取り込みを追加・2026-12-28 v1.2.0 で自動の取り込み・ミーティングの種類の欄・重複防止の欄を追加。UPDATE ボックスは v1.2.0）。予定のレコードの［Zoom 会議を作成］で、お客様の Zoom アカウントに会議を作り、参加 URL などを書き込む。3 つの操作（作成・作り直し・削除）・主な機能・「Zoom 側で準備すること」（scope 7 つ）・設定 5 項目・使う前に知っておくこと・「データの取り扱い」（アクセストークンがブラウザのメモリに渡ることを明記）・無料/プレミアム比較表・手順・注意（商標の注記と「Zoom の公式パートナー製品ではない」）・FAQ・SecurityBox・ShareButtons。UPDATE ボックスなし（初版）。スクショは public/images/zoom-connect-shot-01〜03.png・zoom-connect-config-01〜02.png。配布 zip は public/downloads/kw-zoom-connect-v1.1.0.zip
 │   │   │   ├── sheet-pro/
@@ -2316,6 +2316,8 @@ c:\kizuna-works.jp\
 │   │   ├── kw-view-tab-v1.1.1.zip                            # 一覧タブ for Kintone 配布ファイル（最新・v1.1.1・2026-12-29・版上げのみ：ポータル Pro の「一覧の表示」の中でもタブで切り替わるよう修正）
 │   │   ├── kw-view-tab-v1.1.0.zip                            # 一覧タブ for Kintone 配布ファイル（旧・v1.1.0：並べ替えの改善・件数のまとめ取得・有無の印）
 │   │   ├── kw-view-tab-v1.0.0.zip                            # 一覧タブ for Kintone 配布ファイル（旧・v1.0.0：一覧をタブで切り替え・件数表示）
+│   │   ├── kw-ai-ocr-assist-v1.0.0.zip  # AI-OCR アシスト for kintone 配布ファイル（旧版・v1.0.0・2026-12-26）
+│   │   ├── kw-ai-ocr-assist-v1.0.1.zip  # AI-OCR アシスト for kintone 配布ファイル（最新・v1.0.1・2026-12-31・版上げのみ：設定画面の案内文を実際の動きに合わせて修正）
 │   │   ├── kw-option-search-v1.1.1.zip                       # 選択肢サーチ for Kintone 配布ファイル（v1.1.1・2026-12-24・版上げのみ：保存・キャンセルのあと詳細画面に検索の入力欄が残ることがある件を修正）
 │   │   ├── kw-input-guide-pro-v1.3.0.zip                     # 入力ガイド Pro for Kintone 配布ファイル（最新・v1.3.0・2026-12-28・入力アシスト v2.10.0 を取り込み：組み合わせの重複チェックがスマートフォンの保存時にも動作）
 │   │   ├── kw-input-guide-pro-v1.2.0.zip                     # 入力ガイド Pro for Kintone 配布ファイル（v1.2.0・2026-12-24・入力アシスト v2.9.0 を取り込み）
