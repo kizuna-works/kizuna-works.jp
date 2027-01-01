@@ -5,7 +5,7 @@ const title = 'Security and Data Handling | KIZUNA Works';
 const description =
   'How KIZUNA Works Kintone plugins handle data: records stay in Kintone, external calls are limited to license checks, no third-party CDNs. Verify it with F12.';
 const pageUrl = 'https://kizuna-works.jp/en/security/';
-const updated = '2026-12-28';
+const updated = '2027-01-01';
 ---
 
 <Layout
@@ -31,7 +31,7 @@ const updated = '2026-12-28';
           "name": "Security and Data Handling | KIZUNA Works",
           "description": "The security policy and data handling of KIZUNA Works Kintone plugins.",
           "inLanguage": "en",
-          "dateModified": "2026-12-28",
+          "dateModified": "2027-01-01",
           "isPartOf": {
             "@type": "WebSite",
             "name": "KIZUNA Works",
@@ -54,7 +54,7 @@ const updated = '2026-12-28';
               "name": "Are Kintone records or field values sent outside?",
               "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "As a rule, no. Your records and field values are never sent to our servers, and external communication is limited to license checks (the plugin ID and your domain name only). There are only ten exceptions. Address Assist for Kintone sends only the postal code you entered to zipcloud to convert it into an address. Chat Notify for Kintone exists to deliver Kintone content to chat, so it sends the notification text to the webhook registered by the administrator. Sidebar Enhancer for Kintone embeds sites specified by the administrator in its Links tab, so the viewer's browser connects to those sites directly. Google Drive Connect for Kintone and Box Connect for Kintone transfer the attachments specified in the transfer rules to the Google Drive or Box folder chosen by the administrator. Google Forms Connect for Kintone reads the response spreadsheet of the Google Form chosen by the administrator (it does not send Kintone values). Spreadsheet Sync for Kintone writes the values of the mapped columns to the Google spreadsheet chosen by the administrator and reads values from the sheet (without going through our server). AI Business Card Assist for Kintone and AI-OCR Assist for Kintone exist to read images with AI, so they send the business card or document image to the AI provider chosen by the administrator (Gemini, OpenAI, Claude or Azure OpenAI) through the Kintone proxy; our server is not in the path and we receive neither the image nor the result. AI-OCR Assist also fetches files from Box and Google Drive directly from the browser. Zoom Connect for Kintone exists to create Zoom meetings, so it sends the meeting name, date and time, duration and default meeting settings to the customer's Zoom account set up by the administrator through the Kintone proxy; our server is not in the path. All of these are listed under \"External communication in detail\"."
+                "text": "As a rule, no. Your records and field values are never sent to our servers, and external communication is limited to license checks (the plugin ID and your domain name only). There are only eleven exceptions. Address Assist for Kintone sends only the postal code you entered to zipcloud to convert it into an address. Chat Notify for Kintone exists to deliver Kintone content to chat, so it sends the notification text to the webhook registered by the administrator. Sidebar Enhancer for Kintone embeds sites specified by the administrator in its Links tab, so the viewer's browser connects to those sites directly. Google Drive Connect for Kintone and Box Connect for Kintone transfer the attachments specified in the transfer rules to the Google Drive or Box folder chosen by the administrator. Google Forms Connect for Kintone reads the response spreadsheet of the Google Form chosen by the administrator (it does not send Kintone values). Spreadsheet Sync for Kintone writes the values of the mapped columns to the Google spreadsheet chosen by the administrator and reads values from the sheet (without going through our server). AI Business Card Assist for Kintone and AI-OCR Assist for Kintone exist to read images with AI, so they send the business card or document image to the AI provider chosen by the administrator (Gemini, OpenAI, Claude or Azure OpenAI) through the Kintone proxy; our server is not in the path and we receive neither the image nor the result. AI-OCR Assist also fetches files from Box and Google Drive directly from the browser. Zoom Connect for Kintone exists to create Zoom meetings, so it sends the meeting name, date and time, duration and default meeting settings to the customer's Zoom account set up by the administrator through the Kintone proxy; our server is not in the path. Map View for Kintone loads map tiles and location data, and sends an address or coordinates to Google when you open a route or Google Maps. If address lookup or route lookup with Google is turned on (both off by default), addresses or coordinates are also sent to Google. All of these are listed under \"External communication in detail\"."
               }
             },
             {
@@ -397,7 +397,7 @@ const updated = '2026-12-28';
         </div>
       </div>
       <p class="sec-note">
-        Note: the following ten plugins need some external communication for their features to work. The details are listed below under "External communication in detail".
+        Note: the following eleven plugins need some external communication for their features to work. The details are listed below under "External communication in detail".
       </p>
       <ul class="sec-note-list">
         <li><strong>Address Assist for Kintone</strong>: sends only the entered postal code to zipcloud to convert it into an address.</li>
@@ -410,6 +410,7 @@ const updated = '2026-12-28';
         <li><strong>AI Business Card Assist for Kintone</strong>: sends the business card image to the AI provider chosen by the administrator to read it (without going through our server).</li>
         <li><strong>AI-OCR Assist for Kintone</strong>: sends the document image to the AI provider chosen by the administrator to read it (without going through our server). Files in Box and Google Drive are fetched directly from the browser.</li>
         <li><strong>Zoom Connect for Kintone</strong>: to create Zoom meetings, sends the meeting name, date and time, duration and default meeting settings to the customer's Zoom account set up by the administrator (without going through our server).</li>
+        <li><strong>Map View for Kintone</strong>: loads map tiles and location data. When you open a route or Google Maps, or set an API key, it communicates with Google. If address lookup or route lookup between two points with Google is turned on (both off by default), addresses or coordinates are also sent. The map widget of Portal Pro causes the same communication.</li>
       </ul>
     </section>
 
@@ -513,6 +514,42 @@ const updated = '2026-12-28';
                 <td><strong>The viewer's browser connects to the site directly</strong>, so the same information as a normal visit (IP address, referrer, etc.) is passed on. It does not go through our server, and record values are not sent. If the feature is turned off, nothing is loaded.</td>
                 <td>Sidebar Enhancer for Kintone only</td>
               </tr>
+              <tr>
+                <td>OpenFreeMap<br>(tiles.openfreemap.org)</td>
+                <td>Showing the standard map</td>
+                <td><strong>Only requests for map tiles</strong> (client IP address, map area, etc.). Record values are not sent.</td>
+                <td>Map View for Kintone (including the map widget of Portal Pro)</td>
+              </tr>
+              <tr>
+                <td>OpenFreeMap<br>(tiles.openfreemap.org)</td>
+                <td>Finding by house number (when the button is pressed)</td>
+                <td><strong>Only the numbers of nearby map tiles</strong>. The address is not sent (about 2 to 8 MB; data: OpenStreetMap, ODbL).</td>
+                <td>Map View for Kintone only</td>
+              </tr>
+              <tr>
+                <td>data.kizuna-works.jp</td>
+                <td>Fetching location data</td>
+                <td><strong>Only requests for data files</strong> (a file name may include the country, municipality code or the start of a postal code). Addresses are not sent.</td>
+                <td>Map View for Kintone (including the map widget of Portal Pro)</td>
+              </tr>
+              <tr>
+                <td>Google<br>(maps.googleapis.com /<br>www.google.com)</td>
+                <td>Google Maps display and routes</td>
+                <td><strong>API key, map area, addresses or coordinates</strong> (possibly the current location). Only when an API key is set or a button is pressed.</td>
+                <td>Map View for Kintone (including the map widget of Portal Pro)</td>
+              </tr>
+              <tr>
+                <td>Google<br>(maps.googleapis.com)</td>
+                <td>Address lookup (only when turned on; off by default)</td>
+                <td><strong>Addresses, including postal codes</strong></td>
+                <td>Map View for Kintone (including the map widget of Portal Pro)</td>
+              </tr>
+              <tr>
+                <td>Google<br>(Routes API)</td>
+                <td>Route and travel time between two points (only when turned on; off by default)</td>
+                <td><strong>The two positions or addresses</strong></td>
+                <td>Map View for Kintone only</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -529,8 +566,8 @@ const updated = '2026-12-28';
       <h2 class="sec-h2">How we handle external libraries</h2>
       <p class="sec-sub">We do not depend on third-party CDNs (such as cdnjs or jsDelivr), which carry a risk of tampering. Most plugins bundle the libraries they need in the package and load nothing from outside at run time.</p>
       <ul class="sec-list">
-        <li><span><strong>Zero dependence on third-party CDNs</strong>: even if a third-party CDN were tampered with, our plugins would not be affected.</span></li>
-        <li><span><strong>Bundled third-party libraries are kept to a minimum</strong>: currently the only bundled third-party library is <strong>encoding-japanese v2.2.0 (MIT License, for character encoding conversion)</strong> in Easy CSV Export for Kintone.</span></li>
+        <li><span><strong>Zero dependence on third-party CDNs</strong>: even if a third-party CDN were tampered with, our plugins would not be affected. Map View for Kintone loads the official Google Maps script only when an API key is set.</span></li>
+        <li><span><strong>Bundled third-party libraries are kept to a minimum</strong>: for example, Easy CSV Export for Kintone bundles <strong>encoding-japanese v2.2.0 (MIT License, for character encoding conversion)</strong>, and Map View for Kintone bundles <strong>MapLibre GL JS (BSD-3-Clause) and supercluster (ISC)</strong>. Bundled libraries are listed in the security box on each product page.</span></li>
         <li><span><strong>Only File Preview for Kintone loads viewer libraries from our server</strong>: the libraries used to display PDF, Excel and Word files (PDF.js, ExcelJS, Chart.js, docx-preview, etc.) are loaded <strong>from our server (kizuna-works.jp) with SRI (a tamper-detection hash)</strong>, and only when a file of that type is opened. No third-party CDN is involved and <strong>file contents are not sent outside</strong> (images and text need no library and always work).</span></li>
       </ul>
     </section>
@@ -568,7 +605,7 @@ const updated = '2026-12-28';
         <div class="sec-faq">
           <details>
             <summary>Are Kintone records or field values sent outside?</summary>
-            <div class="faq-a">As a rule, no. Your records and field values are never sent to our servers, and external communication is limited to license checks (the plugin ID and your domain name only). There are only ten exceptions. Address Assist for Kintone sends only the postal code you entered to zipcloud to convert it into an address. Chat Notify for Kintone exists to deliver Kintone content to chat, so it sends the notification text to the webhook registered by the administrator. Sidebar Enhancer for Kintone embeds sites specified by the administrator in its Links tab, so the viewer's browser connects to those sites directly. Google Drive Connect for Kintone and Box Connect for Kintone transfer the attachments specified in the transfer rules to the Google Drive or Box folder chosen by the administrator. Google Forms Connect for Kintone reads the response spreadsheet of the Google Form chosen by the administrator (it does not send Kintone values). Spreadsheet Sync for Kintone writes the values of the mapped columns to the Google spreadsheet chosen by the administrator and reads values from the sheet (without going through our server). AI Business Card Assist for Kintone and AI-OCR Assist for Kintone exist to read images with AI, so they send the business card or document image to the AI provider chosen by the administrator (Gemini, OpenAI, Claude or Azure OpenAI) through the Kintone proxy; our server is not in the path and we receive neither the image nor the result. AI-OCR Assist also fetches files from Box and Google Drive directly from the browser. Zoom Connect for Kintone exists to create Zoom meetings, so it sends the meeting name, date and time, duration and default meeting settings to the customer's Zoom account set up by the administrator through the Kintone proxy; our server is not in the path. All of these are listed under "External communication in detail".</div>
+            <div class="faq-a">As a rule, no. Your records and field values are never sent to our servers, and external communication is limited to license checks (the plugin ID and your domain name only). There are only eleven exceptions. Address Assist for Kintone sends only the postal code you entered to zipcloud to convert it into an address. Chat Notify for Kintone exists to deliver Kintone content to chat, so it sends the notification text to the webhook registered by the administrator. Sidebar Enhancer for Kintone embeds sites specified by the administrator in its Links tab, so the viewer's browser connects to those sites directly. Google Drive Connect for Kintone and Box Connect for Kintone transfer the attachments specified in the transfer rules to the Google Drive or Box folder chosen by the administrator. Google Forms Connect for Kintone reads the response spreadsheet of the Google Form chosen by the administrator (it does not send Kintone values). Spreadsheet Sync for Kintone writes the values of the mapped columns to the Google spreadsheet chosen by the administrator and reads values from the sheet (without going through our server). AI Business Card Assist for Kintone and AI-OCR Assist for Kintone exist to read images with AI, so they send the business card or document image to the AI provider chosen by the administrator (Gemini, OpenAI, Claude or Azure OpenAI) through the Kintone proxy; our server is not in the path and we receive neither the image nor the result. AI-OCR Assist also fetches files from Box and Google Drive directly from the browser. Zoom Connect for Kintone exists to create Zoom meetings, so it sends the meeting name, date and time, duration and default meeting settings to the customer's Zoom account set up by the administrator through the Kintone proxy; our server is not in the path. Map View for Kintone loads map tiles and location data, and sends an address or coordinates to Google when you open a route or Google Maps. If address lookup or route lookup with Google is turned on (both off by default), addresses or coordinates are also sent to Google. All of these are listed under "External communication in detail".</div>
           </details>
           <details>
             <summary>Where do the plugins communicate?</summary>

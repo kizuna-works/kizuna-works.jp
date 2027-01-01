@@ -1,0 +1,727 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Picture from '../../../components/Picture.astro';
+import ResellerCard from '../../../components/ResellerCard.astro';
+import ProPlanNote from '../../../components/ProPlanNote.astro';
+import SecurityBox from '../../../components/SecurityBox.astro';
+import PremiumFaqSection from '../../../components/PremiumFaqSection.astro';
+import ShareButtons from '../../../components/ShareButtons.astro';
+import TrialBanner from '../../../components/TrialBanner.astro';
+import HeroDownload from '../../../components/HeroDownload.astro';
+import HeroSubBadges from '../../../components/HeroSubBadges.astro';
+import RequestOriginBadge from '../../../components/RequestOriginBadge.astro';
+---
+
+<Layout
+  title="マップビュー for Kintone｜住所を1枚の地図にピンで表示 | KIZUNA Works"
+  description="Kintone のレコードの住所を1枚の地図にピンで表示するプラグインです。標準の地図は API キーなしで使えます。一覧の上の地図、位置の修正、詳細画面の地図、経路に対応。プレミアムはテーブルの住所、値で色分け、複数アプリの重ね合わせ。"
+  ogTitle="マップビュー for Kintone｜住所を1枚の地図にピンで表示 | KIZUNA Works"
+  ogDescription="Kintone のレコードの住所を1枚の地図にピンで表示するプラグインです。標準の地図は API キーなしで使えます。一覧の上の地図、位置の修正、詳細画面の地図、経路に対応。プレミアムはテーブルの住所、値で色分け、複数アプリの重ね合わせ。"
+  ogType="website"
+  ogUrl="https://kizuna-works.jp/plugins/map-view/"
+  ogImage="https://kizuna-works.jp/images/map-view-banner.png"
+  canonical="https://kizuna-works.jp/plugins/map-view/"
+>
+  <Fragment slot="head">
+    <script is:inline type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://kizuna-works.jp/plugins/map-view/",
+      "url": "https://kizuna-works.jp/plugins/map-view/",
+      "name": "マップビュー for Kintone｜住所を1枚の地図にピンで表示 | KIZUNA Works",
+      "description": "Kintone のレコードの住所を1枚の地図にピンで表示するプラグインです。標準の地図は API キーなしで使えます。一覧の上の地図、位置の修正、詳細画面の地図、経路に対応。プレミアムはテーブルの住所、値で色分け、複数アプリの重ね合わせ。",
+      "primaryImageOfPage": "https://kizuna-works.jp/images/map-view-banner.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "ホーム",
+          "item": "https://kizuna-works.jp/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "kintoneプラグイン",
+          "item": "https://kizuna-works.jp/plugins/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "マップビュー for Kintone",
+          "item": "https://kizuna-works.jp/plugins/map-view/"
+        }
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "マップビュー for Kintone",
+      "url": "https://kizuna-works.jp/plugins/map-view/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "kintone",
+      "softwareVersion": "1.0.0",
+      "dateModified": "2027-01-01",
+      "downloadUrl": "https://kizuna-works.jp/downloads/kw-map-view-v1.0.0.zip",
+      "image": "https://kizuna-works.jp/images/map-view-banner.png",
+      "offers": [
+        {
+          "@type": "Offer",
+          "name": "無料プラン",
+          "price": "0",
+          "priceCurrency": "JPY"
+        },
+        {
+          "@type": "Offer",
+          "name": "プレミアム年間サポーター",
+          "price": "16500",
+          "priceCurrency": "JPY"
+        }
+      ],
+      "description": "Kintone のレコードの住所を1枚の地図にピンで表示するプラグイン。",
+      "publisher": {
+        "@type": "Organization",
+        "name": "KIZUNA Works",
+        "url": "https://kizuna-works.jp/"
+      },
+      "featureList": [
+        "住所をピンで地図に表示",
+        "ピンのカードからレコードと経路を開く",
+        "ピンのドラッグ・ダブルクリック・長押しで位置を修正",
+        "住所を変えて保存するときのピンの位置の確認",
+        "ピンのまとめ表示の切り替え",
+        "条件の「空」「空でない」",
+        "番地から探す・住所で探す・座標の貼り付けで位置を修正",
+        "通常の一覧の上の地図",
+        "1件の複数の住所・テーブルの行の表示（プレミアム）",
+        "値でのピンの色分け（プレミアム）",
+        "詳細画面の地図",
+        "複数アプリの重ね合わせ（プレミアム）",
+        "周辺の表示（プレミアム）",
+        "出発地を選んだ経路（プレミアム）",
+        "縮尺・つまみ・［ここを拡大］で拡大と縮小",
+        "2点間の直線距離（プレミアム）",
+        "2点間の道のりと所要時間（プレミアム・Google の地図・任意）",
+        "Google マップ表示（プレミアム・任意）",
+        "Google で住所を調べて位置を表示（プレミアム・任意）"
+      ]
+    }
+  ]
+}
+    </script>
+  </Fragment>
+
+  <style is:global>
+    body { background-color: #F0F4F8; }
+    :root {
+      --color-navy: #1B3A6B;
+      --color-green: #2E8B2E;
+      --color-bg-light: #F0F4F8;
+      --color-text-main: #333333;
+      --color-text-muted: #64748b;
+      --color-white: #FFFFFF;
+      --shadow-card: 0 4px 12px rgba(0,0,0,0.08);
+    }
+
+    .afp-hero {
+      background: linear-gradient(135deg, rgba(21,41,77,0.72) 0%, rgba(27,58,107,0.55) 60%, rgba(46,139,46,0.5) 130%),
+                  url('/images/premium-plugins-bg.png') center center / cover no-repeat;
+      background-color: #1B3A6B;
+      color: #fff;
+      padding: 56px 5% 48px;
+      text-align: center;
+    }
+    .afp-hero-icon {
+      width: 132px; height: 132px; object-fit: contain; display: block; margin: 0 auto 16px;
+      background: rgba(255,255,255,0.14); border-radius: 24px; padding: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+    .afp-hero-badges { display: flex; gap: 10px; justify-content: center; align-items: center; margin-bottom: 14px; }
+    .afp-badge-premium {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.5);
+      color: #fff; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.06em;
+      padding: 6px 14px; border-radius: 20px; line-height: 1;
+    }
+    /* Crown and label are separate flex items with line-height:1 so the emoji
+       centres against the text instead of sitting on its baseline. */
+    .afp-badge-premium .crown { display: block; line-height: 1; font-size: 1.02em; }
+    .afp-badge-premium .label { display: block; line-height: 1; }
+    /* The crown is a separate flex item with line-height:1 so it centres against
+       the label instead of sitting on the text baseline. */
+    .afp-badge-premium .crown { display: block; line-height: 1; font-size: 1.02em; }
+    .afp-badge-premium .label { display: block; line-height: 1; }
+    .afp-hero-version {
+      display: inline-flex; align-items: center; line-height: 1;
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.4);
+      color: #fff; font-weight: 700; font-size: 0.82rem; padding: 6px 12px; border-radius: 20px;
+    }
+    .afp-hero h1 { font-size: 2.1rem; font-weight: 700; margin: 0 0 10px; letter-spacing: 0.04em; }
+    .afp-hero .afp-tagline { font-size: 1.15rem; font-weight: 600; margin: 0 0 8px; }
+    .afp-hero .afp-sub { font-size: 1rem; opacity: 0.92; margin: 0 auto; max-width: 720px; line-height: 1.8; }
+    .afp-hero-gradient-line { height: 6px; background: linear-gradient(to right, var(--color-navy), var(--color-green)); }
+
+    .afp-wrap { max-width: 1100px; margin: 0 auto; padding: 0 5%; }
+    .afp-section { padding: 56px 0; }
+    .afp-section.alt { background: #fff; }
+    .afp-h2 {
+      font-size: 1.7rem; color: var(--color-navy); margin: 0 0 28px; padding-left: 16px;
+      border-left: 5px solid var(--color-green);
+    }
+    .afp-lead {
+      font-size: 1.08rem; line-height: 1.9; color: var(--color-text-main);
+      background: #fff; border-radius: 12px; padding: 28px 32px; box-shadow: var(--shadow-card);
+      /* The lead is itself a white card, so keep a gap below it */
+      margin: 0 0 26px;
+    }
+    .afp-lead strong { color: var(--color-navy); }
+
+    .afp-feature { display: grid; grid-template-columns: 1.05fr 1fr; gap: 32px; align-items: center; margin-bottom: 48px; }
+    .afp-feature:last-child { margin-bottom: 0; }
+    .afp-feature.reverse { grid-template-columns: 1fr 1.05fr; }
+    .afp-feature.reverse .afp-feature-text { order: 2; }
+    .afp-feature picture, .afp-feature img { width: 100%; height: auto; border: 1px solid #e2e8f0; border-radius: 8px; box-shadow: var(--shadow-card); background: #fff; display: block; }
+    .afp-feature img { cursor: zoom-in; }
+    .afp-feature h3 { font-size: 1.25rem; color: var(--color-navy); margin: 0 0 12px; }
+    .afp-feature p { font-size: 1rem; line-height: 1.8; margin: 0; }
+
+    .afp-grid-feats { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+    .afp-feat-card { background: #fff; border-radius: 10px; padding: 24px; box-shadow: var(--shadow-card); }
+    .afp-feat-card h3 { font-size: 1.1rem; color: var(--color-navy); margin: 0 0 10px; }
+    .afp-feat-card p { font-size: 0.95rem; line-height: 1.75; margin: 0; }
+
+    .afp-shot { max-width: 960px; margin: 0 auto; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; box-shadow: var(--shadow-card); overflow: hidden; }
+    .afp-shot img { width: 100%; height: auto; display: block; background: #F0F4F8; cursor: zoom-in; }
+    .afp-shot-cap { text-align: center; font-size: 0.9rem; color: var(--color-text-muted); margin: 12px 0 0; }
+
+    .afp-tablewrap { overflow-x: auto; }
+    table.afp-compare { border-collapse: collapse; width: 100%; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: var(--shadow-card); min-width: 520px; }
+    table.afp-compare th, table.afp-compare td { border: 1px solid #e2e8f0; padding: 12px 14px; text-align: left; }
+    table.afp-compare thead th { background: var(--color-navy); color: #fff; }
+    table.afp-compare td.c, table.afp-compare th.c { text-align: center; }
+    table.afp-compare tbody tr:nth-child(even) { background: #f8fafc; }
+
+    .afp-plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 44px; align-items: stretch; }
+    .afp-plan-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 34px 28px 30px; box-shadow: var(--shadow-card); position: relative; text-align: center; display: flex; flex-direction: column; }
+    .afp-plan-card.recommended { border: 2px solid var(--color-green); }
+    .afp-plan-badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--color-green); color: #fff; font-weight: 700; font-size: 0.82rem; padding: 6px 18px; border-radius: 20px; white-space: nowrap; }
+    .afp-plan-name { font-size: 1.3rem; color: var(--color-navy); margin: 0 0 18px; }
+    .afp-plan-price { margin-bottom: 6px; }
+    .afp-plan-price .amt { font-size: 2.4rem; font-weight: 700; color: var(--color-navy); }
+    .afp-plan-price .unit { font-size: 0.95rem; color: var(--color-text-muted); margin-left: 4px; }
+    .afp-plan-discount { color: var(--color-green); font-weight: 700; font-size: 0.92rem; margin-bottom: 16px; }
+    .afp-plan-features { list-style: none; padding: 0; margin: 18px 0 24px; text-align: left; flex-grow: 1; }
+    .afp-plan-features li { font-size: 0.95rem; line-height: 1.7; padding: 9px 0; border-bottom: 1px solid #eef2f7; }
+    .afp-plan-cta { display: block; background: var(--color-navy); color: #fff; font-weight: 700; padding: 14px 20px; border-radius: 8px; text-decoration: none; transition: background .2s, transform .2s, box-shadow .2s; }
+    .afp-plan-card.recommended .afp-plan-cta { background: var(--color-green); }
+    .afp-plan-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(0,0,0,0.16); }
+    .afp-plan-compare-head { font-size: 1.15rem; color: var(--color-navy); margin: 8px 0 16px; padding-left: 12px; border-left: 4px solid var(--color-green); }
+
+    .afp-note { background: #fff8e6; border-left: 4px solid #e0a400; padding: 14px 16px; border-radius: 0 8px 8px 0; margin: 16px 0; line-height: 1.7; }
+    .afp-cautions { background: #fff; border-radius: 10px; padding: 24px 28px; box-shadow: var(--shadow-card); }
+    .afp-cautions li { margin: 8px 0; line-height: 1.7; }
+
+    .afp-cta { background: linear-gradient(135deg, #15294d 0%, #1B3A6B 60%, #2E8B2E 140%); color: #fff; text-align: center; padding: 56px 5%; }
+    .afp-cta h2 { font-size: 1.6rem; margin: 0 0 12px; }
+    .afp-cta p { font-size: 1.05rem; opacity: 0.95; max-width: 640px; margin: 0 auto 24px; line-height: 1.8; }
+    .afp-cta-btn { display: inline-block; background: #fff; color: var(--color-navy); font-weight: 700; font-size: 1.05rem; padding: 16px 36px; border-radius: 10px; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+    .afp-cta-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0,0,0,0.3); }
+
+    .afp-blog-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .afp-blog-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: var(--shadow-card); overflow: hidden; text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: transform .2s, box-shadow .2s; }
+    .afp-blog-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,0.14); }
+    .afp-blog-card img { width: 100%; height: auto; display: block; aspect-ratio: 1200 / 630; object-fit: cover; background: #F0F4F8; }
+    .afp-blog-body { padding: 18px 20px 20px; }
+    .afp-blog-body h3 { font-size: 1.05rem; color: var(--color-navy); margin: 0 0 10px; line-height: 1.5; }
+    .afp-blog-body p { font-size: 0.9rem; line-height: 1.7; color: var(--color-text-main); margin: 0 0 12px; }
+    .afp-blog-link { color: var(--color-green); font-weight: 700; font-size: 0.9rem; }
+
+    .zoomable { cursor: zoom-in; }
+
+    /* Update box (version highlight) */
+    .update-box {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--color-white);
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid var(--color-green);
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      padding: 32px 32px 36px;
+    }
+    .update-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .update-tag {
+      background-color: var(--color-green);
+      color: var(--color-white);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 6px;
+      flex-shrink: 0;
+    }
+    .update-title {
+      color: var(--color-navy);
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin: 0;
+    }
+    .update-desc {
+      color: var(--color-text-main);
+      font-size: 15px;
+      line-height: 1.8;
+      margin: 0 0 24px;
+    }
+    .update-desc strong { color: var(--color-navy); }
+    .update-note {
+      color: var(--color-text-muted);
+      font-size: 13px;
+      line-height: 1.7;
+      margin: 18px 0 0;
+    }
+    /* Smaller, centered screenshot inside the update box */
+    .update-shot {
+      max-width: 640px;
+      margin: 0 auto 24px;
+    }
+    .update-shot img { width: 100%; height: auto; display: block; }
+    .update-shot .zoom-hint {
+      text-align: center;
+      color: var(--color-text-muted);
+      font-size: 12px;
+      margin: 10px 0 0;
+    }
+    /* Screenshot frame used inside the update box */
+    .screenshot-frame {
+      max-width: 980px;
+      margin: 0 auto;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.10);
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+    }
+    .screenshot-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .afp-steps { counter-reset: afpstep; list-style: none; padding: 0; margin: 8px 0 4px; }
+    .steps-list li { display: flex; gap: 20px; align-items: flex-start; padding: 18px 0; border-top: 1px dashed #d7dee8; line-height: 1.9; }
+    .steps-list li:first-child { border-top: none; }
+    .steps-list li::before {
+      counter-increment: afpstep; content: counter(afpstep);
+      flex-shrink: 0; width: 38px; height: 38px; background: var(--color-navy); color: #fff;
+      border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px;
+    }
+    .steps-list li > span { flex: 1; min-width: 0; font-size: 14.5px; }
+
+    .afp-cfgstep { margin-bottom: 40px; }
+    .afp-cfgstep:last-child { margin-bottom: 0; }
+    .afp-cfgstep-head { display: flex; align-items: flex-start; gap: 14px; margin: 0 auto 16px; max-width: 960px; }
+    .afp-cfgstep-badge { flex-shrink: 0; width: 40px; height: 40px; border-radius: 50%; background: var(--color-navy); color: #fff; font-weight: 700; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; }
+    .afp-cfgstep-body h3 { font-size: 1.2rem; color: var(--color-navy); margin: 4px 0 6px; }
+    .afp-cfgstep-body p { font-size: 0.98rem; line-height: 1.8; margin: 0; color: var(--color-text-main); }
+    .afp-cfgstep-body p strong { color: var(--color-navy); }
+
+    .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 24px; cursor: zoom-out; }
+    .lightbox.is-open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 92vh; width: auto; height: auto; border-radius: 8px; box-shadow: 0 12px 48px rgba(0,0,0,0.5); }
+    .lightbox-close { position: absolute; top: 14px; right: 22px; width: 44px; height: 44px; background: rgba(255,255,255,0.12); border: none; color: #fff; font-size: 28px; line-height: 1; border-radius: 50%; cursor: pointer; }
+    .lightbox-close:hover { background: rgba(255,255,255,0.25); }
+
+    @media (max-width: 768px) {
+      .afp-hero h1 { font-size: 1.6rem; }
+      .afp-feature, .afp-feature.reverse { grid-template-columns: 1fr; }
+      .afp-feature.reverse .afp-feature-text { order: 0; }
+      .afp-plan-grid { grid-template-columns: 1fr; }
+      .afp-blog-grid { grid-template-columns: 1fr; }
+      .afp-h2 { font-size: 1.4rem; }
+      .update-box { padding: 24px 20px 28px; }
+      .update-title { font-size: 17px; }
+    }
+
+
+    /* Product-specific blocks */
+    .aca-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 0 0 24px; }
+    .aca-box { background: #fff; border-radius: 10px; box-shadow: var(--shadow-card); padding: 20px 22px; border-top: 5px solid var(--color-navy); min-width: 0; }
+    .aca-box.g { border-top-color: var(--color-green); }
+    .aca-box h3 { font-size: 1.1rem; margin: 0 0 8px; color: var(--color-navy); }
+    .aca-box p { font-size: 0.95rem; line-height: 1.75; margin: 0; }
+    .aca-box p + p { margin-top: 8px; }
+    .aca-shot { min-width: 0; }
+    .aca-shot.is-phone { max-width: 360px; }
+    .aca-shot.is-tall { max-width: 720px; }
+    .aca-links { margin: 12px 0 0; padding-left: 1.2em; line-height: 1.9; font-size: 0.95rem; }
+    .aca-links a { color: var(--color-navy); word-break: break-all; }
+    .aca-price { background: #fff; border-radius: 12px; box-shadow: var(--shadow-card); padding: 28px 32px; border-left: 5px solid #e0a400; }
+    .aca-price .big { font-size: 1.15rem; line-height: 1.8; margin: 0 0 14px; color: var(--color-text-main); }
+    .aca-price .big strong { color: var(--color-navy); }
+    .aca-price p { font-size: 0.97rem; line-height: 1.85; margin: 0 0 12px; }
+    .aca-price h3 { font-size: 1rem; color: var(--color-navy); margin: 18px 0 4px; }
+    td.aca-ng { color: #b42318; font-weight: 700; }
+    .mvp-copy { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+    .mvp-copy input { flex: 1 1 240px; min-width: 0; padding: 8px 10px; border: 1px solid #cdd8e8; border-radius: 6px; }
+    .mvp-copy button { padding: 8px 16px; border: 0; border-radius: 6px; background: #1B3A6B; color: #fff; cursor: pointer; }
+  </style>
+
+  <main>
+    <!-- Hero -->
+    <section class="afp-hero">
+      <img class="afp-hero-icon" src="/images/map-view-icon.png" alt="マップビュー for Kintone アイコン" width="200" height="200" loading="eager" />
+      <div class="afp-hero-badges">
+        <span class="afp-badge-premium"><span class="crown" aria-hidden="true">👑</span><span class="label">PREMIUM PLUGIN</span></span>
+        <span class="afp-hero-version">v1.0.0</span>
+      </div>
+      <HeroSubBadges pluginId="kw-map-view" />
+      <h1>マップビュー for Kintone</h1>
+      <p class="afp-tagline">アプリの住所を、1 枚の地図に。</p>
+      <p class="afp-sub">Kintone のレコードの住所を、ピンにして地図に表示します。標準の地図は API キーの設定なしで使えます。</p>
+      <HeroDownload href="/downloads/kw-map-view-v1.0.0.zip" premium />
+    </section>
+    <div class="afp-hero-gradient-line"></div>
+    <RequestOriginBadge as="note" />
+
+    <section class="afp-section">
+      <div class="afp-wrap">
+        <p class="afp-lead">
+          <strong>マップビュー for Kintone</strong> は、Kintone のアプリの<strong>住所を 1 枚の地図にピンで表示する</strong>プラグインです。ピンからレコードや経路を開けます。
+        </p>
+      </div>
+    </section>
+
+    <section class="afp-section">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">一覧を作り、項目を選び、地図を開く。3 ステップ</h2>
+        <div class="aca-two">
+          <div class="aca-box"><h3>1. 地図の一覧を作る</h3><p>設定画面の［地図の一覧を作る］を押します。今ある一覧は変わりません。</p></div>
+          <div class="aca-box"><h3>2. 住所のフィールドを選ぶ</h3><p>住所、ピンの色、カードに出す項目を選んで保存し、アプリを更新します。</p></div>
+          <div class="aca-box g"><h3>3. 地図を開く</h3><p>一覧の「地図」を開くと、絞り込み条件に合うレコードがピンで出ます。</p></div>
+        </div>
+        <div class="afp-shot aca-shot">
+          <Picture class="zoomable" src="/images/map-view-shot-01.png" alt="日本地図に住所のピンが並び、選んだピンのカードに会社名と住所と経路のボタンが出ている画面" />
+        </div>
+        <p class="afp-shot-cap">一覧の地図。画像をクリックすると拡大表示します</p>
+      </div>
+    </section>
+
+    <section class="afp-section alt">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">主な機能</h2>
+        <div class="afp-grid-feats">
+          <div class="afp-feat-card"><h3>住所をピンで表示</h3><p>件数の上限なく表示します。近いピンは数字の丸にまとまります。おおよその位置は、ぼかした丸で見分けられます。</p></div>
+          <div class="afp-feat-card"><h3>ピンから次の操作へ</h3><p>カードに項目を出し、レコードを開く・経路を見るへ進めます。</p></div>
+          <div class="afp-feat-card"><h3>位置をドラッグで直す</h3><p>緯度・経度のフィールドを使うと、ピンを動かして保存できます。地図のダブルクリックや長押しでも置けます。住所を変えて保存するときは、ピンを残すか出し直すかを選べます。番地から探す、Google マップで住所を探す、座標を貼る方法もあります。</p></div>
+          <div class="afp-feat-card"><h3>一覧の上に地図</h3><p>いつもの表形式の一覧の上に、表示中のページの地図を出します。行とピンが連動します（PC）。</p></div>
+          <div class="afp-feat-card"><h3>位置のフィールドを用意</h3><p>緯度・経度・位置の記録のフィールドを、設定画面から追加できます（テーブル内の列はフォームの設定で追加します）。</p></div>
+          <div class="afp-feat-card"><h3>詳細画面の地図</h3><p>レコード詳細画面のスペースかサイドバーに、そのレコードの地図を出します。</p></div>
+          <div class="afp-feat-card"><h3>住所の保護</h3><p>都道府県・市区町村だけのおおまか表示と、Google へのボタンを隠す設定があります。</p></div>
+          <div class="afp-feat-card"><h3>拠点へ寄りやすい</h3><p>縮尺とつまみで拡大と縮小ができます。カードを開いている間はピンを中心に拡大し、［ここを拡大］で周辺へ一度に寄れます。</p></div>
+          <div class="afp-feat-card"><h3>👑 2点間を調べる</h3><p>2 つのピンを選ぶと直線距離が出ます。2 つ目を替えて続けて比べられます。Google の地図では、車と徒歩の道のりと所要時間も調べられます（任意）。</p></div>
+          <div class="afp-feat-card"><h3>👑 1 件の複数の住所・テーブル</h3><p>勤務先と自宅などの住所や、テーブルの行ごとの住所を、まとめて地図に出します。</p></div>
+          <div class="afp-feat-card"><h3>👑 値で色分け</h3><p>ドロップダウンやラジオボタンの値でピンの色を分け、表示を切り替えます。</p></div>
+          <div class="afp-feat-card"><h3>👑 複数アプリの重ね合わせ</h3><p>ほかのアプリのピンを色分けして重ね、表示を切り替えます。</p></div>
+          <div class="afp-feat-card"><h3>👑 周辺も表示</h3><p>詳細画面の地図に、近くのピンを重ねます。</p></div>
+          <div class="afp-feat-card"><h3>👑 出発地を選んで経路</h3><p>現在地・登録拠点・ほかのピンから出発できます。画面内の表示もできます（PC・API キーが必要）。</p></div>
+          <div class="afp-feat-card"><h3>👑 Google マップで表示</h3><p>お客様の API キーを設定すると、Google マップに切り替わります。住所を Google で調べて位置を出す設定もあります（任意）。</p></div>
+        </div>
+        <div class="afp-shot aca-shot" style="margin-top:28px;">
+          <Picture class="zoomable" src="/images/map-view-shot-02.png" alt="複数のアプリのピンを色分けして重ね、左のレイヤー欄で表示を切り替えている画面" />
+        </div>
+        <div class="afp-shot aca-shot" style="margin-top:28px;">
+          <Picture class="zoomable" src="/images/map-view-shot-03.png" alt="レコード詳細画面の地図と、経路を見る・周辺も表示のボタン" />
+        </div>
+        <div class="afp-shot aca-shot" style="margin-top:28px;">
+          <Picture class="zoomable" src="/images/map-view-shot-04.png" alt="地図で2つのピンを選び、直線距離の帯と2点を結ぶ線が出ている画面" />
+        </div>
+        <p class="afp-shot-cap">2点間を調べる。画像をクリックすると拡大表示します</p>
+      </div>
+    </section>
+
+    <section class="afp-section" id="integration">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">ほかのプラグインと組み合わせる</h2>
+        <ul class="afp-cautions">
+          <li><strong>レコードを選んで地図を開く URL</strong>：一覧の URL の末尾に <code>&amp;kwmv_record=レコード番号</code> を付けると、そのピンのカードが開きます。詳細画面の［全体マップを開く］も同じ形で開きます</li>
+          <li><strong>サイドバーに地図</strong>：<a href="/plugins/sidebar-enhancer/">サイドバー拡張 for Kintone</a>（プレミアム）や<a href="/plugins/layout-pro/">レイアウト Pro for Kintone</a>（KIZUNA Pro）のサイドバーに「地図」タブを出せます（PC のみ）</li>
+          <li><strong>位置を直したら自動処理</strong>：<a href="/plugins/bridge/">KIZUNAブリッジ for Kintone</a>（KIZUNA Pro）v2.9.2 以降で、きっかけ「KIZUNA Works のプラグインでレコードを変えたとき」の「どのプラグイン」に「マップビュー」を選びます</li>
+          <li><strong>ポータルに地図</strong>：<a href="/plugins/portal-pro/">ポータル Pro for Kintone</a>（KIZUNA Pro）v2.4.0 以降のウィジェット「地図」で、アプリと地図の一覧を選びます。表示するレイヤーや最初の場所もポータル側で選べます（「一覧の表示」でも置けます）</li>
+          <li><strong>名刺の取引先を地図に</strong>：<a href="/plugins/ai-card-assist/">AI名刺アシスト for Kintone</a>（プレミアム）で名刺を登録するアプリでは、住所と郵便番号のフィールドを選びます</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="afp-section" id="position">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">位置の決め方と限界</h2>
+        <p class="afp-lead">当社の位置データを使い、住所を住所変換サービスへ送らず、ブラウザの中で位置を決めます。位置はおおよそです。日本は町丁目、海外は郵便番号か都市の単位です。Google マップを使う場合は、住所を Google で調べる設定もあります（任意）。</p>
+        <ul class="afp-cautions">
+          <li>同じ名前の場所が複数あると、ピンを置かずに理由を表示します。「New York」だけの住所は、州か郵便番号が必要です</li>
+          <li>政令指定都市の区は、市の名前も書いてください</li>
+          <li>国名が無い住所は、既定の国と日本で探し、無ければ大きな都市の名前から国を推定します。国を 1 つに決められないときは、位置を出しません</li>
+          <li>ローマ字の日本の住所は、丁目まで位置を出します。［番地から探す］には対応していません</li>
+          <li>タイ語・アラビア文字・キリル文字の住所には対応していません</li>
+          <li>ハングルで書いた韓国の国名は判定できません</li>
+          <li>日本の住所は、郵便番号だけでは位置が決まりません</li>
+          <li>おおよその位置は、ぼかした半透明の丸で表示します。丸の大きさは、誤差の範囲を表すものではありません</li>
+          <li>緯度・経度の数値フィールドは、小数部の桁数が 6 より少ないと位置がずれます</li>
+          <li>初版では、「位置なし」のレコードを手で地図に置けません。レコードを開いて住所を直してください</li>
+          <li>おおよその位置のピンで［Google マップで開く］を押すと、住所で開きます（おおまか表示は地名で開きます）</li>
+        </ul>
+        <h3 class="afp-plan-compare-head">位置を直す方法</h3>
+        <ul class="afp-cautions">
+          <li><strong>ピンを動かす</strong>：［位置を直す］を押して、ピンを動かすか、地図をダブルクリック（スマートフォンは長押し）して保存します。［ピンを画面の中央へ］も使えます。地図は見ている場所のまま動かないので、先に置きたい場所を探してから始められます</li>
+          <li><strong>番地から探す</strong>：標準の地図で、日本の住所でないときに使えます。番地は地図に載っている所だけ一致し、無ければ通りまでです</li>
+          <li><strong>Google マップで住所を探す</strong>：住所で Google マップを別のタブで開きます</li>
+          <li><strong>座標を貼る</strong>：Google マップで場所を右クリックし、出てきた座標をコピーして欄に貼ります。中国の Google マップは座標が数百 m ずれることがあるため、移したあとに地図で確かめてください</li>
+        </ul>
+        <h3 class="afp-plan-compare-head">住所を変えたとき</h3>
+        <ul class="afp-cautions">
+          <li>緯度・経度が入っているレコードの住所を変えて保存すると、［ピンの位置を残す］［住所から出し直す］を選ぶ画面が出ます（このアプリの住所が対象。設定でオフにできます）</li>
+          <li>一覧の行編集では、自動計算の住所は確認の対象になりません</li>
+        </ul>
+        <h3 class="afp-plan-compare-head">ピンのまとめと条件</h3>
+        <ul class="afp-cautions">
+          <li>近いピンをまとめるかどうかは、設定と地図の［まとめて表示］で切り替えます。画面内の件数が多い間は、まとめて表示します</li>
+          <li>条件のフィールドは、フィールドコードと一緒に表示します</li>
+          <li>条件は「空」「空でない」も選べます。計算フィールドで結果が 0 になる式は、「空」に当てはまりません</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="afp-section alt" id="google-map">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">Google マップで表示する（任意）</h2>
+        <p class="afp-lead">設定しなくても使えます。API キーを設定すると、この設定の地図を見る人全員に Google マップで表示します（プレミアム）。料金はお客様と Google の直接の契約です。無料の利用枠を超えると費用がかかります。料金と無料の利用枠は <a href="https://mapsplatform.google.com/pricing/" target="_blank" rel="noopener">Google の料金ページ</a>で確認してください（2026年12月時点）。</p>
+        <h3 class="afp-plan-compare-head">設定の手順（5 ステップ）</h3>
+        <ol class="afp-steps steps-list">
+          <li><span><strong>Google Cloud でプロジェクトを作る</strong><br />プロジェクトを作り、請求先（支払い方法）を選びます。クレジットカードの登録が必要です。<br /><a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">プロジェクトを作る画面を開く</a><br />作ったら、画面の上のプロジェクト名が、作ったものになっているか確かめます。</span></li>
+          <li><span><strong>API を有効にする</strong><br />次の画面で、それぞれ［有効にする］を押します。<br /><a href="https://console.cloud.google.com/apis/library/maps-backend.googleapis.com" target="_blank" rel="noopener">Maps JavaScript API を開く</a><br /><a href="https://console.cloud.google.com/apis/library/maps-embed-backend.googleapis.com" target="_blank" rel="noopener">Maps Embed API を開く</a><br />住所を Google で調べる機能を使うときだけ、Geocoding API も有効にします。<br /><a href="https://console.cloud.google.com/apis/library/geocoding-backend.googleapis.com" target="_blank" rel="noopener">Geocoding API を開く</a><br />2点間の道のりを調べる機能を使うときだけ、Routes API も有効にします。<br /><a href="https://console.cloud.google.com/apis/library/routes.googleapis.com" target="_blank" rel="noopener">Routes API を開く</a></span></li>
+          <li><span><strong>API キーを作る</strong><br /><a href="https://console.cloud.google.com/google/maps-apis/credentials" target="_blank" rel="noopener">認証情報の画面を開く</a><br />「API キーを保護する」の画面が出たら、制限の種類で［ウェブサイト］を選び、［リファラー］に次の値を入れて［キーを制限］を押します。<br />
+            <span class="mvp-copy"><input type="text" id="mvp-ref" value="https://（サブドメイン）.cybozu.com/*" aria-label="リファラーに入れる値" /><button type="button" data-copy="mvp-ref">コピー</button></span><br />
+            （サブドメイン）は、お使いの Kintone のものに書き換えてください。<br />
+            画面が出なかったときは、［認証情報を作成］→［API キー］で作り、作ったキーを開いて同じ値を［ウェブサイト］の制限に入れます。<br />
+            次に、キーの名前を押し、［API の制限の選択］で手順 2 で有効にした API だけを残します。約 30 個選ばれていることがあるので、ほかは外して［OK］を押します。<br />
+            画面の下の［保存］を押し、［鍵を表示します］でキーをコピーします。</span></li>
+          <li><span><strong>マップ ID を作る</strong><br /><a href="https://console.cloud.google.com/google/maps-apis/studio/maps" target="_blank" rel="noopener">マップ ID の画面を開く</a><br />［マップ ID を作成］を押し、マップの種類は［JavaScript］、［ラスター］を選びます。<br />アンケートの画面が出たら、［今回はスキップ］で閉じてかまいません。</span></li>
+          <li><span><strong>下の欄に貼って確かめる</strong><br />プラグインの設定画面で、API キーとマップ ID を欄に貼り、［接続テスト］を押します。成功したら、画面の下の［保存］を押します。</span></li>
+        </ol>
+        <ul class="afp-cautions">
+          <li>Google Cloud の［割り当て］で、API ごとに 1 日の上限を下げられます。上限に達すると、その API はその日は使えなくなります（太平洋時間の 0 時に戻ります）</li>
+          <li>予算アラートは通知だけです。利用や課金は止まりません。詳しくは <a href="https://developers.google.com/maps/billing-and-pricing/manage-costs" target="_blank" rel="noopener">Google の費用管理のページ</a>を確認してください</li>
+          <li>プラグイン側でも、住所の検索と道のりを調べる設定は初期はオフで、住所の検索は地図を 1 回開くときに調べる件数に上限があります</li>
+          <li>API キーは、画面を開いた人のブラウザから見えます。手順 3 の制限を必ず設定してください</li>
+        </ul>
+        <h3 class="afp-plan-compare-head">Google で住所を調べる（任意・初期はオフ）</h3>
+        <ul class="afp-cautions">
+          <li>番地や町までしか分からない住所を、Google が返した位置に出します。海外の住所も対象です。番地まで分からない住所は、おおよその位置になります</li>
+          <li>オンにすると、地図を見る人のブラウザから、住所（郵便番号を含む）が Google に送られます</li>
+          <li>送らないもの：緯度・経度が入っているレコード、おおまか表示のレイヤー、Google へのボタンを隠したレイヤー、非表示にしているレイヤー</li>
+          <li>地図を 1 回開くときに調べる数は、上限で決めます（初期値 100 件）。残りは［さらに調べる］で調べます</li>
+          <li>調べた位置は、見た人のブラウザに最長 30 日残します。レコードには保存しません</li>
+          <li>料金は見る人ごと・住所ごとに数えられます。標準の地図では、この機能は使いません</li>
+          <li>一覧の上の地図は、設定で Google マップにできます（初期はオフ）。一覧を開くたびに料金の対象になります</li>
+        </ul>
+        <h3 class="afp-plan-compare-head">2点間の道のりと所要時間（任意・初期はオフ）</h3>
+        <ul class="afp-cautions">
+          <li>Google の地図のときに、車か徒歩の道のりと所要時間を調べます。電車やバスには対応していません。所要時間に交通状況は含みません</li>
+          <li>2 点を選ぶたびに、2 点の位置か住所が Google に送られます</li>
+          <li>料金は、調べた回数で数えられます。Google の料金ページで確認してください</li>
+          <li>標準の地図では、直線距離だけを出します。直線距離は API キーが無くても出て、通信はありません</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="afp-section" id="data-handling">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">外部への通信と出典</h2>
+        <div class="afp-tablewrap">
+          <table class="afp-compare">
+            <thead><tr><th>通信先</th><th>いつ</th><th>送るもの</th></tr></thead>
+            <tbody>
+              <tr><td>地図の配信元（OpenFreeMap）</td><td>標準の地図の表示</td><td>地図を表示するための要求（接続元の IP アドレス、表示している範囲など）。レコードの値は送りません</td></tr>
+              <tr><td>地図の配信元（番地から探す）</td><td>［番地から探す］を押したときだけ</td><td>周辺の地図タイルの番号だけ。住所は送りません。通信量は約 2〜8MB</td></tr>
+              <tr><td>位置データ（data.kizuna-works.jp）</td><td>位置を決めるとき</td><td>データファイルの要求。ファイル名には国・市区町村コード・郵便番号の先頭が含まれることがあります。住所は送りません</td></tr>
+              <tr><td>Google（住所を調べる）</td><td>住所を Google で調べる設定をオンにして、Google の地図を表示したとき</td><td>住所（郵便番号を含む）。オフのときは送りません</td></tr>
+              <tr><td>Google（2点間の道のり）</td><td>道のりを調べる設定をオンにして、Google の地図で 2 点を選んだとき</td><td>2 点の位置か住所。オフのときと標準の地図では送りません</td></tr>
+              <tr><td>Google（2点間の経路を開く）</td><td>［Google マップで経路を開く］を押したとき</td><td>2 点の位置か住所</td></tr>
+              <tr><td>Google</td><td>API キーを設定したとき、［経路を見る］［Google マップで開く］［Google マップで住所を探す］を押したとき</td><td>API キー、表示している範囲、行き先や出発地の住所または緯度・経度（現在地を含むことがあります）</td></tr>
+              <tr><td>ライセンスの確認</td><td>画面を開いたとき</td><td>プラグイン ID と利用ドメイン名</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="afp-cautions">
+          <li>位置データ：Geolonia 住所データ（CC BY 4.0、元データは国土交通省の位置参照情報と日本郵便）、GeoNames（CC BY 4.0）。町丁目の代表点の計算、項目の抜き出し、座標の丸めを行っています</li>
+          <li>Contains Royal Mail data © Royal Mail copyright and database right 2026</li>
+          <li>地図：OpenFreeMap © OpenMapTiles Data from OpenStreetMap</li>
+          <li>［番地から探す］の通りと番地のデータ：OpenStreetMap（ODbL）</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="afp-section alt">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">プランについて</h2>
+        <p style="margin:-12px 0 30px;line-height:1.8;">無料プランでも、<strong>このアプリの住所（テーブルでないもの 1 つ）のピンを件数の上限なく</strong>表示できます。</p>
+        <div class="afp-plan-grid">
+          <div class="afp-plan-card">
+            <h3 class="afp-plan-name">無料プラン</h3>
+            <div class="afp-plan-price"><span class="amt">¥0</span><span class="unit">/ 完全無料</span></div>
+            <ul class="afp-plan-features">
+              <li>✅ 標準の地図とピン（このアプリのテーブルでない住所 1 つ・件数の上限なし）</li>
+              <li>✅ 一覧の上の地図</li>
+              <li>✅ カード・位置の修正・詳細画面の地図</li>
+              <li>✅ 経路を別のタブで開く</li>
+              <li>✅ 住所の保護の設定</li>
+              <li>✅ 利用期限なし（PC の地図の一覧に控えめな広告あり）</li>
+            </ul>
+            <a href="/downloads/kw-map-view-v1.0.0.zip" download class="afp-plan-cta" id="btn-download">無料でダウンロード</a>
+          </div>
+          <div class="afp-plan-card recommended">
+            <span class="afp-plan-badge">👑 全機能を解放</span>
+            <h3 class="afp-plan-name">プレミアム年間サポーター</h3>
+            <div class="afp-plan-price"><span class="amt">¥16,500</span><span class="unit">/年（税込）</span></div>
+            <div class="afp-plan-discount">税抜 ¥15,000 ／ 月額換算 約 1,250 円</div>
+            <ul class="afp-plan-features">
+              <li>✅ <strong>1 件の複数の住所・テーブルの行の地点</strong></li>
+              <li>✅ <strong>値でのピンの色分け</strong></li>
+              <li>✅ <strong>複数アプリの重ね合わせ</strong></li>
+              <li>✅ <strong>周辺も表示</strong></li>
+              <li>✅ <strong>出発地の選択・画面内の経路</strong></li>
+              <li>✅ <strong>2点間の距離</strong>（道のりは Google の地図で任意）</li>
+              <li>✅ <strong>Google マップ表示・Google での住所の検索</strong>（Google の料金は別）</li>
+              <li>✅ プラグイン内の<strong>広告非表示</strong></li>
+              <li>✅ ちょこっと＆プレミアムプラグイン<strong>すべて</strong>も対象（契約期間中に新しく公開されるちょこっと・プレミアムプラグインも追加料金なし）</li>
+            </ul>
+            <a href="/plugins/supporter/?plan=all" class="afp-plan-cta">プレミアム年間サポーターを申し込む →</a>
+          </div>
+        </div>
+        <div style="margin: 0 0 32px;"><TrialBanner /></div>
+        <ProPlanNote />
+        <ResellerCard />
+        <h3 class="afp-plan-compare-head">機能の詳細比較</h3>
+        <div class="afp-tablewrap">
+          <table class="afp-compare">
+            <thead><tr><th>機能</th><th class="c">無料プラン</th><th class="c">プレミアム年間サポーター</th></tr></thead>
+            <tbody>
+              <tr><td>このアプリのテーブルでない住所 1 つのピン・まとめ表示・カード・一覧の上の地図</td><td class="c">○</td><td class="c">○</td></tr>
+              <tr><td>縮尺・つまみ・［ここを拡大］</td><td class="c">○</td><td class="c">○</td></tr>
+              <tr><td>位置の修正・詳細画面の地図・住所の保護</td><td class="c">○</td><td class="c">○</td></tr>
+              <tr><td>経路を別のタブで開く</td><td class="c">○</td><td class="c">○</td></tr>
+              <tr><td>1 件の複数の住所（追加のレイヤー）・テーブルの行</td><td class="c">－</td><td class="c">○</td></tr>
+              <tr><td>値でのピンの色分け</td><td class="c">－</td><td class="c">○</td></tr>
+              <tr><td>ほかのアプリの重ね合わせ</td><td class="c">－</td><td class="c">○</td></tr>
+              <tr><td>周辺も表示</td><td class="c">－</td><td class="c">○</td></tr>
+              <tr><td>出発地の選択・画面内の経路</td><td class="c">－</td><td class="c">○</td></tr>
+              <tr><td>2点間の距離（道のりは Google の地図で任意）</td><td class="c">－</td><td class="c">○</td></tr>
+              <tr><td>Google マップ表示・Google での住所の検索</td><td class="c">－</td><td class="c">○</td></tr>
+              <tr><td>地図の一覧の広告（PC）</td><td class="c">あり</td><td class="c">なし</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="line-height:1.8;">ライセンスが切れた場合も設定は残り、テーブルでない最初の「このアプリ」の住所 1 つのピンと、標準の地図で使えます。</p>
+      </div>
+    </section>
+
+    <section class="afp-section">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">インストール手順</h2>
+        <ol class="afp-steps steps-list">
+          <li><span>配布ファイル（zip）をダウンロードします。</span></li>
+          <li><span>Kintone システム管理の「プラグイン」で、zip を読み込みます。</span></li>
+          <li><span>アプリの設定の「プラグイン」で、「マップビュー」を追加します。</span></li>
+          <li><span>設定画面で［地図の一覧を作る］を押し、住所のフィールドを選んで［保存］します。</span></li>
+          <li><span>アプリを更新し、一覧の「地図」を開きます。</span></li>
+        </ol>
+        <div class="afp-shot aca-shot" style="margin-top:28px;">
+          <Picture class="zoomable" src="/images/map-view-shot-05.png" alt="マップビューの設定画面。表示するアプリと住所のフィールドを選んでいる" />
+        </div>
+        <p class="afp-shot-cap">設定画面。画像をクリックすると拡大表示します</p>
+      </div>
+    </section>
+
+    <section class="afp-section alt">
+      <div class="afp-wrap">
+        <h2 class="afp-h2">ご利用にあたっての注意</h2>
+        <ul class="afp-cautions">
+          <li>ピンの位置はおおよそです。訪問や配送の前に、住所を確かめてください</li>
+          <li>住所に閲覧制限があるアプリを重ねる場合は、ほかのフィールドから住所が分からないかを確かめてください</li>
+          <li>地図の表示には、WebGL が使えるブラウザと、地図の配信元への通信が必要です</li>
+          <li>10,000 件を超える場合は、一覧を絞り込むと速く表示できます</li>
+        </ul>
+      </div>
+    </section>
+
+    <PremiumFaqSection
+      pluginId="kw-map-view"
+      pageUrl="https://kizuna-works.jp/plugins/map-view/"
+      headingClass="afp-h2"
+      alt
+    />
+
+    <section class="afp-section">
+      <div class="afp-wrap">
+        <SecurityBox pluginId="kw-map-view" />
+        <ShareButtons title="マップビュー for Kintone" />
+      </div>
+    </section>
+
+    <section class="afp-cta">
+      <h2>プレミアム年間サポーターで使ってみる</h2>
+      <p>ちょこっと＆プレミアムプラグインすべてをご利用いただけます。年額 ¥16,500（税込）。まずは無料プランでお試しいただけます（利用期限なし）。</p>
+      <a class="afp-cta-btn" href="/plugins/supporter/?plan=all">プレミアム年間サポーターを申し込む →</a>
+    </section>
+  </main>
+
+  <div class="lightbox" id="mvp-lightbox" aria-hidden="true">
+    <button class="lightbox-close" type="button" aria-label="閉じる">×</button>
+    <img src="" alt="拡大画像" />
+  </div>
+
+  <script is:inline>
+    (function () {
+      var lb = document.getElementById('mvp-lightbox');
+      var lbImg = lb ? lb.querySelector('img') : null;
+      function closeLb() { if (!lb) return; lb.classList.remove('is-open'); lb.setAttribute('aria-hidden', 'true'); if (lbImg) lbImg.src = ''; }
+      if (lb && lbImg) {
+        document.querySelectorAll('img.zoomable').forEach(function (img) {
+          img.addEventListener('click', function () {
+            lbImg.src = img.currentSrc || img.src;
+            lbImg.alt = img.alt || '拡大画像';
+            lb.classList.add('is-open');
+            lb.setAttribute('aria-hidden', 'false');
+          });
+        });
+        lb.addEventListener('click', closeLb);
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeLb(); });
+      }
+      document.querySelectorAll('button[data-copy]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var t = document.getElementById(b.getAttribute('data-copy'));
+          if (t && navigator.clipboard) navigator.clipboard.writeText(t.value).then(function () {
+            b.textContent = 'コピーしました';
+            setTimeout(function () { b.textContent = 'コピー'; }, 2000);
+          });
+        });
+      });
+      var dl = document.getElementById('btn-download');
+      if (dl && typeof gtag === 'function') {
+        dl.addEventListener('click', function () {
+          gtag('event', 'file_download', { file_name: 'kw-map-view-v1.0.0.zip', file_extension: 'zip', link_text: '無料でダウンロード', link_url: '/downloads/kw-map-view-v1.0.0.zip' });
+        });
+      }
+    })();
+  </script>
+</Layout>

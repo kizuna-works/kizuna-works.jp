@@ -12,10 +12,10 @@ import type { Plugin } from '../../../data/plugins';
 import { PREMIUM_PLAN, PRO_SET_PLAN, PRO_ADDON, yen } from '../../../data/pricing';
 import HeroSubBadges from '../../../components/HeroSubBadges.astro';
 
-const VERSION = '2.9.1';
+const VERSION = '2.9.2';
 const ZIP = `/downloads/kw-bridge-v${VERSION}.zip`;
 const PAGE_URL = 'https://kizuna-works.jp/plugins/bridge/';
-const DATE_MODIFIED = '2026-12-25';
+const DATE_MODIFIED = '2027-01-01';
 
 // Partner overview. The partner products themselves come from plugins.ts (`bridge`
 // field); this map adds, per product, which way it works with the bridge and what
@@ -58,6 +58,7 @@ const PARTNER_MODES: Record<string, { what: Partial<Record<PartnerMode, string>>
   'kw-design-pro': { what: { run: 'PDF を作って添付する・本人の印を押す' }, version: '最新版' },
   'kw-box-connect': { what: { run: '添付ファイルを Box へ送る' }, version: 'v1.3.0 以降' },
   'kw-due-alert': { what: { value: '期限の段階・残り日数を条件や本文に使う。帯のボタンからチャット通知へ渡す' }, version: 'v1.0.0 以降（ブリッジは v2.5.0 以降）' },
+  'kw-map-view': { what: { trigger: '地図でピンの位置を直したとき' }, version: 'v1.0.0 以降（ブリッジは v2.9.2 以降）' },
   'kw-zoom-connect': { what: { run: 'Zoom 会議を作る・削除する・作り直す。会議のあとの記録を取り込む' }, version: 'v1.0.0 以降' },
 };
 for (const p of bridgePartnerPlugins) {
@@ -256,7 +257,7 @@ const faqJsonLd = {
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'Kintone',
           // Literal on purpose: scripts/check-plugin-summaries.mjs reads it as text. Keep equal to VERSION.
-          "softwareVersion": "2.9.1",
+          "softwareVersion": "2.9.2",
           dateModified: DATE_MODIFIED,
           url: PAGE_URL,
           downloadUrl: `https://kizuna-works.jp${ZIP}`,

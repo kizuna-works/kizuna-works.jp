@@ -115,6 +115,12 @@ export interface SecurityProfile {
   /** Third-party libraries bundled in the package (none for most plugins). */
   libs?: BundledLib[];
   /**
+   * Used with `libs` when the product can load an external script at run time
+   * (kw-map-view with a Google key). Switches the SecurityBox heading and is
+   * appended after the bundled library list.
+   */
+  libsNote?: string;
+  /**
    * Libraries loaded at runtime from our own origin with SRI (no third-party
    * CDN). When set, the 安心ボックス shows the honest self-hosted variant
    * instead of the "実行時に外部ライブラリを読み込みません" claim.
@@ -742,6 +748,12 @@ export const securityProfiles: Record<string, SecurityProfile> = {
         detail:
           '「埋め込み」ウィジェットと、URL を指定した画像は、管理者が許可したドメイン（https のみ）のページや画像を、閲覧者のブラウザが読み込みます。接続先はその管理者が設定したサイトで、レコードの値や設定を送ることはありません（相手のサイトには閲覧者のアクセスの記録が残ります）。使わなければ、この通信は起きません。',
       },
+      {
+        label: '地図のウィジェット（マップビューの地図を置いたときだけ）',
+        scope: 'external',
+        detail:
+          '地図のウィジェットは、マップビュー for Kintone の地図の一覧を枠の中に表示します。地図と位置データの取得、Google との通信は、マップビュー側の設定と同じように起きます。住所や緯度・経度を Google へ送る設定は、マップビュー側でオンにしたときだけ働きます。ウィジェットを置かなければ、この通信は起きません。',
+      },
     ],
   },
 
@@ -1176,6 +1188,22 @@ export const securityProfiles: Record<string, SecurityProfile> = {
         detail:
           'ご利用中の Kintone ドメイン内の REST API と User API だけを使います（予定と記録先のレコードの取得・登録・更新・削除、フィールドとアクセス権の確認、組織とユーザーの取得）。フィールド・一覧・アクセス権の追加とアプリの更新は、アプリ管理者が設定画面のボタンを押したときだけ行います。日本の祝日はプラグインに同梱しているため、外部の祝日 API を呼びません。予定の内容を外部へ送ることはありません。',
       },
+    ],
+  },
+  'kw-map-view': {
+    libs: [
+      { name: 'MapLibre GL JS', version: '6.23.1', license: 'BSD-3-Clause', purpose: '地図の表示' },
+      { name: 'supercluster', version: '9.1.0', license: 'ISC', purpose: 'ピンのまとめ表示' },
+    ],
+    libsNote:
+      'API キーを設定した場合だけ、Google マップの公式のスクリプト（maps.googleapis.com）を読み込みます。',
+    extraComm: [
+      { label: '標準の地図の表示（OpenFreeMap）', scope: 'external', detail: 'ブラウザが tiles.openfreemap.org から地図を取得します。接続元の IP アドレスや表示している範囲が伝わります。レコードの値は送りません。' },
+      { label: '番地から探す（OpenFreeMap）', scope: 'external', detail: 'ボタンを押したときだけ、周辺の地図タイルを読み込みます（約2〜8MB）。送るのはタイルの番号だけで、住所は送りません。データは OpenStreetMap（ODbL）です。' },
+      { label: '位置データの取得（data.kizuna-works.jp）', scope: 'external', detail: '位置を決めるためのファイルを取得します。ファイル名には国・市区町村コード・郵便番号の先頭が含まれることがあります。住所は送りません。' },
+      { label: 'Google（API キーを設定したとき・経路や Google マップを開いたとき・住所を探すとき）', scope: 'external', detail: 'API キー、表示している範囲、行き先や出発地の住所または緯度・経度（現在地を含むことがあります）を送ります。レイヤーごとに Google へのボタンを隠せます。' },
+      { label: 'Google で住所を調べる（任意・初期はオフ）', scope: 'external', detail: 'オンにすると、地図を見る人のブラウザから住所（郵便番号を含む）が Google へ送られます。緯度・経度のあるレコード、おおまか表示、Google へのボタンを隠したレイヤー、非表示のレイヤーは送りません。オフなら送りません。' },
+      { label: 'Google で2点間の道のりを調べる（任意・初期はオフ）', scope: 'external', detail: 'オンにすると、Google の地図で 2 点を選ぶたびに、2 点の位置か住所が Google へ送られます。オフのときと標準の地図では送りません。' },
     ],
   },
 };
