@@ -12,10 +12,10 @@ import type { Plugin } from '../../../data/plugins';
 import { PREMIUM_PLAN, PRO_SET_PLAN, PRO_ADDON, yen } from '../../../data/pricing';
 import HeroSubBadges from '../../../components/HeroSubBadges.astro';
 
-const VERSION = '2.9.2';
+const VERSION = '2.9.3';
 const ZIP = `/downloads/kw-bridge-v${VERSION}.zip`;
 const PAGE_URL = 'https://kizuna-works.jp/plugins/bridge/';
-const DATE_MODIFIED = '2027-01-01';
+const DATE_MODIFIED = '2027-01-02';
 
 // Partner overview. The partner products themselves come from plugins.ts (`bridge`
 // field); this map adds, per product, which way it works with the bridge and what
@@ -59,6 +59,7 @@ const PARTNER_MODES: Record<string, { what: Partial<Record<PartnerMode, string>>
   'kw-box-connect': { what: { run: '添付ファイルを Box へ送る' }, version: 'v1.3.0 以降' },
   'kw-due-alert': { what: { value: '期限の段階・残り日数を条件や本文に使う。帯のボタンからチャット通知へ渡す' }, version: 'v1.0.0 以降（ブリッジは v2.5.0 以降）' },
   'kw-map-view': { what: { trigger: '地図でピンの位置を直したとき' }, version: 'v1.0.0 以降（ブリッジは v2.9.2 以降）' },
+  'kw-team-schedule': { what: { trigger: '予定表で予定を追加・変更したとき' }, version: 'v1.0.0 以降（ブリッジは v2.9.3 以降）' },
   'kw-zoom-connect': { what: { run: 'Zoom 会議を作る・削除する・作り直す。会議のあとの記録を取り込む' }, version: 'v1.0.0 以降' },
 };
 for (const p of bridgePartnerPlugins) {
@@ -257,7 +258,7 @@ const faqJsonLd = {
           applicationCategory: 'BusinessApplication',
           operatingSystem: 'Kintone',
           // Literal on purpose: scripts/check-plugin-summaries.mjs reads it as text. Keep equal to VERSION.
-          "softwareVersion": "2.9.2",
+          "softwareVersion": "2.9.3",
           dateModified: DATE_MODIFIED,
           url: PAGE_URL,
           downloadUrl: `https://kizuna-works.jp${ZIP}`,
@@ -619,25 +620,16 @@ const faqJsonLd = {
       <p class="kbp-hero-note">ご利用には、プレミアム年間サポーターと KIZUNA Pro 拡張パックのご契約が必要です。ご契約が確認できるまで、設定画面にはご契約の案内だけが表示されます。<strong>30日間無料で試せます</strong>（未契約の方はプレミアムの無料体験に含まれます。プレミアム契約中の方は拡張パックだけを試せます）。</p>
     </section>
 
-    <!-- Update Info (v2.9.0) -->
+    <!-- Update Info (v2.9.3) -->
     <section class="kbp-section">
       <div class="update-box">
         <div class="update-head">
           <span class="update-tag">UPDATE</span>
-          <h2 class="update-title">v2.9.0：作成に成功したときだけ、このレコードにも値を入れられるように改善しました</h2>
+          <h2 class="update-title">v2.9.3：チームスケジュールの予定をきっかけに、ルールを動かせるように改善しました</h2>
         </div>
-        <p class="update-desc">KIZUNAブリッジ for Kintone を v2.9.0 にアップデートしました（2026年12月24日）。</p>
-        <p class="update-desc"><strong>他のアプリにレコードを作れたときだけ、ボタンを押したレコードにも値を入れられるようになりました。</strong>動作［レコードを作る］に「作成したら、このレコードに値を入れる」を追加しました。［＋ 値を入れる欄を追加］で、このアプリのフィールドと入れる値を決めます。</p>
-        <p class="update-desc">たとえば、請求予定を作れたら、元のレコードの「作成済みフラグ」に「済」を入れられます。1 件も作らなかったとき・失敗したときは入りません。作成と同じ一括の更新で書くので、作成が失敗したら値も入りません。</p>
-        <p class="update-desc">詳細画面のボタンでも、一覧の上のボタンでも使えます。予定の表を出すときは、表の下に「作成したあと、このレコードの「欄名」に 値 を入れます」と出ます。</p>
-        <p class="update-desc"><strong>入れる値を、ドロップダウン・ラジオボタンの選択肢から選べるように改善しました。</strong>入れる先がドロップダウン・ラジオボタンのとき、［値を入力］は選択肢の一覧から選べます。保存済みの値が選択肢に無いときは「（選択肢にありません）」と表示してお知らせします。</p>
-        <p class="update-desc"><strong>設定が終わっていないとき、足りない箇所が分かるように改善しました。</strong>保存するときのエラーに、「動かす内容 2［レコードを作る］：作る先の「〇〇」の値が空です」のように、足りない箇所が 1 つ出ます。</p>
-        <p class="update-desc">AI名刺アシストで名刺を登録・統合したときも、きっかけ「KIZUNA Works のプラグインでレコードを変えたとき」でルールを動かせるようになりました。</p>
-        <p class="update-desc">設定の形は追加のみです。v2.8.0 の設定がそのまま使えます。</p>
-        <div class="update-shot">
-          <Picture src="/images/bridge-v290-01.png" alt="KIZUNAブリッジのレコードを作る設定。回数に分けて作る設定の下に、作成したら、このレコードに値を入れるの欄があり、作成済みフラグに選択肢から済を選んでいる。上の対応づけでは請求区分に選択肢から通常請求を選んでいる" width="1366" height="1725" class="zoomable" />
-          <p class="zoom-hint">画像をクリックすると拡大表示します</p>
-        </div>
+        <p class="update-desc">KIZUNAブリッジ for Kintone を v2.9.3 にアップデートしました（2027年1月2日）。</p>
+        <p class="update-desc"><strong>チームスケジュールの予定表で予定を追加・変更したときに、ブリッジのルールを動かせるようになりました。</strong>予定の移動と長さの変更も対象です。きっかけ「KIZUNA Works のプラグインでレコードを変えたとき」の「どのプラグイン」で、「チームスケジュール」を選びます。</p>
+        <p class="update-desc">予定を削除したときや、Kintone の標準の画面で保存したときは動きません。チームスケジュールは v1.0.0 以降で使えます。</p>
         <p class="update-note">既存ユーザーの方は、最新版をダウンロードして Kintone のシステム管理 → プラグインから上書きアップロードするだけで適用できます。アプリに保存済みのルールはそのまま引き継がれます。</p>
       </div>
     </section>
@@ -795,6 +787,7 @@ const faqJsonLd = {
             </ul>
             <p>どのアプリのどのレコードに、どのフィールドの値を書くかを、フィールドの対応表で決めます。数量を<strong>足す・引く</strong>書き方や、テーブルの行ごとに書く設定もできます。</p>
             <p>動作［他のアプリにレコードを作る］で<strong>［回数に分けて作る］</strong>を選ぶと、総額を回数で分けた請求予定や、毎月の点検予定のように、<strong>回数ぶんのレコードをまとめて</strong>作れます。金額は回数で割って余りを［初回］か［最終回］に足すか、毎回同じ額を入れます。日付は毎月などに進め、休みの日は前後の営業日に寄せられます。詳細画面のボタンで動かすと、作る前に予定の表が出て、金額と日付をその場で直せます。ひな形を3つ用意しています（<a href="/plugins/bridge/recipes/">使い方の例</a>）。</p>
+            <p><strong>レコードを作れたときだけ、ボタンを押したレコードにも値を入れられます。</strong>「作成したら、このレコードに値を入れる」で、このアプリのフィールドと入れる値を決めます。たとえば、請求予定を作れたら、元のレコードの「作成済みフラグ」に「済」を入れられます。1件も作らなかったとき・失敗したときは入りません。詳細画面のボタンと、一覧の上のボタンで使えます。</p>
             <p><strong>他のアプリのテーブルの列も、行を指定して変えられます。</strong>［変えるフィールド］に相手のテーブルの列を選び、「相手のテーブルの［行番号］が、このレコードの［行番号］と同じ」のように行を探します。たとえば、受注アプリの明細の［状況］を、出荷アプリの明細の同じ行番号の行へ反映できます。見つけた行の、選んだ列だけを書き換えるので、ほかの列・ほかの行・行の順番は変わりません。行が見つからないときは［何もしない／行を足す／止めてお知らせする］、複数の行が見つかったときは［すべて変える／1行目だけ／止める］を選べます。1つの動作で変えられるテーブルは1つです。</p>
             <p>他のアプリのステータスを進めるときは、操作した人が相手のレコードの<strong>作業者</strong>（または相手のアクションの［作業者以外でも実行できる］の実行できるユーザー。実行できるユーザーを指定していないときは、レコードを閲覧できる人全員）でないと実行できません。実行できないときは、元のアクションや保存を実行する前に分かり、［今のステータスで実行できないとき］の設定どおり止めるか、何もしません。</p>
             <p>条件にも他のアプリを使えます。「同じ顧客の未完了の案件が<strong>ある・ない</strong>」「明細の<strong>件数・合計</strong>が○○以上」のように判定できます。</p>
@@ -895,7 +888,7 @@ const faqJsonLd = {
           <div class="kbp-feature-text">
             <h3 class="kbp-h3">画面を通らずに保存したレコードにも、採番などを</h3>
             <p>カレンダービューのモーダル、かんたん一括更新、ステータス一括実行で保存したレコードには、保存したときに動くプラグインの処理が効きません。動作<strong>［プラグインの処理を当てる（採番など）］</strong>を入れたルールは、そのあとで、同じアプリのレコードに採番・文字列結合・住所アシスト・経過日数アシストの処理を当て直します。</p>
-            <p>使えるきっかけは、当社のプラグイン（かんたん一括更新・ステータス一括実行・カレンダービュー・カードボード）でレコードを変えたとき・一覧のボタン・ブリッジの CSV ボタンで読み込んだ後／書き出した後です。一覧のボタンでは、番号が空の既存のレコードなどへまとめて採番できます。条件分岐自動採番は採番先が空のときだけ番号を振るので、何度当てても番号は変わりません。</p>
+            <p>使えるきっかけは、当社のプラグイン（かんたん一括更新・ステータス一括実行・カレンダービュー・カードボード・チームスケジュールなど）でレコードを変えたとき・一覧のボタン・ブリッジの CSV ボタンで読み込んだ後／書き出した後です。一覧のボタンでは、番号が空の既存のレコードなどへまとめて採番できます。条件分岐自動採番は採番先が空のときだけ番号を振るので、何度当てても番号は変わりません。</p>
             <p>1 回に当てられるのは 100 件までです。101 件以上のときは 1 件も当てずに知らせるので、一覧のボタンは 100 件以下に絞り込んでから押してください。モバイルの画面でカレンダービューに追加した予定には採番されません（条件分岐自動採番がモバイルに対応していないため）。その場合は、パソコンの一覧のボタンで当ててください。相手のプラグインは、連携に対応したバージョンが必要です（条件分岐自動採番 v2.3.1 以降・住所アシスト v1.3.1 以降・経過日数アシスト v1.1.0 以降・文字列結合 v1.1.0 以降。カレンダービューは v1.6.0 以降、繰り返し予定に使うときは v1.6.1 以降）。カレンダービューの［時間帯で日時を決める］を当てるときは v1.8.0 以降が要ります。</p>
           </div>
           <figure class="kbp-shot">
