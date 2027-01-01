@@ -1,4 +1,6 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import Layout from '../../../layouts/Layout.astro';
 import Picture from '../../../components/Picture.astro';
 import ResellerCard from '../../../components/ResellerCard.astro';
@@ -9,6 +11,10 @@ import ShareButtons from '../../../components/ShareButtons.astro';
 import TrialBanner from '../../../components/TrialBanner.astro';
 import HeroDownload from '../../../components/HeroDownload.astro';
 import HeroSubBadges from '../../../components/HeroSubBadges.astro';
+
+// v1.1.0 UPDATE box shot (PC portal with the schedule widget). Drawn only when the file exists.
+const SHOT110 = '/images/portal-pro-v250-schedule-01.png';
+const shotOk110 = fs.existsSync(path.join(process.cwd(), 'public', SHOT110));
 ---
 
 <Layout
@@ -72,10 +78,10 @@ import HeroSubBadges from '../../../components/HeroSubBadges.astro';
           "name": "チームスケジュール for Kintone",
           "applicationCategory": "BusinessApplication",
           "operatingSystem": "kintone",
-          "softwareVersion": "1.0.0",
-          "dateModified": "2027-01-01",
+          "softwareVersion": "1.1.0",
+          "dateModified": "2027-01-02",
           "url": "https://kizuna-works.jp/plugins/team-schedule/",
-          "downloadUrl": "https://kizuna-works.jp/downloads/kw-team-schedule-v1.0.0.zip",
+          "downloadUrl": "https://kizuna-works.jp/downloads/kw-team-schedule-v1.1.0.zip",
           "image": "https://kizuna-works.jp/images/team-schedule-banner.png",
           "offers": [
             {
@@ -95,7 +101,7 @@ import HeroSubBadges from '../../../components/HeroSubBadges.astro';
               "description": "プレミアム年間サポーター（税込 ¥16,500/年）に加入すると、6人以上の表示・設備の追加・重複の禁止・仮予定・空き時間を見ながらの登録・未記録の印・デザインの追加が使え、広告が出なくなります。"
             }
           ],
-          "description": "社員・部署・設備の予定を、1枚の予定表で共有する Kintone プラグイン。グループ週表示で登録・変更でき、設備の重なりの確認と非公開の予定に対応します。",
+          "description": "社員・部署・設備の予定を、1枚の予定表で共有する Kintone プラグイン。グループ週表示で登録・変更でき、設備の重なりの確認と非公開の予定に対応します。ポータル Pro のウィジェットでポータルにも置けます。",
           "publisher": {
             "@type": "Organization",
             "name": "KIZUNA Works",
@@ -114,6 +120,7 @@ import HeroSubBadges from '../../../components/HeroSubBadges.astro';
             "件名とメモを参加者と作成者だけに見せる非公開の予定",
             "日本の祝日と会社休日の表示",
             "予定の内容を引き継いで、日報などの記録を作成",
+            "ポータル Pro for Kintone のウィジェットで、予定表をポータルに表示",
             "スマートフォンで今日・リスト・メンバーを表示し、予定を登録・変更",
             "仮予定と、空き時間を見ながらの登録（プレミアム）",
             "日本語・英語・中国語（簡体字）に対応"
@@ -293,6 +300,9 @@ import HeroSubBadges from '../../../components/HeroSubBadges.astro';
       margin: 0 0 24px;
     }
     .update-desc strong { color: var(--color-navy); }
+    .update-list { margin: 0 0 24px; padding-left: 1.3em; color: var(--color-text-main); font-size: 15px; line-height: 1.8; }
+    .update-list li { margin-bottom: 10px; }
+    .update-list strong { color: var(--color-navy); }
     .update-note {
       color: var(--color-text-muted);
       font-size: 13px;
@@ -378,15 +388,42 @@ import HeroSubBadges from '../../../components/HeroSubBadges.astro';
       <Picture class="afp-hero-icon" src="/images/team-schedule-icon.png" alt="チームスケジュール for Kintone アイコン" width="200" height="200" loading="eager" />
       <div class="afp-hero-badges">
         <span class="afp-badge-premium"><span class="crown" aria-hidden="true">👑</span><span class="label">PREMIUM PLUGIN</span></span>
-        <span class="afp-hero-version">v1.0.0</span>
+        <span class="afp-hero-version">v1.1.0</span>
       </div>
       <HeroSubBadges pluginId="kw-team-schedule" />
       <h1>チームスケジュール for Kintone</h1>
       <p class="afp-tagline">みんなの1週間が、ひと目でわかる。Kintone に、会社の予定表を。</p>
-      <p class="afp-sub">社員・部署・会議室の予定を、1枚の予定表に並べて共有します。空いた場所を押して登録し、ドラッグで時間を変えられます。同じ人・同じ設備の重なりを知らせ、件名とメモを参加者と作成者だけに見せる非公開の予定にも対応します。日本語・英語・中国語（簡体字）で使えます。</p>
-      <HeroDownload href="/downloads/kw-team-schedule-v1.0.0.zip" premium />
+      <p class="afp-sub">社員・部署・会議室の予定を、1枚の予定表に並べて共有します。空いた場所を押して登録し、ドラッグで時間を変えられます。同じ人・同じ設備の重なりを知らせ、件名とメモを参加者と作成者だけに見せる非公開の予定にも対応します。ポータル Pro for Kintone と組み合わせると、ポータルにも予定表を置けます。日本語・英語・中国語（簡体字）で使えます。</p>
+      <HeroDownload href="/downloads/kw-team-schedule-v1.1.0.zip" premium />
     </section>
     <div class="afp-hero-gradient-line"></div>
+
+    <!-- Update Info (v1.1.0) -->
+    <section class="afp-section">
+      <div class="afp-wrap">
+        <div class="update-box">
+          <div class="update-head">
+            <span class="update-tag">UPDATE</span>
+            <h2 class="update-title">v1.1.0：予定表をポータルに置けるようにしました</h2>
+          </div>
+          <p class="update-desc">チームスケジュール for Kintone を v1.1.0 にアップデートしました。</p>
+          <ul class="update-list">
+            <li><strong>ポータル Pro のウィジェットに対応しました。</strong><a href="/plugins/portal-pro/">ポータル Pro for Kintone</a>（v2.5.0 以降）で、この予定表をポータルに置けます。予定の確認も登録も、ポータルからできます。</li>
+            <li><strong>ウィジェットごとに見え方を選べます。</strong>最初の表示、表示するグループ、上の操作欄、レコードの開き方、高さを選べます。</li>
+            <li><strong>ゲストスペースで使うときのリンクを改善しました。</strong>スマートフォンから、詳細・登録・記録の画面を開くリンクが対象です。</li>
+          </ul>
+          {shotOk110 && (
+            <div class="update-shot">
+              <Picture class="zoomable" src={SHOT110} alt="ポータル Pro のポータルに、チームスケジュールの予定表を置いた画面。社員と会議室の1週間の予定が表示されている" width={1440} height={900} />
+            </div>
+          )}
+          {shotOk110 && <p class="update-desc">画像をクリックすると拡大表示します。</p>}
+          <p class="update-note">ポータルに置くには、ポータル Pro for Kintone（KIZUNA Pro プラグイン・v2.5.0 以降）が必要です。</p>
+          <p class="update-note">あわせて、最初の表示が「グループ日」のとき、土日に設定画面のプレビューが空になる点を直しました。</p>
+          <p class="update-note">既存ユーザーの方は、最新バージョン（v1.1.0）をダウンロードして Kintone のシステム管理 → プラグインから上書きアップロードしてください。ポータルに置くときは、<strong>ポータル Pro も v2.5.0 に上書きアップロードし、ポータル用 JS を登録し直してください。</strong></p>
+        </div>
+      </div>
+    </section>
 
     <section class="afp-section">
       <div class="afp-wrap">
@@ -478,7 +515,7 @@ import HeroSubBadges from '../../../components/HeroSubBadges.astro';
           </div>
           <div class="afp-feat-card">
             <h3>予定をきっかけに自動処理</h3>
-            <p><a href="/plugins/bridge/">KIZUNAブリッジ for Kintone</a>（KIZUNA Pro）v2.9.3 以降と組み合わせると、予定表で予定を追加・変更したときに、ブリッジのルールを動かせます。削除では動きません。</p>
+            <p><a href="/plugins/bridge/">KIZUNAブリッジ for Kintone</a>（KIZUNA Pro）v2.9.3 以降と組み合わせると、予定表で予定を追加・変更したときに、ブリッジのルールを動かせます。削除では動きません。プレミアム年間サポーターのご契約があるときに動きます。</p>
           </div>
           <div class="afp-feat-card">
             <h3>重なりの確認</h3>
@@ -495,6 +532,10 @@ import HeroSubBadges from '../../../components/HeroSubBadges.astro';
           <div class="afp-feat-card">
             <h3>仮予定と空き時間（プレミアム）</h3>
             <p>候補の日時をまとめて登録し、あとで1つに決めます。参加者と設備の空き時間を見ながら登録できます。</p>
+          </div>
+          <div class="afp-feat-card">
+            <h3>ポータルに置く</h3>
+            <p><a href="/plugins/portal-pro/">ポータル Pro for Kintone</a>（KIZUNA Pro）v2.5.0 以降のウィジェットで、予定表をポータルに置けます。最初の表示やグループは、ウィジェットごとに選べます。</p>
           </div>
           <div class="afp-feat-card">
             <h3>スマートフォン</h3>
@@ -587,7 +628,7 @@ import HeroSubBadges from '../../../components/HeroSubBadges.astro';
               <li>✅ 設備・独自グループ・記録先は各1件</li>
               <li>✅ 利用期限なし（PC のレコード一覧画面に控えめな広告あり）</li>
             </ul>
-            <a href="/downloads/kw-team-schedule-v1.0.0.zip" download class="afp-plan-cta" id="btn-download">無料でダウンロード</a>
+            <a href="/downloads/kw-team-schedule-v1.1.0.zip" download class="afp-plan-cta" id="btn-download">無料でダウンロード</a>
           </div>
 
           <div class="afp-plan-card recommended">
@@ -701,10 +742,10 @@ import HeroSubBadges from '../../../components/HeroSubBadges.astro';
       if (dl && typeof gtag === 'function') {
         dl.addEventListener('click', function () {
           gtag('event', 'file_download', {
-            file_name: 'kw-team-schedule-v1.0.0.zip',
+            file_name: 'kw-team-schedule-v1.1.0.zip',
             file_extension: 'zip',
             link_text: '無料でダウンロード',
-            link_url: '/downloads/kw-team-schedule-v1.0.0.zip'
+            link_url: '/downloads/kw-team-schedule-v1.1.0.zip'
           });
         });
       }
