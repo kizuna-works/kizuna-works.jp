@@ -2696,6 +2696,7 @@ export const premiumPlugins: Plugin[] = [
     subtitle: 'プレミアムプラグイン',
     slug: 'team-schedule',
     multilingual: true,
+    bornFrom: 'supporter-request',
     bridge: '予定表で予定を追加・変更したあとに、ブリッジのルールを動かせます。',
     categories: ['情報共有', '一覧表示', '入力チェック'],
     description:

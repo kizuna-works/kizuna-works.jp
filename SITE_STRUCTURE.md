@@ -329,7 +329,7 @@ c:\kizuna-works.jp\
 │   │   │   ├── zoom-connect/
 │   │   │   │   └── index.astro # 【プレミアムプラグイン】Zoom連携 for Kintone 製品ページ（/plugins/zoom-connect/）v1.2.0（第29弾・2026-12-24 公開・2026-12-25 v1.1.0 で一覧からの取り込みを追加・2026-12-28 v1.2.0 で自動の取り込み・ミーティングの種類の欄・重複防止の欄を追加。UPDATE ボックスは v1.2.0）。予定のレコードの［Zoom 会議を作成］で、お客様の Zoom アカウントに会議を作り、参加 URL などを書き込む。3 つの操作（作成・作り直し・削除）・主な機能・「Zoom 側で準備すること」（scope 7 つ）・設定 5 項目・使う前に知っておくこと・「データの取り扱い」（アクセストークンがブラウザのメモリに渡ることを明記）・無料/プレミアム比較表・手順・注意（商標の注記と「Zoom の公式パートナー製品ではない」）・FAQ・SecurityBox・ShareButtons。UPDATE ボックスなし（初版）。スクショは public/images/zoom-connect-shot-01〜03.png・zoom-connect-config-01〜02.png。配布 zip は public/downloads/kw-zoom-connect-v1.1.0.zip
 │   │   │   ├── team-schedule/
-│   │   │   │   └── index.astro # 【プレミアムプラグイン】チームスケジュール for Kintone 製品ページ（/plugins/team-schedule/）v1.1.1（v1.1.1 はスマートフォンの詳細画面の改善で版上げのみ・第30弾・2027-01-01 公開・2027-01-02 ポータル Pro のウィジェットに対応。UPDATE ボックスは v1.1.0 で、画像は portal-pro-v250-schedule-01.png を共用）
+│   │   │   │   └── index.astro # 【プレミアムプラグイン】チームスケジュール for Kintone 製品ページ（/plugins/team-schedule/・「リクエストから誕生」バッジ）v1.1.1（v1.1.1 はスマートフォンの詳細画面の改善で版上げのみ・第30弾・2027-01-01 公開・2027-01-02 ポータル Pro のウィジェットに対応。UPDATE ボックスは v1.1.0 で、画像は portal-pro-v250-schedule-01.png を共用）
 │   │   │   ├── map-view/
 │   │   │   │   └── index.astro # 【プレミアムプラグイン】マップビュー for Kintone 製品ページ（/plugins/map-view/）v1.0.0（第31弾・2027-01-01 公開）。住所を地図にピン表示
 │   │   │   ├── sheet-pro/
